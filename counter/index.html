@@ -137,7 +137,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .chip b{color:var(--ink-2); font-weight:800}
 
 /* ── KPI ─────────────────────────────────────────────── */
-.kpis{margin-top:22px; display:grid; gap:12px; grid-template-columns:repeat(5,1fr)}
+.kpis{margin-top:22px; display:grid; gap:12px; grid-template-columns:repeat(6,1fr)}
 .kpi{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 16px 15px; box-shadow:var(--shadow-s)}
 .kpi dt{font-size:.76rem; font-weight:800; color:var(--muted); display:flex; align-items:center; gap:6px}
 .kpi dd{margin:8px 0 0; font-size:1.6rem; font-weight:800; color:var(--ink); letter-spacing:-0.04em; line-height:1.1}
@@ -145,6 +145,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .kpi .sub{margin-top:5px; font-size:.76rem; color:#93a3b8; font-weight:600}
 .kpi.warn dd{color:var(--amber)}
 .kpi.alert dd{color:var(--red)}
+.kpi.alert.is-hot{background:var(--red-50); border-color:#f3c7ca; box-shadow:0 0 0 3px rgba(207,31,40,.06)}
+.kpi.alert.is-hot dt, .kpi.alert.is-hot dd, .kpi.alert.is-hot .sub{color:var(--red)}
+.kpi.alert.is-hot .sub{opacity:.85}
 .kpi.ok dd{color:var(--green)}
 .kpi.fee dd{color:var(--blue)}
 
@@ -204,6 +207,15 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .badge-warn{background:var(--amber-50); color:var(--amber)}
 .badge-bad{background:var(--red-50); color:var(--red)}
 .badge-idle{background:#f3f6fa; color:#8093a8}
+.badge-alert{background:var(--red); color:#fff; box-shadow:0 8px 18px -12px rgba(207,31,40,.95)}
+.status-cell{display:flex; gap:5px; flex-wrap:wrap; align-items:center}
+.alert-box{
+  margin-top:7px; padding:7px 9px; border-radius:9px; background:var(--red-50); border:1px solid #f6d3d6;
+  color:#9d1a21; font-size:.75rem; font-weight:700; line-height:1.5; display:flex; gap:6px; align-items:flex-start;
+}
+.alert-box b{color:var(--red); font-weight:800}
+.alert-box ul{margin:3px 0 0; padding-left:14px; font-weight:600; color:#8c2a30}
+.alert-box li{margin-top:2px}
 .dot{width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block}
 .when{font-size:.78rem; color:var(--muted); font-weight:600; white-space:nowrap}
 .empty{padding:44px 20px; text-align:center; color:var(--muted); font-size:.9rem}
@@ -352,6 +364,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       <dl class="kpis" id="kpis">
         <div class="kpi"><dt>전체 기기</dt><dd id="kpiTotal">-<small>대</small></dd><div class="sub">등록된 거래처 복합기</div></div>
         <div class="kpi ok"><dt>정상 수집</dt><dd id="kpiOk">-<small>대</small></dd><div class="sub">48시간 이내 수집</div></div>
+        <div class="kpi alert" id="kpiAlertCard"><dt>에러·경보</dt><dd id="kpiAlert">-<small>대</small></dd><div class="sub" id="kpiAlertSub">빨간 경고 확인 필요</div></div>
         <div class="kpi warn"><dt>토너 부족</dt><dd id="kpiToner">-<small>대</small></dd><div class="sub">20% 이하 · 교체 준비</div></div>
         <div class="kpi alert"><dt>미수집</dt><dd id="kpiStale">-<small>대</small></dd><div class="sub">48시간 이상 소식 없음</div></div>
         <div class="kpi fee"><dt>당월 예상 초과요금</dt><dd id="kpiFee">-<small>원</small></dd><div class="sub" id="kpiFeeSub">초과 매수 합계 -</div></div>
@@ -370,6 +383,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         <div class="toolbar">
           <div class="filters" id="filters">
             <button class="fbtn" type="button" data-filter="all" aria-pressed="true">전체</button>
+            <button class="fbtn" type="button" data-filter="alert" aria-pressed="false">에러·경보</button>
             <button class="fbtn" type="button" data-filter="toner" aria-pressed="false">토너 부족</button>
             <button class="fbtn" type="button" data-filter="stale" aria-pressed="false">미수집</button>
             <button class="fbtn" type="button" data-filter="over" aria-pressed="false">초과 발생</button>
@@ -722,6 +736,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   function isStale(d) { return !d.last_at || (d.hours !== null && d.hours >= 48); }
   function isLowToner(d) { return d.toner_min !== null && d.toner_min <= 20; }
   function isOver(d) { return d.over_mono > 0 || d.over_color > 0; }
+  function hasAlert(d) {
+    return !!(d && (d.has_alert || d.alert_summary || (d.alerts && d.alerts.length)));
+  }
 
   function renderAll() {
     var data = state.data;
@@ -732,17 +749,23 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     document.getElementById('metaMonth').textContent = monthLabel(month || (now.getFullYear() + '-' + pad2(now.getMonth() + 1)));
     document.getElementById('metaUpdated').textContent = fmtWhen(data.now);
 
-    var okCount = 0, tonerCount = 0, staleCount = 0, feeTotal = 0, overMono = 0, overColor = 0;
+    var okCount = 0, tonerCount = 0, staleCount = 0, alertCount = 0, feeTotal = 0, overMono = 0, overColor = 0;
     devices.forEach(function (d) {
       if (!isStale(d) && !d.failed) okCount += 1;
       if (isLowToner(d)) tonerCount += 1;
       if (isStale(d)) staleCount += 1;
+      if (hasAlert(d)) alertCount += 1;
       feeTotal += d.fee || 0;
       overMono += d.over_mono || 0;
       overColor += d.over_color || 0;
     });
     document.getElementById('kpiTotal').innerHTML = nf(devices.length) + '<small>대</small>';
     document.getElementById('kpiOk').innerHTML = nf(okCount) + '<small>대</small>';
+    document.getElementById('kpiAlert').innerHTML = nf(alertCount) + '<small>대</small>';
+    document.getElementById('kpiAlertCard').classList.toggle('is-hot', alertCount > 0);
+    document.getElementById('kpiAlertSub').textContent = alertCount > 0
+      ? '⚠️ 빨간 경고를 확인하세요'
+      : '경보 없음';
     document.getElementById('kpiToner').innerHTML = nf(tonerCount) + '<small>대</small>';
     document.getElementById('kpiStale').innerHTML = nf(staleCount) + '<small>대</small>';
     document.getElementById('kpiFee').innerHTML = nf(feeTotal) + '<small>원</small>';
@@ -756,6 +779,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   }
 
   function deviceMatches(d) {
+    if (state.filter === 'alert' && !hasAlert(d)) return false;
     if (state.filter === 'toner' && !isLowToner(d)) return false;
     if (state.filter === 'stale' && !isStale(d)) return false;
     if (state.filter === 'over' && !isOver(d)) return false;
@@ -794,6 +818,31 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     return html + '</div>';
   }
 
+  function alertBox(d) {
+    if (!hasAlert(d)) return '';
+    var alerts = d.alerts || [];
+    var summary = d.alert_summary || alerts.map(function (a) {
+      return a.text || a.description || a.code_label || '';
+    }).filter(Boolean).join(' / ');
+    var extra = alerts.filter(function (a) {
+      var text = a.text || a.description || a.code_label || '';
+      return text && summary.indexOf(text) < 0;
+    }).slice(0, 3).map(function (a) {
+      var sev = a.severity_label ? a.severity_label + ' · ' : '';
+      return '<li>' + esc(sev + (a.text || a.description || a.code_label || '')) + '</li>';
+    }).join('');
+    return '<div class="alert-box"><span aria-hidden="true">⚠️</span><div>' +
+      '<b>에러·경보</b> ' + esc(summary || '경보 있음') +
+      (extra ? '<ul>' + extra + '</ul>' : '') +
+      '</div></div>';
+  }
+
+  function statusCell(d) {
+    var out = '';
+    if (hasAlert(d)) out += '<span class="badge badge-alert">⚠️ 에러·경보</span>';
+    return '<div class="status-cell">' + out + statusBadge(d) + '</div>';
+  }
+
   function statusBadge(d) {
     if (d.failed) return '<span class="badge badge-bad"><span class="dot"></span>수집 실패</span>';
     if (isStale(d)) return '<span class="badge badge-idle"><span class="dot"></span>미수집 ' + (d.hours !== null ? d.hours + '시간' : '기록없음') + '</span>';
@@ -823,6 +872,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         '<td data-label="거래처"><div>' +
           '<button class="site-btn" type="button" data-site="' + esc(d.site) + '">' + esc(d.site) + '</button>' +
           '<div class="dev-sub">' + esc(d.name || d.model || '-') + (d.serial ? ' · ' + esc(d.serial) : '') + (d.plan ? ' · ' + esc(d.plan) : '') + '</div>' +
+          alertBox(d) +
         '</div></td>' +
         '<td data-label="당월 흑백">' + usageCell(d.use_mono, d.inc_mono, d.over_mono) + '</td>' +
         '<td data-label="당월 컬러">' + usageCell(d.use_color, d.inc_color, d.over_color) + '</td>' +
@@ -832,7 +882,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         '</div></td>' +
         '<td data-label="토너">' + tonerCols(d.toner) + '</td>' +
         '<td data-label="마지막 수집"><span class="when">' + fmtWhen(d.last_at) + '</span></td>' +
-        '<td data-label="상태">' + statusBadge(d) + '</td>' +
+        '<td data-label="상태">' + statusCell(d) + '</td>' +
       '</tr>';
     });
     body.innerHTML = html;
@@ -903,6 +953,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         '<td data-label="결과">' + (r.status === '정상'
           ? '<span class="badge badge-ok">정상</span>'
           : '<span class="badge badge-bad">' + esc(r.status) + '</span>') +
+          (r.alert_summary ? '<div class="dev-sub" style="color:var(--red);font-weight:800">⚠️ ' + esc(r.alert_summary) + '</div>' : '') +
           (r.note ? '<div class="dev-sub">' + esc(r.note) + '</div>' : '') +
         '</td></tr>';
     });
@@ -944,12 +995,13 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     if (!list.length) { toast('내보낼 기기가 없습니다.', true); return; }
     var head = ['거래처', '기기', '기종', '시리얼', '기준월', '월초흑백', '현재흑백', '당월흑백', '기본흑백', '흑백초과',
                 '월초컬러', '현재컬러', '당월컬러', '기본컬러', '컬러초과', '흑백단가', '컬러단가', '예상초과요금',
-                '토너K', '토너C', '토너M', '토너Y', '마지막수집', '상태'];
+                '토너K', '토너C', '토너M', '토너Y', '마지막수집', '상태', '에러경보', '경보내용'];
     var lines = [head.join(',')];
     list.forEach(function (d) {
       var row = [d.site, d.name, d.model, d.serial, d.month, d.base_mono, d.cur_mono, d.use_mono, d.inc_mono, d.over_mono,
                  d.base_color, d.cur_color, d.use_color, d.inc_color, d.over_color, d.rate_mono, d.rate_color, d.fee,
-                 d.toner.k, d.toner.c, d.toner.m, d.toner.y, fmtLocal(d.last_at), d.status];
+                 d.toner.k, d.toner.c, d.toner.m, d.toner.y, fmtLocal(d.last_at), d.status,
+                 hasAlert(d) ? 'Y' : '', d.alert_summary || ''];
       lines.push(row.map(function (v) {
         var s = v === null || v === undefined ? '' : String(v);
         return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
