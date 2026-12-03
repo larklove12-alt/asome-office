@@ -25,7 +25,7 @@
 html{-webkit-text-size-adjust:100%}
 @media screen and (max-width:1100px){
  .layout{padding:16px 12px}
- #preview{overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch}
+ #preview{zoom:var(--pv-zoom,1);overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch}
 }
 @media screen and (max-width:560px){
  .layout{padding:12px 10px}
@@ -81,15 +81,16 @@ window.addEventListener('resize',fitPages);
 form();
 function fitPreview(){
  const pv=document.getElementById('preview');if(!pv)return;
- pv.style.zoom='';
+ pv.style.removeProperty('--pv-zoom');
  if(!window.matchMedia||!window.matchMedia('screen').matches)return;
  const sh=pv.querySelector('.sheet');if(!sh)return;
  const avail=pv.clientWidth-2,w=sh.offsetWidth||0;
- if(avail>0&&w>avail+1)pv.style.zoom=Math.max(.25,avail/w).toFixed(3);
+ if(avail>0&&w>avail+1)pv.style.setProperty('--pv-zoom',Math.max(.25,avail/w).toFixed(3));
 }
 window.addEventListener('load',fitPreview);
 window.addEventListener('resize',fitPreview);
 window.addEventListener('orientationchange',()=>setTimeout(fitPreview,150));
 fitPreview();
+try{if(/KAKAOTALK/i.test(navigator.userAgent)){var hd=document.querySelector('header');if(hd){var nb=document.createElement('p');nb.className='no-print';nb.style.cssText='flex-basis:100%;margin:12px 0 0;padding:10px 12px;background:#fff6e0;color:#7a4b00;border:1px solid #f0d9a8;border-radius:8px;font-size:12px;line-height:1.6';nb.textContent='카카오톡 안에서는 인쇄 창이 열리지 않을 수 있습니다. PDF로 저장하려면 오른쪽 위 ⋯ → Safari로 열기 후 상단 [PDF 저장 / 인쇄]를 눌러 주세요.';hd.appendChild(nb)}}}catch(e){}
 if(document.fonts)document.fonts.ready.then(fitPages);
 </script></html>
