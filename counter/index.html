@@ -838,9 +838,12 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   }
 
   function statusCell(d) {
-    var out = '';
-    if (hasAlert(d)) out += '<span class="badge badge-alert">⚠️ 에러·경보</span>';
-    return '<div class="status-cell">' + out + statusBadge(d) + '</div>';
+    if (hasAlert(d)) {
+      // 경보가 있으면 '정상' 대신 빨간 배지만 (수집 자체가 실패한 경우만 함께 표시)
+      return '<div class="status-cell"><span class="badge badge-alert">⚠️ 에러·경보</span>' +
+        (d.failed ? statusBadge(d) : '') + '</div>';
+    }
+    return '<div class="status-cell">' + statusBadge(d) + '</div>';
   }
 
   function statusBadge(d) {
