@@ -12,6 +12,43 @@
 <link rel="canonical" href="https://asome.co.kr/">
 <meta name="naver-site-verification" content="eec349e46a32814c361f952b5d0b8f25b728814d" />
 
+<!-- 네이버 검색광고 전환 추적(프리미엄 로그분석) 공통 스크립트
+     · 방문(PV) 로그 전송 + 전환 로그 전송 준비
+     · NAVER_ACCOUNT_ID 에 [검색광고 > 도구 > 전환 추적 관리]의 '네이버 공통키' 값을 넣으면 수집이 시작됩니다. -->
+<script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+(function () {
+  'use strict';
+  /* 사이트 식별자(네이버 공통키 · na_account_id). 값이 비어 있으면 로그를 보내지 않습니다. */
+  var NAVER_ACCOUNT_ID = '';
+  /* 광고 유입 정보(NA_SA 쿠키)를 저장할 도메인 */
+  var NAVER_COOKIE_DOMAIN = 'asome.co.kr';
+
+  window.NAVER_ACCOUNT_ID = NAVER_ACCOUNT_ID;
+
+  if (window.wcs && NAVER_ACCOUNT_ID) {
+    if (!window.wcs_add) window.wcs_add = {};
+    window.wcs_add['wa'] = NAVER_ACCOUNT_ID;
+    if (typeof window.wcs.inflow === 'function') window.wcs.inflow(NAVER_COOKIE_DOMAIN);
+    if (typeof window.wcs_do === 'function') window.wcs_do();   /* PV(방문) 이벤트 */
+  }
+
+  var lastSent = {};
+  /* 전환 이벤트 전송. type 은 네이버 전환 유형 코드(lead · custom001 · custom002 …) */
+  window.asomeNvConversion = function (type) {
+    try {
+      window.__nvConvLog = window.__nvConvLog || [];
+      window.__nvConvLog.push({ type: type, at: Date.now() });
+      if (!NAVER_ACCOUNT_ID || !window.wcs || typeof window.wcs.trans !== 'function') return;
+      var now = Date.now();
+      if (lastSent[type] && now - lastSent[type] < 1000) return;  /* 더블클릭 중복 전송 방지 */
+      lastSent[type] = now;
+      window.wcs.trans({ type: type });
+    } catch (e) {}
+  };
+})();
+</script>
+
 <!-- Open Graph / SNS 공유 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="어썸오피스">
@@ -2170,6 +2207,8 @@ body.rate-lock{overflow:hidden}
       if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = btnHTML; }
       donePanel.classList.toggle('is-fallback', !ok);
       if (ok) {
+        /* 견적 문의 폼 접수 성공 = 네이버 신청완료(lead) 전환 */
+        if (typeof window.asomeNvConversion === 'function') window.asomeNvConversion('lead');
         doneTitle.textContent = '견적 문의가 접수되었습니다';
         doneText.innerHTML = '남겨주신 연락처로 상담 시간 내에 연락드리겠습니다.<br>급하시면 아래 전화로 바로 연락 주세요.';
       } else {
@@ -2723,6 +2762,33 @@ body.rate-lock{overflow:hidden}
       if (t.getAttribute('aria-controls') === hash) select(t, false);
     });
   }
+})();
+</script>
+
+<script type="text/javascript">
+/* ── 네이버 전환 추적: 전화·카카오톡 클릭 ───────────────────────
+   전화 걸기 = 사용자 정의 #1(custom001), 카카오톡 오픈채팅 = 사용자 정의 #2(custom002) */
+(function () {
+  'use strict';
+
+  function linkOf(node) {
+    while (node && node !== document) {
+      if (node.tagName && node.tagName.toLowerCase() === 'a') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = linkOf(e.target);
+    if (!a || typeof window.asomeNvConversion !== 'function') return;
+    var href = a.getAttribute('href') || '';
+    if (/^tel:/i.test(href)) {
+      window.asomeNvConversion('custom001');
+    } else if (href.indexOf('open.kakao.com/o/siIXl2Yi') !== -1) {
+      window.asomeNvConversion('custom002');
+    }
+  }, true);
 })();
 </script>
 </body>
