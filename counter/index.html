@@ -574,6 +574,13 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     if (diffMin < 60 * 24) return Math.floor(diffMin / 60) + '시간 전 (' + text + ')';
     return Math.floor(diffMin / 1440) + '일 전 (' + text + ')';
   }
+  function fmtLocal(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
   function monthLabel(key) {
     if (!key) return '-';
     var p = String(key).split('-');
@@ -926,7 +933,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     list.forEach(function (d) {
       var row = [d.site, d.name, d.model, d.serial, d.month, d.base_mono, d.cur_mono, d.use_mono, d.inc_mono, d.over_mono,
                  d.base_color, d.cur_color, d.use_color, d.inc_color, d.over_color, d.rate_mono, d.rate_color, d.fee,
-                 d.toner.k, d.toner.c, d.toner.m, d.toner.y, d.last_at, d.status];
+                 d.toner.k, d.toner.c, d.toner.m, d.toner.y, fmtLocal(d.last_at), d.status];
       lines.push(row.map(function (v) {
         var s = v === null || v === undefined ? '' : String(v);
         return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
