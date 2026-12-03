@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어썸오피스 직원 자료실</title>
+<meta name="description" content="어썸오피스 직원 전용 자료실">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M19 47 32 17l13 30' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M24.5 38h15' stroke='white' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+/* ── 기본 설정 (asome.co.kr 본문과 같은 토큰) ───────────────── */
+:root{
+  --ink:#0b1727;
+  --ink-2:#1e2c3f;
+  --body:#4a5b70;
+  --muted:#6d7d91;
+  --line:#e4ebf3;
+  --line-2:#d5e0ec;
+  --bg:#ffffff;
+  --soft:#f6f9fd;
+  --blue:#1d4ed8;
+  --blue-dark:#173eb0;
+  --blue-50:#eef3ff;
+  --amber:#b46a00;
+  --amber-50:#fff8ea;
+  --r:18px;
+  --max:1040px;
+  --shadow-s:0 1px 2px rgba(11,23,39,.05), 0 2px 6px rgba(11,23,39,.04);
+  --shadow-m:0 18px 40px -26px rgba(11,23,39,.34);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--soft); color:var(--body);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:16px; line-height:1.65; letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  word-break:keep-all; overflow-wrap:break-word;
+  min-height:100vh;
+}
+h1,h2,h3{margin:0; color:var(--ink); letter-spacing:-0.035em; line-height:1.25; font-weight:800}
+p{margin:0}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+:focus-visible{outline:3px solid rgba(29,78,216,.45); outline-offset:3px; border-radius:10px}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* ── 공통 버튼 ───────────────────────────────────────────── */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  height:52px; padding:0 22px; border-radius:13px;
+  font-weight:800; font-size:1rem; letter-spacing:-0.02em; white-space:nowrap;
+  border:1px solid transparent;
+  transition:transform .18s ease, background .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.btn-primary{background:var(--blue); color:#fff; box-shadow:0 12px 26px -14px rgba(29,78,216,.9)}
+.btn-primary:hover{background:var(--blue-dark); transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.62; cursor:progress; transform:none; box-shadow:none}
+.btn-block{width:100%}
+
+/* ── 잠금 화면 ───────────────────────────────────────────── */
+.gate{
+  min-height:100vh; min-height:100dvh;
+  display:flex; align-items:center; justify-content:center;
+  padding:28px 18px;
+  background:
+    radial-gradient(1100px 520px at 50% -190px, #e8f0ff 0%, rgba(246,249,253,0) 62%),
+    var(--soft);
+}
+.gate-card{
+  width:100%; max-width:420px; background:#fff;
+  border:1px solid var(--line); border-radius:22px;
+  padding:clamp(26px,5vw,38px) clamp(22px,5vw,34px) clamp(22px,4vw,30px);
+  box-shadow:0 34px 70px -46px rgba(11,23,39,.5), var(--shadow-s);
+  text-align:center;
+}
+.gate-mark{
+  width:58px; height:58px; margin:0 auto 18px; border-radius:17px;
+  display:grid; place-items:center; color:#fff;
+  background:linear-gradient(150deg,#2f62ff,#1a3fbe);
+  box-shadow:0 14px 26px -16px rgba(29,78,216,.95);
+}
+.gate-mark svg{width:26px; height:26px}
+.gate-card h1{font-size:clamp(1.28rem,4.6vw,1.5rem); letter-spacing:-0.04em}
+.gate-sub{margin-top:10px; font-size:.94rem; color:var(--muted); line-height:1.6}
+.gate-form{margin-top:24px; text-align:left}
+.gate-input{
+  width:100%; height:56px; padding:0 16px;
+  border:1.5px solid var(--line-2); border-radius:13px;
+  background:#fbfdff; color:var(--ink);
+  font-size:1.15rem; font-weight:700; letter-spacing:.22em; text-align:center;
+  transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.gate-input::placeholder{letter-spacing:0; font-weight:600; font-size:.98rem; color:#9aa9bb}
+.gate-input:focus{outline:0; background:#fff; border-color:var(--blue); box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+.gate-input:disabled{background:#f2f5f9; color:var(--muted)}
+.gate-form .btn{margin-top:12px}
+.gate-msg{min-height:22px; margin-top:10px; font-size:.86rem; font-weight:700; color:#cf1f28; text-align:center}
+.gate-msg.is-info{color:var(--muted); font-weight:600}
+.gate-foot{margin-top:20px; padding-top:18px; border-top:1px solid var(--line); font-size:.8rem; color:#93a3b8; line-height:1.6}
+.gate-foot a{color:var(--blue); font-weight:700}
+.shake{animation:shake .38s ease}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)} 40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)} 80%{transform:translateX(3px)}
+}
+
+/* ── 자료실 화면 ─────────────────────────────────────────── */
+.app[hidden]{display:none}
+.top{
+  position:sticky; top:0; z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{
+  max-width:var(--max); margin:0 auto; min-height:68px;
+  padding:10px 20px; display:flex; align-items:center; gap:14px;
+}
+.logo{display:flex; align-items:center; gap:11px; min-width:0}
+.logo-mark{
+  width:36px; height:36px; border-radius:11px; flex:none; display:grid; place-items:center;
+  background:linear-gradient(150deg,#2f62ff,#1a3fbe); color:#fff;
+  box-shadow:0 6px 14px -8px rgba(29,78,216,.9);
+}
+.logo-mark svg{width:20px; height:20px}
+.logo-txt{display:flex; flex-direction:column; line-height:1.12; min-width:0}
+.logo-txt b{font-size:1.02rem; font-weight:800; color:var(--ink); letter-spacing:-0.04em}
+.logo-txt span{font-size:.7rem; font-weight:700; color:#8fa0b5; letter-spacing:.02em; margin-top:3px}
+.lock-btn{
+  margin-left:auto; display:inline-flex; align-items:center; gap:7px;
+  height:42px; padding:0 16px; border-radius:999px;
+  border:1px solid var(--line-2); background:#fff; color:var(--ink-2);
+  font-size:.9rem; font-weight:800;
+  transition:border-color .16s ease, background .16s ease, color .16s ease;
+}
+.lock-btn svg{width:16px; height:16px}
+.lock-btn:hover{border-color:#b8c9de; background:var(--soft); color:var(--blue)}
+
+.wrap{width:100%; max-width:var(--max); margin:0 auto; padding:0 20px}
+main{padding:clamp(34px,5vw,58px) 0 64px}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:.7rem; font-weight:800; letter-spacing:.16em; color:var(--blue);
+  background:var(--blue-50); border:1px solid #dbe6ff; border-radius:999px;
+  padding:6px 12px;
+}
+.page-head h1{margin-top:14px; font-size:clamp(1.5rem,3.6vw,2.05rem); letter-spacing:-0.045em}
+.page-head .lead{margin-top:10px; font-size:.98rem; color:var(--body); max-width:56ch}
+.page-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.chip{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:.78rem; font-weight:700; color:var(--muted);
+  background:#fff; border:1px solid var(--line); border-radius:999px;
+  padding:6px 12px;
+}
+.chip b{color:var(--ink-2); font-weight:800}
+
+.notice{
+  display:flex; gap:12px; align-items:flex-start;
+  margin-top:24px; padding:15px 17px;
+  background:var(--amber-50); border:1px solid #f6e2bd; border-radius:14px;
+  font-size:.86rem; line-height:1.6; color:#7a5a1c;
+}
+.notice svg{width:18px; height:18px; flex:none; margin-top:2px; color:var(--amber)}
+.notice b{color:#6a4a10; font-weight:800}
+
+.group{margin-top:clamp(30px,4.4vw,44px)}
+.group-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.group-head h2{font-size:1.12rem; letter-spacing:-0.035em; display:flex; align-items:center; gap:9px}
+.group-head h2::before{
+  content:""; width:4px; height:18px; border-radius:2px; background:var(--blue); flex:none;
+}
+.group-count{font-size:.8rem; font-weight:700; color:#93a3b8}
+.group-note{
+  margin-top:10px; padding:12px 15px;
+  background:#fff; border:1px dashed var(--line-2); border-radius:12px;
+  font-size:.84rem; color:var(--muted); line-height:1.6;
+}
+.group-note b{color:var(--ink-2); font-weight:800}
+
+.grid{
+  margin-top:16px;
+  display:grid; gap:14px;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+}
+.card{
+  display:flex; flex-direction:column;
+  background:#fff; border:1px solid var(--line); border-radius:16px;
+  padding:17px 18px 16px;
+  box-shadow:var(--shadow-s);
+  transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.card:hover{border-color:#cddbec; box-shadow:var(--shadow-m); transform:translateY(-1px)}
+.card-top{display:flex; align-items:center; gap:8px}
+.ftype{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:42px; height:24px; padding:0 8px; border-radius:7px;
+  background:#eef2f8; color:#5b6d84;
+  font-size:.68rem; font-weight:800; letter-spacing:.06em;
+}
+.pill{
+  margin-left:auto; display:inline-flex; align-items:center; gap:5px;
+  font-size:.7rem; font-weight:800; padding:4px 9px; border-radius:999px;
+  border:1px solid transparent;
+}
+.pill-wait{background:#f3f6fa; color:#8093a8; border-color:#e7eef6}
+.pill-on{background:var(--blue-50); color:var(--blue); border-color:#d8e4ff}
+.card-name{margin-top:11px; font-size:1rem; letter-spacing:-0.03em; line-height:1.4}
+.card-note{margin-top:5px; font-size:.84rem; color:var(--muted); line-height:1.55}
+.meta{
+  margin:13px 0 0; padding:11px 0 0; border-top:1px solid #f0f4f9;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+}
+.meta div{min-width:0}
+.meta dt{font-size:.68rem; font-weight:700; color:#9aa9bb; letter-spacing:.02em}
+.meta dd{margin:2px 0 0; font-size:.82rem; font-weight:700; color:var(--ink-2); overflow-wrap:anywhere}
+.card-foot{margin-top:14px; padding-top:0}
+.dl{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  width:100%; height:42px; border-radius:11px;
+  font-size:.88rem; font-weight:800; letter-spacing:-0.02em;
+  border:1px solid transparent;
+}
+.dl svg{width:16px; height:16px}
+.dl-on{background:var(--blue); color:#fff; box-shadow:0 10px 20px -14px rgba(29,78,216,.95)}
+.dl-on:hover{background:var(--blue-dark)}
+.dl-off{background:#f4f7fb; color:#93a3b8; border-color:#e8eef6; cursor:not-allowed}
+
+.site-foot{
+  max-width:var(--max); margin:0 auto; padding:22px 20px 34px;
+  border-top:1px solid var(--line);
+  font-size:.78rem; color:#93a3b8; line-height:1.7;
+}
+.site-foot b{color:#6d7d91; font-weight:800}
+
+@media (max-width:560px){
+  .top-in{min-height:62px; padding:9px 16px}
+  .logo-txt b{font-size:.98rem}
+  .lock-btn{height:38px; padding:0 13px; font-size:.84rem}
+  main{padding-top:28px}
+  .notice{font-size:.82rem; padding:13px 14px}
+  .grid{grid-template-columns:1fr; gap:12px}
+  .card{padding:16px}
+  .page-head .lead{font-size:.94rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ── 잠금 화면 (비밀번호 입력 전) ───────────────────────── -->
+<div class="gate" id="gate">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><path d="M12 14.6v2.2"/></svg>
+    </div>
+    <h1>어썸오피스 직원 자료실</h1>
+    <p class="gate-sub">직원 전용 페이지입니다.<br>비밀번호를 입력해 주세요.</p>
+
+    <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
+      <label class="sr-only" for="pw">직원용 비밀번호</label>
+      <input class="gate-input" id="pw" type="password" inputmode="numeric" pattern="[0-9]*"
+             maxlength="16" placeholder="비밀번호" autocomplete="current-password" required>
+      <p class="gate-msg" id="gateMsg" role="status" aria-live="assertive"></p>
+      <button class="btn btn-primary btn-block" type="submit" id="gateBtn">들어가기</button>
+    </form>
+
+    <p class="gate-foot">비밀번호는 사무실에서 안내드립니다.<br>직원분들께만 전달해 주세요.</p>
+  </div>
+</div>
+
+<!-- ── 자료실 (비밀번호 확인 후) ──────────────────────────── -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <a class="logo" href="https://asome.co.kr/" aria-label="어썸오피스 홈페이지">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 12 5l6 14"/><path d="M8.6 14.6h6.8"/></svg>
+        </span>
+        <span class="logo-txt"><b>어썸오피스</b><span>직원 자료실 · STAFF ONLY</span></span>
+      </a>
+      <button class="lock-btn" type="button" id="lockBtn" aria-label="자료실 다시 잠그기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>
+        잠금
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="page-head">
+        <span class="eyebrow">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>
+          STAFF ONLY
+        </span>
+        <h1>어썸오피스 직원 자료실</h1>
+        <p class="lead">설치 프로그램과 업무에 필요한 자료를 한곳에 모아 둡니다. 필요한 파일을 내려받아 쓰시고, 새로 올릴 자료가 있으면 사무실로 알려 주세요.</p>
+        <div class="page-meta">
+          <span class="chip">등록된 자료 <b id="statReady">0</b>개</span>
+          <span class="chip">준비 중 <b id="statPending">0</b>개</span>
+          <span class="chip">최종 정리 <b>2026-12-03</b></span>
+        </div>
+      </div>
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.4v.1"/><path d="M11.2 12h.8v4.4h.8"/><circle cx="12" cy="12" r="9"/></svg>
+        <p><b>직원 전용 페이지입니다.</b> 주소와 비밀번호를 외부에 공유하지 마세요. 설치 파일은 고객사 PC에 설치할 때만 사용하고, 개인 저장 공간에 다시 올려 두지 않도록 합니다.</p>
+      </div>
+
+      <div id="groups"></div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <b>어썸오피스</b> · 광주광역시 광산구 사암로92번길 119-7 · 062-573-0192<br>
+    자료 등록·수정은 사무실로 문의해 주세요.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ──────────────────────────────────────────────────────────────
+     [관리자 메모 · 자료 추가 방법]
+     아래 FILES_DATA 에 항목을 추가하고 url 에 파일 주소(R2 등)를 넣으면
+     카드의 '다운로드' 버튼이 자동으로 켜집니다. url 이 비어 있으면
+     '등록 예정' 상태로 표시됩니다.
+     항목 형식:
+       { id:'고유값', group:'설치 프로그램', name:'표시 이름',
+         note:'한 줄 설명', type:'EXE', version:'1.0', size:'1.2GB',
+         updated:'2026-12-10', url:'' }
+     ────────────────────────────────────────────────────────────── */
+
+  var FILES_DATA = [
+    {
+      id: 'hangul',
+      group: '설치 프로그램',
+      name: '한글(한컴오피스) 설치 파일',
+      note: '한글 문서 작성·편집용 설치 파일',
+      type: 'EXE', version: '', size: '', updated: '', url: ''
+    },
+    {
+      id: 'office',
+      group: '설치 프로그램',
+      name: 'MS 오피스 설치 파일',
+      note: '워드·엑셀·파워포인트 설치용',
+      type: 'IMG', version: '', size: '', updated: '', url: ''
+    },
+    {
+      id: 'pdf',
+      group: '설치 프로그램',
+      name: 'PDF 뷰어',
+      note: 'PDF 문서 열람·인쇄용',
+      type: 'EXE', version: '', size: '', updated: '', url: ''
+    },
+    {
+      id: 'compress',
+      group: '설치 프로그램',
+      name: '압축 프로그램',
+      note: '압축 파일 해제·생성용',
+      type: 'EXE', version: '', size: '', updated: '', url: ''
+    }
+  ];
+
+  /* 비밀번호 검증용 값 — 평문은 저장하지 않고 해시만 비교합니다.
+     (salt + ':' + 비밀번호) 의 SHA-256 값. 비밀번호를 바꿀 때는
+     같은 방식으로 새 해시를 만들어 PASS_HASH 만 교체하면 됩니다. */
+  var PASS_SALT = 'asome-staff-portal';
+  var PASS_HASH = 'ebb5a17585d419edd4a547908edacbb6be7a5b67e41a6b59b412e81dcc934aea';
+  var SESSION_KEY = 'asome-staff-room';
+  var SESSION_VAL = 'open';
+
+  var gate = document.getElementById('gate');
+  var gateCard = document.getElementById('gateCard');
+  var gateForm = document.getElementById('gateForm');
+  var gateMsg = document.getElementById('gateMsg');
+  var gateBtn = document.getElementById('gateBtn');
+  var pwInput = document.getElementById('pw');
+  var app = document.getElementById('app');
+  var groupsEl = document.getElementById('groups');
+  var lockBtn = document.getElementById('lockBtn');
+
+  var fails = 0;
+  var lockedUntil = 0;
+  var timer = null;
+
+  /* ── SHA-256 ─────────────────────────────────────────────── */
+  function toHex(buf) {
+    var bytes = new Uint8Array(buf), out = '', i;
+    for (i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
+    return out;
+  }
+
+  function sha256Hex(text) {
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+      var data = new TextEncoder().encode(text);
+      return window.crypto.subtle.digest('SHA-256', data).then(toHex);
+    }
+    return Promise.reject(new Error('no-crypto'));
+  }
+
+  function sameHex(a, b) {
+    if (a.length !== b.length) return false;
+    var diff = 0, i;
+    for (i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+
+  /* ── 세션 저장 (새로고침해도 세션 동안은 열림 유지) ───────── */
+  function sessionGet() {
+    try { return window.sessionStorage.getItem(SESSION_KEY) === SESSION_VAL; }
+    catch (e) { return false; }
+  }
+  function sessionSet(on) {
+    try {
+      if (on) window.sessionStorage.setItem(SESSION_KEY, SESSION_VAL);
+      else window.sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* 저장이 막힌 환경에서는 화면 상태로만 동작 */ }
+  }
+
+  /* ── 자료실 렌더 ─────────────────────────────────────────── */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function metaRow(label, value) {
+    return '<div><dt>' + esc(label) + '</dt><dd>' + esc(value || '—') + '</dd></div>';
+  }
+
+  function cardHTML(f) {
+    var ready = !!(f.url && String(f.url).trim());
+    var pill = ready
+      ? '<span class="pill pill-on">다운로드 가능</span>'
+      : '<span class="pill pill-wait">등록 예정</span>';
+    var btn = ready
+      ? '<a class="dl dl-on" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>' +
+        '다운로드</a>'
+      : '<button class="dl dl-off" type="button" disabled title="파일 등록 후 사용할 수 있습니다">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v.1"/><path d="M12 11v5"/></svg>' +
+        '다운로드 준비 중</button>';
+
+    return '<article class="card">' +
+      '<div class="card-top">' +
+        '<span class="ftype">' + esc(f.type || 'FILE') + '</span>' + pill +
+      '</div>' +
+      '<h3 class="card-name">' + esc(f.name) + '</h3>' +
+      (f.note ? '<p class="card-note">' + esc(f.note) + '</p>' : '') +
+      '<dl class="meta">' +
+        metaRow('버전', f.version) + metaRow('용량', f.size) + metaRow('등록일', f.updated) +
+      '</dl>' +
+      '<div class="card-foot">' + btn + '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    var order = [], byGroup = {}, ready = 0, pending = 0, i, f, g;
+    for (i = 0; i < FILES_DATA.length; i++) {
+      f = FILES_DATA[i];
+      g = f.group || '기타 자료';
+      if (!byGroup[g]) { byGroup[g] = []; order.push(g); }
+      byGroup[g].push(f);
+      if (f.url && String(f.url).trim()) ready++; else pending++;
+    }
+
+    var html = '';
+    for (i = 0; i < order.length; i++) {
+      g = order[i];
+      var list = byGroup[g];
+      var readyInGroup = 0, j;
+      for (j = 0; j < list.length; j++) if (list[j].url && String(list[j].url).trim()) readyInGroup++;
+
+      html += '<section class="group">' +
+        '<div class="group-head">' +
+          '<h2>' + esc(g) + '</h2>' +
+          '<span class="group-count">' + list.length + '개</span>' +
+        '</div>' +
+        (readyInGroup === 0
+          ? '<p class="group-note"><b>아직 파일 등록 전입니다.</b> 저장 공간(R2) 연결이 끝나면 아래 항목에 실제 파일이 올라가고, 다운로드 버튼이 켜집니다.</p>'
+          : '') +
+        '<div class="grid">';
+      for (j = 0; j < list.length; j++) html += cardHTML(list[j]);
+      html += '</div></section>';
+    }
+
+    groupsEl.innerHTML = html;
+    var r = document.getElementById('statReady');
+    var p = document.getElementById('statPending');
+    if (r) r.textContent = String(ready);
+    if (p) p.textContent = String(pending);
+  }
+
+  /* ── 화면 전환 ───────────────────────────────────────────── */
+  function unlock() {
+    gate.hidden = true;
+    app.hidden = false;
+    render();
+    window.scrollTo(0, 0);
+    var h = document.querySelector('.page-head h1');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+
+  function lock(announce) {
+    sessionSet(false);
+    try { pwInput.value = ''; } catch (e) {}
+    app.hidden = true;
+    gate.hidden = false;
+    groupsEl.innerHTML = '';
+    fails = 0;
+    lockedUntil = 0;
+    if (timer) { clearInterval(timer); timer = null; }
+    pwInput.disabled = false;
+    gateBtn.disabled = false;
+    gateBtn.textContent = '들어가기';
+    setMsg(announce ? '자료실을 잠갔습니다. 다시 보시려면 비밀번호를 입력해 주세요.' : '', !announce);
+    window.scrollTo(0, 0);
+    try { pwInput.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function setMsg(text, info) {
+    gateMsg.textContent = text || '';
+    gateMsg.className = 'gate-msg' + (info ? ' is-info' : '');
+  }
+
+  function startCooldown(seconds) {
+    lockedUntil = Date.now() + seconds * 1000;
+    pwInput.disabled = true;
+    gateBtn.disabled = true;
+    var left = seconds;
+    setMsg('시도 횟수가 많습니다. ' + left + '초 후에 다시 시도해 주세요.');
+    timer = setInterval(function () {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(timer); timer = null;
+        lockedUntil = 0; fails = 0;
+        pwInput.disabled = false;
+        gateBtn.disabled = false;
+        setMsg('다시 시도해 주세요.', true);
+        try { pwInput.focus({ preventScroll: true }); } catch (e) {}
+        return;
+      }
+      setMsg('시도 횟수가 많습니다. ' + left + '초 후에 다시 시도해 주세요.');
+    }, 1000);
+  }
+
+  /* ── 제출 처리 ───────────────────────────────────────────── */
+  function handleSubmit(ev) {
+    ev.preventDefault();
+    if (Date.now() < lockedUntil) return;
+
+    var value = (pwInput.value || '').trim();
+    if (!value) {
+      setMsg('비밀번호를 입력해 주세요.');
+      gateCard.classList.remove('shake');
+      void gateCard.offsetWidth;
+      gateCard.classList.add('shake');
+      pwInput.focus();
+      return;
+    }
+
+    gateBtn.disabled = true;
+    gateBtn.textContent = '확인 중…';
+
+    sha256Hex(PASS_SALT + ':' + value).then(function (hex) {
+      gateBtn.disabled = false;
+      gateBtn.textContent = '들어가기';
+
+      if (sameHex(hex, PASS_HASH)) {
+        sessionSet(true);
+        try { pwInput.value = ''; } catch (e) {}
+        setMsg('');
+        unlock();
+        return;
+      }
+
+      fails += 1;
+      pwInput.value = '';
+      gateCard.classList.remove('shake');
+      void gateCard.offsetWidth;
+      gateCard.classList.add('shake');
+
+      if (fails >= 5) { startCooldown(30); return; }
+      setMsg('비밀번호가 맞지 않습니다. (남은 시도 ' + (5 - fails) + '회)');
+      pwInput.focus();
+    }).catch(function () {
+      gateBtn.disabled = false;
+      gateBtn.textContent = '들어가기';
+      setMsg('보안 연결(https)에서만 열 수 있습니다. 주소를 다시 확인해 주세요.');
+    });
+  }
+
+  gateForm.addEventListener('submit', handleSubmit);
+  pwInput.addEventListener('input', function () {
+    pwInput.value = pwInput.value.replace(/[^0-9]/g, '');
+  });
+  lockBtn.addEventListener('click', function () { lock(true); });
+
+  /* ── 시작 ──────────────────────────────────────────────── */
+  if (sessionGet()) {
+    unlock();
+  } else {
+    try { pwInput.focus({ preventScroll: true }); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
