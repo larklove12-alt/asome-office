@@ -515,12 +515,13 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 
   /* ── 접속 설정 ───────────────────────────────────────────
      서버 주소를 바꾸려면 API_BASE 만 고치면 됩니다. */
-  var API_BASE = 'https://counter.asome.co.kr';
+  var API_BASES = ['https://counter.asome.co.kr', 'https://asome-counter.awesome-office.workers.dev'];
   var DASH_SALT = 'asome-counter-dash';
   var SESSION_KEY = 'asome-counter-dash-key';
 
   var state = {
     key: '',
+    base: 0,
     filter: 'all',
     q: '',
     data: null,
@@ -588,11 +589,11 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   }
 
   /* ── 서버 통신 ────────────────────────────────────────── */
-  function api(path, options) {
+  function request(base, path, options) {
     options = options || {};
     var headers = { 'Content-Type': 'application/json' };
     if (state.key) headers['X-Dash-Key'] = state.key;
-    return fetch(API_BASE + path, {
+    return fetch(base + path, {
       method: options.method || 'GET',
       headers: headers,
       body: options.body ? JSON.stringify(options.body) : undefined,
@@ -607,6 +608,21 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         if (!res.ok || body.ok === false) throw new Error(body.error || ('서버 오류 ' + res.status));
         return body;
       });
+    }, function (err) {
+      // 서버에 아예 닿지 않았을 때만 주소를 바꿔 한 번 더 시도합니다.
+      var e = new Error('서버에 연결하지 못했습니다.');
+      e.network = true;
+      throw e;
+    });
+  }
+
+  function api(path, options) {
+    return request(API_BASES[state.base], path, options).catch(function (err) {
+      if (err && err.network && API_BASES.length > 1) {
+        state.base = (state.base + 1) % API_BASES.length;
+        return request(API_BASES[state.base], path, options);
+      }
+      throw err;
     });
   }
 
