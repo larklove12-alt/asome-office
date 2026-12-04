@@ -196,7 +196,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 .stmt-biz{width:100%;border-collapse:collapse;table-layout:fixed}
 .stmt-biz th,.stmt-biz td{border:1px solid #333;padding:5px 6px;font-size:11px;vertical-align:middle}
 .stmt-biz th{background:#f2f4f7;font-weight:700;white-space:nowrap;text-align:center}
-.stmt-biz .side{width:22px;background:#eef1f5;writing-mode:vertical-rl;text-align:center;letter-spacing:6px;font-weight:800}
+.stmt-biz .side{width:24px;background:#eef1f5;writing-mode:vertical-rl;text-orientation:upright;text-align:center;letter-spacing:2px;font-size:10px;font-weight:800;padding:4px 2px}
 .stmt-biz .lb{width:62px;background:#f7f8fa;color:#333;text-align:center}
 .stmt-items{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:-1px}
 .stmt-items th,.stmt-items td{border:1px solid #333;padding:5px 6px;font-size:11px;height:26px}
@@ -1442,7 +1442,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       </table>
       <div class="stmt-total">
         <span>합계금액</span>
-        <span><b>${num(sale.total)}원</b> &nbsp;(${koreanAmount(sale.total)})</span>
+        <span><b>${num(sale.total)}원</b> &nbsp;(금 ${koreanAmount(sale.total)}정)</span>
       </div>
       <div class="stmt-note">${[
         sup.account ? '입금계좌 : ' + sup.account : '',
