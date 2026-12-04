@@ -186,9 +186,14 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .site-btn{font-weight:800; color:var(--ink); text-align:left; font-size:.92rem; letter-spacing:-0.02em}
 .site-btn:hover{color:var(--blue); text-decoration:underline; text-underline-offset:3px}
 .dev-sub{font-size:.76rem; color:var(--muted); font-weight:600; margin-top:2px}
-.usage{min-width:132px}
+.usage{min-width:128px}
 .usage-top{display:flex; align-items:baseline; gap:5px; font-weight:800; color:var(--ink-2); font-size:.86rem}
 .usage-top small{font-weight:700; color:#93a3b8; font-size:.74rem}
+.usage-cur{margin-top:4px; font-size:.72rem; font-weight:700; color:#93a3b8; line-height:1.3}
+.usage-cur b{font-weight:800; color:#5b6f86; font-variant-numeric:tabular-nums}
+.usage-total{min-width:96px}
+.tot-use{font-weight:800; color:var(--blue); font-size:1.06rem; letter-spacing:-0.035em; line-height:1.25; font-variant-numeric:tabular-nums}
+.tot-use small{font-size:.72rem; font-weight:700; color:var(--muted); margin-left:2px; letter-spacing:0}
 .bar{height:6px; border-radius:99px; background:#eef2f8; margin-top:5px; overflow:hidden}
 .bar i{display:block; height:100%; border-radius:99px; background:var(--blue)}
 .bar.is-over i{background:var(--amber)}
@@ -356,6 +361,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       </div>
       <div class="page-meta">
         <span class="chip">기준 월 <b id="metaMonth">-</b> (매월 1일 자동 마감)</span>
+        <span class="chip">당월 총 사용 <b id="metaUseTotal">-</b></span>
+        <span class="chip">누적 카운터 합계 <b id="metaTotal">-</b></span>
         <span class="chip">마지막 갱신 <b id="metaUpdated">-</b></span>
         <span class="chip">수집 주기 <b>매일 1회</b></span>
       </div>
@@ -403,6 +410,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
             <thead>
               <tr>
                 <th>거래처 / 기기</th>
+                <th>당월 총 사용</th>
                 <th>당월 흑백</th>
                 <th>당월 컬러</th>
                 <th>초과 / 예상요금</th>
@@ -427,7 +435,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         <div class="panel">
           <table class="tbl" id="logTbl">
             <thead>
-              <tr><th>수집 시각</th><th>거래처 / 기기</th><th>흑백</th><th>컬러</th><th>토너(최저)</th><th>결과</th></tr>
+              <tr><th>수집 시각</th><th>거래처 / 기기</th><th>총</th><th>흑백</th><th>컬러</th><th>토너(최저)</th><th>결과</th></tr>
             </thead>
             <tbody id="logBody"></tbody>
           </table>
@@ -479,7 +487,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
               구글 스프레드시트 없이 Cloudflare(무료) 서버에서 바로 동작합니다.<br>
               · 수집기는 하루 1회 카운터·토너를 보냅니다.<br>
               · 매월 1일 첫 수집 때 지난달 사용량이 <b>월별 요약</b>에 자동 마감됩니다.<br>
-              · 계산 기준: 당월 사용 = 현재 카운터 − 월초 카운터, 초과 = 당월 사용 − 기본 매수.
+              · 계산 기준: 당월 사용 = 현재 카운터 − 월초 카운터, 초과 = 당월 사용 − 기본 매수.<br>
+              · <b>총 사용</b>은 당월 흑백+컬러 합계, <b>누적</b>은 기기에 찍힌 전체 카운터(현재 값)입니다.
             </p>
             <div class="token-box" style="margin-top:14px; font-family:inherit; font-size:.8rem; color:var(--muted)">
               화면에 보이는 숫자는 <b>예상치</b>입니다. 청구 전에 한 번 더 확인해 주세요.
@@ -750,6 +759,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     document.getElementById('metaUpdated').textContent = fmtWhen(data.now);
 
     var okCount = 0, tonerCount = 0, staleCount = 0, alertCount = 0, feeTotal = 0, overMono = 0, overColor = 0;
+    var useTotalAll = 0, curTotalAll = 0;
     devices.forEach(function (d) {
       if (!isStale(d) && !d.failed) okCount += 1;
       if (isLowToner(d)) tonerCount += 1;
@@ -758,6 +768,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       feeTotal += d.fee || 0;
       overMono += d.over_mono || 0;
       overColor += d.over_color || 0;
+      useTotalAll += (d.use_mono || 0) + (d.use_color || 0);
+      curTotalAll += (d.total !== null && d.total !== undefined) ? d.total : ((d.cur_mono || 0) + (d.cur_color || 0));
     });
     document.getElementById('kpiTotal').innerHTML = nf(devices.length) + '<small>대</small>';
     document.getElementById('kpiOk').innerHTML = nf(okCount) + '<small>대</small>';
@@ -766,6 +778,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     document.getElementById('kpiAlertSub').textContent = alertCount > 0
       ? '⚠️ 빨간 경고를 확인하세요'
       : '경보 없음';
+    document.getElementById('metaUseTotal').textContent = nf(useTotalAll) + '매';
+    document.getElementById('metaTotal').textContent = nf(curTotalAll) + '매';
     document.getElementById('kpiToner').innerHTML = nf(tonerCount) + '<small>대</small>';
     document.getElementById('kpiStale').innerHTML = nf(staleCount) + '<small>대</small>';
     document.getElementById('kpiFee').innerHTML = nf(feeTotal) + '<small>원</small>';
@@ -792,13 +806,24 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     return true;
   }
 
-  function usageCell(use, inc, over, tone) {
+  function usageCell(use, inc, over, cur) {
     var pct = inc > 0 ? Math.min(100, Math.round(use / inc * 100)) : (use > 0 ? 100 : 0);
-    var overPct = inc > 0 && use > inc ? Math.min(100, Math.round((use - inc) / Math.max(inc, 1) * 100)) : 0;
+    var hasCur = cur !== null && cur !== undefined;
     return '' +
       '<div class="usage">' +
         '<div class="usage-top">' + nf(use) + '매 <small>/ ' + nf(inc) + '매' + (over > 0 ? ' · 초과 ' + nf(over) : '') + '</small></div>' +
         '<div class="bar' + (use > inc ? ' is-over' : '') + '"><i style="width:' + pct + '%"></i></div>' +
+        (hasCur ? '<div class="usage-cur">누적 <b>' + nf(cur) + '</b></div>' : '') +
+      '</div>';
+  }
+
+  function totalCell(useTotal, incTotal, curTotal) {
+    var pct = incTotal > 0 ? Math.min(100, Math.round(useTotal / incTotal * 100)) : (useTotal > 0 ? 100 : 0);
+    return '' +
+      '<div class="usage-total">' +
+        '<div class="tot-use">' + nf(useTotal) + '<small>매</small></div>' +
+        '<div class="bar' + (incTotal > 0 && useTotal > incTotal ? ' is-over' : '') + '"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="usage-cur">누적 총 <b>' + nf(curTotal) + '</b></div>' +
       '</div>';
   }
 
@@ -871,14 +896,20 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       var feeText = d.fee > 0 ? nf(d.fee) + '원' : '0원';
       var overText = (d.over_mono > 0 ? '흑백 ' + nf(d.over_mono) + '매' : '') +
                      (d.over_color > 0 ? (d.over_mono > 0 ? ' · ' : '') + '컬러 ' + nf(d.over_color) + '매' : '');
+      var useTotal = (d.use_mono || 0) + (d.use_color || 0);
+      var incTotal = (d.inc_mono || 0) + (d.inc_color || 0);
+      var curTotal = (d.total !== null && d.total !== undefined)
+        ? d.total
+        : ((d.cur_mono || 0) + (d.cur_color || 0));
       html += '<tr class="' + (d.failed ? 'is-fail' : '') + '">' +
         '<td data-label="거래처"><div>' +
           '<button class="site-btn" type="button" data-site="' + esc(d.site) + '">' + esc(d.site) + '</button>' +
           '<div class="dev-sub">' + esc(d.name || d.model || '-') + (d.serial ? ' · ' + esc(d.serial) : '') + (d.plan ? ' · ' + esc(d.plan) : '') + '</div>' +
           alertBox(d) +
         '</div></td>' +
-        '<td data-label="당월 흑백">' + usageCell(d.use_mono, d.inc_mono, d.over_mono) + '</td>' +
-        '<td data-label="당월 컬러">' + usageCell(d.use_color, d.inc_color, d.over_color) + '</td>' +
+        '<td data-label="당월 총 사용">' + totalCell(useTotal, incTotal, curTotal) + '</td>' +
+        '<td data-label="당월 흑백">' + usageCell(d.use_mono, d.inc_mono, d.over_mono, d.cur_mono) + '</td>' +
+        '<td data-label="당월 컬러">' + usageCell(d.use_color, d.inc_color, d.over_color, d.cur_color) + '</td>' +
         '<td data-label="초과 / 예상요금"><div>' +
           '<div class="fee-cell' + (d.fee > 0 ? ' is-over' : '') + '">' + feeText + '</div>' +
           '<div class="dev-sub">' + (overText || '초과 없음') + '</div>' +
@@ -950,6 +981,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       html += '<tr>' +
         '<td data-label="시각"><span class="when">' + fmtWhen(r.at) + '</span></td>' +
         '<td data-label="거래처"><div><b style="color:var(--ink)">' + esc(r.site) + '</b><div class="dev-sub">' + esc(r.name || r.model || '-') + '</div></div></td>' +
+        '<td data-label="총"><span class="num">' + (r.total === null || r.total === undefined ? '-' : nf(r.total)) + '</span></td>' +
         '<td data-label="흑백"><span class="num">' + nf(r.mono) + '</span></td>' +
         '<td data-label="컬러"><span class="num">' + nf(r.color) + '</span></td>' +
         '<td data-label="토너 최저">' + (min === null ? '-' : min + '%') + '</td>' +
@@ -996,12 +1028,12 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     if (!data) return;
     var list = (data.devices || []).filter(deviceMatches);
     if (!list.length) { toast('내보낼 기기가 없습니다.', true); return; }
-    var head = ['거래처', '기기', '기종', '시리얼', '기준월', '월초흑백', '현재흑백', '당월흑백', '기본흑백', '흑백초과',
+    var head = ['거래처', '기기', '기종', '시리얼', '총카운터', '기준월', '월초흑백', '현재흑백', '당월흑백', '기본흑백', '흑백초과',
                 '월초컬러', '현재컬러', '당월컬러', '기본컬러', '컬러초과', '흑백단가', '컬러단가', '예상초과요금',
                 '토너K', '토너C', '토너M', '토너Y', '마지막수집', '상태', '에러경보', '경보내용'];
     var lines = [head.join(',')];
     list.forEach(function (d) {
-      var row = [d.site, d.name, d.model, d.serial, d.month, d.base_mono, d.cur_mono, d.use_mono, d.inc_mono, d.over_mono,
+      var row = [d.site, d.name, d.model, d.serial, d.total, d.month, d.base_mono, d.cur_mono, d.use_mono, d.inc_mono, d.over_mono,
                  d.base_color, d.cur_color, d.use_color, d.inc_color, d.over_color, d.rate_mono, d.rate_color, d.fee,
                  d.toner.k, d.toner.c, d.toner.m, d.toner.y, fmtLocal(d.last_at), d.status,
                  hasAlert(d) ? 'Y' : '', d.alert_summary || ''];
