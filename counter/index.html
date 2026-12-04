@@ -362,7 +362,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       <div class="page-meta">
         <span class="chip">기준 월 <b id="metaMonth">-</b> (매월 1일 자동 마감)</span>
         <span class="chip">당월 총 사용 <b id="metaUseTotal">-</b></span>
-        <span class="chip">누적 카운터 합계 <b id="metaTotal">-</b></span>
+        <span class="chip">현재 카운터 합계 <b id="metaTotal">-</b></span>
         <span class="chip">마지막 갱신 <b id="metaUpdated">-</b></span>
         <span class="chip">수집 주기 <b>매일 1회</b></span>
       </div>
@@ -488,7 +488,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
               · 수집기는 하루 1회 카운터·토너를 보냅니다.<br>
               · 매월 1일 첫 수집 때 지난달 사용량이 <b>월별 요약</b>에 자동 마감됩니다.<br>
               · 계산 기준: 당월 사용 = 현재 카운터 − 월초 카운터, 초과 = 당월 사용 − 기본 매수.<br>
-              · <b>총 사용</b>은 당월 흑백+컬러 합계, <b>누적</b>은 기기에 찍힌 전체 카운터(현재 값)입니다.
+              · <b>총 사용</b>은 당월 흑백+컬러 합계, <b>현재</b>는 기기에 찍힌 현재 카운터입니다.
             </p>
             <div class="token-box" style="margin-top:14px; font-family:inherit; font-size:.8rem; color:var(--muted)">
               화면에 보이는 숫자는 <b>예상치</b>입니다. 청구 전에 한 번 더 확인해 주세요.
@@ -813,7 +813,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       '<div class="usage">' +
         '<div class="usage-top">' + nf(use) + '매 <small>/ ' + nf(inc) + '매' + (over > 0 ? ' · 초과 ' + nf(over) : '') + '</small></div>' +
         '<div class="bar' + (use > inc ? ' is-over' : '') + '"><i style="width:' + pct + '%"></i></div>' +
-        (hasCur ? '<div class="usage-cur">누적 <b>' + nf(cur) + '</b></div>' : '') +
+        (hasCur ? '<div class="usage-cur">현재 <b>' + nf(cur) + '</b></div>' : '') +
       '</div>';
   }
 
@@ -823,7 +823,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       '<div class="usage-total">' +
         '<div class="tot-use">' + nf(useTotal) + '<small>매</small></div>' +
         '<div class="bar' + (incTotal > 0 && useTotal > incTotal ? ' is-over' : '') + '"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="usage-cur">누적 총 <b>' + nf(curTotal) + '</b></div>' +
+        '<div class="usage-cur">현재 총 <b>' + nf(curTotal) + '</b></div>' +
       '</div>';
   }
 
