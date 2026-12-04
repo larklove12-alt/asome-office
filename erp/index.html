@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어썸오피스 ERP</title>
+<meta name="description" content="어썸오피스 내부용 매입·재고·거래명세서 관리">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M19 47 32 17l13 30' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M24.5 38h15' stroke='white' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#0b1727; --ink-2:#1e2c3f; --body:#4a5b70; --muted:#6d7d91;
+  --line:#e4ebf3; --line-2:#d5e0ec; --bg:#ffffff; --soft:#f6f9fd;
+  --blue:#1d4ed8; --blue-dark:#173eb0; --blue-50:#eef3ff;
+  --amber:#b46a00; --amber-50:#fff8ea;
+  --red:#cf1f28; --red-50:#fdeff0;
+  --green:#0f7a4d; --green-50:#eaf7f0;
+  --r:16px; --max:1240px;
+  --shadow-s:0 1px 2px rgba(11,23,39,.05), 0 2px 6px rgba(11,23,39,.04);
+  --shadow-m:0 18px 40px -26px rgba(11,23,39,.34);
+  --shadow-l:0 30px 70px -30px rgba(11,23,39,.45);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--soft); color:var(--body);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:15px; line-height:1.6; letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word;
+  min-height:100vh;
+}
+h1,h2,h3,h4{margin:0; color:var(--ink); letter-spacing:-0.035em; line-height:1.25; font-weight:800}
+p{margin:0}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:3px solid rgba(29,78,216,.45); outline-offset:2px; border-radius:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* ── 버튼 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 16px;border-radius:11px;
+  font-weight:800;font-size:.87rem;letter-spacing:-0.02em;white-space:nowrap;border:1px solid transparent;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 24px -16px rgba(29,78,216,.9)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-primary:disabled{opacity:.55;cursor:progress}
+.btn-ghost{background:#fff;border-color:var(--line-2);color:var(--ink-2)}
+.btn-ghost:hover{border-color:#b8c9de;background:var(--soft);color:var(--blue)}
+.btn-danger{background:var(--red-50);color:var(--red);border-color:#f6cccf}
+.btn-danger:hover{background:#fbe0e2}
+.btn-sm{height:32px;padding:0 11px;font-size:.78rem;border-radius:9px}
+.btn-block{width:100%}
+.btn-icon{width:34px;height:34px;padding:0;border-radius:9px}
+
+/* ── 잠금 화면 ── */
+.lock{min-height:100vh;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(1200px 600px at 70% -10%,#e8efff 0%,transparent 60%),var(--soft)}
+.lock-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow-l);padding:34px 28px 28px;text-align:center}
+.lock-logo{width:56px;height:56px;border-radius:16px;background:var(--blue);display:grid;place-items:center;margin:0 auto 16px}
+.lock-logo svg{width:30px;height:30px}
+.lock h1{font-size:1.35rem;margin-bottom:6px}
+.lock p{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+.lock input{width:100%;height:50px;border:1px solid var(--line-2);border-radius:13px;padding:0 16px;font-size:1.1rem;
+  letter-spacing:.4em;text-align:center;background:var(--soft)}
+.lock input:focus{background:#fff;border-color:var(--blue)}
+.lock .msg{min-height:20px;font-size:.82rem;color:var(--red);margin-top:10px}
+.lock .btn{margin-top:14px;height:48px}
+
+/* ── 상단 ── */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--max);margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink);font-size:1rem;letter-spacing:-0.03em;flex:none}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:var(--blue);display:grid;place-items:center}
+.brand .mark svg{width:18px;height:18px}
+.brand small{display:block;font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{height:38px;padding:0 13px;border-radius:10px;font-weight:800;font-size:.86rem;color:var(--muted);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px}
+.tab:hover{color:var(--ink);background:var(--soft)}
+.tab[aria-selected="true"]{background:var(--blue-50);color:var(--blue)}
+.topbar-right{display:flex;align-items:center;gap:8px;flex:none}
+.month-chip{font-size:.78rem;font-weight:800;color:var(--muted);background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:5px 11px;white-space:nowrap}
+
+/* ── 레이아웃 ── */
+main{max-width:var(--max);margin:0 auto;padding:22px 18px 80px}
+.view{display:none}
+.view.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.page-head h2{font-size:1.18rem}
+.page-head .sub{font-size:.83rem;color:var(--muted);margin-top:3px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-s)}
+.card-pad{padding:18px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.card-head h3{font-size:.98rem}
+.card-head .hint{font-size:.76rem;color:var(--muted);font-weight:600}
+
+/* ── KPI ── */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-s)}
+.kpi .lab{font-size:.76rem;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:5px}
+.kpi .val{font-size:1.28rem;font-weight:900;color:var(--ink);margin-top:6px;letter-spacing:-0.04em}
+.kpi .val small{font-size:.72rem;font-weight:700;color:var(--muted);margin-left:2px}
+.kpi .foot{font-size:.72rem;color:var(--muted);margin-top:2px}
+.kpi.accent{background:linear-gradient(180deg,#f5f8ff,#fff);border-color:#dbe6fb}
+.kpi.warn .val{color:var(--red)}
+.kpi.good .val{color:var(--green)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* ── 표 ── */
+.table-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.tbl th{text-align:left;font-size:.73rem;font-weight:800;color:var(--muted);letter-spacing:.02em;
+  padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid #eef3f9;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:#fafcff}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl .c{text-align:center}
+.tbl .name{font-weight:800;color:var(--ink)}
+.tbl .muted{color:var(--muted);font-size:.78rem}
+.tbl .nowrap{white-space:nowrap}
+.empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:.88rem}
+
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;
+  font-size:.73rem;font-weight:800;border:1px solid transparent;white-space:nowrap}
+.badge.blue{background:var(--blue-50);color:var(--blue);border-color:#dbe6fb}
+.badge.green{background:var(--green-50);color:var(--green);border-color:#cdecdd}
+.badge.red{background:var(--red-50);color:var(--red);border-color:#f6cccf}
+.badge.amber{background:var(--amber-50);color:var(--amber);border-color:#f6e2b8}
+.badge.gray{background:#f2f5f9;color:var(--muted);border-color:#e4ebf3}
+button.badge{cursor:pointer}
+button.badge:hover{filter:brightness(.97)}
+
+/* ── 폼 ── */
+.field{display:flex;flex-direction:column;gap:6px}
+.field > span{font-size:.76rem;font-weight:800;color:var(--muted)}
+.input,select.input,textarea.input{width:100%;height:42px;border:1px solid var(--line-2);border-radius:10px;
+  padding:0 12px;background:#fff;color:var(--ink);font-size:.9rem}
+textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
+.input:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.input.num{text-align:right;font-variant-numeric:tabular-nums}
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.form-grid.two{grid-template-columns:1fr 1fr}
+.form-grid.three{grid-template-columns:repeat(3,1fr)}
+.span-2{grid-column:span 2}
+.span-4{grid-column:span 4}
+
+/* ── 모달 ── */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(11,23,39,.42);display:flex;align-items:flex-start;
+  justify-content:center;padding:26px 14px;overflow-y:auto}
+.sheet{background:#fff;border-radius:20px;box-shadow:var(--shadow-l);width:min(760px,100%);margin:auto;
+  animation:pop .18s ease}
+.sheet.wide{width:min(980px,100%)}
+@keyframes pop{from{opacity:.5;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.sheet-head h2{font-size:1.05rem}
+.sheet-body{padding:18px 20px}
+.sheet-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--line);
+  background:var(--soft);border-radius:0 0 20px 20px;position:sticky;bottom:0}
+.close-x{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--muted);font-size:1.2rem}
+.close-x:hover{background:var(--soft);color:var(--ink)}
+
+/* ── 출고 입력 행 ── */
+.line-rows{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) 78px 110px 100px 34px;gap:8px;align-items:center}
+.lr .amt{text-align:right;font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--ink-2);font-weight:700}
+.lr select,.lr input{height:40px}
+.sum-row{display:flex;justify-content:flex-end;gap:18px;padding:12px 2px 2px;font-size:.88rem;flex-wrap:wrap}
+.sum-row b{color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
+.sum-row .big{font-size:1.12rem;color:var(--blue)}
+.lr-head{display:grid;grid-template-columns:minmax(0,1fr) 78px 110px 100px 34px;gap:8px;
+  font-size:.72rem;font-weight:800;color:var(--muted);padding:0 2px}
+
+/* ── 거래명세서 ── */
+#stmtLayer{position:fixed;inset:0;z-index:80;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
+.stmt-actions{display:flex;justify-content:center;gap:8px;margin:0 auto 14px;max-width:210mm}
+.stmt-sheet{width:210mm;max-width:100%;margin:0 auto 30px;background:#fff;padding:13mm 12mm;box-shadow:var(--shadow-l);
+  color:#111;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-size:12px;line-height:1.5}
+.stmt-title{text-align:center;font-size:26px;font-weight:800;letter-spacing:14px;margin:2px 0 14px;color:#111}
+.stmt-meta{display:flex;justify-content:space-between;font-size:11px;color:#333;margin-bottom:6px}
+.stmt-biz{width:100%;border-collapse:collapse;table-layout:fixed}
+.stmt-biz th,.stmt-biz td{border:1px solid #333;padding:5px 6px;font-size:11px;vertical-align:middle}
+.stmt-biz th{background:#f2f4f7;font-weight:700;white-space:nowrap;text-align:center}
+.stmt-biz .side{width:22px;background:#eef1f5;writing-mode:vertical-rl;text-align:center;letter-spacing:6px;font-weight:800}
+.stmt-biz .lb{width:62px;background:#f7f8fa;color:#333;text-align:center}
+.stmt-items{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:-1px}
+.stmt-items th,.stmt-items td{border:1px solid #333;padding:5px 6px;font-size:11px;height:26px}
+.stmt-items th{background:#f2f4f7;font-weight:700;text-align:center}
+.stmt-items td.r{text-align:right;font-variant-numeric:tabular-nums}
+.stmt-items td.c{text-align:center}
+.stmt-items tfoot td{font-weight:800;background:#fafbfc}
+.stmt-total{display:flex;justify-content:space-between;align-items:center;border:1px solid #333;border-top:0;
+  padding:8px 10px;font-size:12px;gap:10px}
+.stmt-total b{font-size:15px;letter-spacing:-.02em}
+.stmt-note{border:1px solid #333;border-top:0;padding:8px 10px;font-size:11px;min-height:56px;white-space:pre-wrap}
+.stmt-sign{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:12px;font-size:12px}
+.stamp{width:64px;height:64px;border:2px solid #c0392b;border-radius:50%;color:#c0392b;display:grid;place-items:center;
+  font-size:11px;font-weight:800;line-height:1.15;text-align:center;transform:rotate(-6deg);opacity:.85}
+.stamp span{display:block;font-size:9px;font-weight:700}
+
+/* ── 잡다 ── */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar .grow{flex:1}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{height:30px;padding:0 11px;border-radius:7px;font-size:.78rem;font-weight:800;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--blue);box-shadow:var(--shadow-s)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);z-index:90;
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:.85rem;font-weight:700;
+  opacity:0;pointer-events:none;transition:.2s ease;box-shadow:var(--shadow-m);max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#a3131b}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.mini-list{display:flex;flex-direction:column}
+.mini-item{display:flex;gap:10px;align-items:center;padding:11px 18px;border-bottom:1px solid #eef3f9}
+.mini-item:last-child{border-bottom:0}
+.mini-item .who{flex:1;min-width:0}
+.mini-item .who b{display:block;color:var(--ink);font-size:.87rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-item .who span{font-size:.75rem;color:var(--muted)}
+.mini-item .amt{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;font-size:.88rem}
+.day-group{font-size:.72rem;font-weight:800;color:var(--muted);background:var(--soft);padding:6px 12px;border-bottom:1px solid var(--line)}
+
+/* ── 인쇄 ── */
+@page{size:A4;margin:10mm}
+@media print{
+  body{background:#fff}
+  body > *{display:none !important}
+  #stmtLayer{display:block !important;position:static;background:#fff;padding:0;overflow:visible}
+  #stmtLayer .no-print{display:none !important}
+  .stmt-sheet{width:auto;max-width:none;margin:0;box-shadow:none;padding:0}
+  .stmt-items tr{page-break-inside:avoid}
+}
+
+/* ── 반응형 ── */
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .grid-3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .span-4{grid-column:span 2}
+}
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .topbar-in{height:auto;padding:10px 12px;flex-wrap:wrap;gap:8px}
+  .brand small{display:none}
+  .tabs{order:3;width:100%;flex-basis:100%}
+  main{padding:14px 12px 90px}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:12px}
+  .kpi .val{font-size:1.08rem}
+  .kpi:last-child{grid-column:span 2}
+  .page-head h2{font-size:1.06rem}
+  .form-grid,.form-grid.two,.form-grid.three{grid-template-columns:1fr}
+  .span-2,.span-4{grid-column:span 1}
+  .lr,.lr-head{grid-template-columns:minmax(0,1fr) 64px 34px;grid-auto-rows:auto}
+  .lr .amt{display:none}
+  .lr-head span:nth-child(3),.lr-head span:nth-child(4){display:none}
+  .lr-head span:nth-child(2){grid-column:2}
+  .modal{padding:10px 8px}
+  .sheet-body{padding:14px}
+  .sheet-foot{padding:12px}
+  .stmt-sheet{padding:8mm 6mm;font-size:11px}
+  .stmt-title{font-size:20px;letter-spacing:9px}
+  .tbl th,.tbl td{padding:8px 9px}
+}
+</style>
+</head>
+<body>
+
+<!-- 잠금 화면 -->
+<div class="lock" id="lock">
+  <form class="lock-card" id="lockForm" autocomplete="off">
+    <div class="lock-logo">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M19 47 32 17l13 30" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.5 38h15" stroke="white" stroke-width="4.5" stroke-linecap="round"/></svg>
+    </div>
+    <h1>어썸오피스 ERP</h1>
+    <p>매입·재고·거래명세서 관리 · 비밀번호를 입력하세요</p>
+    <label class="sr-only" for="pw">비밀번호</label>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="••••">
+    <div class="msg" id="lockMsg"></div>
+    <button class="btn btn-primary btn-block" type="submit" id="lockBtn">들어가기</button>
+  </form>
+</div>
+
+<!-- 본문 -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M19 47 32 17l13 30" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.5 38h15" stroke="white" stroke-width="4.5" stroke-linecap="round"/></svg></span>
+        <span>어썸오피스 <small>ERP · 사내용</small></span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="메뉴">
+        <button class="tab" role="tab" data-view="dashboard" aria-selected="true">📊 요약</button>
+        <button class="tab" role="tab" data-view="sales" aria-selected="false">📤 출고·명세서</button>
+        <button class="tab" role="tab" data-view="stock" aria-selected="false">📦 매입·재고</button>
+        <button class="tab" role="tab" data-view="clients" aria-selected="false">🏢 거래처</button>
+        <button class="tab" role="tab" data-view="ledger" aria-selected="false">📒 장부</button>
+        <button class="tab" role="tab" data-view="settings" aria-selected="false">⚙️ 설정</button>
+      </nav>
+      <div class="topbar-right">
+        <span class="month-chip" id="monthChip">2026-12</span>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn" title="새로고침">↻</button>
+        <button class="btn btn-ghost btn-sm" id="lockBtn2">잠금</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 요약 -->
+    <section class="view active" id="view-dashboard">
+      <div class="page-head">
+        <div>
+          <h2>요약</h2>
+          <div class="sub" id="dashSub">이번 달 매출·매입과 미수금</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost btn-sm" id="dashPurchase">+ 매입 입고</button>
+          <button class="btn btn-primary btn-sm" id="dashSale">+ 출고 등록</button>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>최근 출고</h3><button class="btn btn-ghost btn-sm" data-goto="sales">전체 보기</button></div>
+          <div class="mini-list" id="recentSales"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>최근 매입</h3><button class="btn btn-ghost btn-sm" data-goto="stock">전체 보기</button></div>
+          <div class="mini-list" id="recentPurchases"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 출고 -->
+    <section class="view" id="view-sales">
+      <div class="page-head">
+        <div>
+          <h2>출고 · 거래명세서</h2>
+          <div class="sub">출고를 등록하면 품목 재고가 자동으로 줄고, 거래명세서를 바로 인쇄할 수 있습니다.</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary btn-sm" id="newSale">+ 출고 등록</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="seg" id="saleFilter">
+          <button data-f="all" aria-pressed="true">전체</button>
+          <button data-f="unpaid" aria-pressed="false">미수</button>
+          <button data-f="tax" aria-pressed="false">세금계산서 미발행</button>
+        </div>
+        <div class="grow"></div>
+        <input class="input" id="saleSearch" placeholder="거래처·품목 검색" style="max-width:240px">
+      </div>
+      <div class="card"><div class="table-wrap"><table class="tbl" id="salesTable"></table></div></div>
+    </section>
+
+    <!-- 매입·재고 -->
+    <section class="view" id="view-stock">
+      <div class="page-head">
+        <div>
+          <h2>매입 · 재고</h2>
+          <div class="sub">매입을 등록하면 재고가 늘고, 최근 매입단가가 품목에 반영됩니다.</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost btn-sm" id="newItem">+ 품목 추가</button>
+          <button class="btn btn-primary btn-sm" id="newPurchase">+ 매입 입고</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-head"><h3>품목 · 재고</h3><span class="hint" id="stockHint"></span></div>
+        <div class="table-wrap"><table class="tbl" id="itemsTable"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>최근 매입</h3><span class="hint">잘못 넣은 매입은 삭제하면 재고가 원래대로 돌아갑니다.</span></div>
+        <div class="table-wrap"><table class="tbl" id="purchasesTable"></table></div>
+      </div>
+    </section>
+
+    <!-- 거래처 -->
+    <section class="view" id="view-clients">
+      <div class="page-head">
+        <div>
+          <h2>거래처</h2>
+          <div class="sub">매출처·매입처를 구분해 두면 출고·매입 화면에서 바로 고를 수 있습니다.</div>
+        </div>
+        <div class="head-actions"><button class="btn btn-primary btn-sm" id="newClient">+ 거래처 추가</button></div>
+      </div>
+      <div class="toolbar">
+        <div class="seg" id="clientFilter">
+          <button data-f="all" aria-pressed="true">전체</button>
+          <button data-f="매출처" aria-pressed="false">매출처</button>
+          <button data-f="매입처" aria-pressed="false">매입처</button>
+        </div>
+      </div>
+      <div class="card"><div class="table-wrap"><table class="tbl" id="clientsTable"></table></div></div>
+    </section>
+
+    <!-- 장부 -->
+    <section class="view" id="view-ledger">
+      <div class="page-head">
+        <div>
+          <h2>매입 · 매출 장부</h2>
+          <div class="sub">월별로 모아 보고, 엑셀(CSV)로 내려받을 수 있습니다.</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost btn-sm" id="csvBtn">CSV 내보내기</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input class="input" type="month" id="ledgerMonth" style="max-width:180px">
+        <div class="seg" id="ledgerFilter">
+          <button data-f="all" aria-pressed="true">전체</button>
+          <button data-f="sale" aria-pressed="false">매출</button>
+          <button data-f="purchase" aria-pressed="false">매입</button>
+          <button data-f="unpaid" aria-pressed="false">미수금</button>
+        </div>
+        <div class="grow"></div>
+        <div id="ledgerSummary" class="hint" style="font-weight:700;color:var(--ink-2)"></div>
+      </div>
+      <div class="card"><div class="table-wrap"><table class="tbl" id="ledgerTable"></table></div></div>
+    </section>
+
+    <!-- 설정 -->
+    <section class="view" id="view-settings">
+      <div class="page-head">
+        <div>
+          <h2>설정</h2>
+          <div class="sub">거래명세서에 찍히는 공급자 정보입니다. 사업자번호·업태·종목을 채워 두세요.</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-head"><h3>공급자(어썸오피스) 정보</h3></div>
+        <form class="card-pad" id="settingsForm" autocomplete="off">
+          <div class="form-grid">
+            <label class="field span-2"><span>상호</span><input class="input" name="name"></label>
+            <label class="field"><span>대표자</span><input class="input" name="ceo"></label>
+            <label class="field"><span>사업자등록번호</span><input class="input" name="bizno" placeholder="000-00-00000"></label>
+            <label class="field span-2"><span>주소</span><input class="input" name="address"></label>
+            <label class="field"><span>전화</span><input class="input" name="phone"></label>
+            <label class="field"><span>이메일</span><input class="input" name="email" placeholder="세금계산서 수신용"></label>
+            <label class="field"><span>업태</span><input class="input" name="uptae" placeholder="도소매 / 서비스"></label>
+            <label class="field"><span>종목</span><input class="input" name="jongmok" placeholder="사무기기 임대·판매"></label>
+            <label class="field span-2"><span>입금 계좌 (명세서 하단 표시)</span><input class="input" name="account" placeholder="은행 계좌번호 (예금주)"></label>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:14px">
+            <button class="btn btn-primary btn-sm" type="submit">저장</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>비밀번호</h3><span class="hint">기본 0192 · 바꾸면 이 브라우저는 다시 로그인해야 합니다.</span></div>
+        <form class="card-pad" id="pwForm" autocomplete="off">
+          <div class="form-grid three">
+            <label class="field"><span>새 비밀번호</span><input class="input" name="pw1" type="password" inputmode="numeric"></label>
+            <label class="field"><span>한 번 더</span><input class="input" name="pw2" type="password" inputmode="numeric"></label>
+            <div style="display:flex;align-items:flex-end"><button class="btn btn-ghost" type="submit">비밀번호 변경</button></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 출고 등록 모달 -->
+<div class="modal" id="saleModal" hidden>
+  <div class="sheet wide">
+    <div class="sheet-head"><h2>출고 등록</h2><button class="close-x" data-close="saleModal">×</button></div>
+    <div class="sheet-body">
+      <div class="form-grid">
+        <label class="field"><span>날짜</span><input class="input" type="date" id="saleDate"></label>
+        <label class="field span-2"><span>거래처</span><select class="input" id="saleClient"></select></label>
+        <label class="field"><span>입금 상태</span><select class="input" id="salePaid"><option value="0">미수</option><option value="1">완납</option></select></label>
+        <label class="field"><span>세금계산서</span><select class="input" id="saleTax"><option>미발행</option><option>발행완료</option></select></label>
+        <label class="field span-4"><span>비고</span><input class="input" id="saleMemo" placeholder="예: 설치 포함 / 운임 별도"></label>
+      </div>
+      <div style="margin-top:16px">
+        <div class="lr-head"><span>품목</span><span>수량</span><span>단가(공급가)</span><span style="text-align:right">공급가액</span><span></span></div>
+        <div class="line-rows" id="saleLines"></div>
+        <button class="btn btn-ghost btn-sm" id="addLine" style="margin-top:8px">+ 품목 행 추가</button>
+      </div>
+      <div class="sum-row">
+        <span>공급가액 <b id="saleSupply">0원</b></span>
+        <span>부가세 <b id="saleVat">0원</b></span>
+        <span>합계 <b class="big" id="saleTotal">0원</b></span>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-ghost" data-close="saleModal">취소</button>
+      <button class="btn btn-primary" id="saveSale">출고 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 매입 등록 모달 -->
+<div class="modal" id="purchaseModal" hidden>
+  <div class="sheet wide">
+    <div class="sheet-head"><h2>매입 입고</h2><button class="close-x" data-close="purchaseModal">×</button></div>
+    <div class="sheet-body">
+      <div class="form-grid">
+        <label class="field"><span>날짜</span><input class="input" type="date" id="purDate"></label>
+        <label class="field span-2"><span>매입처</span><input class="input" id="purVendor" list="vendorList" placeholder="거래처 이름 또는 직접 입력"></label>
+        <label class="field"><span>비고</span><input class="input" id="purMemo" placeholder="예: 택배비 포함"></label>
+        <datalist id="vendorList"></datalist>
+      </div>
+      <div style="margin-top:16px">
+        <div class="lr-head"><span>품목</span><span>수량</span><span>매입단가</span><span style="text-align:right">공급가액</span><span></span></div>
+        <div class="line-rows" id="purLines"></div>
+        <button class="btn btn-ghost btn-sm" id="addPurLine" style="margin-top:8px">+ 품목 행 추가</button>
+      </div>
+      <div class="sum-row">
+        <span>공급가액 <b id="purSupply">0원</b></span>
+        <span>부가세 <b id="purVat">0원</b></span>
+        <span>합계 <b class="big" id="purTotal">0원</b></span>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-ghost" data-close="purchaseModal">취소</button>
+      <button class="btn btn-primary" id="savePurchase">매입 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 품목 모달 -->
+<div class="modal" id="itemModal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="itemTitle">품목</h2><button class="close-x" data-close="itemModal">×</button></div>
+    <div class="sheet-body">
+      <input type="hidden" id="itemId">
+      <div class="form-grid two">
+        <label class="field"><span>구분</span><select class="input" id="itemKind"><option>소모품</option><option>기기</option><option>기타</option></select></label>
+        <label class="field"><span>품목명</span><input class="input" id="itemName" placeholder="예: GPR-55 토너 K"></label>
+        <label class="field"><span>규격</span><input class="input" id="itemSpec" placeholder="예: 검정"></label>
+        <label class="field"><span>단위</span><input class="input" id="itemUnit" placeholder="개 / 대 / EA"></label>
+        <label class="field"><span>기본 출고단가</span><input class="input num" id="itemSale" type="number" min="0" placeholder="0"></label>
+        <label class="field"><span>최근 매입단가</span><input class="input num" id="itemPurchase" type="number" min="0" placeholder="0"></label>
+        <label class="field span-2"><span>기초 재고 (지금 사무실에 있는 수량)</span><input class="input num" id="itemOpening" type="number" placeholder="0"></label>
+      </div>
+      <p class="hint" style="margin-top:10px;font-size:.78rem;color:var(--muted)">기본 출고단가는 출고 등록 때 자동으로 채워집니다. 비워 두면 0원으로 시작합니다.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-danger" id="deleteItem" hidden>삭제</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" data-close="itemModal">취소</button>
+      <button class="btn btn-primary" id="saveItem">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 거래처 모달 -->
+<div class="modal" id="clientModal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="clientTitle">거래처</h2><button class="close-x" data-close="clientModal">×</button></div>
+    <div class="sheet-body">
+      <input type="hidden" id="clientId">
+      <div class="form-grid two">
+        <label class="field"><span>구분</span><select class="input" id="clientKind"><option>매출처</option><option>매입처</option><option>기타</option></select></label>
+        <label class="field"><span>상호</span><input class="input" id="clientName"></label>
+        <label class="field"><span>사업자등록번호</span><input class="input" id="clientBizno" placeholder="000-00-00000"></label>
+        <label class="field"><span>대표자</span><input class="input" id="clientCeo"></label>
+        <label class="field"><span>담당자</span><input class="input" id="clientContact"></label>
+        <label class="field"><span>연락처</span><input class="input" id="clientPhone" placeholder="010-0000-0000"></label>
+        <label class="field span-2"><span>세금계산서 수신 이메일</span><input class="input" id="clientEmail" placeholder="bill@example.com"></label>
+        <label class="field span-2"><span>주소</span><input class="input" id="clientAddress"></label>
+        <label class="field span-2"><span>메모</span><input class="input" id="clientMemo"></label>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-danger" id="deleteClient" hidden>삭제</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" data-close="clientModal">취소</button>
+      <button class="btn btn-primary" id="saveClient">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 거래명세서 -->
+<div id="stmtLayer" hidden>
+  <div class="stmt-actions no-print">
+    <button class="btn btn-primary btn-sm" id="printStmt">🖨 인쇄 / PDF 저장</button>
+    <button class="btn btn-ghost btn-sm" id="closeStmt">닫기</button>
+  </div>
+  <div class="stmt-sheet" id="stmtSheet"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const API_BASE = (new URLSearchParams(location.search).get('api') || 'https://erp.asome.co.kr/api').replace(/\/+$/, '');
+  const FALLBACK_BASE = 'https://asome-erp.awesome-office.workers.dev/api';
+  const KEY_STORE = 'asome_erp_key';
+  let apiBase = API_BASE;
+
+  const S = {
+    settings: { supplier: {} },
+    items: [], clients: [], sales: [], purchases: [],
+    summary: null, today: '', dashMonth: '',
+    saleFilter: 'all', saleSearch: '', clientFilter: 'all',
+    ledgerMonth: '', ledgerFilter: 'all', ledgerMonthTouched: false,
+  };
+
+  /* ---------- helpers ---------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const won = (n) => (Number(n) || 0).toLocaleString('ko-KR') + '원';
+  const num = (n) => (Number(n) || 0).toLocaleString('ko-KR');
+  const today = () => {
+    const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+    return d.toISOString().slice(0, 10);
+  };
+  const dashDate = (d) => String(d || '').replace(/-/g, '.');
+
+  function toast(msg, isErr) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.toggle('err', !!isErr);
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  async function sha256hex(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function api(path, opts = {}) {
+    const key = localStorage.getItem(KEY_STORE) || '';
+    const init = {
+      method: opts.method || 'GET',
+      headers: { 'Content-Type': 'application/json', 'X-Dash-Key': key },
+      cache: 'no-store',
+    };
+    if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
+    let res;
+    try {
+      res = await fetch(apiBase + path, init);
+    } catch (e) {
+      if (apiBase !== FALLBACK_BASE) {
+        apiBase = FALLBACK_BASE;
+        res = await fetch(apiBase + path, init);
+      } else { throw e; }
+    }
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (res.status === 401) {
+      lockScreen('비밀번호가 맞지 않습니다. 다시 입력해 주세요.');
+      throw new Error('unauthorized');
+    }
+    if (!res.ok || !data || data.ok === false) {
+      throw new Error((data && data.error) || ('요청 실패 (' + res.status + ')'));
+    }
+    return data;
+  }
+
+  /* ---------- 잠금 ---------- */
+  function lockScreen(msg) {
+    localStorage.removeItem(KEY_STORE);
+    $('#app').hidden = true;
+    $('#lock').hidden = false;
+    $('#lockMsg').textContent = msg || '';
+    $('#pw').value = '';
+    setTimeout(() => $('#pw').focus(), 60);
+  }
+
+  async function tryUnlock(pw) {
+    const hash = await sha256hex('asome-erp-dash:' + pw);
+    const prev = localStorage.getItem(KEY_STORE);
+    localStorage.setItem(KEY_STORE, hash);
+    try {
+      await api('/ping');
+      const st = await api('/state?month=' + encodeURIComponent(S.dashMonth || today().slice(0, 7)));
+      if (!st.ok) throw new Error('bad');
+      localStorage.setItem(KEY_STORE, hash);
+      $('#lock').hidden = true;
+      $('#app').hidden = false;
+      applyState(st);
+      refreshAll();
+      return true;
+    } catch (e) {
+      if (prev) localStorage.setItem(KEY_STORE, prev); else localStorage.removeItem(KEY_STORE);
+      throw e;
+    }
+  }
+
+  $('#lockForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('#lockBtn');
+    const pw = $('#pw').value.trim();
+    if (!pw) { $('#lockMsg').textContent = '비밀번호를 입력해 주세요.'; return; }
+    btn.disabled = true; btn.textContent = '확인 중…';
+    try {
+      await tryUnlock(pw);
+    } catch (err) {
+      if (err.message !== 'unauthorized') $('#lockMsg').textContent = '연결 실패: ' + err.message;
+      else $('#lockMsg').textContent = '비밀번호가 맞지 않습니다.';
+    } finally {
+      btn.disabled = false; btn.textContent = '들어가기';
+    }
+  });
+
+  $('#lockBtn2').addEventListener('click', () => lockScreen(''));
+
+  /* ---------- 상태 ---------- */
+  function applyState(st) {
+    S.settings = st.settings || { supplier: {} };
+    S.items = st.items || [];
+    S.clients = st.clients || [];
+    S.sales = st.sales || [];
+    S.purchases = st.purchases || [];
+    S.summary = st.summary || null;
+    S.today = st.today || today();
+    S.dashMonth = (S.summary && S.summary.month) || today().slice(0, 7);
+    if (!S.ledgerMonthTouched) S.ledgerMonth = (S.summary && S.summary.month) || today().slice(0, 7);
+    $('#monthChip').textContent = S.dashMonth.replace('-', '.');
+  }
+
+  async function reload() {
+    const st = await api('/state?month=' + encodeURIComponent(S.dashMonth || today().slice(0, 7)));
+    applyState(st);
+    refreshAll();
+  }
+
+  const itemById = (id) => S.items.find((i) => i.id === Number(id));
+  const clientById = (id) => S.clients.find((c) => c.id === Number(id));
+
+  /* ---------- 화면 전환 ---------- */
+  function goto(view) {
+    $$('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.view === view)));
+    $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $$('.tab').forEach((t) => t.addEventListener('click', () => goto(t.dataset.view)));
+  $$('[data-goto]').forEach((b) => b.addEventListener('click', () => goto(b.dataset.goto)));
+
+  /* ---------- 요약 ---------- */
+  function renderDashboard() {
+    const sum = S.summary || { sales: {}, purchases: {}, unpaid: {}, stock_consumables: {} };
+    const saleTotal = sum.sales.total || 0;
+    const purTotal = sum.purchases.total || 0;
+    const margin = saleTotal - purTotal;
+    const shortage = (sum.stock_consumables && sum.stock_consumables.shortage) || 0;
+
+    $('#dashSub').textContent = S.dashMonth.replace('-', '년 ') + '월 매출·매입과 미수금';
+
+    $('#kpis').innerHTML = [
+      `<div class="kpi accent"><div class="lab">이번 달 매출</div><div class="val">${won(saleTotal)}</div><div class="foot">${sum.sales.n || 0}건 · 부가세 포함</div></div>`,
+      `<div class="kpi"><div class="lab">이번 달 매입</div><div class="val">${won(purTotal)}</div><div class="foot">${sum.purchases.n || 0}건 · 부가세 포함</div></div>`,
+      `<div class="kpi ${margin >= 0 ? 'good' : 'warn'}"><div class="lab">매출 − 매입</div><div class="val">${won(margin)}</div><div class="foot">이번 달 차액</div></div>`,
+      `<div class="kpi ${(sum.unpaid.total || 0) > 0 ? 'warn' : ''}"><div class="lab">총 미수금</div><div class="val">${won(sum.unpaid.total)}</div><div class="foot">${sum.unpaid.n || 0}건 미수</div></div>`,
+      `<div class="kpi ${shortage > 0 ? 'warn' : 'good'}"><div class="lab">재고 0 이하 (소모품)</div><div class="val">${shortage}<small>개 품목</small></div><div class="foot">소모품 ${(sum.stock_consumables && sum.stock_consumables.total) || 0}종 중</div></div>`,
+    ].join('');
+
+    const recentSales = S.sales.slice(0, 5);
+    $('#recentSales').innerHTML = recentSales.length ? recentSales.map((s) => `
+      <div class="mini-item">
+        <div class="who"><b>${esc(s.client_name)}</b><span>${dashDate(s.date)} · ${esc(s.item_summary || '')}</span></div>
+        <div class="amt">${num(s.total)}원</div>
+        ${s.paid ? '<span class="badge green">완납</span>' : '<span class="badge red">미수</span>'}
+      </div>`).join('') : '<div class="empty">아직 출고 내역이 없습니다.</div>';
+
+    const recentPur = S.purchases.slice(0, 5);
+    $('#recentPurchases').innerHTML = recentPur.length ? recentPur.map((p) => `
+      <div class="mini-item">
+        <div class="who"><b>${esc(p.vendor_name)}</b><span>${dashDate(p.date)} · ${esc(p.item_summary || '')}</span></div>
+        <div class="amt">${num(p.total)}원</div>
+      </div>`).join('') : '<div class="empty">아직 매입 내역이 없습니다.</div>';
+  }
+
+  /* ---------- 출고 ---------- */
+  function saleRowHtml() {
+    const options = S.items.filter((i) => i.active).map((i) =>
+      `<option value="${i.id}" data-price="${i.sale_price || 0}">${i.kind === '기기' ? '🖨 ' : ''}${esc(i.name)}${i.spec ? ' · ' + esc(i.spec) : ''} (재고 ${i.stock})</option>`).join('');
+    return `<div class="lr">
+      <select class="input row-item"><option value="">품목 선택</option>${options}</select>
+      <input class="input num row-qty" type="number" min="1" step="1" value="1">
+      <input class="input num row-price" type="number" min="0" step="1" value="0">
+      <span class="amt row-supply">0원</span>
+      <button class="btn btn-ghost btn-icon row-del" title="행 삭제">×</button>
+    </div>`;
+  }
+
+  function addSaleRow() {
+    $('#saleLines').insertAdjacentHTML('beforeend', saleRowHtml());
+    recalcSale();
+  }
+
+  function recalcSale() {
+    let supply = 0;
+    $$('#saleLines .lr').forEach((row) => {
+      const qty = Math.max(0, parseInt($('.row-qty', row).value || '0', 10) || 0);
+      const price = Math.max(0, parseInt($('.row-price', row).value || '0', 10) || 0);
+      const line = Math.round(qty * price);
+      supply += line;
+      $('.row-supply', row).textContent = won(line);
+    });
+    const vat = Math.round(supply * 0.1);
+    $('#saleSupply').textContent = won(supply);
+    $('#saleVat').textContent = won(vat);
+    $('#saleTotal').textContent = won(supply + vat);
+  }
+
+  $('#saleLines').addEventListener('input', recalcSale);
+  $('#saleLines').addEventListener('change', (e) => {
+    if (e.target.classList.contains('row-item')) {
+      const row = e.target.closest('.lr');
+      const opt = e.target.selectedOptions[0];
+      const price = opt ? Number(opt.dataset.price || 0) : 0;
+      const hasPrice = parseInt($('.row-price', row).value || '0', 10) > 0;
+      if (price && !hasPrice) $('.row-price', row).value = price;
+    }
+    recalcSale();
+  });
+  $('#saleLines').addEventListener('click', (e) => {
+    if (e.target.classList.contains('row-del')) {
+      const rows = $$('#saleLines .lr');
+      if (rows.length > 1) e.target.closest('.lr').remove();
+      else {
+        $('.row-item', rows[0]).value = '';
+        $('.row-qty', rows[0]).value = 1;
+        $('.row-price', rows[0]).value = 0;
+      }
+      recalcSale();
+    }
+  });
+  $('#addLine').addEventListener('click', addSaleRow);
+
+  function fillSaleClients() {
+    const sel = $('#saleClient');
+    const list = S.clients.filter((c) => c.active);
+    sel.innerHTML = '<option value="">거래처 선택</option>' + list.map((c) =>
+      `<option value="${c.id}">${esc(c.name)}${c.bizno ? ' · ' + esc(c.bizno) : ''}</option>`).join('');
+  }
+
+  function openSale() {
+    fillSaleClients();
+    $('#saleDate').value = S.today || today();
+    $('#salePaid').value = '0';
+    $('#saleTax').value = '미발행';
+    $('#saleMemo').value = '';
+    $('#saleLines').innerHTML = saleRowHtml();
+    recalcSale();
+    openModal('saleModal');
+    setTimeout(() => $('#saleClient').focus(), 80);
+  }
+
+  async function saveSale() {
+    const btn = $('#saveSale');
+    const lines = [];
+    let bad = false;
+    $$('#saleLines .lr').forEach((row) => {
+      const sel = $('.row-item', row);
+      const qty = parseInt($('.row-qty', row).value || '0', 10) || 0;
+      if (!sel.value && qty > 0) { bad = true; return; }
+      if (!sel.value) return;
+      const it = itemById(sel.value);
+      if (!it) return;
+      lines.push({
+        item_id: it.id, name: it.name, spec: it.spec,
+        qty, unit_price: Math.max(0, parseInt($('.row-price', row).value || '0', 10) || 0),
+      });
+    });
+    if (bad) return toast('품목을 고르지 않은 행이 있습니다.', true);
+    if (!lines.length) return toast('품목을 한 줄 이상 넣어 주세요.', true);
+    if (!$('#saleClient').value) return toast('거래처를 선택해 주세요.', true);
+
+    btn.disabled = true; btn.textContent = '저장 중…';
+    try {
+      const res = await api('/sales', { method: 'POST', body: {
+        date: $('#saleDate').value || today(),
+        client_id: Number($('#saleClient').value),
+        paid: $('#salePaid').value === '1',
+        tax_status: $('#saleTax').value,
+        memo: $('#saleMemo').value,
+        lines,
+      }});
+      closeModal('saleModal');
+      await reload();
+      toast('출고 ' + res.no + ' 저장 완료 · 재고가 차감되었습니다.');
+      goto('sales');
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      btn.disabled = false; btn.textContent = '출고 저장';
+    }
+  }
+
+  $('#saveSale').addEventListener('click', saveSale);
+
+  function saleStatusBadge(s) {
+    return `<button class="badge ${s.paid ? 'green' : 'red'}" data-toggle-paid="${s.id}" data-paid="${s.paid}" title="눌러서 입금 상태 바꾸기">${s.paid ? '완납' : '미수'}</button>`;
+  }
+  function taxBadge(s) {
+    const done = s.tax_status === '발행완료';
+    return `<button class="badge ${done ? 'blue' : 'gray'}" data-toggle-tax="${s.id}" data-tax="${esc(s.tax_status)}" title="눌러서 세금계산서 상태 바꾸기">${esc(s.tax_status)}</button>`;
+  }
+
+  function filteredSales() {
+    const q = S.saleSearch.trim().toLowerCase();
+    return S.sales.filter((s) => {
+      if (S.saleFilter === 'unpaid' && s.paid) return false;
+      if (S.saleFilter === 'tax' && s.tax_status === '발행완료') return false;
+      if (q) {
+        const hay = (s.client_name + ' ' + (s.item_summary || '') + ' ' + s.no).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderSales() {
+    const rows = filteredSales();
+    const table = $('#salesTable');
+    if (!rows.length) {
+      table.innerHTML = '<tbody><tr><td class="empty">출고 내역이 없습니다. [+ 출고 등록]으로 첫 건을 넣어 보세요.</td></tr></tbody>';
+      return;
+    }
+    table.innerHTML = `<thead><tr>
+        <th>날짜</th><th>번호</th><th>거래처</th><th>품목</th><th class="r">합계금액</th>
+        <th class="c">입금</th><th class="c">세금계산서</th><th class="c">관리</th>
+      </tr></thead><tbody>${rows.map((s) => `
+        <tr>
+          <td class="nowrap">${dashDate(s.date)}</td>
+          <td class="muted nowrap">${esc(s.no)}</td>
+          <td class="name">${esc(s.client_name)}</td>
+          <td class="muted">${esc(s.item_summary || '')}${s.line_count > 1 ? ' 외' : ''}</td>
+          <td class="r">${num(s.total)}원</td>
+          <td class="c">${saleStatusBadge(s)}</td>
+          <td class="c">${taxBadge(s)}</td>
+          <td class="c nowrap">
+            <button class="btn btn-ghost btn-sm" data-stmt="${s.id}">명세서</button>
+            <button class="btn btn-danger btn-sm" data-del-sale="${s.id}">삭제</button>
+          </td>
+        </tr>`).join('')}</tbody>`;
+  }
+
+  $('#saleFilter').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    S.saleFilter = b.dataset.f;
+    $$('#saleFilter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderSales();
+  });
+  $('#saleSearch').addEventListener('input', (e) => { S.saleSearch = e.target.value; renderSales(); });
+
+  /* ---------- 매입·재고 ---------- */
+  function purRowHtml() {
+    const options = S.items.filter((i) => i.active).map((i) =>
+      `<option value="${i.id}" data-price="${i.purchase_price || 0}">${esc(i.kind)} · ${esc(i.name)}${i.spec ? ' · ' + esc(i.spec) : ''} (재고 ${i.stock})</option>`).join('');
+    return `<div class="lr">
+      <select class="input row-item"><option value="">품목 선택</option>${options}</select>
+      <input class="input num row-qty" type="number" min="1" step="1" value="1">
+      <input class="input num row-price" type="number" min="0" step="1" value="0">
+      <span class="amt row-supply">0원</span>
+      <button class="btn btn-ghost btn-icon row-del" title="행 삭제">×</button>
+    </div>`;
+  }
+
+  function recalcPurchase() {
+    let supply = 0;
+    $$('#purLines .lr').forEach((row) => {
+      const qty = Math.max(0, parseInt($('.row-qty', row).value || '0', 10) || 0);
+      const price = Math.max(0, parseInt($('.row-price', row).value || '0', 10) || 0);
+      const line = Math.round(qty * price);
+      supply += line;
+      $('.row-supply', row).textContent = won(line);
+    });
+    const vat = Math.round(supply * 0.1);
+    $('#purSupply').textContent = won(supply);
+    $('#purVat').textContent = won(vat);
+    $('#purTotal').textContent = won(supply + vat);
+  }
+
+  $('#purLines').addEventListener('input', recalcPurchase);
+  $('#purLines').addEventListener('change', (e) => {
+    if (e.target.classList.contains('row-item')) {
+      const row = e.target.closest('.lr');
+      const opt = e.target.selectedOptions[0];
+      const price = opt ? Number(opt.dataset.price || 0) : 0;
+      if (price && parseInt($('.row-price', row).value || '0', 10) === 0) $('.row-price', row).value = price;
+    }
+    recalcPurchase();
+  });
+  $('#purLines').addEventListener('click', (e) => {
+    if (e.target.classList.contains('row-del')) {
+      const rows = $$('#purLines .lr');
+      if (rows.length > 1) e.target.closest('.lr').remove();
+      else {
+        $('.row-item', rows[0]).value = '';
+        $('.row-qty', rows[0]).value = 1;
+        $('.row-price', rows[0]).value = 0;
+      }
+      recalcPurchase();
+    }
+  });
+  $('#addPurLine').addEventListener('click', () => {
+    $('#purLines').insertAdjacentHTML('beforeend', purRowHtml());
+    recalcPurchase();
+  });
+
+  function openPurchase() {
+    $('#purDate').value = S.today || today();
+    $('#purVendor').value = '';
+    $('#purMemo').value = '';
+    $('#purLines').innerHTML = purRowHtml();
+    $('#vendorList').innerHTML = S.clients.filter((c) => c.active).map((c) => `<option value="${esc(c.name)}">`).join('');
+    recalcPurchase();
+    openModal('purchaseModal');
+  }
+
+  async function savePurchase() {
+    const btn = $('#savePurchase');
+    const lines = [];
+    let bad = false;
+    $$('#purLines .lr').forEach((row) => {
+      const sel = $('.row-item', row);
+      const qty = parseInt($('.row-qty', row).value || '0', 10) || 0;
+      if (!sel.value && qty > 0) { bad = true; return; }
+      if (!sel.value) return;
+      const it = itemById(sel.value);
+      if (!it) return;
+      lines.push({ item_id: it.id, name: it.name, spec: it.spec, qty, unit_price: Math.max(0, parseInt($('.row-price', row).value || '0', 10) || 0) });
+    });
+    if (bad) return toast('품목을 고르지 않은 행이 있습니다.', true);
+    if (!lines.length) return toast('품목을 한 줄 이상 넣어 주세요.', true);
+
+    btn.disabled = true; btn.textContent = '저장 중…';
+    try {
+      const vendorName = $('#purVendor').value.trim();
+      const matched = S.clients.find((c) => c.name === vendorName);
+      const res = await api('/purchases', { method: 'POST', body: {
+        date: $('#purDate').value || today(),
+        vendor_name: vendorName,
+        vendor_id: matched ? matched.id : null,
+        memo: $('#purMemo').value,
+        lines,
+      }});
+      closeModal('purchaseModal');
+      await reload();
+      toast('매입 ' + res.no + ' 저장 완료 · 재고가 늘었습니다.');
+      goto('stock');
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      btn.disabled = false; btn.textContent = '매입 저장';
+    }
+  }
+  $('#savePurchase').addEventListener('click', savePurchase);
+
+  function renderStock() {
+    const items = S.items;
+    const active = items.filter((i) => i.active);
+    const shortage = active.filter((i) => i.kind === '소모품' && i.stock <= 0).length;
+    $('#stockHint').textContent = `품목 ${active.length}종 · 소모품 재고 0 이하 ${shortage}종`;
+
+    const t = $('#itemsTable');
+    if (!items.length) {
+      t.innerHTML = '<tbody><tr><td class="empty">품목이 없습니다. [+ 품목 추가]로 등록하세요.</td></tr></tbody>';
+    } else {
+      t.innerHTML = `<thead><tr>
+          <th>품목</th><th>구분</th><th>규격</th><th class="r">현재 재고</th>
+          <th class="r">최근 매입단가</th><th class="r">기본 출고단가</th><th class="c">관리</th>
+        </tr></thead><tbody>${items.map((i) => `
+          <tr style="${i.active ? '' : 'opacity:.5'}">
+            <td class="name">${esc(i.name)}${i.kind === '기기' ? ' <span class="badge blue" style="height:20px;font-size:.68rem">기기</span>' : ''}</td>
+            <td class="muted">${esc(i.kind)}</td>
+            <td class="muted">${esc(i.spec || '-')}</td>
+            <td class="r"><b class="${i.stock <= 0 ? 'neg' : ''}">${num(i.stock)}${esc(i.unit === 'EA' ? '' : ' ' + i.unit)}</b></td>
+            <td class="r">${num(i.last_purchase_price)}원</td>
+            <td class="r">${num(i.sale_price)}원</td>
+            <td class="c nowrap">
+              <button class="btn btn-ghost btn-sm" data-edit-item="${i.id}">수정</button>
+            </td>
+          </tr>`).join('')}</tbody>`;
+    }
+
+    const p = $('#purchasesTable');
+    if (!S.purchases.length) {
+      p.innerHTML = '<tbody><tr><td class="empty">매입 내역이 없습니다. [+ 매입 입고]로 등록하세요.</td></tr></tbody>';
+    } else {
+      p.innerHTML = `<thead><tr>
+          <th>날짜</th><th>번호</th><th>매입처</th><th>품목</th><th class="r">합계금액</th><th class="c">관리</th>
+        </tr></thead><tbody>${S.purchases.map((x) => `
+          <tr>
+            <td class="nowrap">${dashDate(x.date)}</td>
+            <td class="muted nowrap">${esc(x.no)}</td>
+            <td class="name">${esc(x.vendor_name)}</td>
+            <td class="muted">${esc(x.item_summary || '')}</td>
+            <td class="r">${num(x.total)}원</td>
+            <td class="c"><button class="btn btn-danger btn-sm" data-del-purchase="${x.id}">삭제</button></td>
+          </tr>`).join('')}</tbody>`;
+    }
+  }
+
+  /* ---------- 품목 ---------- */
+  function openItem(item) {
+    $('#itemTitle').textContent = item ? '품목 수정' : '품목 추가';
+    $('#itemId').value = item ? item.id : '';
+    $('#itemKind').value = item ? item.kind : '소모품';
+    $('#itemName').value = item ? item.name : '';
+    $('#itemSpec').value = item ? item.spec : '';
+    $('#itemUnit').value = item ? item.unit : '개';
+    $('#itemSale').value = item ? item.sale_price : 0;
+    $('#itemPurchase').value = item ? item.purchase_price : 0;
+    $('#itemOpening').value = item ? item.opening_stock : 0;
+    $('#deleteItem').hidden = !item;
+    openModal('itemModal');
+  }
+
+  async function saveItem() {
+    const id = $('#itemId').value;
+    const body = {
+      kind: $('#itemKind').value,
+      name: $('#itemName').value.trim(),
+      spec: $('#itemSpec').value.trim(),
+      unit: $('#itemUnit').value.trim() || 'EA',
+      sale_price: Number($('#itemSale').value || 0),
+      purchase_price: Number($('#itemPurchase').value || 0),
+      opening_stock: Number($('#itemOpening').value || 0),
+      active: 1,
+    };
+    if (!body.name) return toast('품목명을 넣어 주세요.', true);
+    try {
+      if (id) await api('/items/' + id, { method: 'PUT', body });
+      else await api('/items', { method: 'POST', body });
+      closeModal('itemModal');
+      await reload();
+      toast('품목을 저장했습니다.');
+    } catch (e) { toast(e.message, true); }
+  }
+
+  $('#saveItem').addEventListener('click', saveItem);
+  $('#deleteItem').addEventListener('click', async () => {
+    const id = $('#itemId').value;
+    if (!id) return;
+    if (!confirm('이 품목을 목록에서 숨길까요? 지난 출고·매입 기록은 그대로 남습니다.')) return;
+    try {
+      await api('/items/' + id, { method: 'DELETE' });
+      closeModal('itemModal');
+      await reload();
+      toast('품목을 숨겼습니다.');
+    } catch (e) { toast(e.message, true); }
+  });
+
+  /* ---------- 거래처 ---------- */
+  function openClient(c) {
+    $('#clientTitle').textContent = c ? '거래처 수정' : '거래처 추가';
+    $('#clientId').value = c ? c.id : '';
+    $('#clientKind').value = c ? c.kind : '매출처';
+    $('#clientName').value = c ? c.name : '';
+    $('#clientBizno').value = c ? c.bizno : '';
+    $('#clientCeo').value = c ? c.ceo : '';
+    $('#clientContact').value = c ? c.contact : '';
+    $('#clientPhone').value = c ? c.phone : '';
+    $('#clientEmail').value = c ? c.email : '';
+    $('#clientAddress').value = c ? c.address : '';
+    $('#clientMemo').value = c ? c.memo : '';
+    $('#deleteClient').hidden = !c;
+    openModal('clientModal');
+  }
+
+  async function saveClient() {
+    const id = $('#clientId').value;
+    const body = {
+      kind: $('#clientKind').value,
+      name: $('#clientName').value.trim(),
+      bizno: $('#clientBizno').value.trim(),
+      ceo: $('#clientCeo').value.trim(),
+      contact: $('#clientContact').value.trim(),
+      phone: $('#clientPhone').value.trim(),
+      email: $('#clientEmail').value.trim(),
+      address: $('#clientAddress').value.trim(),
+      memo: $('#clientMemo').value.trim(),
+      active: 1,
+    };
+    if (!body.name) return toast('상호를 넣어 주세요.', true);
+    try {
+      if (id) await api('/clients/' + id, { method: 'PUT', body });
+      else await api('/clients', { method: 'POST', body });
+      closeModal('clientModal');
+      await reload();
+      toast('거래처를 저장했습니다.');
+    } catch (e) { toast(e.message, true); }
+  }
+  $('#saveClient').addEventListener('click', saveClient);
+  $('#deleteClient').addEventListener('click', async () => {
+    const id = $('#clientId').value;
+    if (!id) return;
+    if (!confirm('이 거래처를 목록에서 숨길까요? 지난 거래 기록은 그대로 남습니다.')) return;
+    try {
+      await api('/clients/' + id, { method: 'DELETE' });
+      closeModal('clientModal');
+      await reload();
+      toast('거래처를 숨겼습니다.');
+    } catch (e) { toast(e.message, true); }
+  });
+
+  function renderClients() {
+    const rows = S.clients.filter((c) => S.clientFilter === 'all' || c.kind === S.clientFilter);
+    const t = $('#clientsTable');
+    if (!rows.length) { t.innerHTML = '<tbody><tr><td class="empty">거래처가 없습니다.</td></tr></tbody>'; return; }
+    t.innerHTML = `<thead><tr>
+        <th>구분</th><th>상호</th><th>사업자번호</th><th>대표자</th><th>연락처</th>
+        <th>세금계산서 이메일</th><th>주소</th><th class="c">관리</th>
+      </tr></thead><tbody>${rows.map((c) => `
+        <tr style="${c.active ? '' : 'opacity:.5'}">
+          <td><span class="badge ${c.kind === '매입처' ? 'amber' : 'blue'}">${esc(c.kind)}</span></td>
+          <td class="name">${esc(c.name)}</td>
+          <td class="muted nowrap">${esc(c.bizno || '-')}</td>
+          <td class="muted">${esc(c.ceo || '-')}</td>
+          <td class="muted nowrap">${esc(c.phone || '-')}</td>
+          <td class="muted">${esc(c.email || '-')}</td>
+          <td class="muted">${esc(c.address || '-')}</td>
+          <td class="c"><button class="btn btn-ghost btn-sm" data-edit-client="${c.id}">수정</button></td>
+        </tr>`).join('')}</tbody>`;
+  }
+
+  $('#clientFilter').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    S.clientFilter = b.dataset.f;
+    $$('#clientFilter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderClients();
+  });
+
+  /* ---------- 장부 ---------- */
+  function ledgerEntries() {
+    const month = S.ledgerMonth;
+    const sales = S.sales.filter((s) => String(s.date).slice(0, 7) === month);
+    const purchases = S.purchases.filter((p) => String(p.date).slice(0, 7) === month);
+    let rows = [];
+    if (S.ledgerFilter !== 'purchase') {
+      rows = rows.concat(sales.map((s) => ({ type: 'sale', date: s.date, no: s.no, who: s.client_name, items: s.item_summary || '', total: s.total, paid: s.paid, tax: s.tax_status, id: s.id })));
+    }
+    if (S.ledgerFilter !== 'sale' && S.ledgerFilter !== 'unpaid') {
+      rows = rows.concat(purchases.map((p) => ({ type: 'purchase', date: p.date, no: p.no, who: p.vendor_name, items: p.item_summary || '', total: p.total, id: p.id })));
+    }
+    if (S.ledgerFilter === 'unpaid') {
+      rows = S.sales.filter((s) => !s.paid).map((s) => ({ type: 'sale', date: s.date, no: s.no, who: s.client_name, items: s.item_summary || '', total: s.total, paid: s.paid, tax: s.tax_status, id: s.id }));
+    }
+    rows.sort((a, b) => (a.date === b.date ? (a.type === 'sale' ? 1 : -1) : (a.date < b.date ? 1 : -1)));
+    return { rows, sales, purchases };
+  }
+
+  function renderLedger() {
+    if (!S.ledgerMonth) S.ledgerMonth = S.dashMonth || today().slice(0, 7);
+    $('#ledgerMonth').value = S.ledgerMonth;
+    const { rows, sales, purchases } = ledgerEntries();
+    const saleTotal = sales.reduce((a, s) => a + s.total, 0);
+    const purTotal = purchases.reduce((a, p) => a + p.total, 0);
+    const unpaid = sales.filter((s) => !s.paid).reduce((a, s) => a + s.total, 0);
+    $('#ledgerSummary').innerHTML = `매출 <b>${num(saleTotal)}</b>원 · 매입 <b>${num(purTotal)}</b>원 · 미수 <b>${num(unpaid)}</b>원`;
+
+    const t = $('#ledgerTable');
+    if (!rows.length) {
+      t.innerHTML = '<tbody><tr><td class="empty">이 달의 매입·매출 기록이 없습니다.</td></tr></tbody>';
+      return;
+    }
+    t.innerHTML = `<thead><tr>
+        <th>날짜</th><th>구분</th><th>번호</th><th>거래처</th><th>품목</th>
+        <th class="r">합계금액</th><th class="c">상태</th><th class="c">관리</th>
+      </tr></thead><tbody>${rows.map((r) => `
+        <tr>
+          <td class="nowrap">${dashDate(r.date)}</td>
+          <td><span class="badge ${r.type === 'sale' ? 'blue' : 'amber'}">${r.type === 'sale' ? '매출' : '매입'}</span></td>
+          <td class="muted nowrap">${esc(r.no)}</td>
+          <td class="name">${esc(r.who)}</td>
+          <td class="muted">${esc(r.items)}</td>
+          <td class="r ${r.type === 'sale' ? 'pos' : ''}">${r.type === 'sale' ? '+' : '−'}${num(r.total)}원</td>
+          <td class="c">${r.type === 'sale' ? saleStatusBadge({ id: r.id, paid: r.paid }) + ' ' + taxBadge({ id: r.id, tax_status: r.tax }) : '<span class="badge gray">입고</span>'}</td>
+          <td class="c">${r.type === 'sale' ? `<button class="btn btn-ghost btn-sm" data-stmt="${r.id}">명세서</button>` : `<button class="btn btn-danger btn-sm" data-del-purchase="${r.id}">삭제</button>`}</td>
+        </tr>`).join('')}</tbody>`;
+  }
+
+  $('#ledgerMonth').addEventListener('change', (e) => {
+    S.ledgerMonth = e.target.value || today().slice(0, 7);
+    S.ledgerMonthTouched = true;
+    renderLedger();
+  });
+  $('#ledgerFilter').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    S.ledgerFilter = b.dataset.f;
+    $$('#ledgerFilter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderLedger();
+  });
+
+  function exportCsv() {
+    const { rows } = ledgerEntries();
+    const head = ['날짜', '구분', '번호', '거래처', '품목', '공급가액', '부가세', '합계금액', '입금', '세금계산서', '미수금'];
+    const lines = [head.join(',')];
+    rows.forEach((r) => {
+      const isSale = r.type === 'sale';
+      const rec = isSale
+        ? S.sales.find((s) => s.id === r.id)
+        : S.purchases.find((p) => p.id === r.id);
+      const supply = rec ? rec.supply : 0;
+      const vat = rec ? rec.vat : 0;
+      const cells = [
+        r.date, isSale ? '매출' : '매입', r.no, r.who, r.items,
+        supply, vat, r.total,
+        isSale ? (r.paid ? '완납' : '미수') : '-',
+        isSale ? r.tax : '-',
+        isSale && !r.paid ? r.total : 0,
+      ];
+      lines.push(cells.map((v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(','));
+    });
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `어썸오피스_장부_${S.ledgerMonth}${S.ledgerFilter === 'all' ? '' : '_' + S.ledgerFilter}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    toast('CSV를 내려받았습니다.');
+  }
+  $('#csvBtn').addEventListener('click', exportCsv);
+
+  /* ---------- 설정 ---------- */
+  function renderSettings() {
+    const f = $('#settingsForm');
+    const sup = S.settings.supplier || {};
+    ['name', 'ceo', 'bizno', 'address', 'phone', 'email', 'uptae', 'jongmok', 'account'].forEach((k) => {
+      if (f.elements[k]) f.elements[k].value = sup[k] || '';
+    });
+  }
+
+  $('#settingsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const body = {};
+    ['name', 'ceo', 'bizno', 'address', 'phone', 'email', 'uptae', 'jongmok', 'account'].forEach((k) => { body[k] = f.elements[k].value; });
+    try {
+      await api('/settings', { method: 'POST', body });
+      await reload();
+      toast('공급자 정보를 저장했습니다.');
+    } catch (err) { toast(err.message, true); }
+  });
+
+  $('#pwForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const a = f.elements.pw1.value.trim();
+    const b = f.elements.pw2.value.trim();
+    if (a.length < 4) return toast('비밀번호는 4자 이상으로 해 주세요.', true);
+    if (a !== b) return toast('두 번 입력한 비밀번호가 다릅니다.', true);
+    try {
+      await api('/password', { method: 'POST', body: { new_password: a } });
+      f.reset();
+      toast('비밀번호를 바꿨습니다. 다음에 새 비밀번호로 들어오세요.');
+    } catch (err) { toast(err.message, true); }
+  });
+
+  /* ---------- 거래명세서 ---------- */
+  function koreanAmount(n) {
+    n = Math.abs(Math.round(Number(n) || 0));
+    if (!n) return '영원';
+    const units = ['', '만', '억', '조'];
+    const digits = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+    const small = ['', '십', '백', '천'];
+    let i = 0;
+    const parts = [];
+    while (n > 0) {
+      const chunk = n % 10000;
+      if (chunk) {
+        let s = '';
+        let c = chunk;
+        for (let p = 0; p < 4; p++) {
+          const d = c % 10;
+          if (d) s = digits[d] + small[p] + s;
+          c = Math.floor(c / 10);
+        }
+        parts.unshift(s + units[i]);
+      }
+      n = Math.floor(n / 10000); i++;
+    }
+    return parts.join('') + '원';
+  }
+
+  async function openStatement(id) {
+    let data;
+    try { data = await api('/sales/' + id); } catch (e) { return toast(e.message, true); }
+    const { sale, lines, client } = data;
+    const sup = data.supplier || {};
+    const rows = lines.slice();
+    const minRows = 6;
+    while (rows.length < minRows) rows.push(null);
+
+    const bizRow = (label, a, b) => `<tr><th class="lb">${label}</th><td>${esc(a || '')}</td><td>${esc(b || '')}</td></tr>`;
+
+    $('#stmtSheet').innerHTML = `
+      <div class="stmt-meta">
+        <span>일련번호 : ${esc(sale.no)}</span>
+        <span>작성일 : ${dashDate(sale.date)}</span>
+      </div>
+      <div class="stmt-title">거 래 명 세 서</div>
+      <table class="stmt-biz">
+        <tr>
+          <th class="side" rowspan="5">공 급 자</th>
+          <th class="lb">등록번호</th><td>${esc(sup.bizno || '')}</td>
+          <th class="side" rowspan="5">공급받는자</th>
+          <th class="lb">등록번호</th><td>${esc(client ? client.bizno : '')}</td>
+        </tr>
+        <tr><th class="lb">상호</th><td>${esc(sup.name || '')}</td><th class="lb">상호</th><td>${esc(sale.client_name)}</td></tr>
+        <tr><th class="lb">대표자</th><td>${esc(sup.ceo || '')}</td><th class="lb">대표자</th><td>${esc(client ? client.ceo : '')}</td></tr>
+        <tr><th class="lb">주소</th><td>${esc(sup.address || '')}</td><th class="lb">주소</th><td>${esc(client ? client.address : '')}</td></tr>
+        <tr><th class="lb">전화</th><td>${esc(sup.phone || '')}</td><th class="lb">전화</th><td>${esc(client ? client.phone : '')}</td></tr>
+      </table>
+      <table class="stmt-items">
+        <thead><tr>
+          <th style="width:30%">품목</th><th style="width:12%">규격</th><th style="width:9%">수량</th>
+          <th style="width:16%">단가</th><th style="width:11%">공급가액</th><th style="width:11%">세액</th><th style="width:11%">합계</th>
+        </tr></thead>
+        <tbody>${rows.map((l) => l ? `<tr>
+          <td>${esc(l.name)}</td><td class="c">${esc(l.spec || '')}</td><td class="r">${num(l.qty)}</td>
+          <td class="r">${num(l.unit_price)}</td><td class="r">${num(l.supply)}</td><td class="r">${num(l.vat)}</td><td class="r">${num(l.total)}</td>
+        </tr>` : '<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody>
+        <tfoot><tr>
+          <td colspan="4" class="c">합 계</td>
+          <td class="r">${num(sale.supply)}</td><td class="r">${num(sale.vat)}</td><td class="r">${num(sale.total)}</td>
+        </tr></tfoot>
+      </table>
+      <div class="stmt-total">
+        <span>합계금액</span>
+        <span><b>${num(sale.total)}원</b> &nbsp;(${koreanAmount(sale.total)})</span>
+      </div>
+      <div class="stmt-note">${[
+        sup.account ? '입금계좌 : ' + sup.account : '',
+        sale.memo ? '비고 : ' + sale.memo : '',
+        sup.uptae || sup.jongmok ? '업태/종목 : ' + [sup.uptae, sup.jongmok].filter(Boolean).join(' / ') : '',
+        sup.email ? '이메일 : ' + sup.email : '',
+      ].filter(Boolean).map(esc).join('\n') || '&nbsp;'}</div>
+      <div class="stmt-sign">
+        <span>위 금액을 청구함</span>
+        <span>${esc(sup.name || '')} 대표 ${esc(sup.ceo || '')}</span>
+        <span class="stamp">(직인)<span>어썸오피스</span></span>
+      </div>`;
+    $('#stmtLayer').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  $('#closeStmt').addEventListener('click', closeStatement);
+  $('#printStmt').addEventListener('click', () => window.print());
+
+  function closeStatement() {
+    $('#stmtLayer').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- 모달 공통 ---------- */
+  function openModal(id) {
+    $('#' + id).hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    $('#' + id).hidden = true;
+    document.body.style.overflow = '';
+  }
+  $$('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
+  $$('.modal').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) closeModal(m.id); }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const open = $$('.modal').find((m) => !m.hidden);
+      if (open) closeModal(open.id);
+      else if (!$('#stmtLayer').hidden) closeStatement();
+    }
+  });
+
+  /* ---------- 공통 동작 ---------- */
+  document.addEventListener('click', async (e) => {
+    const stmt = e.target.closest('[data-stmt]');
+    if (stmt) return openStatement(Number(stmt.dataset.stmt));
+
+    const paidBtn = e.target.closest('[data-toggle-paid]');
+    if (paidBtn) {
+      const id = Number(paidBtn.dataset.togglePaid);
+      const next = paidBtn.dataset.paid === '1' ? 0 : 1;
+      paidBtn.disabled = true;
+      try {
+        await api('/sales/' + id, { method: 'PATCH', body: { paid: !!next } });
+        await reload();
+        toast(next ? '완납으로 바꿨습니다.' : '미수로 되돌렸습니다.');
+      } catch (err) { toast(err.message, true); }
+      return;
+    }
+
+    const taxBtn = e.target.closest('[data-toggle-tax]');
+    if (taxBtn) {
+      const id = Number(taxBtn.dataset.toggleTax);
+      const next = taxBtn.dataset.tax === '발행완료' ? '미발행' : '발행완료';
+      taxBtn.disabled = true;
+      try {
+        await api('/sales/' + id, { method: 'PATCH', body: { tax_status: next } });
+        await reload();
+        toast('세금계산서 상태를 ' + next + '(으)로 바꿨습니다.');
+      } catch (err) { toast(err.message, true); }
+      return;
+    }
+
+    const delSale = e.target.closest('[data-del-sale]');
+    if (delSale) {
+      const id = Number(delSale.dataset.delSale);
+      const row = S.sales.find((s) => s.id === id);
+      if (!confirm(`출고 ${row ? row.no : ''} (${row ? row.client_name : ''})을(를) 삭제할까요?\n품목 재고가 원래대로 돌아갑니다.`)) return;
+      try {
+        await api('/sales/' + id, { method: 'DELETE' });
+        await reload();
+        toast('출고를 삭제했습니다. 재고가 복원되었습니다.');
+      } catch (err) { toast(err.message, true); }
+      return;
+    }
+
+    const delPur = e.target.closest('[data-del-purchase]');
+    if (delPur) {
+      const id = Number(delPur.dataset.delPurchase);
+      const row = S.purchases.find((p) => p.id === id);
+      if (!confirm(`매입 ${row ? row.no : ''}을(를) 삭제할까요?\n재고가 원래대로 줄어듭니다.`)) return;
+      try {
+        await api('/purchases/' + id, { method: 'DELETE' });
+        await reload();
+        toast('매입을 삭제했습니다. 재고가 되돌아갔습니다.');
+      } catch (err) { toast(err.message, true); }
+      return;
+    }
+
+    const editItem = e.target.closest('[data-edit-item]');
+    if (editItem) return openItem(itemById(editItem.dataset.editItem));
+
+    const editClient = e.target.closest('[data-edit-client]');
+    if (editClient) return openClient(clientById(editClient.dataset.editClient));
+  });
+
+  $('#newSale').addEventListener('click', openSale);
+  $('#dashSale').addEventListener('click', openSale);
+  $('#newPurchase').addEventListener('click', openPurchase);
+  $('#dashPurchase').addEventListener('click', openPurchase);
+  $('#newItem').addEventListener('click', () => openItem(null));
+  $('#newClient').addEventListener('click', () => openClient(null));
+  $('#refreshBtn').addEventListener('click', async () => {
+    try { await reload(); toast('새로고침했습니다.'); } catch (e) { toast(e.message, true); }
+  });
+
+  function refreshAll() {
+    renderDashboard();
+    renderSales();
+    renderStock();
+    renderClients();
+    renderLedger();
+    renderSettings();
+  }
+
+  /* ---------- 시작 ---------- */
+  (async function boot() {
+    const saved = localStorage.getItem(KEY_STORE);
+    if (!saved) { lockScreen(''); return; }
+    try {
+      const st = await api('/state?month=' + encodeURIComponent(today().slice(0, 7)));
+      $('#lock').hidden = true;
+      $('#app').hidden = false;
+      applyState(st);
+      refreshAll();
+    } catch (e) {
+      lockScreen(e.message === 'unauthorized' ? '비밀번호가 바뀌었습니다. 다시 입력해 주세요.' : '');
+    }
+  })();
+})();
+</script>
+</body>
+</html>
