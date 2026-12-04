@@ -29,6 +29,8 @@
   --blue-50:#eef3ff;
   --amber:#b46a00;
   --amber-50:#fff8ea;
+  --green:#0f7a4a;
+  --green-50:#eafaf1;
   --r:18px;
   --max:1040px;
   --shadow-s:0 1px 2px rgba(11,23,39,.05), 0 2px 6px rgba(11,23,39,.04);
@@ -64,6 +66,9 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
 .btn-primary:hover{background:var(--blue-dark); transform:translateY(-1px)}
 .btn-primary:disabled{opacity:.62; cursor:progress; transform:none; box-shadow:none}
 .btn-block{width:100%}
+.btn-ghost{background:#fff; border-color:var(--line-2); color:var(--ink-2)}
+.btn-ghost:hover{border-color:#b8c9de; color:var(--blue)}
+.btn-sm{height:42px; padding:0 16px; font-size:.88rem; border-radius:11px}
 
 /* ── 잠금 화면 ───────────────────────────────────────────── */
 .gate{
@@ -135,8 +140,9 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
 .logo-txt{display:flex; flex-direction:column; line-height:1.12; min-width:0}
 .logo-txt b{font-size:1.02rem; font-weight:800; color:var(--ink); letter-spacing:-0.04em}
 .logo-txt span{font-size:.7rem; font-weight:700; color:#8fa0b5; letter-spacing:.02em; margin-top:3px}
+.top-actions{margin-left:auto; display:flex; align-items:center; gap:8px}
 .lock-btn{
-  margin-left:auto; display:inline-flex; align-items:center; gap:7px;
+  display:inline-flex; align-items:center; gap:7px;
   height:42px; padding:0 16px; border-radius:999px;
   border:1px solid var(--line-2); background:#fff; color:var(--ink-2);
   font-size:.9rem; font-weight:800;
@@ -144,6 +150,16 @@ button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
 }
 .lock-btn svg{width:16px; height:16px}
 .lock-btn:hover{border-color:#b8c9de; background:var(--soft); color:var(--blue)}
+.refresh-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:42px; height:42px; border-radius:999px;
+  border:1px solid var(--line-2); background:#fff; color:var(--ink-2);
+  transition:border-color .16s ease, color .16s ease, transform .3s ease;
+}
+.refresh-btn svg{width:17px; height:17px}
+.refresh-btn:hover{border-color:#b8c9de; color:var(--blue)}
+.refresh-btn.spin svg{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 .wrap{width:100%; max-width:var(--max); margin:0 auto; padding:0 20px}
 main{padding:clamp(34px,5vw,58px) 0 64px}
@@ -173,8 +189,24 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
 }
 .notice svg{width:18px; height:18px; flex:none; margin-top:2px; color:var(--amber)}
 .notice b{color:#6a4a10; font-weight:800}
+.notice.is-error{background:#fff5f5; border-color:#f6d0d0; color:#8a2b2b}
+.notice.is-error svg{color:#cf1f28}
+.notice.is-error b{color:#6f1f1f}
+.notice .retry{margin-left:auto; flex:none}
 
-.group{margin-top:clamp(30px,4.4vw,44px)}
+.toolbar{margin-top:26px; display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.search{
+  position:relative; flex:1 1 240px; min-width:0;
+}
+.search svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:#93a3b8}
+.search input{
+  width:100%; height:48px; padding:0 14px 0 42px;
+  border:1.5px solid var(--line-2); border-radius:12px; background:#fff;
+  font-size:.95rem; color:var(--ink);
+}
+.search input:focus{outline:0; border-color:var(--blue); box-shadow:0 0 0 4px rgba(29,78,216,.1)}
+
+.group{margin-top:clamp(26px,4vw,38px)}
 .group-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap}
 .group-head h2{font-size:1.12rem; letter-spacing:-0.035em; display:flex; align-items:center; gap:9px}
 .group-head h2::before{
@@ -213,13 +245,12 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
   font-size:.7rem; font-weight:800; padding:4px 9px; border-radius:999px;
   border:1px solid transparent;
 }
-.pill-wait{background:#f3f6fa; color:#8093a8; border-color:#e7eef6}
-.pill-on{background:var(--blue-50); color:var(--blue); border-color:#d8e4ff}
-.card-name{margin-top:11px; font-size:1rem; letter-spacing:-0.03em; line-height:1.4}
-.card-note{margin-top:5px; font-size:.84rem; color:var(--muted); line-height:1.55}
+.pill-on{background:var(--green-50); color:var(--green); border-color:#cdeeda}
+.card-name{margin-top:11px; font-size:1rem; letter-spacing:-0.03em; line-height:1.4; overflow-wrap:anywhere}
+.card-note{margin-top:5px; font-size:.84rem; color:var(--muted); line-height:1.55; overflow-wrap:anywhere}
 .meta{
   margin:13px 0 0; padding:11px 0 0; border-top:1px solid #f0f4f9;
-  display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+  display:grid; grid-template-columns:repeat(2,1fr); gap:8px;
 }
 .meta div{min-width:0}
 .meta dt{font-size:.68rem; font-weight:700; color:#9aa9bb; letter-spacing:.02em}
@@ -234,7 +265,27 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
 .dl svg{width:16px; height:16px}
 .dl-on{background:var(--blue); color:#fff; box-shadow:0 10px 20px -14px rgba(29,78,216,.95)}
 .dl-on:hover{background:var(--blue-dark)}
-.dl-off{background:#f4f7fb; color:#93a3b8; border-color:#e8eef6; cursor:not-allowed}
+
+.empty{
+  margin-top:18px; padding:clamp(26px,4vw,38px) 22px;
+  background:#fff; border:1px solid var(--line); border-radius:18px;
+  box-shadow:var(--shadow-s); text-align:center;
+}
+.empty-mark{
+  width:50px; height:50px; margin:0 auto 14px; border-radius:15px;
+  display:grid; place-items:center; color:#93a3b8; background:var(--soft); border:1px solid var(--line);
+}
+.empty-mark svg{width:24px; height:24px}
+.empty h3{font-size:1.02rem; letter-spacing:-0.03em}
+.empty p{margin-top:8px; font-size:.88rem; color:var(--muted); line-height:1.65}
+.tags{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.tag{
+  font-size:.78rem; font-weight:700; color:var(--ink-2); background:var(--soft);
+  border:1px solid var(--line); border-radius:999px; padding:6px 12px;
+}
+.skeleton{margin-top:16px; display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.sk{height:150px; border-radius:16px; background:linear-gradient(100deg,#f1f5fa 30%,#e8eff8 45%,#f1f5fa 60%); background-size:220% 100%; animation:sk 1.3s ease-in-out infinite}
+@keyframes sk{0%{background-position:120% 0}100%{background-position:-40% 0}}
 
 .site-foot{
   max-width:var(--max); margin:0 auto; padding:22px 20px 34px;
@@ -247,8 +298,10 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
   .top-in{min-height:62px; padding:9px 16px}
   .logo-txt b{font-size:.98rem}
   .lock-btn{height:38px; padding:0 13px; font-size:.84rem}
+  .refresh-btn{width:38px; height:38px}
   main{padding-top:28px}
-  .notice{font-size:.82rem; padding:13px 14px}
+  .notice{font-size:.82rem; padding:13px 14px; flex-wrap:wrap}
+  .notice .retry{margin-left:0; width:100%}
   .grid{grid-template-columns:1fr; gap:12px}
   .card{padding:16px}
   .page-head .lead{font-size:.94rem}
@@ -291,10 +344,15 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
         </span>
         <span class="logo-txt"><b>어썸오피스</b><span>직원 자료실 · STAFF ONLY</span></span>
       </a>
-      <button class="lock-btn" type="button" id="lockBtn" aria-label="자료실 다시 잠그기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>
-        잠금
-      </button>
+      <div class="top-actions">
+        <button class="refresh-btn" type="button" id="refreshBtn" aria-label="파일 목록 새로고침" title="새로고침">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>
+        </button>
+        <button class="lock-btn" type="button" id="lockBtn" aria-label="자료실 다시 잠그기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>
+          잠금
+        </button>
+      </div>
     </div>
   </header>
 
@@ -309,8 +367,7 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
         <p class="lead">설치 프로그램과 업무에 필요한 자료를 한곳에 모아 둡니다. 필요한 파일을 내려받아 쓰시고, 새로 올릴 자료가 있으면 사무실로 알려 주세요.</p>
         <div class="page-meta">
           <span class="chip">등록된 자료 <b id="statReady">0</b>개</span>
-          <span class="chip">준비 중 <b id="statPending">0</b>개</span>
-          <span class="chip">최종 정리 <b>2026-12-03</b></span>
+          <span class="chip">최근 등록 <b id="statLatest">—</b></span>
         </div>
       </div>
 
@@ -319,6 +376,15 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
         <p><b>직원 전용 페이지입니다.</b> 주소와 비밀번호를 외부에 공유하지 마세요. 설치 파일은 고객사 PC에 설치할 때만 사용하고, 개인 저장 공간에 다시 올려 두지 않도록 합니다.</p>
       </div>
 
+      <div class="toolbar" id="toolbar" hidden>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <label class="sr-only" for="q">파일 이름 검색</label>
+          <input id="q" type="search" placeholder="파일 이름으로 찾기" autocomplete="off">
+        </div>
+      </div>
+
+      <div id="alertBox" hidden></div>
       <div id="groups"></div>
     </div>
   </main>
@@ -334,54 +400,20 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
   'use strict';
 
   /* ──────────────────────────────────────────────────────────────
-     [관리자 메모 · 자료 추가 방법]
-     아래 FILES_DATA 에 항목을 추가하고 url 에 파일 주소(R2 등)를 넣으면
-     카드의 '다운로드' 버튼이 자동으로 켜집니다. url 이 비어 있으면
-     '등록 예정' 상태로 표시됩니다.
-     항목 형식:
-       { id:'고유값', group:'설치 프로그램', name:'표시 이름',
-         note:'한 줄 설명', type:'EXE', version:'1.0', size:'1.2GB',
-         updated:'2026-12-10', url:'' }
+     [관리자 메모]
+     파일 목록은 Cloudflare R2 버킷(asome-files)에서 실시간으로 가져옵니다.
+     R2에 파일을 올리면 이 페이지를 고치지 않아도 목록에 바로 나타납니다.
+     API: https://files.asome.co.kr  (Worker: work/asome-files-worker)
      ────────────────────────────────────────────────────────────── */
 
-  var FILES_DATA = [
-    {
-      id: 'hangul',
-      group: '설치 프로그램',
-      name: '한글(한컴오피스) 설치 파일',
-      note: '한글 문서 작성·편집용 설치 파일',
-      type: 'EXE', version: '', size: '', updated: '', url: ''
-    },
-    {
-      id: 'office',
-      group: '설치 프로그램',
-      name: 'MS 오피스 설치 파일',
-      note: '워드·엑셀·파워포인트 설치용',
-      type: 'IMG', version: '', size: '', updated: '', url: ''
-    },
-    {
-      id: 'pdf',
-      group: '설치 프로그램',
-      name: 'PDF 뷰어',
-      note: 'PDF 문서 열람·인쇄용',
-      type: 'EXE', version: '', size: '', updated: '', url: ''
-    },
-    {
-      id: 'compress',
-      group: '설치 프로그램',
-      name: '압축 프로그램',
-      note: '압축 파일 해제·생성용',
-      type: 'EXE', version: '', size: '', updated: '', url: ''
-    }
-  ];
+  var API_BASE = 'https://files.asome.co.kr';
 
   /* 비밀번호 검증용 값 — 평문은 저장하지 않고 해시만 비교합니다.
-     (salt + ':' + 비밀번호) 의 SHA-256 값. 비밀번호를 바꿀 때는
-     같은 방식으로 새 해시를 만들어 PASS_HASH 만 교체하면 됩니다. */
+     (salt + ':' + 비밀번호) 의 SHA-256 값. */
   var PASS_SALT = 'asome-staff-portal';
   var PASS_HASH = 'ebb5a17585d419edd4a547908edacbb6be7a5b67e41a6b59b412e81dcc934aea';
-  var SESSION_KEY = 'asome-staff-room';
-  var SESSION_VAL = 'open';
+  var TOKEN_KEY = 'asome-staff-token';
+  var OPEN_KEY = 'asome-staff-room';
 
   var gate = document.getElementById('gate');
   var gateCard = document.getElementById('gateCard');
@@ -392,18 +424,23 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
   var app = document.getElementById('app');
   var groupsEl = document.getElementById('groups');
   var lockBtn = document.getElementById('lockBtn');
+  var refreshBtn = document.getElementById('refreshBtn');
+  var alertBox = document.getElementById('alertBox');
+  var toolbar = document.getElementById('toolbar');
+  var qInput = document.getElementById('q');
 
   var fails = 0;
   var lockedUntil = 0;
   var timer = null;
+  var allFiles = [];
+  var seq = 0;
 
-  /* ── SHA-256 ─────────────────────────────────────────────── */
+  /* ── 유틸 ─────────────────────────────────────────────── */
   function toHex(buf) {
     var bytes = new Uint8Array(buf), out = '', i;
     for (i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
     return out;
   }
-
   function sha256Hex(text) {
     if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
       var data = new TextEncoder().encode(text);
@@ -411,116 +448,212 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
     }
     return Promise.reject(new Error('no-crypto'));
   }
-
   function sameHex(a, b) {
     if (a.length !== b.length) return false;
     var diff = 0, i;
     for (i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
     return diff === 0;
   }
-
-  /* ── 세션 저장 (새로고침해도 세션 동안은 열림 유지) ───────── */
-  function sessionGet() {
-    try { return window.sessionStorage.getItem(SESSION_KEY) === SESSION_VAL; }
-    catch (e) { return false; }
-  }
-  function sessionSet(on) {
-    try {
-      if (on) window.sessionStorage.setItem(SESSION_KEY, SESSION_VAL);
-      else window.sessionStorage.removeItem(SESSION_KEY);
-    } catch (e) { /* 저장이 막힌 환경에서는 화면 상태로만 동작 */ }
-  }
-
-  /* ── 자료실 렌더 ─────────────────────────────────────────── */
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  function storeGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { if (v == null) window.sessionStorage.removeItem(k); else window.sessionStorage.setItem(k, v); } catch (e) {} }
 
-  function metaRow(label, value) {
-    return '<div><dt>' + esc(label) + '</dt><dd>' + esc(value || '—') + '</dd></div>';
+  function fmtSize(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + ' B';
+    var units = ['KB', 'MB', 'GB', 'TB'], i = -1, v = n;
+    do { v = v / 1024; i++; } while (v >= 1024 && i < units.length - 1);
+    return (v >= 100 ? v.toFixed(0) : v.toFixed(v >= 10 ? 1 : 2).replace(/\.0+$/, '')) + ' ' + units[i];
+  }
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    try {
+      return d.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .replace(/\.$/, '').replace(/\s/g, '');
+    } catch (e) {
+      return iso.slice(0, 10);
+    }
+  }
+  function extOf(key) {
+    var name = String(key || '').split('/').pop();
+    var i = name.lastIndexOf('.');
+    if (i < 0 || i === name.length - 1) return 'FILE';
+    return name.slice(i + 1).toUpperCase().slice(0, 5);
+  }
+  function baseName(key) {
+    return String(key || '').split('/').pop() || key;
   }
 
-  function cardHTML(f) {
-    var ready = !!(f.url && String(f.url).trim());
-    var pill = ready
-      ? '<span class="pill pill-on">다운로드 가능</span>'
-      : '<span class="pill pill-wait">등록 예정</span>';
-    var btn = ready
-      ? '<a class="dl dl-on" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>' +
-        '다운로드</a>'
-      : '<button class="dl dl-off" type="button" disabled title="파일 등록 후 사용할 수 있습니다">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v.1"/><path d="M12 11v5"/></svg>' +
-        '다운로드 준비 중</button>';
+  /* ── 서버 인증 ───────────────────────────────────────── */
+  function auth(password) {
+    return fetch(API_BASE + '/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: password })
+    }).then(function (res) {
+      if (res.status === 401) return { ok: false, code: 'bad_password' };
+      if (!res.ok) return { ok: false, code: 'server_' + res.status };
+      return res.json().then(function (data) {
+        if (!data || !data.token) return { ok: false, code: 'no_token' };
+        return { ok: true, token: data.token };
+      });
+    });
+  }
 
+  function loadList(token) {
+    return fetch(API_BASE + '/api/list?token=' + encodeURIComponent(token), { cache: 'no-store' })
+      .then(function (res) {
+        if (res.status === 401) return { ok: false, code: 'unauthorized' };
+        if (!res.ok) return { ok: false, code: 'server_' + res.status };
+        return res.json().then(function (data) {
+          return { ok: true, files: (data && data.files) || [] };
+        });
+      });
+  }
+
+  /* ── 화면 ─────────────────────────────────────────────── */
+  function setMsg(text, info) {
+    gateMsg.textContent = text || '';
+    gateMsg.className = 'gate-msg' + (info ? ' is-info' : '');
+  }
+
+  function showAlert(kind, html, withRetry) {
+    alertBox.hidden = false;
+    alertBox.innerHTML = '<div class="notice' + (kind === 'error' ? ' is-error' : '') + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (kind === 'error'
+        ? '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.4v.1"/>'
+        : '<circle cx="12" cy="12" r="9"/><path d="M12 8.4v.1"/><path d="M11.2 12h.8v4.4h.8"/>') +
+      '</svg><p>' + html + '</p>' +
+      (withRetry ? '<button class="btn btn-ghost btn-sm retry" type="button" id="retryBtn">다시 시도</button>' : '') +
+      '</div>';
+    if (withRetry) {
+      var b = document.getElementById('retryBtn');
+      if (b) b.addEventListener('click', function () { refresh(); });
+    }
+  }
+  function clearAlert() { alertBox.hidden = true; alertBox.innerHTML = ''; }
+
+  function skeletons(n) {
+    var out = '<div class="skeleton">', i;
+    for (i = 0; i < n; i++) out += '<div class="sk"></div>';
+    return out + '</div>';
+  }
+
+  function emptyHTML() {
+    return '<div class="empty">' +
+      '<div class="empty-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h3.2l1.6 2h6.2A2.5 2.5 0 0 1 20 9.5v7A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/></svg></div>' +
+      '<h3>등록된 파일이 없습니다.</h3>' +
+      '<p>사무실에서 R2 저장 공간에 파일을 올리면 이 목록에 자동으로 나타납니다.<br>아래 안내대로 파일을 올려 주세요.</p>' +
+      '<div class="tags"><span class="tag">한글(한컴오피스)</span><span class="tag">MS 오피스</span><span class="tag">PDF 뷰어</span><span class="tag">압축 프로그램</span><span class="tag">드라이버·매뉴얼</span></div>' +
+      '</div>';
+  }
+
+  function cardHTML(f, token) {
+    var name = baseName(f.key);
+    var href = API_BASE + '/api/download?key=' + encodeURIComponent(f.key) + '&token=' + encodeURIComponent(token);
     return '<article class="card">' +
       '<div class="card-top">' +
-        '<span class="ftype">' + esc(f.type || 'FILE') + '</span>' + pill +
+        '<span class="ftype">' + esc(extOf(f.key)) + '</span>' +
+        '<span class="pill pill-on">다운로드 가능</span>' +
       '</div>' +
-      '<h3 class="card-name">' + esc(f.name) + '</h3>' +
-      (f.note ? '<p class="card-note">' + esc(f.note) + '</p>' : '') +
+      '<h3 class="card-name">' + esc(name) + '</h3>' +
+      (f.key.indexOf('/') > -1 ? '<p class="card-note">' + esc(f.key) + '</p>' : '') +
       '<dl class="meta">' +
-        metaRow('버전', f.version) + metaRow('용량', f.size) + metaRow('등록일', f.updated) +
+        '<div><dt>용량</dt><dd>' + esc(fmtSize(f.size)) + '</dd></div>' +
+        '<div><dt>등록일</dt><dd>' + esc(fmtDate(f.uploaded)) + '</dd></div>' +
       '</dl>' +
-      '<div class="card-foot">' + btn + '</div>' +
+      '<div class="card-foot"><a class="dl dl-on" href="' + esc(href) + '" rel="noopener" download>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>' +
+        '다운로드</a></div>' +
     '</article>';
   }
 
-  function render() {
-    var order = [], byGroup = {}, ready = 0, pending = 0, i, f, g;
-    for (i = 0; i < FILES_DATA.length; i++) {
-      f = FILES_DATA[i];
-      g = f.group || '기타 자료';
-      if (!byGroup[g]) { byGroup[g] = []; order.push(g); }
-      byGroup[g].push(f);
-      if (f.url && String(f.url).trim()) ready++; else pending++;
+  function render(token) {
+    var q = (qInput.value || '').trim().toLowerCase();
+    var list = allFiles.filter(function (f) {
+      return !q || baseName(f.key).toLowerCase().indexOf(q) > -1 || String(f.key).toLowerCase().indexOf(q) > -1;
+    });
+
+    document.getElementById('statReady').textContent = String(allFiles.length);
+    document.getElementById('statLatest').textContent = allFiles.length ? fmtDate(allFiles[0].uploaded) : '—';
+    toolbar.hidden = allFiles.length === 0;
+
+    if (allFiles.length === 0) {
+      groupsEl.innerHTML = emptyHTML();
+      return;
+    }
+    if (list.length === 0) {
+      groupsEl.innerHTML = '<div class="group"><p class="group-note"><b>검색 결과가 없습니다.</b> 다른 이름으로 찾아보세요.</p></div>';
+      return;
     }
 
-    var html = '';
-    for (i = 0; i < order.length; i++) {
-      g = order[i];
-      var list = byGroup[g];
-      var readyInGroup = 0, j;
-      for (j = 0; j < list.length; j++) if (list[j].url && String(list[j].url).trim()) readyInGroup++;
-
-      html += '<section class="group">' +
-        '<div class="group-head">' +
-          '<h2>' + esc(g) + '</h2>' +
-          '<span class="group-count">' + list.length + '개</span>' +
-        '</div>' +
-        (readyInGroup === 0
-          ? '<p class="group-note"><b>아직 파일 등록 전입니다.</b> 저장 공간(R2) 연결이 끝나면 아래 항목에 실제 파일이 올라가고, 다운로드 버튼이 켜집니다.</p>'
-          : '') +
-        '<div class="grid">';
-      for (j = 0; j < list.length; j++) html += cardHTML(list[j]);
-      html += '</div></section>';
-    }
-
+    var html = '<section class="group">' +
+      '<div class="group-head"><h2>자료 목록</h2><span class="group-count">' + list.length + '개</span></div>' +
+      '<div class="grid">';
+    for (var i = 0; i < list.length; i++) html += cardHTML(list[i], token);
+    html += '</div></section>';
     groupsEl.innerHTML = html;
-    var r = document.getElementById('statReady');
-    var p = document.getElementById('statPending');
-    if (r) r.textContent = String(ready);
-    if (p) p.textContent = String(pending);
   }
 
-  /* ── 화면 전환 ───────────────────────────────────────────── */
-  function unlock() {
+  function refresh() {
+    var token = storeGet(TOKEN_KEY);
+    if (!token) { lock(false); return; }
+    var my = ++seq;
+    refreshBtn.classList.add('spin');
+    clearAlert();
+    groupsEl.innerHTML = skeletons(3);
+    loadList(token).then(function (r) {
+      if (my !== seq) return;
+      refreshBtn.classList.remove('spin');
+      if (!r.ok) {
+        if (r.code === 'unauthorized') {
+          storeSet(TOKEN_KEY, null);
+          lock(false);
+          setMsg('세션이 만료되었습니다. 비밀번호를 다시 입력해 주세요.', true);
+          return;
+        }
+        groupsEl.innerHTML = '';
+        showAlert('error', '<b>파일 목록을 불러오지 못했습니다.</b> 잠시 후 다시 시도해 주세요. (' + esc(r.code) + ')', true);
+        return;
+      }
+      allFiles = r.files;
+      render(token);
+    }).catch(function () {
+      if (my !== seq) return;
+      refreshBtn.classList.remove('spin');
+      groupsEl.innerHTML = '';
+      showAlert('error', '<b>파일 목록을 불러오지 못했습니다.</b> 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', true);
+    });
+  }
+
+  function unlock(token) {
     gate.hidden = true;
     app.hidden = false;
-    render();
+    storeSet(OPEN_KEY, 'open');
+    storeSet(TOKEN_KEY, token);
+    refresh();
     window.scrollTo(0, 0);
     var h = document.querySelector('.page-head h1');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }
 
   function lock(announce) {
-    sessionSet(false);
+    storeSet(OPEN_KEY, null);
+    storeSet(TOKEN_KEY, null);
     try { pwInput.value = ''; } catch (e) {}
     app.hidden = true;
     gate.hidden = false;
     groupsEl.innerHTML = '';
+    clearAlert();
+    qInput.value = '';
+    allFiles = [];
     fails = 0;
     lockedUntil = 0;
     if (timer) { clearInterval(timer); timer = null; }
@@ -530,11 +663,6 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
     setMsg(announce ? '자료실을 잠갔습니다. 다시 보시려면 비밀번호를 입력해 주세요.' : '', !announce);
     window.scrollTo(0, 0);
     try { pwInput.focus({ preventScroll: true }); } catch (e) {}
-  }
-
-  function setMsg(text, info) {
-    gateMsg.textContent = text || '';
-    gateMsg.className = 'gate-msg' + (info ? ' is-info' : '');
   }
 
   function startCooldown(seconds) {
@@ -577,26 +705,43 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
     gateBtn.textContent = '확인 중…';
 
     sha256Hex(PASS_SALT + ':' + value).then(function (hex) {
-      gateBtn.disabled = false;
-      gateBtn.textContent = '들어가기';
-
-      if (sameHex(hex, PASS_HASH)) {
-        sessionSet(true);
-        try { pwInput.value = ''; } catch (e) {}
-        setMsg('');
-        unlock();
+      if (!sameHex(hex, PASS_HASH)) {
+        gateBtn.disabled = false;
+        gateBtn.textContent = '들어가기';
+        fails += 1;
+        pwInput.value = '';
+        gateCard.classList.remove('shake');
+        void gateCard.offsetWidth;
+        gateCard.classList.add('shake');
+        if (fails >= 5) { startCooldown(30); return; }
+        setMsg('비밀번호가 맞지 않습니다. (남은 시도 ' + (5 - fails) + '회)');
+        pwInput.focus();
         return;
       }
 
-      fails += 1;
-      pwInput.value = '';
-      gateCard.classList.remove('shake');
-      void gateCard.offsetWidth;
-      gateCard.classList.add('shake');
-
-      if (fails >= 5) { startCooldown(30); return; }
-      setMsg('비밀번호가 맞지 않습니다. (남은 시도 ' + (5 - fails) + '회)');
-      pwInput.focus();
+      /* 화면 잠금 통과 → 서버 인증(파일 접근 토큰 발급) */
+      return auth(value).then(function (r) {
+        gateBtn.disabled = false;
+        gateBtn.textContent = '들어가기';
+        if (r.ok) {
+          try { pwInput.value = ''; } catch (e) {}
+          setMsg('');
+          unlock(r.token);
+          return;
+        }
+        if (r.code === 'bad_password') {
+          fails += 1;
+          pwInput.value = '';
+          gateCard.classList.remove('shake');
+          void gateCard.offsetWidth;
+          gateCard.classList.add('shake');
+          if (fails >= 5) { startCooldown(30); return; }
+          setMsg('비밀번호가 맞지 않습니다. (남은 시도 ' + (5 - fails) + '회)');
+          pwInput.focus();
+          return;
+        }
+        setMsg('파일 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
+      });
     }).catch(function () {
       gateBtn.disabled = false;
       gateBtn.textContent = '들어가기';
@@ -609,10 +754,18 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
     pwInput.value = pwInput.value.replace(/[^0-9]/g, '');
   });
   lockBtn.addEventListener('click', function () { lock(true); });
+  refreshBtn.addEventListener('click', function () { refresh(); });
+  qInput.addEventListener('input', function () {
+    var t = storeGet(TOKEN_KEY);
+    if (t) render(t);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !app.hidden && storeGet(TOKEN_KEY)) refresh();
+  });
 
   /* ── 시작 ──────────────────────────────────────────────── */
-  if (sessionGet()) {
-    unlock();
+  if (storeGet(OPEN_KEY) === 'open' && storeGet(TOKEN_KEY)) {
+    unlock(storeGet(TOKEN_KEY));
   } else {
     try { pwInput.focus({ preventScroll: true }); } catch (e) {}
   }
