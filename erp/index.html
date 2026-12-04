@@ -347,6 +347,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           <div class="mini-list" id="recentPurchases"></div>
         </div>
       </div>
+      <div class="card" style="margin-top:14px">
+        <div class="card-head"><h3>미수금 남은 출고</h3><span class="hint" id="unpaidHint"></span></div>
+        <div class="mini-list" id="unpaidList"></div>
+      </div>
     </section>
 
     <!-- 출고 -->
@@ -780,6 +784,16 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         ${s.paid ? '<span class="badge green">완납</span>' : '<span class="badge red">미수</span>'}
       </div>`).join('') : '<div class="empty">아직 출고 내역이 없습니다.</div>';
 
+    const unpaid = S.sales.filter((x) => !x.paid)
+      .sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8);
+    $('#unpaidHint').textContent = `총 ${won(sum.unpaid.total)} · ${sum.unpaid.n || 0}건`;
+    $('#unpaidList').innerHTML = unpaid.length ? unpaid.map((x) => `
+      <div class="mini-item">
+        <div class="who"><b>${esc(x.client_name)}</b><span>${dashDate(x.date)} · ${esc(x.item_summary || '')}</span></div>
+        <div class="amt neg">${num(x.total)}원</div>
+        <button class="btn btn-ghost btn-sm" data-stmt="${x.id}">명세서</button>
+      </div>`).join('') : '<div class="empty">미수금이 없습니다. 👍</div>';
+
     const recentPur = S.purchases.slice(0, 5);
     $('#recentPurchases').innerHTML = recentPur.length ? recentPur.map((p) => `
       <div class="mini-item">
@@ -1086,7 +1100,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
             <td class="name">${esc(i.name)}${i.kind === '기기' ? ' <span class="badge blue" style="height:20px;font-size:.68rem">기기</span>' : ''}</td>
             <td class="muted">${esc(i.kind)}</td>
             <td class="muted">${esc(i.spec || '-')}</td>
-            <td class="r"><b class="${i.stock <= 0 ? 'neg' : ''}">${num(i.stock)}${esc(i.unit === 'EA' ? '' : ' ' + i.unit)}</b></td>
+            <td class="r"><b class="${i.stock <= 0 ? 'neg' : ''}">${num(i.stock)}${esc(i.unit === 'EA' ? '' : i.unit)}</b></td>
             <td class="r">${num(i.last_purchase_price)}원</td>
             <td class="r">${num(i.sale_price)}원</td>
             <td class="c nowrap">
