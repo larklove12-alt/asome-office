@@ -408,10 +408,7 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
 
   var API_BASE = 'https://files.asome.co.kr';
 
-  /* 비밀번호 검증용 값 — 평문은 저장하지 않고 해시만 비교합니다.
-     (salt + ':' + 비밀번호) 의 SHA-256 값. */
-  var PASS_SALT = 'asome-staff-portal';
-  var PASS_HASH = 'ebb5a17585d419edd4a547908edacbb6be7a5b67e41a6b59b412e81dcc934aea';
+  /* 비밀번호는 서버(Worker)에서만 검증합니다. 이 페이지에는 어떤 비밀번호 값도 두지 않습니다. */
   var TOKEN_KEY = 'asome-staff-token';
   var OPEN_KEY = 'asome-staff-room';
 
@@ -436,24 +433,6 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
   var seq = 0;
 
   /* ── 유틸 ─────────────────────────────────────────────── */
-  function toHex(buf) {
-    var bytes = new Uint8Array(buf), out = '', i;
-    for (i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
-    return out;
-  }
-  function sha256Hex(text) {
-    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
-      var data = new TextEncoder().encode(text);
-      return window.crypto.subtle.digest('SHA-256', data).then(toHex);
-    }
-    return Promise.reject(new Error('no-crypto'));
-  }
-  function sameHex(a, b) {
-    if (a.length !== b.length) return false;
-    var diff = 0, i;
-    for (i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-    return diff === 0;
-  }
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -704,10 +683,18 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
     gateBtn.disabled = true;
     gateBtn.textContent = '확인 중…';
 
-    sha256Hex(PASS_SALT + ':' + value).then(function (hex) {
-      if (!sameHex(hex, PASS_HASH)) {
-        gateBtn.disabled = false;
-        gateBtn.textContent = '들어가기';
+    /* 서버 인증만 사용 — 비밀번호 확인과 파일 접근 토큰 발급을 한 번에 처리합니다. */
+    auth(value).then(function (r) {
+      gateBtn.disabled = false;
+      gateBtn.textContent = '들어가기';
+      if (r.ok) {
+        try { pwInput.value = ''; } catch (e) {}
+        setMsg('');
+        fails = 0;
+        unlock(r.token);
+        return;
+      }
+      if (r.code === 'bad_password') {
         fails += 1;
         pwInput.value = '';
         gateCard.classList.remove('shake');
@@ -718,34 +705,11 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
         pwInput.focus();
         return;
       }
-
-      /* 화면 잠금 통과 → 서버 인증(파일 접근 토큰 발급) */
-      return auth(value).then(function (r) {
-        gateBtn.disabled = false;
-        gateBtn.textContent = '들어가기';
-        if (r.ok) {
-          try { pwInput.value = ''; } catch (e) {}
-          setMsg('');
-          unlock(r.token);
-          return;
-        }
-        if (r.code === 'bad_password') {
-          fails += 1;
-          pwInput.value = '';
-          gateCard.classList.remove('shake');
-          void gateCard.offsetWidth;
-          gateCard.classList.add('shake');
-          if (fails >= 5) { startCooldown(30); return; }
-          setMsg('비밀번호가 맞지 않습니다. (남은 시도 ' + (5 - fails) + '회)');
-          pwInput.focus();
-          return;
-        }
-        setMsg('파일 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
-      });
+      setMsg('파일 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
     }).catch(function () {
       gateBtn.disabled = false;
       gateBtn.textContent = '들어가기';
-      setMsg('보안 연결(https)에서만 열 수 있습니다. 주소를 다시 확인해 주세요.');
+      setMsg('파일 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', true);
     });
   }
 
