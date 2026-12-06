@@ -2791,5 +2791,21 @@ body.rate-lock{overflow:hidden}
   }, true);
 })();
 </script>
+<!-- 어썸오피스 원격지원 버튼 (asr-) -->
+<style>
+.asr-fab{position:fixed;right:24px;bottom:24px;z-index:9990;display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;background:#1d4ed8;color:#fff!important;text-decoration:none!important;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.2px;box-shadow:0 8px 24px rgba(29,78,216,.35),0 2px 6px rgba(0,0,0,.12);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.asr-fab:hover{background:#1e40af;transform:translateY(-2px)}
+.asr-fab:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+.asr-fab svg{width:26px;height:26px;flex-shrink:0}
+.asr-fab span{line-height:1.15;text-align:left}
+.asr-fab small{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:1px}
+@media (max-width:860px){.asr-fab{right:14px;bottom:calc(84px + env(safe-area-inset-bottom));padding:13px;gap:0}.asr-fab span{display:none}}
+@media print{.asr-fab{display:none}}
+</style>
+<a class="asr-fab" href="https://remote.asome.co.kr/support.html" target="_blank" rel="noopener" aria-label="원격지원 - 상담원이 PC 화면을 보며 도와드립니다" title="원격지원 프로그램 받기">
+<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="2.5" stroke="currentColor" stroke-width="2.2"/><path d="M12 27h8M16 22v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 15.5c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="8.4" y="14.2" width="3.4" height="4.6" rx="1.4" fill="currentColor"/><rect x="20.2" y="14.2" width="3.4" height="4.6" rx="1.4" fill="currentColor"/></svg>
+<span>원격지원<small>PC 화면 보며 도와드려요</small></span>
+</a>
+<!-- 원격지원 버튼 끝 -->
 </body>
 </html>
