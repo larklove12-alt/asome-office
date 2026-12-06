@@ -175,11 +175,10 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 .header .logo-txt b{font-size:1.16rem}
 .header .logo-txt span{font-size:.6rem; letter-spacing:.13em; margin-top:4px; color:#8fa0b5}
 
-/* 가운데 알약형 메뉴 */
+/* 가운데 알약형 메뉴 (로고와 상담버튼 사이에서 자동 중앙 정렬) */
 .nav-pill{
-  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
   display:flex; align-items:center; gap:2px; flex:0 0 auto;
-  padding:5px; border-radius:999px;
+  margin:0 auto; padding:5px; border-radius:999px;
   background:#f6f9fd; border:1px solid #e6eef8;
 }
 .nav-pill a{
@@ -189,9 +188,13 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 }
 .nav-pill a:hover{background:#fff; color:var(--blue); box-shadow:0 6px 14px -10px rgba(11,23,39,.55)}
 .nav-pill a:focus-visible{outline-offset:1px}
+/* 원격지원(짧은 직통 주소 /1) — 눈에 띄게 파란색 */
+.nav-pill a.nav-remote{display:inline-flex; align-items:center; gap:6px; color:var(--blue); background:#fff; box-shadow:inset 0 0 0 1px #d9e4f7}
+.nav-pill a.nav-remote:hover{background:var(--blue); color:#fff; box-shadow:0 8px 16px -12px rgba(29,78,216,.95)}
+.nav-pill a.nav-remote svg{width:15px; height:15px; flex:none}
 
 /* 오른쪽 상담 버튼 */
-.hdr-actions{display:flex; align-items:center; gap:9px; flex:none; margin-left:auto}
+.hdr-actions{display:flex; align-items:center; gap:9px; flex:none}
 .hdr-btn{
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   height:46px; padding:0 20px; border-radius:999px;
@@ -581,8 +584,10 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
 .dlg-body ul{list-style:disc; padding-left:18px; display:grid; gap:3px}
 
 /* ── 반응형 ─────────────────────────────────────────────── */
-@media (max-width:1180px){
-  .nav-pill a{padding:9px 11px; font-size:.9rem}
+@media (max-width:1240px){
+  .nav-pill a{padding:9px 10px; font-size:.88rem}
+  .nav-pill a.nav-remote{gap:5px}
+  .nav-pill a.nav-remote svg{width:14px; height:14px}
   .hdr-btn{height:44px; padding:0 15px}
   .hdr-kakao{font-size:.88rem; padding:0 14px}
   .hdr-call{padding:0 17px}
@@ -597,6 +602,7 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
 }
 @media (max-width:1060px){
   .nav-pill{display:none}
+  .hdr-actions{margin-left:auto}
   .hdr-menu{display:inline-flex}
   .hdr-mobile{
     position:absolute; left:0; right:0; top:100%;
@@ -614,6 +620,8 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
   }
   .hdr-mobile nav a:hover,.hdr-mobile nav a:focus-visible{background:#f6f9fd; color:var(--blue)}
   .hdr-mobile nav a::after{content:""; flex:none; width:7px; height:7px; border-right:1.7px solid #b9c7d8; border-bottom:1.7px solid #b9c7d8; transform:rotate(-45deg)}
+  .hdr-mobile nav a.nav-remote{color:var(--blue)}
+  .hdr-mobile nav a.nav-remote svg{width:17px; height:17px; flex:none; margin-right:-2px}
   .hdr-mobile-cta{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; padding-top:14px; border-top:1px solid var(--line)}
   .hdr-mobile-cta .hdr-btn{width:100%; height:50px; font-size:.92rem}
   .hdr-mobile-cta .hdr-call{flex-direction:row; gap:7px; padding:0 10px}
@@ -1094,6 +1102,10 @@ body.rate-lock{overflow:hidden}
       <a href="#area">지역별 안내</a>
       <a href="#faq">자주 묻는 질문</a>
       <a href="#quote">견적 문의</a>
+      <a class="nav-remote" href="/1/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 21h7M12 17v4"/></svg>
+        원격지원
+      </a>
     </nav>
 
     <div class="hdr-actions">
@@ -1118,6 +1130,10 @@ body.rate-lock{overflow:hidden}
       <a href="#area">지역별 안내</a>
       <a href="#faq">자주 묻는 질문</a>
       <a href="#quote">견적 문의</a>
+      <a class="nav-remote" href="/1/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 21h7M12 17v4"/></svg>
+        <span>원격지원</span>
+      </a>
     </nav>
     <div class="hdr-mobile-cta">
       <a class="hdr-btn hdr-call" href="tel:0625730192">
@@ -1850,6 +1866,7 @@ body.rate-lock{overflow:hidden}
     <div class="footer-bottom">
       <p>© <span id="year">2026</span> 어썸오피스. All rights reserved.</p>
       <div class="footer-links">
+        <a href="/1/">원격지원</a>
         <a href="https://blog.naver.com/awesome-office" target="_blank" rel="noopener">네이버 블로그</a>
         <a href="https://open.kakao.com/o/siIXl2Yi" target="_blank" rel="noopener noreferrer">카카오톡 상담</a>
         <button type="button" class="js-privacy">개인정보처리방침</button>
