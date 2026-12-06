@@ -219,6 +219,16 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
 .seg button{height:30px;padding:0 11px;border-radius:7px;font-size:.78rem;font-weight:800;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--blue);box-shadow:var(--shadow-s)}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:700;color:var(--ink-2);
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--blue)}
+.chk small{font-weight:700;color:var(--muted)}
+.hx-note{margin-top:12px;padding:11px 13px;border-radius:11px;font-size:.8rem;line-height:1.55;
+  background:var(--soft);border:1px solid var(--line);color:var(--ink-2)}
+.hx-note.warn{background:var(--amber-50);border-color:#f6e2b8;color:#7a4a00}
+.hx-note.err{background:var(--red-50);border-color:#f6cccf;color:#8f1620}
+.hx-note ul{margin:6px 0 0;padding-left:18px}
+.hx-note li{margin:2px 0}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);z-index:90;
   background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:.85rem;font-weight:700;
   opacity:0;pointer-events:none;transition:.2s ease;box-shadow:var(--shadow-m);max-width:calc(100% - 32px)}
@@ -426,6 +436,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         </div>
         <div class="head-actions">
           <button class="btn btn-ghost btn-sm" id="csvBtn">CSV 내보내기</button>
+          <button class="btn btn-primary btn-sm" id="hometaxBtn" title="홈택스 전자세금계산서 일괄발급 업로드용 .xls (출고 매출 + 월 임대료)">🧾 홈택스 .xls</button>
         </div>
       </div>
       <div class="toolbar">
@@ -583,8 +594,13 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         <label class="field"><span>연락처</span><input class="input" id="clientPhone" placeholder="010-0000-0000"></label>
         <label class="field span-2"><span>세금계산서 수신 이메일</span><input class="input" id="clientEmail" placeholder="bill@example.com"></label>
         <label class="field span-2"><span>주소</span><input class="input" id="clientAddress"></label>
+        <label class="field"><span>업태</span><input class="input" id="clientUptae" placeholder="예: 서비스업"></label>
+        <label class="field"><span>종목</span><input class="input" id="clientJongmok" placeholder="예: 사무기기 임대"></label>
+        <label class="field"><span>월 고정 임대료 (공급가액, 부가세 별도)</span><input class="input num" id="clientRent" type="number" min="0" step="1000" placeholder="0"></label>
+        <label class="field"><span>임대 품목명</span><input class="input" id="clientRentItem" placeholder="복합기 월 임대료"></label>
         <label class="field span-2"><span>메모</span><input class="input" id="clientMemo"></label>
       </div>
+      <p style="margin:10px 0 0;font-size:.76rem;color:var(--muted)">월 임대료는 부가세를 뺀 공급가액으로 넣어 주세요. 0원 초과인 거래처는 매월 [장부] → [홈택스 .xls]에 임대료 계산서로 함께 들어갑니다.</p>
     </div>
     <div class="sheet-foot">
       <button class="btn btn-danger" id="deleteClient" hidden>삭제</button>
@@ -604,7 +620,48 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   <div class="stmt-sheet" id="stmtSheet"></div>
 </div>
 
+<!-- 홈택스 일괄발행 .xls -->
+<div class="modal" id="hometaxModal" hidden>
+  <div class="sheet wide">
+    <div class="sheet-head">
+      <h2>홈택스 일괄발행 .xls</h2>
+      <button class="close-x" data-close="hometaxModal">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="form-grid three">
+        <label class="field"><span>대상 월</span><input class="input" type="month" id="hxMonth"></label>
+        <label class="field"><span>작성일자</span><select class="input" id="hxDateMode">
+          <option value="mixed">출고는 출고일 · 임대료는 월 말일</option>
+          <option value="monthEnd">모두 그 달 말일</option>
+          <option value="today">모두 오늘 날짜</option>
+        </select></label>
+        <label class="field"><span>영수 / 청구</span><select class="input" id="hxType">
+          <option value="02">청구</option>
+          <option value="01">영수</option>
+        </select></label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <label class="chk"><input type="checkbox" id="hxSales"> 출고 매출 <small id="hxSalesN"></small></label>
+        <label class="chk"><input type="checkbox" id="hxRent"> 월 임대료 <small id="hxRentN"></small></label>
+        <label class="chk"><input type="checkbox" id="hxIssued"> 발행완료 건 빼기</label>
+      </div>
+      <div id="hxSummary" style="margin-top:14px"></div>
+      <p style="margin:12px 0 0;font-size:.76rem;color:var(--muted)">
+        홈택스 → 계산서·영수증·카드 → 일괄/공동매입분 발급 → 전자(세금)계산서 일괄발급 → 파일 선택 → 엑셀파일 변환하기 → 일괄발급.
+        한 파일에 100건까지 들어가고, 넘으면 나눠서 내려받습니다.
+      </p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-ghost" data-close="hometaxModal">닫기</button>
+      <button class="btn btn-primary" id="hxDownload">다운로드</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
+
+<script src="xlsx.full.min.js?v=20261206"></script>
+<script src="hometax-xls.js?v=20261206"></script>
 
 <script>
 (function () {
@@ -743,6 +800,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   async function reload() {
     const st = await api('/state?month=' + encodeURIComponent(S.dashMonth || today().slice(0, 7)));
     applyState(st);
+    hxState.details.clear();
     refreshAll();
   }
 
@@ -1189,6 +1247,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     $('#clientPhone').value = c ? c.phone : '';
     $('#clientEmail').value = c ? c.email : '';
     $('#clientAddress').value = c ? c.address : '';
+    $('#clientUptae').value = c ? (c.uptae || '') : '';
+    $('#clientJongmok').value = c ? (c.jongmok || '') : '';
+    $('#clientRent').value = c && Number(c.monthly_rent) > 0 ? Number(c.monthly_rent) : 0;
+    $('#clientRentItem').value = c ? (c.rent_item || '') : '';
     $('#clientMemo').value = c ? c.memo : '';
     $('#deleteClient').hidden = !c;
     openModal('clientModal');
@@ -1205,6 +1267,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       phone: $('#clientPhone').value.trim(),
       email: $('#clientEmail').value.trim(),
       address: $('#clientAddress').value.trim(),
+      uptae: $('#clientUptae').value.trim(),
+      jongmok: $('#clientJongmok').value.trim(),
+      monthly_rent: Math.max(0, Math.round(Number($('#clientRent').value || 0))),
+      rent_item: $('#clientRentItem').value.trim(),
       memo: $('#clientMemo').value.trim(),
       active: 1,
     };
@@ -1236,15 +1302,16 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     if (!rows.length) { t.innerHTML = '<tbody><tr><td class="empty">거래처가 없습니다.</td></tr></tbody>'; return; }
     t.innerHTML = `<thead><tr>
         <th>구분</th><th>상호</th><th>사업자번호</th><th>대표자</th><th>연락처</th>
-        <th>세금계산서 이메일</th><th>주소</th><th class="c">관리</th>
+        <th>세금계산서 이메일</th><th class="r">월 임대료</th><th>주소</th><th class="c">관리</th>
       </tr></thead><tbody>${rows.map((c) => `
         <tr style="${c.active ? '' : 'opacity:.5'}">
           <td><span class="badge ${c.kind === '매입처' ? 'amber' : 'blue'}">${esc(c.kind)}</span></td>
-          <td class="name">${esc(c.name)}</td>
+          <td class="name">${esc(c.name)}${Number(c.monthly_rent) > 0 ? ' <span class="badge blue" style="height:20px;font-size:.68rem">임대</span>' : ''}</td>
           <td class="muted nowrap">${esc(c.bizno || '-')}</td>
           <td class="muted">${esc(c.ceo || '-')}</td>
           <td class="muted nowrap">${esc(c.phone || '-')}</td>
           <td class="muted">${esc(c.email || '-')}</td>
+          <td class="r">${Number(c.monthly_rent) > 0 ? '<b class="pos">' + num(c.monthly_rent) + '원</b>' : '<span class="muted">-</span>'}</td>
           <td class="muted">${esc(c.address || '-')}</td>
           <td class="c"><button class="btn btn-ghost btn-sm" data-edit-client="${c.id}">수정</button></td>
         </tr>`).join('')}</tbody>`;
@@ -1349,6 +1416,279 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     toast('CSV를 내려받았습니다.');
   }
   $('#csvBtn').addEventListener('click', exportCsv);
+
+  /* ---------- 홈택스 일괄발행 .xls ---------- */
+  const HX = window.ASOME_HOMETAX || null;
+  const hxState = {
+    dateMode: 'mixed', typeCode: '02',
+    includeSales: true, includeRent: true, excludeIssued: true,
+    details: new Map(),
+  };
+
+  const hxMonth = () => S.ledgerMonth || S.dashMonth || today().slice(0, 7);
+  const hxDigits = (v) => String(v == null ? '' : v).replace(/[^0-9]/g, '');
+
+  function hxSupplier() {
+    const sup = S.settings.supplier || {};
+    return {
+      name: sup.name || '', ceo: sup.ceo || '', bizno: hxDigits(sup.bizno),
+      address: sup.address || '', uptae: sup.uptae || '', jongmok: sup.jongmok || '',
+      email: sup.email || '',
+    };
+  }
+
+  async function hxDetail(saleId) {
+    if (hxState.details.has(saleId)) return hxState.details.get(saleId);
+    let d = null;
+    try { d = await api('/sales/' + saleId); } catch (e) { d = null; }
+    hxState.details.set(saleId, d);
+    return d;
+  }
+
+  /* 품목은 한 장에 4개까지만 들어간다. 넘으면 뒤쪽을 '그 외 N건' 한 줄로 묶는다(합계는 그대로). */
+  function hxFitItems(lines) {
+    const items = (lines || []).map((l) => ({
+      name: l.name, spec: l.spec || '', qty: Number(l.qty) || 0,
+      price: Number(l.unit_price) || 0, supply: Number(l.supply) || 0, tax: Number(l.vat) || 0,
+    }));
+    if (items.length <= HX.ITEMS_PER_INVOICE) return { items, merged: 0, original: items.length };
+    const keep = items.slice(0, HX.ITEMS_PER_INVOICE - 1);
+    const rest = items.slice(HX.ITEMS_PER_INVOICE - 1);
+    const supply = rest.reduce((a, x) => a + x.supply, 0);
+    const tax = rest.reduce((a, x) => a + x.tax, 0);
+    keep.push({ name: '그 외 ' + rest.length + '건', spec: '', qty: 1, price: supply, supply, tax });
+    return { items: keep, merged: rest.length, original: items.length };
+  }
+
+  function hxClient(c) {
+    return {
+      name: c.name || '', bizno: c.bizno || '', ceo: c.ceo || '',
+      address: c.address || '', email: c.email || '', email2: '',
+      uptae: c.uptae || '', jongmok: c.jongmok || '',
+    };
+  }
+
+  async function hxBuild() {
+    if (!HX) throw new Error('엑셀 생성 모듈을 불러오지 못했습니다. 새로고침해 주세요.');
+    const month = hxMonth();
+    const lastDay = HX.monthLastDay(month);
+    const todayYmd = HX.ymd(new Date());
+    const dateFor = (saleDate) => hxState.dateMode === 'today' ? todayYmd
+      : hxState.dateMode === 'monthEnd' ? lastDay
+      : (saleDate ? String(saleDate).replace(/-/g, '') : lastDay);
+
+    const sup = hxSupplier();
+    const warnings = [];
+    const excluded = [];
+    const included = [];
+
+    if (sup.bizno.length !== 10) {
+      warnings.push({ level: 'err', msg: '공급자 사업자등록번호가 없습니다. [설정]에서 넣어야 홈택스가 파일을 받습니다.' });
+    }
+    if (!sup.uptae || !sup.jongmok) {
+      warnings.push({ level: 'warn', msg: '공급자 업태·종목이 비어 있습니다. [설정]에서 채우면 홈택스 검증이 깔끔합니다(빈 칸이어도 다운로드는 됩니다).' });
+    }
+    if (!sup.email) {
+      warnings.push({ level: 'warn', msg: '공급자 이메일이 비어 있습니다. [설정]에서 넣어 주세요.' });
+    }
+
+    const saleInMonth = S.sales.filter((s) => String(s.date).slice(0, 7) === month);
+    const saleTarget = hxState.excludeIssued
+      ? saleInMonth.filter((s) => s.tax_status !== '발행완료')
+      : saleInMonth;
+    const rentClients = S.clients.filter((c) => c.active && Number(c.monthly_rent) > 0);
+
+    if (hxState.includeSales && saleTarget.length) {
+      const details = await Promise.all(saleTarget.map((s) => hxDetail(s.id)));
+      saleTarget.forEach((s, i) => {
+        const d = details[i];
+        const client = (d && d.client) || clientOf(s.client_id) || null;
+        const who = client ? client.name : s.client_name;
+        const biz = hxDigits(client ? client.bizno : '');
+        if (!client) { excluded.push({ who, no: s.no, why: '거래처 정보 없음' }); return; }
+        if (biz.length !== 10) { excluded.push({ who, no: s.no, why: '사업자등록번호 없음/형식 오류' }); return; }
+
+        const fit = hxFitItems(d ? d.lines : null);
+        let items = fit.items;
+        if (!items.length) {
+          if (Number(s.supply) > 0) {
+            items = [{ name: s.item_summary || '복합기 임대료', spec: '', qty: 1, price: Number(s.supply), supply: Number(s.supply), tax: Number(s.vat) }];
+            warnings.push({ level: 'warn', msg: s.no + ' ' + who + ': 품목 상세를 읽지 못해 출고 합계를 한 줄로 넣었습니다.' });
+          } else { excluded.push({ who, no: s.no, why: '품목·금액 없음' }); return; }
+        }
+        const supply = items.reduce((a, x) => a + x.supply, 0);
+        const tax = items.reduce((a, x) => a + x.tax, 0);
+        if (supply <= 0) { excluded.push({ who, no: s.no, why: '금액 0원' }); return; }
+        if (supply !== Number(s.supply || 0) || tax !== Number(s.vat || 0)) {
+          warnings.push({ level: 'warn', msg: s.no + ' ' + who + ': 품목 합계가 출고 합계와 달라 품목 기준으로 넣었습니다.' });
+        }
+        if (fit.merged) {
+          warnings.push({ level: 'warn', msg: s.no + ' ' + who + ': 품목이 ' + fit.original + '건이라 뒤 ' + fit.merged + '건을 \'그 외 ' + fit.merged + '건\'으로 묶었습니다(금액 합계는 그대로).' });
+        }
+        if (!client.email) {
+          warnings.push({ level: 'warn', msg: who + ': 이메일이 없어 전자세금계산서가 메일로 나가지 않습니다.' });
+        }
+        if (!client.uptae || !client.jongmok) {
+          warnings.push({ level: 'info', msg: who + ': 거래처 업태·종목이 비어 있어 빈 칸으로 나갑니다.' });
+        }
+
+        const date = dateFor(s.date);
+        included.push({
+          kind: 'sale', who, no: s.no, date, total: supply + tax,
+          model: {
+            date, typeCode: hxState.typeCode, client: hxClient(client),
+            items, supply, tax, remark: HX.remarkFor(date, month, s.memo),
+          },
+        });
+      });
+    }
+
+    if (hxState.includeRent) {
+      rentClients.forEach((c) => {
+        const rent = Math.max(0, Math.round(Number(c.monthly_rent) || 0));
+        if (rent <= 0) return;
+        const biz = hxDigits(c.bizno);
+        if (biz.length !== 10) { excluded.push({ who: c.name, no: '월 임대료', why: '사업자등록번호 없음/형식 오류' }); return; }
+        if (!c.email) {
+          warnings.push({ level: 'warn', msg: c.name + ': 이메일이 없어 전자세금계산서가 메일로 나가지 않습니다.' });
+        }
+        const date = hxState.dateMode === 'today' ? todayYmd : lastDay;
+        const tax = HX.vatOf(rent, 0.1);
+        included.push({
+          kind: 'rent', who: c.name, no: '월 임대료', date, total: rent + tax,
+          model: {
+            date, typeCode: hxState.typeCode, client: hxClient(c),
+            items: [{ name: c.rent_item || '복합기 월 임대료', spec: '', qty: 1, price: rent, supply: rent, tax }],
+            supply: rent, tax, remark: HX.remarkFor(date, month, ''),
+          },
+        });
+      });
+    }
+
+    const rentWho = new Set(included.filter((x) => x.kind === 'rent').map((x) => x.who));
+    const both = [...new Set(included.filter((x) => x.kind === 'sale' && rentWho.has(x.who)).map((x) => x.who))];
+    if (both.length) {
+      warnings.push({ level: 'info', msg: both.join(', ') + ' — 출고와 월 임대료가 각각 별도 계산서로 들어갑니다. 임대료가 출고에 이미 들어 있다면 [월 임대료]를 꺼 주세요.' });
+    }
+
+    included.sort((a, b) => (a.who === b.who ? (a.kind < b.kind ? -1 : 1) : a.who.localeCompare(b.who, 'ko')));
+
+    const supplySum = included.reduce((a, x) => a + x.model.supply, 0);
+    const taxSum = included.reduce((a, x) => a + x.model.tax, 0);
+    return {
+      month, sup, included, excluded, warnings, supplySum, taxSum,
+      models: included.map((x) => x.model),
+      saleInMonth: saleInMonth.length, saleTarget: saleTarget.length,
+      skippedIssued: saleInMonth.length - saleTarget.length,
+      rentClients: rentClients.length,
+      nSale: included.filter((x) => x.kind === 'sale').length,
+      nRent: included.filter((x) => x.kind === 'rent').length,
+    };
+  }
+
+  function hxRender(pkg) {
+    const parts = Math.max(1, Math.ceil(pkg.models.length / HX.MAX_ROWS));
+    $('#hxSalesN').textContent = '(' + pkg.saleTarget + '건' + (pkg.skippedIssued ? ' · 발행완료 ' + pkg.skippedIssued + '건 제외' : '') + ')';
+    $('#hxRentN').textContent = '(' + pkg.rentClients + '건)';
+
+    let html = '<div class="card"><div class="card-head"><h3>내보낼 계산서 ' + pkg.models.length + '건</h3>' +
+      '<span class="hint">출고 ' + pkg.nSale + ' · 임대 ' + pkg.nRent + ' · 파일 ' + parts + '개 · 공급가 ' + num(pkg.supplySum) + '원 · 세액 ' + num(pkg.taxSum) + '원</span></div>';
+    if (!pkg.models.length) {
+      html += '<div class="empty">이 달에 내보낼 계산서가 없습니다.</div>';
+    } else {
+      html += '<div class="table-wrap" style="max-height:260px;overflow:auto"><table class="tbl"><thead><tr>' +
+        '<th>구분</th><th>거래처</th><th>번호</th><th class="c">작성일자</th><th class="r">합계</th></tr></thead><tbody>' +
+        pkg.included.map((x) => '<tr><td><span class="badge ' + (x.kind === 'rent' ? 'amber' : 'blue') + '">' + (x.kind === 'rent' ? '임대료' : '출고') + '</span></td>' +
+          '<td class="name">' + esc(x.who) + '</td><td class="muted nowrap">' + esc(x.no) + '</td>' +
+          '<td class="c nowrap">' + x.date.slice(0, 4) + '.' + x.date.slice(4, 6) + '.' + x.date.slice(6, 8) + '</td>' +
+          '<td class="r">' + num(x.total) + '원</td></tr>').join('') +
+        '</tbody></table></div>';
+    }
+    html += '</div>';
+
+    if (pkg.excluded.length) {
+      html += '<div class="hx-note warn"><b>빼고 내려받는 건 ' + pkg.excluded.length + '건</b><ul>' +
+        pkg.excluded.map((x) => '<li>' + esc(x.who) + (x.no ? ' · ' + esc(x.no) : '') + ' — ' + esc(x.why) + '</li>').join('') +
+        '</ul>거래처 [수정]에서 고친 뒤 다시 열어 주세요.</div>';
+    }
+    if (pkg.warnings.length) {
+      const errs = pkg.warnings.filter((w) => w.level === 'err');
+      const warns = pkg.warnings.filter((w) => w.level !== 'err');
+      if (errs.length) html += '<div class="hx-note err">' + errs.map((w) => esc(w.msg)).join('<br>') + '</div>';
+      if (warns.length) html += '<div class="hx-note"><b>확인해 주세요</b><ul>' + warns.map((w) => '<li>' + esc(w.msg) + '</li>').join('') + '</ul></div>';
+    }
+
+    $('#hxSummary').innerHTML = html;
+    const btn = $('#hxDownload');
+    btn.disabled = !pkg.models.length;
+    btn.textContent = pkg.models.length ? parts + '개 파일 다운로드 (' + pkg.models.length + '건)' : '내보낼 건 없음';
+  }
+
+  async function hxRefresh() {
+    if ($('#hometaxModal').hidden) return;
+    $('#hxSummary').innerHTML = '<div class="empty">계산서를 만드는 중…</div>';
+    try { hxRender(await hxBuild()); }
+    catch (e) { $('#hxSummary').innerHTML = '<div class="hx-note err">' + esc(e.message) + '</div>'; }
+  }
+
+  async function openHometax() {
+    if (!HX || typeof XLSX === 'undefined') return toast('엑셀 생성 모듈을 불러오지 못했습니다. 새로고침해 주세요.', true);
+    $('#hxMonth').value = hxMonth();
+    $('#hxDateMode').value = hxState.dateMode;
+    $('#hxType').value = hxState.typeCode;
+    $('#hxSales').checked = hxState.includeSales;
+    $('#hxRent').checked = hxState.includeRent;
+    $('#hxIssued').checked = hxState.excludeIssued;
+    openModal('hometaxModal');
+    await hxRefresh();
+  }
+
+  function hxSaveFile(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  async function hxDownload() {
+    let pkg;
+    try { pkg = await hxBuild(); } catch (e) { return toast(e.message, true); }
+    hxRender(pkg);
+    if (!pkg.models.length) return toast('내보낼 세금계산서가 없습니다.', true);
+    const btn = $('#hxDownload');
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = '만드는 중…';
+    try {
+      const parts = HX.chunk(pkg.models, HX.MAX_ROWS);
+      for (let i = 0; i < parts.length; i++) {
+        const bytes = HX.writeXls(parts[i], pkg.sup, hxState.typeCode, XLSX);
+        const name = HX.fileName(pkg.month, hxState.typeCode, parts[i].length, i + 1, parts.length);
+        hxSaveFile(new Blob([bytes], { type: 'application/vnd.ms-excel' }), name);
+        if (i < parts.length - 1) await new Promise((r) => setTimeout(r, 500));
+      }
+      toast(parts.length > 1 ? '홈택스 .xls ' + parts.length + '개를 내려받았습니다.' : '홈택스 .xls를 내려받았습니다.');
+    } catch (e) {
+      toast('엑셀 생성 실패: ' + e.message, true);
+    } finally {
+      btn.disabled = false; btn.textContent = label;
+    }
+  }
+
+  $('#hometaxBtn').addEventListener('click', openHometax);
+  $('#hxDownload').addEventListener('click', hxDownload);
+  $('#hxMonth').addEventListener('change', (e) => {
+    S.ledgerMonth = e.target.value || today().slice(0, 7);
+    S.ledgerMonthTouched = true;
+    renderLedger();
+    hxRefresh();
+  });
+  $('#hxDateMode').addEventListener('change', (e) => { hxState.dateMode = e.target.value; hxRefresh(); });
+  $('#hxType').addEventListener('change', (e) => { hxState.typeCode = e.target.value; hxRefresh(); });
+  $('#hxSales').addEventListener('change', (e) => { hxState.includeSales = e.target.checked; hxRefresh(); });
+  $('#hxRent').addEventListener('change', (e) => { hxState.includeRent = e.target.checked; hxRefresh(); });
+  $('#hxIssued').addEventListener('change', (e) => { hxState.excludeIssued = e.target.checked; hxRefresh(); });
+
 
   /* ---------- 설정 ---------- */
   function renderSettings() {
