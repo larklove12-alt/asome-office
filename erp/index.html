@@ -1502,7 +1502,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       const details = await Promise.all(saleTarget.map((s) => hxDetail(s.id)));
       saleTarget.forEach((s, i) => {
         const d = details[i];
-        const client = (d && d.client) || clientOf(s.client_id) || null;
+        const client = (d && d.client) || clientById(s.client_id) || null;
         const who = client ? client.name : s.client_name;
         const biz = hxDigits(client ? client.bizno : '');
         if (!client) { excluded.push({ who, no: s.no, why: '거래처 정보 없음' }); return; }
@@ -1624,11 +1624,19 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     btn.textContent = pkg.models.length ? parts + '개 파일 다운로드 (' + pkg.models.length + '건)' : '내보낼 건 없음';
   }
 
+  let hxSeq = 0;
   async function hxRefresh() {
     if ($('#hometaxModal').hidden) return;
+    const my = ++hxSeq;
     $('#hxSummary').innerHTML = '<div class="empty">계산서를 만드는 중…</div>';
-    try { hxRender(await hxBuild()); }
-    catch (e) { $('#hxSummary').innerHTML = '<div class="hx-note err">' + esc(e.message) + '</div>'; }
+    try {
+      const pkg = await hxBuild();
+      if (my !== hxSeq) return;          // 옵션을 빠르게 바꿨을 때 옛 결과가 덮어쓰지 않게
+      hxRender(pkg);
+    } catch (e) {
+      if (my !== hxSeq) return;
+      $('#hxSummary').innerHTML = '<div class="hx-note err">' + esc(e.message) + '</div>';
+    }
   }
 
   async function openHometax() {
