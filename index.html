@@ -620,8 +620,9 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
   }
   .hdr-mobile nav a:hover,.hdr-mobile nav a:focus-visible{background:#f6f9fd; color:var(--blue)}
   .hdr-mobile nav a::after{content:""; flex:none; width:7px; height:7px; border-right:1.7px solid #b9c7d8; border-bottom:1.7px solid #b9c7d8; transform:rotate(-45deg)}
-  .hdr-mobile nav a.nav-remote{color:var(--blue)}
-  .hdr-mobile nav a.nav-remote svg{width:17px; height:17px; flex:none; margin-right:-2px}
+  .hdr-mobile nav a.nav-remote{justify-content:flex-start; color:var(--blue)}
+  .hdr-mobile nav a.nav-remote svg{width:17px; height:17px; flex:none}
+  .hdr-mobile nav a.nav-remote span{flex:1}
   .hdr-mobile-cta{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; padding-top:14px; border-top:1px solid var(--line)}
   .hdr-mobile-cta .hdr-btn{width:100%; height:50px; font-size:.92rem}
   .hdr-mobile-cta .hdr-call{flex-direction:row; gap:7px; padding:0 10px}
