@@ -615,9 +615,35 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 <div id="stmtLayer" hidden>
   <div class="stmt-actions no-print">
     <button class="btn btn-primary btn-sm" id="printStmt">🖨 인쇄 / PDF 저장</button>
+    <button class="btn btn-ghost btn-sm" id="emailStmt">📧 메일 발송</button>
     <button class="btn btn-ghost btn-sm" id="closeStmt">닫기</button>
   </div>
   <div class="stmt-sheet" id="stmtSheet"></div>
+</div>
+
+<!-- 거래명세서 메일 발송 -->
+<div class="modal" id="stmtMailModal" hidden style="z-index:95">
+  <div class="sheet" style="width:min(480px,100%)">
+    <div class="sheet-head">
+      <h2>📧 거래명세서 메일 발송</h2>
+      <button class="close-x" id="stmtMailX" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="hx-note" id="stmtMailInfo" style="margin-top:0"></div>
+      <label class="field" style="margin-top:14px">
+        <span>받는 사람 이메일</span>
+        <input class="input" type="email" id="stmtMailTo" inputmode="email" autocomplete="email" spellcheck="false" placeholder="거래처 이메일 주소">
+      </label>
+      <div class="hx-note err" id="stmtMailErr" hidden></div>
+      <div class="hx-note" style="margin-top:10px">
+        보내는 주소 <b>billing@asome.co.kr</b> · 메일 본문은 화면의 거래명세서와 같은 내용으로 나갑니다.
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-ghost btn-sm" id="stmtMailCancel">취소</button>
+      <button class="btn btn-primary btn-sm" id="stmtMailSend">메일 발송</button>
+    </div>
+  </div>
 </div>
 
 <!-- 홈택스 일괄발행 .xls -->
@@ -1734,6 +1760,8 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   });
 
   /* ---------- 거래명세서 ---------- */
+  let stmtData = null;
+
   function koreanAmount(n) {
     n = Math.abs(Math.round(Number(n) || 0));
     if (!n) return '영원';
@@ -1762,6 +1790,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   async function openStatement(id) {
     let data;
     try { data = await api('/sales/' + id); } catch (e) { return toast(e.message, true); }
+    stmtData = data;
     const { sale, lines, client } = data;
     const sup = data.supplier || {};
     const rows = lines.slice();
@@ -1824,8 +1853,67 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   $('#closeStmt').addEventListener('click', closeStatement);
   $('#printStmt').addEventListener('click', () => window.print());
 
+  /* ---------- 거래명세서 메일 발송 ---------- */
+  function openMailModal() {
+    if (!stmtData) return;
+    const c = stmtData.client || {};
+    const errEl = $('#stmtMailErr');
+    errEl.hidden = true;
+    errEl.textContent = '';
+    $('#stmtMailTo').value = c.email || '';
+    $('#stmtMailInfo').innerHTML = `<b>${esc(stmtData.sale.client_name || '')}</b> · ${esc(stmtData.sale.no || '')} · ${won(stmtData.sale.total)}`
+      + (c.email
+        ? '<br>거래처에 등록된 이메일을 불러왔습니다. 필요하면 고쳐서 보내세요.'
+        : '<br>거래처에 등록된 이메일이 없습니다. 받는 분 주소를 넣어 주세요.');
+    $('#stmtMailModal').hidden = false;
+    $('#stmtMailTo').focus();
+  }
+
+  function closeMailModal() {
+    $('#stmtMailModal').hidden = true;
+    document.body.style.overflow = $('#stmtLayer').hidden ? '' : 'hidden';
+  }
+
+  $('#emailStmt').addEventListener('click', openMailModal);
+  $('#stmtMailX').addEventListener('click', closeMailModal);
+  $('#stmtMailCancel').addEventListener('click', closeMailModal);
+  $('#stmtMailModal').addEventListener('click', (e) => { if (e.target === $('#stmtMailModal')) closeMailModal(); });
+  $('#stmtMailTo').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); $('#stmtMailSend').click(); }
+  });
+
+  $('#stmtMailSend').addEventListener('click', async () => {
+    if (!stmtData) return;
+    const btn = $('#stmtMailSend');
+    if (btn.disabled) return;
+    const errEl = $('#stmtMailErr');
+    const to = ($('#stmtMailTo').value || '').trim();
+    errEl.hidden = true;
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(to)) {
+      errEl.textContent = '이메일 주소를 확인해 주세요. 예: hong@example.com';
+      errEl.hidden = false;
+      $('#stmtMailTo').focus();
+      return;
+    }
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = '보내는 중…';
+    try {
+      const res = await api('/sales/' + stmtData.sale.id + '/email', { method: 'POST', body: { to } });
+      closeMailModal();
+      toast('거래명세서를 ' + (res.to || to) + ' 로 보냈습니다.');
+    } catch (e) {
+      errEl.textContent = e.message;
+      errEl.hidden = false;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+
   function closeStatement() {
     $('#stmtLayer').hidden = true;
+    if (!$('#stmtMailModal').hidden) $('#stmtMailModal').hidden = true;
     document.body.style.overflow = '';
   }
 
@@ -1843,7 +1931,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       const open = $$('.modal').find((m) => !m.hidden);
-      if (open) closeModal(open.id);
+      if (open) { if (open.id === 'stmtMailModal') closeMailModal(); else closeModal(open.id); }
       else if (!$('#stmtLayer').hidden) closeStatement();
     }
   });
