@@ -444,9 +444,9 @@ namespace AsomeRemote
 
         private void ApplyQuality(int level)
         {
-            if (level <= 0) _capture.Configure(1280, 40, 8);
-            else if (level >= 2) _capture.Configure(1920, 72, 12);
-            else _capture.Configure(1600, 55, 10);
+            if (level <= 0) _capture.Configure(1280, 42, 6);
+            else if (level >= 2) _capture.Configure(1920, 72, 10);
+            else _capture.Configure(1600, 55, 8);
         }
 
         private void SendMeta()
@@ -494,7 +494,7 @@ namespace AsomeRemote
                 uint hash = Fnv(jpeg);
                 long now = Environment.TickCount;
                 bool changed = hash != lastHash;
-                if (!changed && now - Interlocked.Read(ref _lastSentTick) < 1800)
+                if (!changed && now - Interlocked.Read(ref _lastSentTick) < 2500)
                 {
                     Thread.Sleep(80);
                     continue;

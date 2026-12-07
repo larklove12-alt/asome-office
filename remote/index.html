@@ -343,10 +343,8 @@ label{display:block; font-size:.85rem; font-weight:800; color:#42566e; margin:0 
       setTimeout(function () { $("tip").classList.add("hide"); }, 5000);
       canvas.focus();
       sendQ();
-      pingTimer = setInterval(function () {
-        send({ t: "ping", ts: Date.now() });
-      }, 3000);
-      send({ t: "ping", ts: Date.now() });
+      pingTimer = setInterval(function () { send({ t: "ping" }); }, 5000);
+      send({ t: "ping" });
     };
     ws.onmessage = function (ev) {
       if (typeof ev.data === "string") { onControl(ev.data); return; }
@@ -383,7 +381,7 @@ label{display:block; font-size:.85rem; font-weight:800; color:#42566e; margin:0 
     $("code").focus();
   }
 
-  var pingTimer = null, pingTimer2 = null;
+  var pingTimer = null, pingTimer2 = null, pingSentAt = 0;
 
   function setState(text, cls) {
     $("connState").textContent = text;
@@ -396,7 +394,7 @@ label{display:block; font-size:.85rem; font-weight:800; color:#42566e; margin:0 
     try { m = JSON.parse(text); } catch (e) { return; }
     if (!m || !m.t) return;
     if (m.t === "pong") {
-      rtt = Math.max(1, Date.now() - (m.ts || Date.now()));
+      if (pingSentAt) rtt = Math.max(1, Date.now() - pingSentAt);
       return;
     }
     if (m.t === "host_offline") {
@@ -462,7 +460,10 @@ label{display:block; font-size:.85rem; font-weight:800; color:#42566e; margin:0 
 
   /* ── 입력 전송 ── */
   function send(obj) {
-    if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj));
+    if (ws && ws.readyState === 1) {
+      if (obj.t === "ping") pingSentAt = Date.now();
+      ws.send(JSON.stringify(obj));
+    }
   }
 
   function pos(ev) {
@@ -474,7 +475,7 @@ label{display:block; font-size:.85rem; font-weight:800; color:#42566e; margin:0 
 
   canvas.addEventListener("mousemove", function (ev) {
     var now = performance.now();
-    if (now - lastMove < 30) return;
+    if (now - lastMove < 40) return;
     lastMove = now;
     var p = pos(ev);
     send({ t: "m", x: p.x, y: p.y });
