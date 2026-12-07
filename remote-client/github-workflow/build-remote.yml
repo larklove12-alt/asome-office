@@ -1,3 +1,6 @@
+# 이 파일은 .github/workflows/build-remote.yml 로 옮기면 GitHub Actions 가 awesome-remote.exe 를
+# 자동 빌드해 Releases(remote-latest) 에 올립니다.
+# 지금은 Pickle GitHub App 에 'workflows' 권한이 없어 워크플로 파일을 푸시할 수 없어서 여기 보관합니다.
 name: Build remote client
 
 on:
