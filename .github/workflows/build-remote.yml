@@ -1,0 +1,44 @@
+name: Build remote client
+
+on:
+  push:
+    paths:
+      - 'remote-client/**'
+      - '.github/workflows/build-remote.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile awesome-remote.exe (.NET Framework 4.8, no NuGet)
+        shell: pwsh
+        run: |
+          $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if (!(Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
+          if (!(Test-Path $csc)) { throw 'csc.exe not found on runner' }
+          Write-Host "compiler: $csc"
+          & $csc /nologo /target:winexe /platform:anycpu /optimize+ /out:awesome-remote.exe `
+            /reference:System.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll `
+            remote-client\RemoteClient.cs
+          if ($LASTEXITCODE -ne 0) { throw "compile failed ($LASTEXITCODE)" }
+          $f = Get-Item awesome-remote.exe
+          Write-Host ("built: {0} bytes" -f $f.Length)
+          if ($f.Length -lt 20000) { throw 'output too small' }
+
+      - name: Publish release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: remote-latest
+          name: 어썸오피스 원격지원 (최신)
+          body: |
+            거래처 A/S용 무설치 원격지원 프로그램입니다.
+            asome.co.kr/1 에서 내려받아 실행하면 6자리 번호가 나옵니다.
+          files: awesome-remote.exe
+          make_latest: true
