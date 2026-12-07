@@ -249,6 +249,7 @@ label{display:block; font-size:.85rem; font-weight:800; color:#42566e; margin:0 
   var frames = 0, fps = 0, rtt = 0, lastStat = Date.now();
   var pendingFrame = false;
   var lastMove = 0;
+  var mouseDown = false;
 
   /* ── 화면 전환 ── */
   function show(id) {
@@ -481,13 +482,24 @@ label{display:block; font-size:.85rem; font-weight:800; color:#42566e; margin:0 
   canvas.addEventListener("mousedown", function (ev) {
     ev.preventDefault();
     canvas.focus();
+    mouseDown = true;
     var p = pos(ev);
     send({ t: "m", x: p.x, y: p.y });
     send({ t: "md", x: p.x, y: p.y, b: ev.button });
   });
   window.addEventListener("mouseup", function (ev) {
-    if (!connected) return;
+    if (!connected || !mouseDown) return;
+    mouseDown = false;
     send({ t: "mu", b: ev.button });
+  });
+
+  /* 창을 벗어나면 눌린 키(특히 Ctrl)를 풀어 준다 */
+  window.addEventListener("blur", function () {
+    if (!connected) return;
+    [16, 17, 18, 91].forEach(function (vk) {
+      send({ t: "k", vk: vk, down: false, mods: 0 });
+    });
+    mouseDown = false;
   });
   canvas.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
   canvas.addEventListener("wheel", function (ev) {

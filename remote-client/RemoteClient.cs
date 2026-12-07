@@ -15,6 +15,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Net;
 using System.Net.WebSockets;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -47,6 +48,13 @@ namespace AsomeRemote
             }
 
             try { Native.SetProcessDPIAware(); }
+            catch { }
+
+            try
+            {
+                ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+                ServicePointManager.Expect100Continue = false;
+            }
             catch { }
 
             Application.EnableVisualStyles();
