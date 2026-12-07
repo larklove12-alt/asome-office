@@ -216,6 +216,17 @@ namespace AsomeRemote
             _session.Restart(_code);
         }
 
+        public void UpdateCode(string code)
+        {
+            if (InvokeRequired)
+            {
+                try { BeginInvoke((MethodInvoker)delegate { UpdateCode(code); }); }
+                catch { }
+                return;
+            }
+            _codeLabel.Text = FormatCode(code);
+        }
+
         public void SetStatus(string text, Color color)
         {
             if (InvokeRequired)
@@ -337,10 +348,11 @@ namespace AsomeRemote
                     string message = ex.ToString();
                     if (message.IndexOf("409") >= 0)
                     {
-                        // 이미 쓰는 번호 — 새 번호로 다시 시도
+                        // 이미 쓰는 번호 — 새 번호를 만들어 화면에도 바로 보여 준다
                         _code = MainForm.NewCode();
-                        try { _form.BeginInvoke((MethodInvoker)delegate { _form.SetStatus("연결 대기 중", Amber); }); }
-                        catch { }
+                        _form.UpdateCode(_code);
+                        _form.SetStatus("새 번호로 다시 연결하는 중…", Amber);
+                        Thread.Sleep(700);
                         continue;
                     }
                     _form.SetStatus("서버 연결 실패 · 다시 시도 중", Red);
