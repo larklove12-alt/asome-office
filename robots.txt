@@ -1,14 +1,22 @@
 User-agent: *
 Allow: /
+Disallow: /remote/
+Disallow: /erp/
 
 # 네이버 검색 로봇(Yeti) · 다음(Daumoa) · 구글(Googlebot) 모두 전체 허용
 User-agent: Yeti
 Allow: /
+Disallow: /remote/
+Disallow: /erp/
 
 User-agent: Daumoa
 Allow: /
+Disallow: /remote/
+Disallow: /erp/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /remote/
+Disallow: /erp/
 
 Sitemap: https://asome.co.kr/sitemap.xml
