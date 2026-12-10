@@ -175,23 +175,29 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 
 /* ── 테이블 ───────────────────────────────────────────── */
 .panel{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-s); overflow:hidden; margin-top:12px}
-.tbl{width:100%; border-collapse:collapse}
+/* 표가 패널보다 넓어지면 잘리는 대신 가로로 스크롤되게 감싼다 */
+.tbl-wrap{width:100%; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain}
+.tbl-wrap::-webkit-scrollbar{height:9px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:#d5e0ec; border-radius:99px}
+.tbl-wrap::-webkit-scrollbar-track{background:transparent}
+.tbl{width:100%; min-width:1020px; border-collapse:collapse}
 .tbl th{
   text-align:left; font-size:.72rem; font-weight:800; color:var(--muted); letter-spacing:.02em;
-  background:#fbfdff; padding:11px 12px; border-bottom:1px solid var(--line); white-space:nowrap;
+  background:#fbfdff; padding:10px 9px; border-bottom:1px solid var(--line); white-space:nowrap;
 }
-.tbl td{padding:13px 12px; border-bottom:1px solid #f1f5fa; vertical-align:middle; font-size:.88rem}
+.tbl td{padding:12px 9px; border-bottom:1px solid #f1f5fa; vertical-align:middle; font-size:.88rem}
 .tbl tr:last-child td{border-bottom:0}
 .tbl tr.is-fail td{background:#fbfbfc}
+.tbl td:first-child > div{min-width:176px}
 .site-btn{font-weight:800; color:var(--ink); text-align:left; font-size:.92rem; letter-spacing:-0.02em}
 .site-btn:hover{color:var(--blue); text-decoration:underline; text-underline-offset:3px}
 .dev-sub{font-size:.76rem; color:var(--muted); font-weight:600; margin-top:2px}
-.usage{min-width:128px}
+.usage{min-width:98px}
 .usage-top{display:flex; align-items:baseline; gap:5px; font-weight:800; color:var(--ink-2); font-size:.86rem}
 .usage-top small{font-weight:700; color:#93a3b8; font-size:.74rem}
 .usage-cur{margin-top:4px; font-size:.72rem; font-weight:700; color:#93a3b8; line-height:1.3}
 .usage-cur b{font-weight:800; color:#5b6f86; font-variant-numeric:tabular-nums}
-.usage-total{min-width:96px}
+.usage-total{min-width:86px}
 .tot-use{font-weight:800; color:var(--blue); font-size:1.06rem; letter-spacing:-0.035em; line-height:1.25; font-variant-numeric:tabular-nums}
 .tot-use small{font-size:.72rem; font-weight:700; color:var(--muted); margin-left:2px; letter-spacing:0}
 .bar{height:6px; border-radius:99px; background:#eef2f8; margin-top:5px; overflow:hidden}
@@ -199,8 +205,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .bar.is-over i{background:var(--amber)}
 .fee-cell{font-weight:800; color:var(--ink); white-space:nowrap}
 .fee-cell.is-over{color:var(--amber)}
-.toners{display:flex; gap:5px}
-.toner{width:26px}
+.toners{display:flex; gap:4px}
+.toner{width:21px}
 .toner .t{font-size:.62rem; font-weight:800; color:#93a3b8; text-align:center}
 .toner .g{height:34px; border-radius:6px; background:#eef2f8; position:relative; overflow:hidden}
 .toner .g i{position:absolute; left:0; right:0; bottom:0; border-radius:6px; background:var(--green)}
@@ -209,9 +215,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .toner .p{font-size:.62rem; font-weight:800; color:var(--ink-2); text-align:center; margin-top:2px}
 
 /* ── 토너 투입 (+1) ───────────────────────────────────── */
-.inject{display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-width:132px}
+.inject{display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-width:120px}
 .inj{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-  width:30px; height:38px; border-radius:8px; border:1px solid var(--line-2); background:#fff;
+  width:24px; height:38px; border-radius:8px; border:1px solid var(--line-2); background:#fff;
   font-size:.66rem; font-weight:800; color:var(--muted); line-height:1.1; transition:all .14s ease}
 .inj b{font-size:.82rem; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums}
 .inj:hover{border-color:#b8c9de; background:var(--soft); color:var(--blue)}
@@ -247,7 +253,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .alert-box ul{margin:3px 0 0; padding-left:14px; font-weight:600; color:#8c2a30}
 .alert-box li{margin-top:2px}
 .dot{width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block}
-.when{font-size:.78rem; color:var(--muted); font-weight:600; white-space:nowrap}
+.when{display:inline-block; font-size:.76rem; color:var(--muted); font-weight:700; line-height:1.4; white-space:nowrap}
+.when-at{display:block; font-size:.7rem; color:#93a3b8; font-weight:700; font-variant-numeric:tabular-nums}
 .empty{padding:44px 20px; text-align:center; color:var(--muted); font-size:.9rem}
 .empty b{display:block; color:var(--ink-2); font-size:1rem; margin-bottom:6px}
 
@@ -303,6 +310,23 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .site-foot{max-width:var(--max); margin:0 auto; padding:22px 20px 34px; border-top:1px solid var(--line); font-size:.78rem; color:#93a3b8; line-height:1.7}
 .site-foot b{color:#6d7d91; font-weight:800}
 
+@media (max-width:1179px) and (min-width:721px){
+  /* 좁은 노트북·창에서는 여백을 줄여 스크롤 없이 한눈에 보이게 */
+  .tbl{min-width:0}
+  .tbl th, .tbl td{padding-left:7px; padding-right:7px}
+  .tbl td:first-child > div{min-width:148px}
+  .usage{min-width:84px}
+  .usage-total{min-width:78px}
+  .tot-use{font-size:1rem}
+  .toner{width:20px}
+  .toners{gap:3px}
+  .inj{width:22px}
+  .inject{min-width:106px}
+  .badge{font-size:.7rem; padding:4px 8px}
+  .when{font-size:.72rem}
+  .when-at{font-size:.68rem}
+  .alert-box{font-size:.72rem}
+}
 @media (max-width:1020px){
   .kpis{grid-template-columns:repeat(3,1fr)}
   .cards2{grid-template-columns:1fr}
@@ -315,6 +339,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   .kpi dd{font-size:1.35rem}
   .search{margin-left:0; flex:1}
   .search input{width:100%}
+  .tbl-wrap{overflow:visible}
+  .tbl{min-width:0}
   .tbl thead{display:none}
   .tbl, .tbl tbody, .tbl tr, .tbl td{display:block; width:100%}
   .tbl tr{border-bottom:8px solid var(--soft); padding:12px 14px}
@@ -431,6 +457,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
           </button>
         </div>
         <div class="panel">
+          <div class="tbl-wrap">
           <table class="tbl" id="deviceTbl">
             <thead>
               <tr>
@@ -447,6 +474,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
             </thead>
             <tbody id="deviceBody"></tbody>
           </table>
+          </div>
           <div id="deviceEmpty" class="empty" hidden><b>표시할 기기가 없습니다.</b>수집기가 한 번 보내면 여기에 나타납니다.</div>
         </div>
       </section>
@@ -459,12 +487,14 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       <!-- 로그 -->
       <section id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
         <div class="panel">
+          <div class="tbl-wrap">
           <table class="tbl" id="logTbl">
             <thead>
               <tr><th>수집 시각</th><th>거래처 / 기기</th><th>총</th><th>흑백</th><th>컬러</th><th>토너(최저)</th><th>결과</th></tr>
             </thead>
             <tbody id="logBody"></tbody>
           </table>
+          </div>
           <div id="logEmpty" class="empty" hidden><b>수집 기록이 없습니다.</b></div>
         </div>
       </section>
@@ -641,6 +671,13 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     if (diffMin < 60) return diffMin + '분 전 (' + text + ')';
     if (diffMin < 60 * 24) return Math.floor(diffMin / 60) + '시간 전 (' + text + ')';
     return Math.floor(diffMin / 1440) + '일 전 (' + text + ')';
+  }
+  // 표 안에서는 상대 시간과 실제 시각을 두 줄로 나눠 열 폭을 좁게 유지한다.
+  function fmtWhenCell(iso) {
+    var t = fmtWhen(iso);
+    var m = t.match(/^(.*?)\s*\(([^)]*)\)$/);
+    if (!m) return '<span class="when">' + esc(t) + '</span>';
+    return '<span class="when">' + esc(m[1]) + '<span class="when-at">(' + esc(m[2]) + ')</span></span>';
   }
   function fmtLocal(iso) {
     if (!iso) return '';
@@ -1062,7 +1099,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         '</div></td>' +
         '<td data-label="토너">' + tonerCols(d.toner) + '</td>' +
         '<td data-label="토너 투입">' + injectCell(d) + '</td>' +
-        '<td data-label="마지막 수집"><span class="when">' + fmtWhen(d.last_at) + '</span></td>' +
+        '<td data-label="마지막 수집">' + fmtWhenCell(d.last_at) + '</td>' +
         '<td data-label="상태">' + statusCell(d) + '</td>' +
       '</tr>';
     });
@@ -1091,7 +1128,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
           '<span class="sum">초과요금 합계 ' + nf(total) + '원</span>' +
           '<span class="chip">흑백 ' + nf(useM) + '매 · 컬러 ' + nf(useC) + '매</span>' +
         '</div>' +
-        '<div class="panel"><table class="tbl"><thead><tr>' +
+        '<div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr>' +
           '<th>거래처 / 기기</th><th>월초 → 월말 (흑백)</th><th>월초 → 월말 (컬러)</th><th>초과</th><th>초과요금</th>' +
         '</tr></thead><tbody>';
       rows.forEach(function (r) {
@@ -1104,7 +1141,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
           '<td data-label="초과요금"><span class="fee-cell' + (r.fee > 0 ? ' is-over' : '') + '">' + nf(r.fee) + '원</span></td>' +
         '</tr>';
       });
-      html += '</tbody></table></div></div>';
+      html += '</tbody></table></div></div></div>';
     });
     area.innerHTML = html;
   }
@@ -1126,7 +1163,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       var vals = [r.tk, r.tc, r.tm, r.ty].filter(function (v) { return v !== null && v !== undefined; });
       var min = vals.length ? Math.min.apply(null, vals) : null;
       html += '<tr>' +
-        '<td data-label="시각"><span class="when">' + fmtWhen(r.at) + '</span></td>' +
+        '<td data-label="시각">' + fmtWhenCell(r.at) + '</td>' +
         '<td data-label="거래처"><div><b style="color:var(--ink)">' + esc(r.site) + '</b><div class="dev-sub">' + esc(r.name || r.model || '-') + '</div></div></td>' +
         '<td data-label="총"><span class="num">' + (r.total === null || r.total === undefined ? '-' : nf(r.total)) + '</span></td>' +
         '<td data-label="흑백"><span class="num">' + nf(r.mono) + '</span></td>' +
