@@ -1604,12 +1604,12 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   $('#deleteRental').addEventListener('click', async () => {
     const id = $('#rentalId').value;
     if (!id) return;
-    if (!confirm('이 임대기기를 목록에서 숨길까요? 지난 토너·출고 기록은 그대로 남습니다.')) return;
+    if (!confirm('이 임대기기를 지울까요?\n토너 투입·무상 출고 기록이 있으면 목록에서만 숨기고, 기록이 없으면 완전히 지웁니다.')) return;
     try {
-      await api('/rentals/' + id, { method: 'DELETE' });
+      const res = await api('/rentals/' + id, { method: 'DELETE' });
       closeModal('rentalModal');
       await reload();
-      toast('임대기기를 숨겼습니다.');
+      toast(res.removed ? '임대기기를 삭제했습니다.' : '기록이 있어 목록에서 숨겼습니다.');
     } catch (e) { toast(e.message, true); }
   });
 
