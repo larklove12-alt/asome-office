@@ -1532,7 +1532,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       `<option value="${c.id}">${esc(c.name)}${c.bizno ? ' · ' + esc(c.bizno) : ''}</option>`).join('');
     sel.value = r && r.client_id ? String(r.client_id) : '';
 
-    $('#counterSiteList').innerHTML = ((S.counterInfo && S.counterInfo.sites) || [])
+    $('#counterSiteList').innerHTML = ((S.counterInfo && Array.isArray(S.counterInfo.sites) ? S.counterInfo.sites : []) || [])
       .map((s) => `<option value="${esc(s)}">`).join('');
 
     const items = S.items.filter((i) => i.active);
