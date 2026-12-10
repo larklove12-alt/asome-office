@@ -669,11 +669,11 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       </div>
       <div class="hx-note" style="margin-top:12px">
         시리얼번호는 고유 키로 쓰지 않습니다(속도업으로 겹칠 수 있어 참고만). 카운터 사이트명을 카운터 대시보드의 거래처명과 맞추면 월별 초과요금이 이 기기 수입에 자동으로 더해집니다.
-        토너 품목을 <b>자동</b>으로 두면 ERP 품목 이름에서 K/C/M/Y 토너를 찾아 씀니다.
+        토너 품목을 <b>자동</b>으로 두면 ERP 품목 이름에서 K/C/M/Y 토너를 찾아 씁니다.
       </div>
     </div>
     <div class="sheet-foot">
-      <button class="btn btn-danger" id="deleteRental" hidden>숨기기</button>
+      <button class="btn btn-danger" id="deleteRental" hidden>삭제</button>
       <div style="flex:1"></div>
       <button class="btn btn-ghost" data-close="rentalModal">취소</button>
       <button class="btn btn-primary" id="saveRental">저장</button>
@@ -1127,7 +1127,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       }});
       closeModal('saleModal');
       await reload();
-      toast(free ? '무상 투입 ' + res.no + ' 저장 완료 · 재고가 차감되고 기기 지출에 쌈였습니다.'
+      toast(free ? '무상 투입 ' + res.no + ' 저장 완료 · 재고가 차감되고 기기 지출에 쌓였습니다.'
                  : '출고 ' + res.no + ' 저장 완료 · 재고가 차감되었습니다.');
       goto('sales');
     } catch (e) {
