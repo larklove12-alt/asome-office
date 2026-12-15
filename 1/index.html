@@ -3,198 +3,715 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>어썸오피스 원격지원</title>
-<meta name="description" content="어썸오피스 원격지원 안내. 전화 상담 중이시라면 아래 3단계만 따라 해 주세요.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1d4ed8">
+<title>어썸오피스 통합 포털</title>
+<meta name="description" content="어썸오피스 내부용 통합 포털 — 카운터·ERP·자료실·원격지원">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M19 47 32 17l13 30' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M24.5 38h15' stroke='white' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --ink:#0b1727;
-  --body:#4a5b70;
-  --muted:#6d7d91;
-  --line:#e4ebf3;
-  --soft:#f6f9fd;
-  --blue:#1d4ed8;
-  --blue-dark:#173eb0;
-  --blue-50:#eef3ff;
+  --ink:#0b1727; --ink-2:#1e2c3f; --body:#4a5b70; --muted:#6d7d91;
+  --line:#e4ebf3; --line-2:#d5e0ec; --bg:#ffffff; --soft:#f6f9fd;
+  --blue:#1d4ed8; --blue-dark:#173eb0; --blue-50:#eef3ff;
+  --amber:#b46a00; --amber-50:#fff8ea;
+  --red:#cf1f28; --red-50:#fdeff0;
+  --green:#0f7a4d; --green-50:#eaf7f0;
+  --bar-h:60px; --bar-h-m:96px;
+  --shadow-s:0 1px 2px rgba(11,23,39,.05), 0 2px 6px rgba(11,23,39,.04);
+  --shadow-l:0 34px 70px -46px rgba(11,23,39,.5);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; height:100%}
 body{
-  margin:0; background:#ffffff; color:var(--body);
+  margin:0; height:100%; background:var(--soft); color:var(--body);
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
-  font-size:18px; line-height:1.7; letter-spacing:-0.01em;
-  -webkit-font-smoothing:antialiased;
-  word-break:keep-all; overflow-wrap:break-word;
-  background:
-    radial-gradient(760px 420px at 50% -8%, rgba(29,78,216,.13), transparent 66%),
-    linear-gradient(180deg,#f7faff 0%, #ffffff 62%);
-  min-height:100vh;
+  font-size:15px; line-height:1.6; letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word;
 }
-a{color:inherit; text-decoration:none}
-h1,h2{margin:0; color:var(--ink); letter-spacing:-0.04em; line-height:1.22; font-weight:800}
+h1,h2,h3{margin:0; color:var(--ink); letter-spacing:-0.035em; line-height:1.25; font-weight:800}
 p{margin:0}
-:focus-visible{outline:3px solid rgba(29,78,216,.45); outline-offset:3px; border-radius:10px}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+input{font:inherit; color:inherit}
+:focus-visible{outline:3px solid rgba(29,78,216,.45); outline-offset:2px; border-radius:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-.page{width:100%; max-width:660px; margin:0 auto; padding:clamp(22px,4vw,40px) clamp(16px,4vw,24px) 48px}
+/* ── 버튼 ─────────────────────────────────────────────── */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  height:44px; padding:0 18px; border-radius:12px; font-weight:800; font-size:.9rem;
+  letter-spacing:-0.02em; white-space:nowrap; border:1px solid transparent;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.btn-primary{background:var(--blue); color:#fff; box-shadow:0 12px 24px -16px rgba(29,78,216,.9)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-primary:disabled{opacity:.6; cursor:progress}
+.btn-ghost{background:#fff; border-color:var(--line-2); color:var(--ink-2)}
+.btn-ghost:hover{border-color:#b8c9de; background:var(--soft); color:var(--blue)}
+.btn-sm{height:34px; padding:0 12px; font-size:.8rem; border-radius:10px}
+.btn-block{width:100%}
+.btn svg{width:15px; height:15px; flex:none}
 
-/* 브랜드 */
-.brand{display:flex; align-items:center; justify-content:center; gap:11px; margin-bottom:clamp(18px,3vw,26px)}
+/* ── 잠금(통합 로그인) 화면 ────────────────────────────── */
+.gate{
+  min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center;
+  padding:28px 18px;
+  background:radial-gradient(1100px 520px at 50% -190px,#e8f0ff 0%,rgba(246,249,253,0) 62%), var(--soft);
+}
+.gate-card{
+  width:100%; max-width:430px; background:#fff; border:1px solid var(--line); border-radius:22px;
+  padding:clamp(24px,5vw,34px) clamp(20px,5vw,32px) clamp(20px,4vw,26px);
+  box-shadow:var(--shadow-l), var(--shadow-s); text-align:center;
+}
+.gate-mark{
+  width:56px; height:56px; margin:0 auto 16px; border-radius:17px; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(150deg,#2f62ff,#1a3fbe); box-shadow:0 14px 26px -16px rgba(29,78,216,.95);
+}
+.gate-mark svg{width:26px; height:26px}
+.gate-card h1{font-size:clamp(1.24rem,4.5vw,1.42rem); letter-spacing:-0.04em}
+.gate-sub{margin-top:9px; font-size:.9rem; color:var(--muted); line-height:1.6}
+.gate-form{margin-top:20px}
+.gate-input{
+  width:100%; height:54px; padding:0 16px; border:1.5px solid var(--line-2); border-radius:13px;
+  background:#fbfdff; color:var(--ink); font-size:1.1rem; font-weight:700; letter-spacing:.2em;
+  text-align:center; transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
+}
+.gate-input::placeholder{letter-spacing:0; font-weight:600; font-size:.95rem; color:#9aa9bb}
+.gate-input:focus{outline:0; background:#fff; border-color:var(--blue); box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+.gate-input:disabled{background:#f2f5f9; color:var(--muted)}
+.gate-form .btn{margin-top:11px; height:50px}
+.gate-msg{min-height:22px; margin-top:9px; font-size:.84rem; font-weight:700; color:var(--red); text-align:center}
+.gate-msg.is-info{color:var(--muted); font-weight:600}
+.gate-msg.is-ok{color:var(--green)}
+.shake{animation:shake .38s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* 서비스 상태 칩 */
+.svcs{margin-top:16px; padding-top:14px; border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.svc{
+  display:flex; align-items:center; gap:7px; padding:8px 10px; border-radius:11px;
+  border:1px solid var(--line); background:var(--soft); font-size:.78rem; font-weight:700; color:var(--muted);
+  text-align:left; min-width:0;
+}
+.svc .ic{font-size:.95rem; line-height:1; flex:none}
+.svc .lb{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink-2)}
+.svc .st{flex:none; font-size:.72rem; font-weight:800; color:#93a3b8}
+.svc[data-state="ok"]{background:var(--green-50); border-color:#c9e9d9}
+.svc[data-state="ok"] .st{color:var(--green)}
+.svc[data-state="wrong"]{background:var(--red-50); border-color:#f6cccf}
+.svc[data-state="wrong"] .st{color:var(--red)}
+.svc[data-state="error"]{background:var(--amber-50); border-color:#f2e0bd}
+.svc[data-state="error"] .st{color:var(--amber)}
+.svc[data-state="pending"]{background:var(--blue-50); border-color:#d6e2fb}
+.svc[data-state="pending"] .st{color:var(--blue)}
+.gate-skip{
+  margin-top:14px; font-size:.8rem; font-weight:700; color:var(--muted); text-decoration:underline;
+  text-underline-offset:3px;
+}
+.gate-skip:hover{color:var(--blue)}
+.gate-foot{margin-top:14px; font-size:.74rem; color:#93a3b8; line-height:1.55}
+
+/* ── 상단 바 ──────────────────────────────────────────── */
+.app{height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden}
+.bar{
+  flex:none; z-index:20; background:rgba(255,255,255,.96);
+  backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar-in{
+  max-width:1440px; margin:0 auto; height:var(--bar-h); padding:0 18px;
+  display:flex; align-items:center; gap:14px;
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0; flex:none}
 .brand-mark{
-  width:40px; height:40px; border-radius:12px; flex:none;
-  background:linear-gradient(150deg,#2f62ff,#1a3fbe); color:#fff;
-  display:grid; place-items:center; box-shadow:0 8px 18px -10px rgba(29,78,216,.9);
+  width:34px; height:34px; border-radius:11px; flex:none; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(150deg,#2f62ff,#1a3fbe); box-shadow:0 6px 14px -8px rgba(29,78,216,.9);
 }
-.brand-mark svg{width:23px; height:23px}
-.brand-txt{display:flex; flex-direction:column; line-height:1.1}
-.brand-txt b{font-size:1.14rem; font-weight:800; color:var(--ink); letter-spacing:-0.04em}
-.brand-txt span{font-size:.62rem; font-weight:700; letter-spacing:.13em; color:#8fa0b5; margin-top:4px}
+.brand-mark svg{width:19px; height:19px}
+.brand-txt{display:flex; flex-direction:column; line-height:1.12; min-width:0}
+.brand-txt b{font-size:.98rem; font-weight:800; color:var(--ink); letter-spacing:-0.04em}
+.brand-txt span{font-size:.68rem; font-weight:700; color:#8fa0b5; letter-spacing:.02em; margin-top:3px}
 
-/* 카드 */
-.card{
-  background:#fff; border:1px solid var(--line); border-radius:22px;
-  box-shadow:0 26px 60px -40px rgba(11,23,39,.45), 0 2px 8px rgba(11,23,39,.04);
-  padding:clamp(24px,4.6vw,38px) clamp(20px,4.6vw,38px) clamp(22px,4vw,32px);
+.tabs{display:flex; align-items:center; gap:4px; min-width:0; margin-left:6px}
+.tab{
+  display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 15px; border-radius:11px;
+  font-weight:800; font-size:.87rem; color:var(--muted); letter-spacing:-0.02em; white-space:nowrap;
+  border:1px solid transparent; transition:background .15s ease,color .15s ease,border-color .15s ease;
 }
-.title{font-size:clamp(1.6rem,5vw,2.15rem); text-align:center}
-.lead{
-  margin-top:14px; text-align:center; font-size:clamp(1rem,2.6vw,1.1rem);
-  color:var(--body); font-weight:500;
-}
-.lead b{color:var(--ink); font-weight:800}
+.tab .ic{font-size:1rem; line-height:1}
+.tab:hover{color:var(--ink); background:var(--soft)}
+.tab[aria-selected="true"]{background:var(--blue-50); color:var(--blue); border-color:#dbe6fb}
+.acts{margin-left:auto; display:flex; align-items:center; gap:7px; flex:none}
 
-/* 다운로드 버튼 */
-.dl{margin-top:clamp(22px,3.6vw,30px)}
-.dl-btn{
-  display:flex; align-items:center; justify-content:center; gap:14px;
-  width:100%; min-height:78px; padding:16px 22px;
-  border-radius:16px; background:var(--blue); color:#fff;
-  font-size:clamp(1.1rem,3.4vw,1.32rem); font-weight:800; letter-spacing:-0.03em;
-  text-align:center; box-shadow:0 18px 34px -18px rgba(29,78,216,.95);
-  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+/* ── 화면(iframe) 영역 ────────────────────────────────── */
+.frames{position:relative; flex:1; min-height:0; background:var(--soft)}
+.frame{
+  position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff;
+  opacity:0; visibility:hidden; pointer-events:none;
 }
-.dl-btn:hover{background:var(--blue-dark); transform:translateY(-2px); box-shadow:0 22px 38px -18px rgba(29,78,216,.95)}
-.dl-btn:active{transform:translateY(0)}
-.dl-btn svg{width:32px; height:32px; flex:none}
-.dl-note{
-  margin-top:12px; text-align:center; font-size:.92rem; color:var(--muted); font-weight:600;
+.frame.on{opacity:1; visibility:visible; pointer-events:auto}
+.frame-skel{position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:.9rem; font-weight:700}
+
+/* 토스트 */
+.toast{
+  position:fixed; left:50%; bottom:22px; transform:translate(-50%,14px); z-index:60;
+  max-width:min(560px,92vw); padding:12px 18px; border-radius:13px; background:rgba(11,23,39,.93); color:#fff;
+  font-size:.85rem; font-weight:700; line-height:1.45; text-align:center; box-shadow:0 18px 40px -18px rgba(11,23,39,.7);
+  opacity:0; pointer-events:none; transition:opacity .2s ease,transform .2s ease;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+.toast.err{background:rgba(160,20,28,.95)}
+
+/* ── 모바일 ───────────────────────────────────────────── */
+@media (max-width:760px){
+  .bar-in{
+    height:var(--bar-h-m); padding:0 12px; flex-wrap:wrap; gap:0; align-content:center;
+  }
+  .brand{height:40px}
+  .brand-txt b{font-size:.92rem}
+  .brand-txt span{display:none}
+  .brand-mark{width:28px; height:28px; border-radius:9px}
+  .brand-mark svg{width:16px; height:16px}
+  .acts{gap:6px}
+  .acts .btn-sm{height:32px; padding:0 9px; font-size:.76rem; gap:5px; min-width:34px}
+  .acts .btn-sm svg{width:14px; height:14px}
+  .acts .lbl-wide{display:none}
+  .tabs{
+    order:3; flex:1 0 100%; display:grid; grid-template-columns:repeat(4,1fr); gap:6px;
+    margin:0 0 8px; padding:0;
+  }
+  .tab{
+    height:38px; padding:0 4px; border-radius:10px; gap:5px; font-size:.78rem;
+    justify-content:center; background:var(--soft); border-color:var(--line);
+  }
+  .tab .ic{font-size:.95rem}
+  .tab[aria-selected="true"]{background:var(--blue-50); border-color:#cfdffb}
+  .toast{bottom:14px}
 }
 
-/* 단계 */
-.steps{margin-top:clamp(24px,4vw,32px); display:grid; gap:12px; counter-reset:step}
-.step{
-  display:flex; align-items:flex-start; gap:16px;
-  background:var(--soft); border:1px solid #e7eef8; border-radius:16px;
-  padding:clamp(16px,3vw,20px);
-}
-.step-no{
-  flex:none; width:44px; height:44px; border-radius:50%;
-  background:var(--blue); color:#fff;
-  display:grid; place-items:center;
-  font-size:1.25rem; font-weight:800; line-height:1;
-  box-shadow:0 8px 16px -10px rgba(29,78,216,.9);
-}
-.step-body{flex:1; min-width:0}
-.step-txt{font-size:clamp(1.02rem,2.8vw,1.12rem); color:var(--ink); font-weight:700; line-height:1.55}
-.step-txt strong{color:var(--blue-dark); font-weight:800}
-.step-sub{margin-top:6px; font-size:.96rem; color:var(--muted); font-weight:600; line-height:1.6}
-.step-sub .key{
-  display:inline-block; padding:1px 7px; margin:0 1px;
-  background:#fff; border:1px solid #d5e0ec; border-radius:7px;
-  color:var(--ink); font-weight:800; font-size:.92em;
-}
-
-/* 하단 보조 링크 */
-.extra{margin-top:clamp(20px,3.4vw,26px); padding-top:18px; border-top:1px solid var(--line);
-  display:flex; flex-wrap:wrap; justify-content:center; gap:8px 10px;}
-.extra a{
-  display:inline-flex; align-items:center; gap:7px;
-  padding:10px 15px; border-radius:999px;
-  border:1px solid var(--line-2,#d5e0ec); background:#fff;
-  font-size:.92rem; font-weight:700; color:#42566e;
-  transition:background .15s ease, color .15s ease, border-color .15s ease;
-}
-.extra a:hover{background:var(--blue-50); color:var(--blue); border-color:#c9d9f7}
-.extra a svg{width:16px; height:16px; flex:none}
-
-/* 푸터 */
-.foot{margin-top:24px; text-align:center; font-size:.86rem; color:#8fa0b5; font-weight:600; line-height:1.8}
-.foot a{color:#6d7d91; font-weight:800}
-.foot a:hover{color:var(--blue)}
-
-@media (max-width:420px){
-  body{font-size:17px}
-  .step{gap:13px; padding:15px 14px}
-  .step-no{width:38px; height:38px; font-size:1.1rem}
-  .dl-btn{min-height:72px; padding:14px 16px; gap:11px}
+/* ── 인쇄 ─────────────────────────────────────────────── */
+@media print{
+  body{height:auto; overflow:visible; background:#fff}
+  .bar,.toast,.gate{display:none !important}
+  .app{height:auto; display:block; overflow:visible}
+  .frames{position:static; display:block}
+  .frame{position:static; width:100%; height:100vh; opacity:1; visibility:visible}
+  .frame:not(.on){display:none}
 }
 </style>
 </head>
 <body>
-<main class="page">
 
-  <a class="brand" href="/" aria-label="어썸오피스 홈페이지로 이동">
-    <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 12 5l6 14"/><path d="M8.6 14.6h6.8"/></svg>
-    </span>
-    <span class="brand-txt"><b>어썸오피스</b><span>AWESOME OFFICE</span></span>
-  </a>
-
-  <section class="card">
-    <h1 class="title">어썸오피스 원격지원</h1>
-    <p class="lead">전화로 안내드리는 중이라면,<br>도움받으실 <b>컴퓨터에서</b> 아래 3단계만 해 주세요.</p>
-
-    <div class="dl">
-      <a class="dl-btn" href="https://github.com/larklove12-alt/asome-office/releases/latest/download/awesome-remote.exe" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
-        <span>원격지원 프로그램 다운로드 (Windows)</span>
-      </a>
-      <p class="dl-note">누르면 프로그램 파일(awesome-remote.exe)이 받아집니다.</p>
+<noscript>
+  <div style="max-width:640px;margin:40px auto;padding:20px;border:1px solid #e4ebf3;border-radius:14px;background:#fff;font-size:15px;line-height:1.7">
+    <b>자바스크립트가 꺼져 있어 통합 포털을 열 수 없습니다.</b><br>
+    아래 주소로 바로 들어가 주세요.<br>
+    · <a href="../counter/">카운터</a> · <a href="../erp/">ERP</a> · <a href="../files/">자료실</a> · <a href="../remote/">원격지원</a>
+  </div>
+</noscript>
+<!-- ① 통합 로그인 -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-card" id="gateCard">
+    <div class="gate-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 12 5l6 14"/><path d="M8.6 14.6h6.8"/></svg>
     </div>
-
-    <ol class="steps">
-      <li class="step">
-        <span class="step-no" aria-hidden="true">1</span>
-        <div class="step-body">
-          <p class="step-txt">위 <strong>파란색 버튼</strong>을 눌러 파일을 받으세요.</p>
-        </div>
-      </li>
-      <li class="step">
-        <span class="step-no" aria-hidden="true">2</span>
-        <div class="step-body">
-          <p class="step-txt">내려받은 <strong>파일을 실행</strong>하세요.</p>
-          <p class="step-sub">파란 경고창이 뜨면 <span class="key">추가 정보</span> → <span class="key">실행</span>을 눌러 주세요.</p>
-        </div>
-      </li>
-      <li class="step">
-        <span class="step-no" aria-hidden="true">3</span>
-        <div class="step-body">
-          <p class="step-txt">화면에 나오는 <strong>6자리 숫자</strong>를 어썸오피스 담당자에게 불러주세요.</p>
-          <p class="step-sub">담당자가 연결하면 화면을 함께 보며 도와드립니다. 창을 닫으면 원격지원이 끝납니다.</p>
-        </div>
-      </li>
-    </ol>
-
-    <div class="extra">
-      <a href="/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg>
-        어썸오피스 홈
-      </a>
-      <a href="tel:0625730192">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h2.5l1.6 4-2 1.4a12 12 0 0 0 6.9 6.9l1.4-2 4 1.6v2.5A2.6 2.6 0 0 1 18.4 20C10.5 19.4 4.6 13.5 4 5.6A2.6 2.6 0 0 1 6.6 3Z"/></svg>
-        062-573-0192
-      </a>
+    <h1>어썸오피스 통합 포털</h1>
+    <p class="gate-sub">비밀번호를 한 번 넣으면 <b>카운터·ERP·자료실·원격지원</b>이 함께 열립니다.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <label class="sr-only" for="pw">통합 비밀번호</label>
+      <input class="gate-input" id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호" required>
+      <button class="btn btn-primary btn-block" id="gateBtn" type="submit">통합 로그인</button>
+    </form>
+    <p class="gate-msg" id="gateMsg"></p>
+    <div class="svcs" id="svcs">
+      <div class="svc" data-svc="counter" data-state="idle"><span class="ic" aria-hidden="true">📊</span><span class="lb">카운터</span><span class="st">대기</span></div>
+      <div class="svc" data-svc="erp" data-state="idle"><span class="ic" aria-hidden="true">📋</span><span class="lb">ERP</span><span class="st">대기</span></div>
+      <div class="svc" data-svc="files" data-state="idle"><span class="ic" aria-hidden="true">📁</span><span class="lb">자료실</span><span class="st">대기</span></div>
+      <div class="svc" data-svc="remote" data-state="idle"><span class="ic" aria-hidden="true">🖥️</span><span class="lb">원격지원</span><span class="st">대기</span></div>
     </div>
-  </section>
+    <button class="gate-skip" id="gateSkip" type="button">비밀번호 없이 탭에서 따로 로그인하기</button>
+    <p class="gate-foot">탭마다 비밀번호가 다르면, 그 탭 안에서 한 번 더 물어봅니다.<br>비밀번호 원문은 저장하지 않습니다(각 화면이 쓰던 열쇠 값만 남습니다).</p>
+  </div>
+</div>
 
-  <p class="foot">
-    어썸오피스 · 전남·광주 복사기·복합기 임대<br>
-    <a href="tel:0625730192">062-573-0192</a>
-  </p>
+<!-- ② 포털 -->
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <div class="bar-in">
+      <a class="brand" href="#counter" aria-label="어썸오피스 통합 포털">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 12 5l6 14"/><path d="M8.6 14.6h6.8"/></svg>
+        </span>
+        <span class="brand-txt"><b>어썸오피스</b><span>통합 포털</span></span>
+      </a>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="업무 카테고리">
+        <a class="tab" role="tab" href="#counter" data-k="counter" aria-selected="true" aria-controls="fr-counter"><span class="ic" aria-hidden="true">📊</span><span>카운터</span></a>
+        <a class="tab" role="tab" href="#erp" data-k="erp" aria-selected="false" aria-controls="fr-erp"><span class="ic" aria-hidden="true">📋</span><span>ERP</span></a>
+        <a class="tab" role="tab" href="#files" data-k="files" aria-selected="false" aria-controls="fr-files"><span class="ic" aria-hidden="true">📁</span><span>자료실</span></a>
+        <a class="tab" role="tab" href="#remote" data-k="remote" aria-selected="false" aria-controls="fr-remote"><span class="ic" aria-hidden="true">🖥️</span><span>원격지원</span></a>
+      </nav>
+      <div class="acts">
+        <button class="btn btn-ghost btn-sm" id="loginBtn" type="button" title="통합 비밀번호 다시 넣기" aria-label="통합 로그인">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>
+          <span class="lbl-wide">통합 </span>로그인
+        </button>
+        <button class="btn btn-ghost btn-sm" id="lockBtn" type="button" title="모든 탭 잠그기" aria-label="잠금">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5V7a6 6 0 0 1 12 0v1.5"/><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M12 14.4v2.2"/></svg>
+          <span class="lbl-wide">잠금</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="winBtn" type="button" title="지금 탭을 새 창에서 열기" aria-label="새 창에서 열기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5h5.5V10"/><path d="M19.5 4.5 12 12"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5h4.5"/></svg>
+          <span class="lbl-wide">새 창</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-</main>
+  <main class="frames" id="frames">
+    <iframe class="frame" id="fr-counter" role="tabpanel" title="카운터 대시보드" data-src="../counter/"></iframe>
+    <iframe class="frame" id="fr-erp" role="tabpanel" title="ERP" data-src="../erp/"></iframe>
+    <iframe class="frame" id="fr-files" role="tabpanel" title="자료실" data-src="../files/"></iframe>
+    <iframe class="frame" id="fr-remote" role="tabpanel" title="원격지원" data-src="../remote/"></iframe>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════════════════════════════════════════════════════════
+     어썸오피스 통합 포털
+     · 네 화면(/counter/ · /erp/ · /files/ · /remote/)을 iframe 으로 한 화면에 담는다.
+     · 네 화면은 모두 https://asome.co.kr 한 출처라서 sessionStorage/localStorage 를
+       그대로 공유한다 → 포털이 먼저 인증해 두면 iframe 은 로그인 화면을 건너뛴다.
+     · 각 화면이 실제로 쓰는 저장 키 (화면을 고칠 때 여기도 함께 봐야 함)
+         카운터   sessionStorage 'asome-counter-dash-key'  = sha256("asome-counter-dash:" + 비밀번호)
+         ERP      localStorage   'asome_erp_key'           = sha256("asome-erp-dash:" + 비밀번호)
+         자료실   sessionStorage 'asome-staff-token' (+ 'asome-staff-room' = 'open')
+         원격지원 sessionStorage 'asomeRemoteSession'      = {"token":…,"exp":…}
+     · 비밀번호 원문은 어디에도 저장하지 않는다. 입력값은 인증 시도에만 쓰고 바로 버린다.
+     ══════════════════════════════════════════════════════════════ */
+
+  var KEYS = {
+    counter: 'asome-counter-dash-key',
+    erp: 'asome_erp_key',
+    files: 'asome-staff-token',
+    remote: 'asomeRemoteSession'
+  };
+  var FILES_ROOM_KEY = 'asome-staff-room';
+  var SALT = { counter: 'asome-counter-dash:', erp: 'asome-erp-dash:' };
+
+  var ORDER = ['counter', 'erp', 'files', 'remote'];
+  var TITLE = { counter: '카운터', erp: 'ERP', files: '자료실', remote: '원격지원' };
+  var HREF = { counter: '../counter/', erp: '../erp/', files: '../files/', remote: '../remote/' };
+  var STATE_TEXT = { idle: '대기', pending: '확인 중…', ok: '열림', already: '열림', wrong: '비밀번호 다름', error: '연결 실패', limited: '잠시 후' };
+
+  var gate = document.getElementById('gate');
+  var gateCard = document.getElementById('gateCard');
+  var gateForm = document.getElementById('gateForm');
+  var gateMsg = document.getElementById('gateMsg');
+  var gateBtn = document.getElementById('gateBtn');
+  var pwInput = document.getElementById('pw');
+  var gateSkip = document.getElementById('gateSkip');
+  var svcsEl = document.getElementById('svcs');
+  var app = document.getElementById('app');
+  var tabsEl = document.getElementById('tabs');
+  var frames = {
+    counter: document.getElementById('fr-counter'),
+    erp: document.getElementById('fr-erp'),
+    files: document.getElementById('fr-files'),
+    remote: document.getElementById('fr-remote')
+  };
+  var loginBtn = document.getElementById('loginBtn');
+  var lockBtn = document.getElementById('lockBtn');
+  var winBtn = document.getElementById('winBtn');
+  var toastEl = document.getElementById('toast');
+
+  var active = null;
+  var busy = false;
+  var fails = 0;
+  var cooldownUntil = 0;
+  var cooldownTimer = null;
+
+  /* ── 도우미 ───────────────────────────────────────────── */
+  function toast(text, isErr) {
+    toastEl.textContent = text;
+    toastEl.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+  function setMsg(text, kind) {
+    gateMsg.textContent = text || '';
+    gateMsg.className = 'gate-msg' + (kind === 'info' ? ' is-info' : kind === 'ok' ? ' is-ok' : '');
+  }
+  function toHex(buf) {
+    var bytes = new Uint8Array(buf), out = '', i;
+    for (i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
+    return out;
+  }
+  function sha256Hex(text) {
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(toHex);
+    }
+    return Promise.reject(new Error('no-crypto'));
+  }
+  function sget(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+  function sdel(k) { try { window.sessionStorage.removeItem(k); } catch (e) {} }
+  function lget(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lset(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function ldel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+  /* 이미 인증된 화면인지 (각 화면이 저장해 둔 값 그대로 확인) */
+  function signedIn(k) {
+    if (k === 'counter') return !!sget(KEYS.counter);
+    if (k === 'erp') return !!lget(KEYS.erp);
+    if (k === 'files') return !!sget(KEYS.files);
+    if (k === 'remote') {
+      try {
+        var s = JSON.parse(sget(KEYS.remote) || 'null');
+        return !!(s && s.token && s.exp && s.exp * 1000 > Date.now() + 60000);
+      } catch (e) { return false; }
+    }
+    return false;
+  }
+
+  /* ── 서비스별 인증 ─────────────────────────────────────
+     돌려주는 값: 'ok' | 'wrong' | 'error' | 'limited' */
+  function authCounter(pw) {
+    return sha256Hex(SALT.counter + pw).then(function (hash) {
+      var bases = ['https://counter.asome.co.kr', 'https://asome-counter.awesome-office.workers.dev'];
+      function tryAt(i) {
+        if (i >= bases.length) return 'error';
+        return fetch(bases[i] + '/api/auth', {
+          headers: { 'X-Dash-Key': hash }, cache: 'no-store'
+        }).then(function (res) {
+          if (res.status === 401) return 'wrong';
+          if (!res.ok) return i + 1 < bases.length ? tryAt(i + 1) : 'error';
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            if (body && body.ok === false) return 'wrong';
+            sset(KEYS.counter, hash);
+            return 'ok';
+          });
+        }, function () { return tryAt(i + 1); });
+      }
+      return tryAt(0);
+    }, function () { return 'error'; });
+  }
+
+  function authErp(pw) {
+    return sha256Hex(SALT.erp + pw).then(function (hash) {
+      var bases = ['https://erp.asome.co.kr/api', 'https://asome-erp.awesome-office.workers.dev/api'];
+      function tryAt(i) {
+        if (i >= bases.length) return 'error';
+        /* 가벼운 인증 확인용 주소(볼타 설정 조회) — 성공하면 키가 맞다는 뜻.
+           404 는 "키는 맞지만 이 주소가 없는 옛 Worker"라는 뜻이라 통과로 본다.
+           (인증 검사는 404 보다 먼저 돌기 때문에, 키가 틀리면 401 이 온다) */
+        return fetch(bases[i] + '/bolta/config', {
+          headers: { 'X-Dash-Key': hash }, cache: 'no-store'
+        }).then(function (res) {
+          if (res.status === 401) return 'wrong';
+          if (res.status === 429) return 'limited';
+          if (res.status === 404 || res.ok) {
+            lset(KEYS.erp, hash);
+            return 'ok';
+          }
+          return i + 1 < bases.length ? tryAt(i + 1) : 'error';
+        }, function () { return tryAt(i + 1); });
+      }
+      return tryAt(0);
+    }, function () { return 'error'; });
+  }
+
+  function authFiles(pw) {
+    return fetch('https://files.asome.co.kr/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pw })
+    }).then(function (res) {
+      if (res.status === 401) return 'wrong';
+      if (!res.ok) return 'error';
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        if (!body || !body.token) return 'wrong';
+        sset(KEYS.files, body.token);
+        sset(FILES_ROOM_KEY, 'open');
+        return 'ok';
+      });
+    }, function () { return 'error'; });
+  }
+
+  function authRemote(pw) {
+    return fetch('https://remote.asome.co.kr/api/auth', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ password: pw })
+    }).then(function (res) {
+      if (res.status === 401) return 'wrong';
+      if (!res.ok) return 'error';
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        if (!body || !body.ok || !body.token) return 'wrong';
+        sset(KEYS.remote, JSON.stringify({ token: body.token, exp: body.exp || (Math.floor(Date.now() / 1000) + 3600) }));
+        return 'ok';
+      });
+    }, function () { return 'error'; });
+  }
+
+  var AUTH = { counter: authCounter, erp: authErp, files: authFiles, remote: authRemote };
+
+  /* ── 상태 칩 ──────────────────────────────────────────── */
+  function setChip(k, state) {
+    var el = svcsEl.querySelector('[data-svc="' + k + '"]');
+    if (!el) return;
+    el.setAttribute('data-state', state);
+    el.querySelector('.st').textContent = STATE_TEXT[state] || state;
+  }
+  function resetChips() {
+    ORDER.forEach(function (k) { setChip(k, signedIn(k) ? 'already' : 'idle'); });
+  }
+
+  /* ── iframe ───────────────────────────────────────────── */
+  function ensureFrame(k) {
+    var fr = frames[k];
+    if (!fr) return null;
+    if (!fr.getAttribute('data-loaded')) {
+      fr.setAttribute('data-loaded', '1');
+      fr.src = fr.getAttribute('data-src');
+    }
+    return fr;
+  }
+  function reloadFrame(k) {
+    var fr = frames[k];
+    if (!fr || !fr.getAttribute('data-loaded')) return;
+    try { fr.contentWindow.location.reload(); } catch (e) { fr.src = fr.getAttribute('data-src'); }
+  }
+
+  function activate(k, opts) {
+    if (ORDER.indexOf(k) < 0) k = ORDER[0];
+    if (active === k && !(opts && opts.force)) {
+      ensureFrame(k);
+      return;
+    }
+    active = k;
+    ORDER.forEach(function (key) {
+      var fr = frames[key];
+      if (!fr) return;
+      fr.classList.toggle('on', key === k);
+    });
+    var tab = tabsEl.querySelector('[data-k="' + k + '"]');
+    ORDER.forEach(function (key) {
+      var t = tabsEl.querySelector('[data-k="' + key + '"]');
+      if (t) t.setAttribute('aria-selected', key === k ? 'true' : 'false');
+    });
+    if (tab && tab.scrollIntoView && window.innerWidth < 761) {
+      try { tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+    }
+    ensureFrame(k);
+    document.title = TITLE[k] + ' · 어썸오피스 통합 포털';
+  }
+
+  function keyFromHash() {
+    var h = String(location.hash || '').replace(/^#\/?/, '').toLowerCase();
+    return ORDER.indexOf(h) > -1 ? h : null;
+  }
+
+  /* ── 화면 전환 ────────────────────────────────────────── */
+  function enterApp(silent) {
+    gate.hidden = true;
+    app.hidden = false;
+    if (!silent) { try { pwInput.value = ''; } catch (e) {} }
+    activate(keyFromHash() || active || ORDER[0], { force: true });
+  }
+  function showGate(msg, kind) {
+    app.hidden = true;
+    gate.hidden = false;
+    resetChips();
+    setMsg(msg || '', kind || 'info');
+    try { pwInput.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  /* ── 통합 로그인 ──────────────────────────────────────── */
+  function lockGate(seconds) {
+    cooldownUntil = Date.now() + seconds * 1000;
+    pwInput.disabled = true;
+    gateBtn.disabled = true;
+    var left = seconds;
+    setMsg('시도가 많습니다. ' + left + '초 후 다시 시도해 주세요.');
+    clearInterval(cooldownTimer);
+    cooldownTimer = setInterval(function () {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+        cooldownUntil = 0;
+        fails = 0;
+        pwInput.disabled = false;
+        gateBtn.disabled = false;
+        setMsg('다시 시도해 주세요.', 'info');
+        try { pwInput.focus({ preventScroll: true }); } catch (e) {}
+        return;
+      }
+      setMsg('시도가 많습니다. ' + left + '초 후 다시 시도해 주세요.');
+    }, 1000);
+  }
+
+  function handleLogin(ev) {
+    if (ev) ev.preventDefault();
+    if (busy || Date.now() < cooldownUntil) return;
+    var pw = (pwInput.value || '').trim();
+    if (!pw) {
+      setMsg('비밀번호를 입력해 주세요.');
+      gateCard.classList.remove('shake'); void gateCard.offsetWidth; gateCard.classList.add('shake');
+      pwInput.focus();
+      return;
+    }
+    busy = true;
+    gateBtn.disabled = true;
+    gateBtn.textContent = '확인 중…';
+    setMsg('');
+    ORDER.forEach(function (k) { setChip(k, 'pending'); });
+
+    var result = {};
+    /* 탭 순서대로 하나씩 시도 — 실패 횟수를 한 서비스에 몰리지 않게 한다. */
+    var chain = Promise.resolve();
+    ORDER.forEach(function (k) {
+      chain = chain.then(function () {
+        if (signedIn(k)) {
+          result[k] = 'already';
+          setChip(k, 'already');
+          return null;
+        }
+        return AUTH[k](pw).then(function (state) {
+          result[k] = state;
+          setChip(k, state);
+        });
+      });
+    });
+
+    chain.then(function () { return finishLogin(result); }, function () { return finishLogin(result); });
+  }
+
+  function finishLogin(result) {
+    var okKeys = ORDER.filter(function (k) { return result[k] === 'ok' || result[k] === 'already'; });
+    var wrongKeys = ORDER.filter(function (k) { return result[k] === 'wrong'; });
+    var errKeys = ORDER.filter(function (k) { return result[k] === 'error' || result[k] === 'limited'; });
+    var limited = ORDER.some(function (k) { return result[k] === 'limited'; });
+
+    okKeys.forEach(reloadFrame);
+
+    busy = false;
+    gateBtn.disabled = false;
+    gateBtn.textContent = '통합 로그인';
+    try { pwInput.value = ''; } catch (e) {}
+
+    if (okKeys.length === ORDER.length) {
+      fails = 0;
+      setMsg('네 화면 모두 열렸습니다.', 'ok');
+      enterApp(true);
+      toast('카운터·ERP·자료실·원격지원 모두 열렸습니다.');
+      return;
+    }
+    if (okKeys.length > 0) {
+      fails = 0;
+      var names = okKeys.map(function (k) { return TITLE[k]; }).join('·');
+      var rest = wrongKeys.concat(errKeys).map(function (k) { return TITLE[k]; }).join('·');
+      setMsg(names + '은(는) 열렸습니다.', 'ok');
+      enterApp(true);
+      toast(names + ' 열림 · ' + rest + '은(는) 탭에서 로그인해 주세요.');
+      return;
+    }
+
+    /* 하나도 열리지 않음 */
+    if (wrongKeys.length > 0) {
+      fails += 1;
+      gateCard.classList.remove('shake'); void gateCard.offsetWidth; gateCard.classList.add('shake');
+      if (fails >= 3) { lockGate(30); return; }
+      setMsg('비밀번호가 맞지 않습니다. (남은 시도 ' + (3 - fails) + '회)');
+      try { pwInput.value = ''; } catch (e) {}
+      pwInput.focus();
+      return;
+    }
+    if (limited) {
+      setMsg('로그인 시도가 너무 많습니다. 15분 뒤 다시 시도해 주세요.');
+      return;
+    }
+    setMsg('서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+  }
+
+  /* ── 잠금 ─────────────────────────────────────────────── */
+  function lockAll() {
+    ORDER.forEach(function (k) {
+      if (k === 'erp') { ldel(KEYS.erp); return; }
+      sdel(KEYS[k]);
+      if (k === 'files') sdel(FILES_ROOM_KEY);
+    });
+    ORDER.forEach(reloadFrame);
+    fails = 0;
+    showGate('잠갔습니다. 다시 보시려면 비밀번호를 넣어 주세요.', 'info');
+  }
+
+  /* ── 이벤트 ───────────────────────────────────────────── */
+  gateForm.addEventListener('submit', handleLogin);
+  pwInput.addEventListener('input', function () {
+    /* 카운터·ERP·자료실 비밀번호는 숫자만 쓰지만, 섞여 있어도 그대로 보낸다. */
+    if (pwInput.value.length > 40) pwInput.value = pwInput.value.slice(0, 40);
+  });
+  gateSkip.addEventListener('click', function () {
+    enterApp(true);
+    toast('탭 안에서 각각 로그인해 주세요.');
+  });
+
+  tabsEl.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('[data-k]') : null;
+    if (!a) return;
+    ev.preventDefault();
+    var k = a.getAttribute('data-k');
+    if (location.hash.replace(/^#\/?/, '') !== k) {
+      location.hash = k;
+    } else {
+      activate(k, { force: true });
+    }
+  });
+  tabsEl.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+    var i = ORDER.indexOf(active);
+    var n = ev.key === 'ArrowRight' ? (i + 1) % ORDER.length : (i + ORDER.length - 1) % ORDER.length;
+    ev.preventDefault();
+    location.hash = ORDER[n];
+    var t = tabsEl.querySelector('[data-k="' + ORDER[n] + '"]');
+    if (t) t.focus();
+  });
+  window.addEventListener('hashchange', function () {
+    var k = keyFromHash();
+    if (k) activate(k);
+  });
+
+  loginBtn.addEventListener('click', function () {
+    showGate('통합 비밀번호를 넣으면 남은 탭도 함께 열립니다.', 'info');
+  });
+  lockBtn.addEventListener('click', lockAll);
+  winBtn.addEventListener('click', function () {
+    var k = active || ORDER[0];
+    window.open(HREF[k], '_blank', 'noopener');
+  });
+
+  /* 창을 다시 보면 각 화면의 잠금 상태를 반영 */
+  window.addEventListener('focus', resetChips);
+
+  /* ── 시작 ─────────────────────────────────────────────── */
+  var anySigned = ORDER.some(signedIn);
+  if (anySigned) {
+    enterApp(true);
+  } else {
+    showGate('', 'info');
+  }
+})();
+</script>
 </body>
 </html>

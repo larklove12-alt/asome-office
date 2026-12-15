@@ -180,7 +180,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .tbl-wrap::-webkit-scrollbar{height:9px}
 .tbl-wrap::-webkit-scrollbar-thumb{background:#d5e0ec; border-radius:99px}
 .tbl-wrap::-webkit-scrollbar-track{background:transparent}
-.tbl{width:100%; min-width:1020px; border-collapse:collapse}
+.tbl{width:100%; min-width:1060px; border-collapse:collapse}
 .tbl th{
   text-align:left; font-size:.72rem; font-weight:800; color:var(--muted); letter-spacing:.02em;
   background:#fbfdff; padding:10px 9px; border-bottom:1px solid var(--line); white-space:nowrap;
@@ -213,6 +213,47 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .toner.low .g i{background:var(--amber)}
 .toner.crit .g i{background:var(--red)}
 .toner .p{font-size:.62rem; font-weight:800; color:var(--ink-2); text-align:center; margin-top:2px}
+.ts{display:inline-flex; align-items:center; gap:4px; font-size:.68rem; font-weight:800; padding:2px 7px; border-radius:999px; margin-bottom:6px; white-space:nowrap}
+.ts-ok{background:var(--green-50); color:var(--green)}
+.ts-warn{background:var(--amber-50); color:var(--amber)}
+.ts-bad{background:var(--red-50); color:var(--red)}
+.ts-none{background:#f3f6fa; color:#8093a8}
+.src{display:inline-flex; align-items:center; gap:3px; font-size:.66rem; font-weight:800; padding:2px 6px; border-radius:999px; background:#eef3ff; color:var(--blue)}
+.src.src-hand{background:#fff4e6; color:#a86100}
+.row-acts{display:flex; gap:4px; margin-top:5px; flex-wrap:wrap}
+.ident{font-size:.72rem; font-weight:700; color:#5b6f86; line-height:1.45; white-space:nowrap}
+.ident b{color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums}
+.ident .mac{display:block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.68rem; color:#8093a8; font-weight:600}
+/* ── 기기별 손익 ─────────────────────────────────── */
+.econ-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px}
+.econ-card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; box-shadow:var(--shadow-s)}
+.econ-card dt{font-size:.74rem; font-weight:800; color:var(--muted)}
+.econ-card dd{margin:6px 0 0; font-size:1.18rem; font-weight:800; color:var(--ink); letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.econ-card dd small{font-size:.76rem; font-weight:700; color:var(--muted); margin-left:2px}
+.econ-card .sub{margin-top:3px; font-size:.72rem; color:#93a3b8; font-weight:600}
+.econ-card.pos dd{color:var(--green)}
+.econ-card.neg dd{color:var(--red)}
+.econ-cell{min-width:132px}
+.econ-cell .row{display:flex; justify-content:space-between; gap:8px; font-size:.74rem; font-weight:700; color:var(--muted); line-height:1.5}
+.econ-cell .row b{color:var(--ink-2); font-weight:800; font-variant-numeric:tabular-nums}
+.econ-cell .net{font-size:.9rem; font-weight:900; letter-spacing:-.02em}
+.econ-cell .net.pos{color:var(--green)}
+.econ-cell .net.neg{color:var(--red)}
+.econ-cell .rec{font-size:.7rem; color:#8093a8}
+.econ-cell .none{font-size:.72rem; color:#93a3b8}
+.partbox{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
+.partbox .grid{display:grid; grid-template-columns:1fr 74px 96px auto; gap:8px; margin-top:8px}
+.partbox select,.partbox input{height:42px; padding:0 10px; border:1.5px solid var(--line-2); border-radius:10px; background:#fbfdff; font-size:.88rem; font-weight:700; color:var(--ink)}
+.partbox .msg{margin-top:8px; font-size:.78rem; font-weight:700}
+.partbox .msg.ok{color:var(--green)}
+.partbox .msg.err{color:var(--red)}
+.econ-detail h4{margin:14px 0 6px; font-size:.9rem; color:var(--ink)}
+.econ-detail .bar-row{display:flex; align-items:center; gap:8px; margin-top:5px; font-size:.8rem; font-weight:700; color:var(--muted)}
+.econ-detail .bar-row .b{flex:1; height:8px; background:#eef2f8; border-radius:99px; overflow:hidden}
+.econ-detail .bar-row .b i{display:block; height:100%; background:var(--blue)}
+.econ-detail .bar-row b{color:var(--ink-2); font-variant-numeric:tabular-nums; min-width:88px; text-align:right}
+.missed{color:var(--amber); font-weight:800}
+.dup-flag{margin-top:4px; font-size:.68rem; font-weight:800; color:#a86100}
 
 /* ── 토너 투입 (+1) ───────────────────────────────────── */
 .inject{display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-width:120px}
@@ -329,6 +370,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 }
 @media (max-width:1020px){
   .kpis{grid-template-columns:repeat(3,1fr)}
+  .econ-strip{grid-template-columns:repeat(2,1fr)}
   .cards2{grid-template-columns:1fr}
 }
 @media (max-width:720px){
@@ -351,6 +393,76 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   .tbl tr:last-child{border-bottom:0}
   .usage{min-width:0; width:150px}
   .fields{grid-template-columns:1fr}
+  .econ-strip{grid-template-columns:repeat(2,1fr); gap:8px}
+  .econ-card dd{font-size:1rem}
+  .partbox .grid{grid-template-columns:1fr 64px 92px; grid-auto-rows:auto}
+  .partbox .grid select{grid-column:1/-1}
+  .partbox .grid button{grid-column:1/-1}
+  .econ-cell{min-width:0}
+}
+/* ── 프린터 사용량 내역(인쇄·메일) ─────────────────────── */
+.print-layer{position:fixed; inset:0; z-index:130; background:rgba(11,23,39,.5); overflow-y:auto; padding:14px 12px 26px}
+.print-layer[hidden]{display:none !important}
+.usage-range-box{display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap; background:#fff; border:1px solid var(--line);
+  border-radius:14px; padding:10px 12px; max-width:210mm; margin:0 auto 10px; box-shadow:var(--shadow-s)}
+.usage-range-box .fld{display:flex; flex-direction:column; gap:3px}
+.usage-range-box label{font-size:.68rem; font-weight:800; color:var(--muted)}
+.usage-range-box input{height:36px; padding:0 9px; border:1px solid var(--line-2); border-radius:9px;
+  font-size:.82rem; font-weight:700; color:var(--ink); background:#fbfdff}
+.usage-range-box .quick{display:flex; gap:5px; margin-left:auto}
+.usage-actions{display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; margin:0 auto 12px; max-width:210mm}
+.usage-sheet{width:210mm; max-width:100%; margin:0 auto; background:#fff; color:#111; padding:12mm 10mm; font-size:12px; line-height:1.5;
+  box-shadow:0 30px 70px -40px rgba(11,23,39,.7); border-radius:8px}
+.usage-title{text-align:center; font-size:22px; font-weight:800; letter-spacing:.04em; color:#111}
+.usage-model{text-align:center; font-size:14px; font-weight:700; color:#222; margin-top:4px; padding-bottom:8px; border-bottom:1.5px solid #111}
+.usage-top{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; margin-top:8px; font-size:11.5px; font-weight:700; color:#333}
+.usage-top .sum b{color:#1d4ed8; font-variant-numeric:tabular-nums}
+.usage-info{width:100%; border-collapse:collapse; margin-top:8px; table-layout:fixed}
+.usage-info th, .usage-info td{border:1px solid #111; padding:4px 6px; font-size:11px; vertical-align:middle; text-align:left; line-height:1.45}
+.usage-info th{background:#f2f4f7; font-weight:700; width:16%; text-align:center; white-space:nowrap}
+.usage-info td{width:34%; word-break:break-all}
+.usage-tbl-wrap{margin-top:10px; overflow-x:auto; -webkit-overflow-scrolling:touch}
+.usage-table{width:100%; min-width:620px; border-collapse:collapse; table-layout:auto}
+.usage-table th, .usage-table td{border:1px solid #111; padding:4px 3px; font-size:10.5px; text-align:center; font-variant-numeric:tabular-nums; line-height:1.35}
+.usage-table th{background:#f2f4f7; font-weight:700}
+.usage-table td.d{font-weight:700; white-space:nowrap}
+.usage-table td.used{font-weight:700}
+.usage-table td.used b{color:#1d4ed8}
+.usage-table tr.sum-row td{background:#fafbfc; font-weight:800}
+.usage-table .muted{color:#9aa9bb; font-weight:600}
+.usage-table .reset{color:var(--amber); font-weight:800}
+.usage-foot{margin-top:10px; font-size:10px; color:#555; line-height:1.6}
+.usage-scroll-hint{display:none; margin-top:6px; font-size:.7rem; font-weight:700; color:var(--muted)}
+.usage-sheet .empty{padding:30px 10px}
+#mailModal{z-index:140}
+@page{size:A4; margin:10mm}
+@media print{
+  body{background:#fff}
+  body.print-usage > *{display:none !important}
+  body.print-usage #usageLayer{display:block !important; position:static; background:#fff; padding:0; overflow:visible; z-index:auto}
+  .no-print{display:none !important}
+  .usage-sheet{width:auto; max-width:none; margin:0; box-shadow:none; border-radius:0; padding:0}
+  .usage-tbl-wrap{overflow:visible}
+  .usage-table{min-width:0}
+  .usage-table thead{display:table-header-group}
+  .usage-table tr{page-break-inside:avoid}
+}
+@media (max-width:720px){
+  .usage-sheet{width:100%; padding:16px 10px; border-radius:12px}
+  .usage-title{font-size:18px}
+  .usage-model{font-size:12px}
+  .usage-top{font-size:10.5px}
+  .usage-range-box{padding:9px 10px; gap:8px}
+  .usage-range-box .quick{margin-left:0; width:100%}
+  .usage-info{table-layout:fixed}
+  .usage-info th{width:26%; font-size:9.5px; padding:4px 3px; white-space:normal; line-height:1.25}
+  .usage-info td{width:24%; font-size:10px; padding:4px 4px; word-break:break-all}
+  .usage-tbl-wrap{max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .usage-table{table-layout:auto; min-width:0; width:max-content; font-size:10px}
+  .usage-table th, .usage-table td{padding:4px 5px; white-space:nowrap}
+  .usage-table td.d span.muted{display:block; font-size:8.5px; line-height:1.1}
+  .usage-scroll-hint{display:block}
+  .usage-foot{font-size:9px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
 </style>
@@ -414,6 +526,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         <span class="chip">기준 월 <b id="metaMonth">-</b> (매월 1일 자동 마감)</span>
         <span class="chip">당월 총 사용 <b id="metaUseTotal">-</b></span>
         <span class="chip">현재 카운터 합계 <b id="metaTotal">-</b></span>
+        <span class="chip">오늘 미수집 <b id="metaMissed">-</b></span>
+        <span class="chip">중복 시리얼 <b id="metaDup">-</b></span>
         <span class="chip">마지막 갱신 <b id="metaUpdated">-</b></span>
         <span class="chip">수집 주기 <b>매일 1회</b></span>
       </div>
@@ -427,6 +541,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         <div class="kpi alert"><dt>미수집</dt><dd id="kpiStale">-<small>대</small></dd><div class="sub">48시간 이상 소식 없음</div></div>
         <div class="kpi fee"><dt>당월 예상 초과요금</dt><dd id="kpiFee">-<small>원</small></dd><div class="sub" id="kpiFeeSub">초과 매수 합계 -</div></div>
       </dl>
+
+      <!-- 기기별 손익 요약(ERP 계산값) -->
+      <div class="econ-strip" id="econStrip"></div>
 
       <!-- 탭 -->
       <div class="tabs" role="tablist" aria-label="화면 선택">
@@ -443,13 +560,16 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
             <button class="fbtn" type="button" data-filter="all" aria-pressed="true">전체</button>
             <button class="fbtn" type="button" data-filter="alert" aria-pressed="false">에러·경보</button>
             <button class="fbtn" type="button" data-filter="toner" aria-pressed="false">토너 부족</button>
-            <button class="fbtn" type="button" data-filter="stale" aria-pressed="false">미수집</button>
+            <button class="fbtn" type="button" data-filter="replace" aria-pressed="false">교체 필요</button>
+            <button class="fbtn" type="button" data-filter="today" aria-pressed="false">오늘 미수집</button>
+            <button class="fbtn" type="button" data-filter="stale" aria-pressed="false">48시간 미수집</button>
+            <button class="fbtn" type="button" data-filter="dup" aria-pressed="false">중복 시리얼</button>
             <button class="fbtn" type="button" data-filter="over" aria-pressed="false">초과 발생</button>
             <button class="fbtn" type="button" data-filter="fail" aria-pressed="false">수집 실패</button>
           </div>
           <label class="search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="searchInput" placeholder="거래처·기종·시리얼 검색" aria-label="검색">
+            <input type="search" id="searchInput" placeholder="거래처·기종·시리얼·관리번호 검색" aria-label="검색">
           </label>
           <button class="btn btn-ghost btn-sm" type="button" id="csvBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
@@ -462,14 +582,14 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
             <thead>
               <tr>
                 <th>거래처 / 기기</th>
+                <th>관리번호 / MAC</th>
                 <th>당월 총 사용</th>
                 <th>당월 흑백</th>
                 <th>당월 컬러</th>
                 <th>초과 / 예상요금</th>
+                <th>원가 / 수익 / 순익</th>
                 <th>토너 K C M Y</th>
-                <th>토너 투입</th>
-                <th>마지막 수집</th>
-                <th>상태</th>
+                <th>소모품·부품 투입</th>
               </tr>
             </thead>
             <tbody id="deviceBody"></tbody>
@@ -545,7 +665,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
               · 매월 1일 첫 수집 때 지난달 사용량이 <b>월별 요약</b>에 자동 마감됩니다.<br>
               · 계산 기준: 당월 사용 = 현재 카운터 − 월초 카운터, 초과 = 당월 사용 − 기본 매수.<br>
               · <b>총 사용</b>은 당월 흑백+컬러 합계, <b>현재</b>는 기기에 찍힌 현재 카운터입니다.<br>
-              · 기기 줄의 <b>K C M Y</b> 숫자를 누르면 토너 1개 투입으로 기록되고, ERP 재고와 임대기기 원가에 바로 반영됩니다.
+              · 기기 줄의 <b>K C M Y</b> 숫자를 누르면 토너 1개 투입으로 기록되고, ERP 재고와 임대기기 원가에 바로 반영됩니다.<br>
+              · <b>관리번호</b>는 속도업으로 시리얼이 겹치는 기기를 구분하는 이름표입니다. [기기정보]에서 직접 고칠 수 있습니다.<br>
+              · 수집이 끊긴 기기는 [✍ 수기]로 지금 카운터를 직접 넣을 수 있습니다(출처가 <b>손가락·수기</b>로 표시).
             </p>
             <div class="token-box" style="margin-top:14px; font-family:inherit; font-size:.8rem; color:var(--muted)">
               화면에 보이는 숫자는 <b>예상치</b>입니다. 청구 전에 한 번 더 확인해 주세요.
@@ -587,7 +709,74 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   </div>
 </div>
 
+<!-- 기기 손익 상세 모달 -->
+<div class="modal" id="econModal" hidden>
+  <div class="modal-bg" data-close-econ="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="econTitle" style="max-width:640px">
+    <button class="modal-close" type="button" data-close-econ="1" aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h3 id="econTitle">기기 손익</h3>
+    <div id="econBody" class="econ-detail"></div>
+    <div class="actions"><button class="btn btn-ghost btn-sm" type="button" data-close-econ="1">닫기</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 수기 카운트 입력 모달 -->
+<div class="modal" id="manualModal" hidden>
+  <div class="modal-bg" data-close-manual="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+    <button class="modal-close" type="button" data-close-manual="1" aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h3 id="manualTitle">수기 카운트 입력</h3>
+    <p class="hint" id="manualSub">기기에 찍힌 현재 카운터를 직접 넣습니다. 수집이 끊긴 기기에 쓰세요.</p>
+    <div class="fields">
+      <div class="field"><label for="mMono">현재 흑백 카운터</label><input id="mMono" type="number" inputmode="numeric" min="0"></div>
+      <div class="field"><label for="mColor">현재 컬러 카운터</label><input id="mColor" type="number" inputmode="numeric" min="0"></div>
+      <div class="field full"><label for="mTotal">기기 총 카운터 (비우면 흑백+컬러)</label><input id="mTotal" type="number" inputmode="numeric" min="0" placeholder="자동 계산"></div>
+      <div class="field full"><label for="mMemo">메모 (선택)</label><input id="mMemo" type="text" maxlength="60" placeholder="예: 방문해서 직접 확인"></div>
+    </div>
+    <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--line)">
+      <div class="hint" style="margin:0 0 8px"><b>토너 잔량(선택)</b> — 0~100 숫자만. 비우면 그대로 둡니다. 이 값은 표시용이고, 잔량이 크게 올라가면 <b>교체</b>로 기록합니다.</div>
+      <div class="fields">
+        <div class="field"><label for="mTk">K 검정</label><input id="mTk" type="number" inputmode="numeric" min="0" max="100"></div>
+        <div class="field"><label for="mTc">C 시안</label><input id="mTc" type="number" inputmode="numeric" min="0" max="100"></div>
+        <div class="field"><label for="mTm">M 마젠타</label><input id="mTm" type="number" inputmode="numeric" min="0" max="100"></div>
+        <div class="field"><label for="mTy">Y 옐로</label><input id="mTy" type="number" inputmode="numeric" min="0" max="100"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary btn-sm" type="button" id="manualSave">저장</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-manual="1">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- 기기 정보(관리번호·MAC) 모달 -->
+<div class="modal" id="deviceModal" hidden>
+  <div class="modal-bg" data-close-device="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="deviceTitle">
+    <button class="modal-close" type="button" data-close-device="1" aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h3 id="deviceTitle">기기 정보</h3>
+    <p class="hint">관리번호는 콜카드·A/S 접수 번호로 쓰는 기기 이름표입니다. 시리얼이 같아도 이 번호로 구분합니다.</p>
+    <div class="fields">
+      <div class="field full"><label for="dName">기기 이름</label><input id="dName" type="text" maxlength="60"></div>
+      <div class="field"><label for="dAdmin">관리번호</label><input id="dAdmin" type="text" maxlength="20" placeholder="예: A0007"></div>
+      <div class="field"><label for="dMac">MAC 주소</label><input id="dMac" type="text" maxlength="17" placeholder="AA:BB:CC:DD:EE:FF"></div>
+      <div class="field full" id="dSerialBox"><label>시리얼 / IP</label><div class="token-box" id="dSerial" style="font-family:inherit"></div></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" type="button" id="deviceUsage" style="margin-right:auto">📊 사용내역</button>
+      <button class="btn btn-primary btn-sm" type="button" id="deviceSave">저장</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-device="1">취소</button>
+    </div>
+  </div>
+</div>
 
 <!-- 토너 투입 이력 모달 -->
 <div class="modal" id="tonerModal" hidden>
@@ -599,9 +788,61 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     <h3 id="tonerTitle">토너 투입</h3>
     <p class="hint" id="tonerSub">+1 을 누르면 카운터에 기록되고 ERP 재고·임대기기 원가에 반영됩니다.</p>
     <div class="inject" style="margin-top:16px" id="tonerBtns"></div>
+    <div class="partbox">
+      <div class="hint" style="margin:0"><b>드럼·정착기·벨트·롤러 등 부품 투입</b> — ERP 품목에서 고르면 재고가 바로 차감되고 이 기기 원가에 쌓입니다.</div>
+      <div class="grid">
+        <select id="partSelect" aria-label="부품 품목"><option value="">부품 목록 불러오는 중…</option></select>
+        <input id="partQty" type="number" min="1" max="50" value="1" inputmode="numeric" aria-label="수량">
+        <input id="partCost" type="number" min="0" placeholder="단가(선택)" inputmode="numeric" aria-label="단가 직접 입력">
+        <button class="btn btn-primary btn-sm" type="button" id="partAdd">투입</button>
+      </div>
+      <div class="msg" id="partMsg"></div>
+    </div>
     <div id="tonerHistArea" style="margin-top:16px"></div>
+    <div id="tonerChangeArea" style="margin-top:14px"></div>
     <div class="actions">
       <button class="btn btn-ghost btn-sm" type="button" data-close-toner="1">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 프린터 사용량 내역 (인쇄·메일) -->
+<div class="print-layer" id="usageLayer" hidden>
+  <div class="usage-range-box no-print">
+    <div class="fld"><label for="usageStart">시작일</label><input type="date" id="usageStart"></div>
+    <div class="fld"><label for="usageEnd">종료일</label><input type="date" id="usageEnd"></div>
+    <button class="btn btn-ghost btn-sm" type="button" id="usageQ">조회</button>
+    <div class="quick">
+      <button class="btn btn-ghost btn-sm" type="button" id="usagePrev">◀ 전월</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="usageThis">당월</button>
+    </div>
+  </div>
+  <div class="usage-actions no-print">
+    <button class="btn btn-primary btn-sm" type="button" id="usageMailBtn">📧 이메일 보내기</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="usagePrintBtn">🖨 인쇄하기</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="usageManualBtn">＋ 누적 사용량 추가</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="usageClose">닫기</button>
+  </div>
+  <div class="usage-sheet" id="usageSheet"></div>
+</div>
+
+<!-- 사용량 내역 메일 보내기 -->
+<div class="modal" id="mailModal" hidden>
+  <div class="modal-bg" data-close-mail="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+    <button class="modal-close" type="button" data-close-mail="1" aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h3 id="mailTitle">사용량 내역 보내기</h3>
+    <p class="hint" id="mailSub"></p>
+    <div class="fields" style="grid-template-columns:1fr;margin-top:14px">
+      <div class="field full"><label for="mailTo">받는 이메일</label><input id="mailTo" type="email" inputmode="email" autocomplete="off" placeholder="hong@example.com"></div>
+      <div class="field full"><label for="mailMemo">메모 (선택)</label><input id="mailMemo" type="text" maxlength="60" placeholder="예) 12월 사용량 확인 부탁드립니다"></div>
+    </div>
+    <div class="msg" id="mailMsg" style="min-height:18px;margin-top:8px;font-size:.8rem;font-weight:700;color:var(--red)"></div>
+    <div class="actions">
+      <button class="btn btn-primary btn-sm" type="button" id="mailSend">보내기</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-mail="1">취소</button>
     </div>
   </div>
 </div>
@@ -622,6 +863,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     filter: 'all',
     q: '',
     data: null,
+    econ: null,
     tab: 'live'
   };
 
@@ -817,6 +1059,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     return api('/api/dashboard').then(function (data) {
       state.data = data;
       renderAll();
+      loadEcon(false);
     }).catch(function (err) {
       if (err && err.unauthorized) { lock(false); setMsg('다시 로그인해 주세요.'); return; }
       toast('불러오지 못했습니다: ' + err.message, true);
@@ -825,6 +1068,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 
   function isStale(d) { return !d.last_at || (d.hours !== null && d.hours >= 48); }
   function isLowToner(d) { return d.toner_min !== null && d.toner_min <= 20; }
+  function isReplace(d) { return d.toner_min !== null && d.toner_min <= 10; }
+  function isTodayMissed(d) { return !!d.today_missed; }
+  function isDup(d) { return !!d.serial_dup; }
   function isOver(d) { return d.over_mono > 0 || d.over_color > 0; }
   function hasAlert(d) {
     return !!(d && (d.has_alert || d.alert_summary || (d.alerts && d.alerts.length)));
@@ -840,11 +1086,13 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     document.getElementById('metaUpdated').textContent = fmtWhen(data.now);
 
     var okCount = 0, tonerCount = 0, staleCount = 0, alertCount = 0, feeTotal = 0, overMono = 0, overColor = 0;
-    var useTotalAll = 0, curTotalAll = 0;
+    var useTotalAll = 0, curTotalAll = 0, missedCount = 0, dupCount = 0;
     devices.forEach(function (d) {
       if (!isStale(d) && !d.failed) okCount += 1;
       if (isLowToner(d)) tonerCount += 1;
       if (isStale(d)) staleCount += 1;
+      if (isTodayMissed(d)) missedCount += 1;
+      if (isDup(d)) dupCount += 1;
       if (hasAlert(d)) alertCount += 1;
       feeTotal += d.fee || 0;
       overMono += d.over_mono || 0;
@@ -863,8 +1111,11 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     document.getElementById('metaTotal').textContent = nf(curTotalAll) + '매';
     document.getElementById('kpiToner').innerHTML = nf(tonerCount) + '<small>대</small>';
     document.getElementById('kpiStale').innerHTML = nf(staleCount) + '<small>대</small>';
+    document.getElementById('metaMissed').textContent = nf(missedCount) + '대';
+    document.getElementById('metaDup').textContent = dupCount ? nf(dupCount) + '대' : '없음';
     document.getElementById('kpiFee').innerHTML = nf(feeTotal) + '<small>원</small>';
     document.getElementById('kpiFeeSub').textContent = '흑백 ' + nf(overMono) + '매 · 컬러 ' + nf(overColor) + '매 초과';
+    renderEconStrip();
 
     document.querySelectorAll('#filters .fbtn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === state.filter)); });
     renderDevices();
@@ -876,13 +1127,20 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   function deviceMatches(d) {
     if (state.filter === 'alert' && !hasAlert(d)) return false;
     if (state.filter === 'toner' && !isLowToner(d)) return false;
+    if (state.filter === 'replace' && !isReplace(d)) return false;
+    if (state.filter === 'today' && !isTodayMissed(d)) return false;
+    if (state.filter === 'dup' && !isDup(d)) return false;
     if (state.filter === 'stale' && !isStale(d)) return false;
     if (state.filter === 'over' && !isOver(d)) return false;
     if (state.filter === 'fail' && !d.failed) return false;
     if (state.q) {
-      var hay = (d.site + ' ' + d.name + ' ' + d.model + ' ' + d.serial + ' ' + d.ip).toLowerCase();
-      if (hay.indexOf(state.q) === 0 || hay.indexOf(state.q) > -1) return true;
-      return false;
+      var hay = (d.site + ' ' + d.name + ' ' + d.model + ' ' + d.serial + ' ' + d.ip + ' ' +
+        (d.admin_no || '') + ' ' + (d.mac || '')).toLowerCase();
+      var words = state.q.split(/\s+/).filter(Boolean);
+      for (var i = 0; i < words.length; i++) {
+        if (hay.indexOf(words[i]) < 0) return false;
+      }
+      return true;
     }
     return true;
   }
@@ -908,8 +1166,12 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       '</div>';
   }
 
-  function tonerCols(t) {    var colors = [['K', t.k], ['C', t.c], ['M', t.m], ['Y', t.y]];
-    var html = '<div class="toners">';
+  function tonerCols(t, minPct) {
+    var colors = [['K', t.k], ['C', t.c], ['M', t.m], ['Y', t.y]];
+    var cls = minPct === null || minPct === undefined ? 'none' : (minPct <= 10 ? 'bad' : (minPct <= 25 ? 'warn' : 'ok'));
+    var label = minPct === null || minPct === undefined ? '잔량 없음'
+      : (minPct <= 10 ? '교체' : (minPct <= 25 ? '준비' : '양호')) + ' ' + minPct + '%';
+    var html = '<div><span class="ts ts-' + cls + '">' + label + '</span></div><div class="toners">';
     colors.forEach(function (pair) {
       var k = pair[0], v = pair[1];
       var cls = v === null || v === undefined ? '' : (v <= 10 ? ' crit' : (v <= 25 ? ' low' : ''));
@@ -979,7 +1241,10 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     document.getElementById('tonerBtns').innerHTML = injectButtons(dev);
     document.getElementById('tonerHistArea').innerHTML = '<div class="empty" style="padding:18px">이력을 불러오는 중…</div>';
     document.getElementById('tonerModal').hidden = false;
+    document.getElementById('partMsg').textContent = '';
+    loadParts();
     loadTonerHistory(deviceId);
+    loadTonerChanges(deviceId);
   }
 
   function closeTonerModal() {
@@ -994,12 +1259,13 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         area.innerHTML = '<div class="empty" style="padding:18px">아직 투입 기록이 없습니다.</div>';
         return;
       }
-      var html = '<table class="toner-hist"><thead><tr><th>시각</th><th>색</th><th class="r">수량</th><th>ERP</th><th></th></tr></thead><tbody>';
+      var html = '<table class="toner-hist"><thead><tr><th>시각</th><th>품목</th><th class="r">수량</th><th>ERP</th><th></th></tr></thead><tbody>';
       rows.forEach(function (r) {
         var st = r.erp_status === 'ok'
           ? '<span class="ok">반영' + (r.erp_amount ? ' ' + nf(r.erp_amount) + '원' : '') + '</span>'
           : '<span class="bad">미반영</span>';
-        html += '<tr><td>' + fmtLocal(r.at) + '</td><td><b>' + esc(r.color) + '</b></td>' +
+        var label = r.erp_item_name || r.part_label || r.color || '-';
+        html += '<tr><td>' + fmtLocal(r.at) + '</td><td><b>' + esc(label) + '</b>' + (r.color && r.erp_item_name ? ' <span class="dev-sub">' + esc(r.color) + '</span>' : '') + '</td>' +
           '<td class="r">' + nf(r.qty) + '</td><td>' + st +
           (r.erp_message ? '<div class="dev-sub">' + esc(r.erp_message) + '</div>' : '') + '</td>' +
           '<td><button class="inj-more" type="button" data-undo="' + r.id + '">취소</button></td></tr>';
@@ -1024,6 +1290,567 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       if (btn) btn.disabled = false;
       toast('취소 실패: ' + err.message, true);
     });
+  }
+
+  /* ── 기기별 손익 (ERP 계산값) ─────────────────────── */
+  function econIndex() {
+    var bySite = {}, byName = {};
+    var e = state.econ;
+    if (e && e.rentals) {
+      e.rentals.forEach(function (r) {
+        if (r.site) bySite[r.site] = r;
+        if (r.name) byName[r.name] = r;
+      });
+    }
+    return { bySite: bySite, byName: byName };
+  }
+
+  function devicesOfSite(site) {
+    return (state.data.devices || []).filter(function (d) { return d.site === site; });
+  }
+
+  /* 사이트의 누적 초과요금(마감된 월 + 이번 달 예상) */
+  function siteCounterFee(site) {
+    var cur = (state.data.devices && state.data.devices.length) ? String(state.data.devices[0].month) : '';
+    var fee = 0;
+    (state.data.months || []).forEach(function (m) {
+      if (m.site === site && String(m.month) < cur) fee += Number(m.fee) || 0;
+    });
+    (state.data.devices || []).forEach(function (d) {
+      if (d.site === site) fee += Number(d.fee) || 0;
+    });
+    return fee;
+  }
+
+  /* 같은 사이트에 기기가 여러 대면 초과요금은 나눠서 센다(중복 합산 방지) */
+  function siteFeeShare(site) {
+    var n = devicesOfSite(site).length || 1;
+    return siteCounterFee(site) / n;
+  }
+
+  function econForDevice(d) {
+    var idx = econIndex();
+    return idx.byName[d.name] || idx.bySite[d.site] || null;
+  }
+
+  function deviceEcon(d) {
+    var e = econForDevice(d);
+    if (!e) return null;
+    var share = siteFeeShare(d.site);
+    var cost = (Number(e.machine_cost) || 0) + (Number(e.consumable_cost) || 0);
+    var revenue = (Number(e.rent_income) || 0) + share;
+    return {
+      e: e,
+      cost: cost,
+      revenue: revenue,
+      net: revenue - cost,
+      recovery: cost > 0 ? Math.round((revenue / cost) * 1000) / 10 : null,
+      share: share
+    };
+  }
+
+  function renderEconStrip() {
+    var el = document.getElementById('econStrip');
+    if (!el) return;
+    var e = state.econ;
+    if (!e) { el.innerHTML = ''; return; }
+    if (e.ok === false) {
+      el.innerHTML = '<div class="econ-card neg" style="grid-column:1/-1"><dt>기기 손익</dt><dd style="font-size:.9rem">ERP 손익을 읽지 못했습니다</dd><div class="sub">' +
+        esc(e.error || '연결 실패') + ' · ERP에 임대기기를 등록하면 여기에 표시됩니다.</div></div>';
+      return;
+    }
+    var sites = {};
+    (state.data.devices || []).forEach(function (d) { sites[d.site] = 1; });
+    var feeTotal = 0;
+    Object.keys(sites).forEach(function (s) { feeTotal += siteCounterFee(s); });
+    var t = e.totals || {};
+    var cost = (Number(t.machine) || 0) + (Number(t.consumable) || 0);
+    var revenue = (Number(t.rent_income) || 0) + feeTotal;
+    var net = revenue - cost;
+    var rec = cost > 0 ? Math.round((revenue / cost) * 1000) / 10 : null;
+    el.innerHTML =
+      '<div class="econ-card"><dt>총 원가 (기계+소모품)</dt><dd>' + nf(cost) + '<small>원</small></dd>' +
+        '<div class="sub">기계 ' + nf(t.machine || 0) + ' + 소모품·부품 ' + nf(t.consumable || 0) + '</div></div>' +
+      '<div class="econ-card pos"><dt>총 수익 (누적)</dt><dd>' + nf(revenue) + '<small>원</small></dd>' +
+        '<div class="sub">임대료 ' + nf(t.rent_income || 0) + ' + 초과요금 ' + nf(feeTotal) + '</div></div>' +
+      '<div class="econ-card ' + (net >= 0 ? 'pos' : 'neg') + '"><dt>누적 순이익</dt><dd>' + (net >= 0 ? '+' : '−') + nf(Math.abs(net)) + '<small>원</small></dd>' +
+        '<div class="sub">총 수익 − 총 원가</div></div>' +
+      '<div class="econ-card ' + (rec === null ? '' : (rec >= 100 ? 'pos' : '')) + '"><dt>회수율</dt><dd>' + (rec === null ? '-' : nf(rec) + '<small>%</small>') + '</dd>' +
+        '<div class="sub">총 수익 ÷ 총 원가</div></div>';
+  }
+
+  function econCell(d) {
+    var x = deviceEcon(d);
+    if (!x) return '<div class="econ-cell"><div class="none">ERP 임대기기 미등록</div>' +
+      '<button class="inj-more" type="button" data-econ="' + d.id + '" style="margin-top:4px">자세히</button></div>';
+    var cls = x.net >= 0 ? 'pos' : 'neg';
+    return '<div class="econ-cell">' +
+      '<div class="row"><span>원가</span><b>' + nf(x.cost) + '</b></div>' +
+      '<div class="row"><span>매출</span><b>' + nf(x.revenue) + '</b></div>' +
+      '<div class="net ' + cls + '">' + (x.net >= 0 ? '+' : '−') + nf(Math.abs(x.net)) + '원</div>' +
+      '<div class="rec">회수 ' + (x.recovery === null ? '-' : nf(x.recovery) + '%') +
+        ' · <button class="inj-more" type="button" data-econ="' + d.id + '">자세히</button></div>' +
+      '</div>';
+  }
+
+  function openEconModal(deviceId) {
+    var d = devById(deviceId);
+    if (!d) return;
+    var x = deviceEcon(d);
+    var body = document.getElementById('econBody');
+    document.getElementById('econTitle').textContent = (d.site || '') + ' · ' + (d.name || d.model || '') + ' 손익';
+    if (!x) {
+      body.innerHTML = '<div class="hint">이 기기가 ERP [임대기기]에 없습니다. ERP에서 카운터 사이트명을 똑같이 맞춰 등록하면 매입가·임대료·계약기간으로 손익이 계산됩니다.</div>';
+      document.getElementById('econModal').hidden = false;
+      return;
+    }
+    var e = x.e;
+    var b = e.breakdown || {};
+    var rowsDef = [
+      ['토너', b.toner], ['드럼', b.drum], ['정착기', b.fuser], ['전사벨트', b.belt],
+      ['롤러', b.roller], ['현상기', b.developer], ['회수통', b.waste], ['옵션', b.option], ['기타 부품', b.other]
+    ];
+    var maxItem = 0;
+    rowsDef.forEach(function (r) { if ((r[1] || 0) > maxItem) maxItem = r[1]; });
+    var barRows = rowsDef.filter(function (r) { return (r[1] || 0) > 0; }).map(function (r) {
+      return '<div class="bar-row"><span style="min-width:62px">' + r[0] + '</span>' +
+        '<span class="b"><i style="width:' + Math.round(((r[1] || 0) / (maxItem || 1)) * 100) + '%"></i></span>' +
+        '<b>' + nf(r[1]) + '원</b></div>';
+    }).join('') || '<div class="hint">아직 투입한 소모품·부품이 없습니다.</div>';
+    var parts = (e.parts || []).slice(0, 12);
+    var partRows = parts.length ? parts.map(function (p) {
+      return '<tr><td>' + esc(p.kind) + '</td><td>' + esc(p.name) + '</td><td class="r">' + nf(p.qty) + '</td><td class="r">' + nf(p.amount) + '원</td></tr>';
+    }).join('') : '<tr><td colspan="4" class="dev-sub">기록 없음</td></tr>';
+
+    body.innerHTML =
+      '<div class="kpis" style="grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px">' +
+        '<div class="kpi"><div class="lab">총 원가</div><div class="val">' + nf(x.cost) + '<small>원</small></div>' +
+          '<div class="foot">기계 ' + nf(e.machine_cost) + ' + 소모품 ' + nf(e.consumable_cost) + '</div></div>' +
+        '<div class="kpi ' + (x.net >= 0 ? 'ok' : 'warn') + '"><div class="lab">누적 순이익</div><div class="val">' + (x.net >= 0 ? '+' : '−') + nf(Math.abs(x.net)) + '<small>원</small></div>' +
+          '<div class="foot">회수율 ' + (x.recovery === null ? '-' : nf(x.recovery) + '%') + '</div></div>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:12px;line-height:1.7">' +
+        '월 임대료 <b>' + nf(e.monthly_rent) + '원</b> · 경과 <b>' + (e.months_elapsed || 0) + '개월</b>' +
+        (e.contract_months ? ' / 계약 <b>' + e.contract_months + '개월</b>' : '') +
+        (e.contract_end ? ' (~' + esc(e.contract_end) + ')' : '') + '<br>' +
+        '누적 임대 수입 ' + nf(e.rent_income) + '원 + 카운터 초과요금 ' + nf(x.share) + '원 = <b>총 수익 ' + nf(x.revenue) + '원</b>' +
+        ' − 총 원가 ' + nf(x.cost) + '원 = <b>순이익 ' + (x.net >= 0 ? '+' : '−') + nf(Math.abs(x.net)) + '원</b>' +
+      '</div>' +
+      '<h4>소모품·부품 원가 구성</h4>' + barRows +
+      '<h4>투입 내역</h4><table class="toner-hist"><thead><tr><th>구분</th><th>품목</th><th class="r">수량</th><th class="r">원가</th></tr></thead><tbody>' + partRows + '</tbody></table>' +
+      '<div class="hint" style="margin-top:10px;font-size:.74rem">이 숫자는 ERP [매입·재고]·[임대기기]에서 계산됩니다. 단가나 매입가를 고치면 여기도 함께 바뀝니다.</div>';
+    document.getElementById('econModal').hidden = false;
+  }
+
+  function closeEconModal() { document.getElementById('econModal').hidden = true; }
+
+  /* ── 부품·소모품 투입 (ERP 품목) ─────────────────── */
+  function loadParts() {
+    var sel = document.getElementById('partSelect');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">부품 목록 불러오는 중…</option>';
+    api('/api/parts').then(function (res) {
+      if (res.ok === false) {
+        sel.innerHTML = '<option value="">ERP 품목을 읽지 못했습니다</option>';
+        var em = document.getElementById('partMsg');
+        if (em) { em.className = 'msg err'; em.textContent = res.error || 'ERP에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; }
+        return;
+      }
+      var parts = res.parts || [];
+      if (!parts.length) {
+        sel.innerHTML = '<option value="">ERP에 부품 품목이 없습니다</option>';
+        return;
+      }
+      var groups = {};
+      parts.forEach(function (p) {
+        var k = p.part_kind || '부품';
+        if (!groups[k]) groups[k] = [];
+        groups[k].push(p);
+      });
+      var html = '<option value="">부품 고르기</option>';
+      Object.keys(groups).forEach(function (k) {
+        html += '<optgroup label="' + esc(k) + '">';
+        groups[k].forEach(function (p) {
+          html += '<option value="' + p.id + '" data-cost="' + (p.purchase_price || 0) + '" data-name="' + esc(p.name) + '">' +
+            esc(p.name) + (p.spec ? ' · ' + esc(p.spec) : '') + ' (재고 ' + (p.stock === null ? '-' : p.stock) + ' · ' + nf(p.purchase_price) + '원)</option>';
+        });
+        html += '</optgroup>';
+      });
+      sel.innerHTML = html;
+    }).catch(function (err) {
+      sel.innerHTML = '<option value="">불러오기 실패</option>';
+      var msg = document.getElementById('partMsg');
+      if (msg) { msg.className = 'msg err'; msg.textContent = 'ERP 품목을 불러오지 못했습니다: ' + err.message; }
+    });
+  }
+
+  function addPart(btn) {
+    var sel = document.getElementById('partSelect');
+    var itemId = Number(sel.value);
+    var msg = document.getElementById('partMsg');
+    if (!itemId) {
+      msg.className = 'msg err';
+      msg.textContent = '투입할 부품을 골라 주세요.';
+      return;
+    }
+    var qty = Math.max(1, Number(document.getElementById('partQty').value || 1));
+    var costRaw = document.getElementById('partCost').value.trim();
+    var opt = sel.selectedOptions[0];
+    var name = opt ? opt.dataset.name : '';
+    var body = { device_id: tonerDeviceId, item_id: itemId, qty: qty, part_label: name };
+    if (costRaw !== '') body.unit_cost = Math.max(0, Number(costRaw));
+    if (!window.confirm((name || '부품') + ' ' + qty + '개를 투입으로 기록할까요?\n· ERP 재고에서 바로 차감\n· 이 기기 원가에 반영')) return;
+    btn.disabled = true;
+    api('/api/parts', { method: 'POST', body: body }).then(function (res) {
+      btn.disabled = false;
+      var okErp = res.erp && res.erp.ok;
+      msg.className = 'msg ' + (okErp ? 'ok' : 'err');
+      msg.textContent = (res.item ? res.item.name : name) + ' ' + qty + '개 투입 · ' + nf(res.amount) + '원 · ' +
+        (okErp ? 'ERP 반영' + (res.stock === null || res.stock === undefined ? '' : ' (재고 ' + res.stock + ')') : 'ERP 미반영: ' + ((res.erp && res.erp.message) || '확인 필요'));
+      document.getElementById('partQty').value = '1';
+      document.getElementById('partCost').value = '';
+      loadTonerHistory(tonerDeviceId);
+      loadEcon(true);
+    }).catch(function (err) {
+      btn.disabled = false;
+      msg.className = 'msg err';
+      msg.textContent = '투입 실패: ' + err.message;
+    });
+  }
+
+  function loadEcon(fresh) {
+    return api('/api/economics' + (fresh ? '?fresh=1' : '')).then(function (res) {
+      state.econ = res;
+      renderEconStrip();
+      renderDevices();
+    }).catch(function (err) {
+      state.econ = { ok: false, error: err.message };
+      renderEconStrip();
+    });
+  }
+
+  /* ── 수기 카운트·기기 정보 ──────────────────── */
+  var manualDeviceId = 0;
+  var deviceEditId = 0;
+
+  function devById(id) {
+    return (state.data && state.data.devices || []).filter(function (d) { return d.id === id; })[0] || null;
+  }
+
+  /* ── 프린터 사용량 내역 (일별 · 인쇄 · 메일) ─────────────── */
+  var usage = { id: 0, data: null, busy: false };
+
+  function localDay(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function thisMonth() { var n = new Date(); return n.getFullYear() + '-' + pad2(n.getMonth() + 1); }
+  function monthFirstOf(ym) { return ym + '-01'; }
+  function monthLastOf(ym) {
+    var p = String(ym).split('-');
+    return localDay(new Date(Number(p[0]), Number(p[1]), 0));
+  }
+  function shiftMonth(ym, delta) {
+    var p = String(ym).split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1 + delta, 1);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+  }
+  function dayWeekday(key) {
+    var p = String(key).split('-').map(Number);
+    if (p.length < 3 || !p[0]) return '';
+    return ['일', '월', '화', '수', '목', '금', '토'][new Date(p[0], p[1] - 1, p[2]).getDay()] || '';
+  }
+  function usedCell(v) { return v === null || v === undefined ? '<span class="muted">—</span>' : nf(v); }
+  function pctCell(v) { return v === null || v === undefined ? '<span class="muted">-</span>' : v + '%'; }
+  function sourceText(src) {
+    if (src === '자동') return '수집기';
+    if (src === '수기') return '수기';
+    return src || '-';
+  }
+
+  function openUsage(deviceId) {
+    var d = devById(deviceId);
+    if (!d) return;
+    usage.id = deviceId;
+    usage.data = null;
+    var ym = thisMonth();
+    document.getElementById('usageStart').value = monthFirstOf(ym);
+    document.getElementById('usageEnd').value = monthLastOf(ym);
+    document.getElementById('usageSheet').innerHTML = '<div class="empty" style="padding:30px">사용 내역을 불러오는 중…</div>';
+    document.body.classList.remove('print-usage');
+    document.getElementById('usageLayer').hidden = false;
+    loadUsage();
+  }
+
+  function closeUsage() {
+    document.getElementById('usageLayer').hidden = true;
+    document.body.classList.remove('print-usage');
+  }
+
+  function loadUsage() {
+    if (!usage.id) return;
+    var start = document.getElementById('usageStart').value;
+    var end = document.getElementById('usageEnd').value;
+    if (start && end && start > end) {
+      var t = start; start = end; end = t;
+      document.getElementById('usageStart').value = start;
+      document.getElementById('usageEnd').value = end;
+    }
+    usage.busy = true;
+    api('/api/device-history?device_id=' + usage.id + (start ? '&start=' + start : '') + (end ? '&end=' + end : ''))
+      .then(function (res) {
+        usage.busy = false;
+        usage.data = res;
+        if (res.range && res.range.start) document.getElementById('usageStart').value = res.range.start;
+        if (res.range && res.range.end) document.getElementById('usageEnd').value = res.range.end;
+        renderUsage();
+      })
+      .catch(function (err) {
+        usage.busy = false;
+        document.getElementById('usageSheet').innerHTML =
+          '<div class="empty" style="padding:30px"><b>사용 내역을 불러오지 못했습니다.</b>' + esc(err.message) + '</div>';
+      });
+  }
+
+  function renderUsage() {
+    var sheet = document.getElementById('usageSheet');
+    var res = usage.data;
+    if (!res) { sheet.innerHTML = '<div class="empty" style="padding:30px">사용 내역이 없습니다.</div>'; return; }
+    var d = res.device || {};
+    var c = (res.contact && res.contact.client) || {};
+    var s = res.summary || {};
+    var range = res.range || {};
+    var rows = res.rows || [];
+    var info = function (k1, v1, k2, v2) {
+      return '<tr><th>' + k1 + '</th><td>' + (v1 ? esc(v1) : '<span class="muted">-</span>') + '</td>' +
+        '<th>' + k2 + '</th><td>' + (v2 ? esc(v2) : '<span class="muted">-</span>') + '</td></tr>';
+    };
+    var html = '<div class="usage-title">프린터 사용량 내역</div>' +
+      '<div class="usage-model">' + esc(d.model || '기기') + (d.serial ? '(' + esc(d.serial) + ')' : '') + '</div>' +
+      '<div class="usage-top">' +
+        '<div>기간 : ' + esc(range.start || '') + ' ~ ' + esc(range.end || '') + '</div>' +
+        '<div class="sum">기간 사용량 : 흑백 <b>' + nf(s.period_mono) + '</b> / 컬러 <b>' + nf(s.period_color) +
+          '</b> / 합계 <b>' + nf(s.period_total) + '</b>매</div>' +
+      '</div>' +
+      '<table class="usage-info">' +
+        info('거래처명', c.name || d.site, '사업자번호', c.bizno) +
+        info('전화번호', c.phone, '이메일', c.email) +
+        info('거래처 담당자', c.contact, '담당자 연락처', c.phone) +
+        info('관리번호', d.admin_no, '기록 일수',
+          nf(s.days) + '일' + (s.days_with_usage ? ' (사용 ' + nf(s.days_with_usage) + '일)' : '')) +
+      '</table>' +
+      '<div class="usage-tbl-wrap"><table class="usage-table">' +
+      '<thead><tr><th rowspan="2" style="width:15%">사용일자</th>' +
+        '<th colspan="3">누적사용량</th><th colspan="3">사용량</th><th colspan="4">잉크/토너 잔량</th>' +
+        '<th rowspan="2" style="width:9%">등록자</th></tr>' +
+      '<tr><th>흑백</th><th>컬러</th><th>합계</th><th>흑백</th><th>컬러</th><th>합계</th>' +
+        '<th>K</th><th>C</th><th>M</th><th>Y</th></tr></thead><tbody>';
+    if (!rows.length) {
+      html += '<tr><td colspan="12" class="muted" style="padding:18px">이 기간에 수집된 기록이 없습니다.</td></tr>';
+    } else {
+      rows.forEach(function (r) {
+        html += '<tr>' +
+          '<td class="d">' + esc(r.date) + ' <span class="muted">' + dayWeekday(r.date) + '</span></td>' +
+          '<td>' + nf(r.cum_mono) + '</td><td>' + nf(r.cum_color) + '</td><td>' + nf(r.cum_total) + '</td>' +
+          '<td class="used">' + usedCell(r.used_mono) + '</td><td>' + usedCell(r.used_color) + '</td>' +
+          '<td class="used"><b>' + usedCell(r.used_total) + '</b></td>' +
+          '<td>' + pctCell(r.toner_k) + '</td><td>' + pctCell(r.toner_c) + '</td>' +
+          '<td>' + pctCell(r.toner_m) + '</td><td>' + pctCell(r.toner_y) + '</td>' +
+          '<td>' + esc(sourceText(r.source)) + (r.failed ? ' <span class="muted">(실패)</span>' : '') + '</td>' +
+        '</tr>';
+      });
+    }
+    html += '</tbody><tfoot><tr class="sum-row"><td colspan="4">합계</td>' +
+      '<td>' + nf(s.period_mono) + '</td><td>' + nf(s.period_color) + '</td><td><b>' + nf(s.period_total) + '</b></td>' +
+      '<td colspan="5"></td></tr></tfoot></table></div>' +
+      '<div class="usage-scroll-hint no-print">↔ 표를 옆으로 넘기면 토너 잔량·등록자까지 보입니다.</div>' +
+      '<div class="usage-foot">누적사용량은 기기 카운터 값이고, 사용량은 그날 마지막 수집값에서 전날 값까지의 증가분입니다(기기 초기화로 값이 줄면 0으로 표시).<br>' +
+      '출력 ' + esc(fmtLocal(new Date().toISOString())) + ' · 어썸오피스 카운터</div>';
+    sheet.innerHTML = html;
+  }
+
+  function setUsageMonth(kind) {
+    var base = (usage.data && usage.data.range && usage.data.range.start)
+      ? String(usage.data.range.start).slice(0, 7) : thisMonth();
+    var ym = kind === 'this' ? thisMonth() : shiftMonth(base, -1);
+    document.getElementById('usageStart').value = monthFirstOf(ym);
+    document.getElementById('usageEnd').value = monthLastOf(ym);
+    loadUsage();
+  }
+
+  function printUsage() {
+    if (!usage.data) { toast('사용 내역을 먼저 불러와 주세요.', true); return; }
+    document.body.classList.add('print-usage');
+    var done = function () {
+      document.body.classList.remove('print-usage');
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done);
+    try { window.print(); } catch (e) { done(); }
+    setTimeout(done, 4000);
+  }
+
+  function openUsageMail() {
+    var data = usage.data;
+    if (!data) { toast('사용 내역을 먼저 불러와 주세요.', true); return; }
+    var client = (data.contact && data.contact.client) || {};
+    var msg = document.getElementById('mailMsg');
+    document.getElementById('mailSub').textContent =
+      (client.name || data.device.site) + ' · ' + (data.device.name || data.device.model || '기기') +
+      ' — ' + ((data.range && data.range.start) || '') + ' ~ ' + ((data.range && data.range.end) || '') + ' 내역을 보냅니다.';
+    document.getElementById('mailTo').value = client.email || '';
+    document.getElementById('mailMemo').value = '';
+    if (client.email) {
+      msg.style.color = 'var(--muted)';
+      msg.textContent = '거래처에 등록된 이메일로 보냅니다. 필요하면 고쳐 주세요.';
+    } else {
+      msg.style.color = 'var(--amber)';
+      msg.textContent = '거래처에 등록된 이메일이 없습니다. 받는 주소를 직접 넣어 주세요.';
+    }
+    document.getElementById('mailModal').hidden = false;
+    setTimeout(function () { document.getElementById('mailTo').focus(); }, 30);
+  }
+
+  function closeUsageMail() { document.getElementById('mailModal').hidden = true; }
+
+  function sendUsageMail(btn) {
+    var data = usage.data;
+    if (!data) return;
+    var to = document.getElementById('mailTo').value.trim();
+    var msg = document.getElementById('mailMsg');
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(to)) {
+      msg.style.color = 'var(--red)';
+      msg.textContent = '이메일 주소 형식을 확인해 주세요. (예: hong@example.com)';
+      return;
+    }
+    btn.disabled = true;
+    msg.style.color = 'var(--muted)';
+    msg.textContent = '보내는 중…';
+    api('/api/device-history/email', {
+      method: 'POST',
+      body: {
+        device_id: usage.id,
+        start: (data.range || {}).start,
+        end: (data.range || {}).end,
+        to: to,
+        memo: document.getElementById('mailMemo').value.trim()
+      }
+    }).then(function (res) {
+      btn.disabled = false;
+      closeUsageMail();
+      toast(to + ' 로 사용량 내역을 보냈습니다.');
+    }).catch(function (err) {
+      btn.disabled = false;
+      msg.style.color = 'var(--red)';
+      msg.textContent = err.message || '발송에 실패했습니다.';
+    });
+  }
+
+  function openManualModal(deviceId) {
+    var d = devById(deviceId);
+    if (!d) return;
+    manualDeviceId = deviceId;
+    document.getElementById('manualTitle').textContent = (d.site || '') + ' · 수기 카운트';
+    document.getElementById('manualSub').innerHTML = esc(d.name || d.model || '') +
+      ' (' + esc(d.admin_no || '관리번호 없음') + ')<br>수집이 끊긴 기기에 지금 카운터를 직접 넣습니다. 저장하면 이 기기의 수집 출처가 <b>수기</b>로 표시됩니다.';
+    document.getElementById('mMono').value = d.cur_mono || 0;
+    document.getElementById('mColor').value = d.cur_color || 0;
+    document.getElementById('mTotal').value = '';
+    ['mTk', 'mTc', 'mTm', 'mTy'].forEach(function (id) { document.getElementById(id).value = ''; });
+    document.getElementById('mMemo').value = '';
+    document.getElementById('manualModal').hidden = false;
+    setTimeout(function () { document.getElementById('mMono').focus(); }, 30);
+  }
+  function closeManualModal() { document.getElementById('manualModal').hidden = true; }
+
+  function saveManual(btn) {
+    if (!manualDeviceId) return;
+    var mono = document.getElementById('mMono').value.trim();
+    var color = document.getElementById('mColor').value.trim();
+    var total = document.getElementById('mTotal').value.trim();
+    if (mono === '' || color === '') { toast('흑백·컬러 카운터를 넣어 주세요.', true); return; }
+    var body = { device_id: manualDeviceId, mono: Number(mono), color: Number(color), memo: document.getElementById('mMemo').value.trim() };
+    if (total !== '') body.total = Number(total);
+    var levels = {};
+    [['mTk', 'k'], ['mTc', 'c'], ['mTm', 'm'], ['mTy', 'y']].forEach(function (pair) {
+      var v = document.getElementById(pair[0]).value.trim();
+      if (v !== '') levels[pair[1]] = Number(v);
+    });
+    btn.disabled = true;
+    api('/api/manual', { method: 'POST', body: body }).then(function (res) {
+      var hasLevels = Object.keys(levels).length > 0;
+      if (!hasLevels) return res;
+      levels.device_id = manualDeviceId;
+      return api('/api/toner-level', { method: 'POST', body: levels }).then(function (lv) {
+        if (lv && lv.changes && lv.changes.length) {
+          res.changes = lv.changes;
+        }
+        return res;
+      });
+    }).then(function (res) {
+      btn.disabled = false;
+      closeManualModal();
+      var extra = res && res.changes && res.changes.length
+        ? ' · 토너 교체 ' + res.changes.length + '건 기록'
+        : '';
+      toast('수기 카운트를 저장했습니다' + extra + ' (' + nf(res.total || 0) + '매)');
+      return loadAll();
+    }).catch(function (err) {
+      btn.disabled = false;
+      toast('저장 실패: ' + err.message, true);
+    });
+  }
+
+  function openDeviceModal(deviceId) {
+    var d = devById(deviceId);
+    if (!d) return;
+    deviceEditId = deviceId;
+    document.getElementById('deviceTitle').textContent = (d.site || '') + ' · 기기 정보';
+    document.getElementById('dName').value = d.name || '';
+    document.getElementById('dAdmin').value = d.admin_no || '';
+    document.getElementById('dMac').value = d.mac || '';
+    document.getElementById('dSerial').innerHTML = '시리얼 <b>' + esc(d.serial || '-') + '</b> · IP <b>' + esc(d.ip || '-') + '</b>' +
+      ' · 기종 ' + esc(d.model || '-');
+    document.getElementById('deviceModal').hidden = false;
+  }
+  function closeDeviceModal() { document.getElementById('deviceModal').hidden = true; }
+
+  function saveDevice(btn) {
+    if (!deviceEditId) return;
+    var body = {
+      id: deviceEditId,
+      admin_no: document.getElementById('dAdmin').value.trim(),
+      mac: document.getElementById('dMac').value.trim(),
+      name: document.getElementById('dName').value.trim()
+    };
+    var mac = body.mac.replace(/[^0-9a-fA-F]/g, '');
+    if (body.mac && mac.length !== 12) { toast('MAC 주소는 12자리(AA:BB:CC:DD:EE:FF)로 넣어 주세요.', true); return; }
+    btn.disabled = true;
+    api('/api/device', { method: 'PATCH', body: body }).then(function () {
+      btn.disabled = false;
+      closeDeviceModal();
+      toast('기기 정보를 저장했습니다.');
+      return loadAll();
+    }).catch(function (err) {
+      btn.disabled = false;
+      toast('저장 실패: ' + err.message, true);
+    });
+  }
+
+  function loadTonerChanges(deviceId) {
+    var area = document.getElementById('tonerChangeArea');
+    if (!area) return;
+    area.innerHTML = '';
+    api('/api/toner-changes?device_id=' + deviceId + '&limit=20').then(function (res) {
+      var rows = res.changes || [];
+      if (!rows.length) return;
+      var html = '<div class="hint" style="margin:0 0 6px"><b>교체 감지 이력</b> — 잔량이 크게 올라간 시점을 자동으로 기록합니다.</div>' +
+        '<table class="toner-hist"><thead><tr><th>시각</th><th>색</th><th class="r">변화</th><th>구분</th></tr></thead><tbody>';
+      rows.forEach(function (r) {
+        html += '<tr><td>' + fmtLocal(r.at) + '</td><td><b>' + esc(r.color) + '</b></td>' +
+          '<td class="r">' + (r.from_pct === null || r.from_pct === undefined ? '-' : r.from_pct + '%') + ' → ' +
+          (r.to_pct === null || r.to_pct === undefined ? '-' : r.to_pct + '%') + '</td>' +
+          '<td>' + esc(r.kind || '교체') + (r.source ? ' · ' + esc(r.source) : '') + '</td></tr>';
+      });
+      area.innerHTML = html + '</tbody></table>';
+    }).catch(function () { /* 이력은 없어도 됨 */ });
   }
 
   function alertBox(d) {
@@ -1088,7 +1915,21 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         '<td data-label="거래처"><div>' +
           '<button class="site-btn" type="button" data-site="' + esc(d.site) + '">' + esc(d.site) + '</button>' +
           '<div class="dev-sub">' + esc(d.name || d.model || '-') + (d.serial ? ' · ' + esc(d.serial) : '') + (d.plan ? ' · ' + esc(d.plan) : '') + '</div>' +
+          '<div class="status-cell">' + statusCell(d) + '</div>' +
+          '<div class="row-acts">' +
+            '<button class="inj-more" type="button" data-history="' + d.id + '" title="일별 사용량 내역 · 인쇄 · 메일">📊 사용내역</button>' +
+            '<button class="inj-more" type="button" data-manual="' + d.id + '" title="수기 카운트 입력">✍ 수기</button>' +
+            '<button class="inj-more" type="button" data-device-edit="' + d.id + '" title="관리번호·MAC 수정">기기정보</button>' +
+          '</div>' +
           alertBox(d) +
+        '</div></td>' +
+        '<td data-label="관리번호"><div class="ident">' +
+          '<b>' + esc(d.admin_no || '미부여') + '</b>' +
+          '<span class="mac">' + esc(d.mac || 'MAC 미확인') + '</span>' +
+          (d.serial_dup ? '<div class="dup-flag">⚠ 시리얼 중복</div>' : '') +
+          '<div style="margin-top:5px"><span class="src' + (d.source === '수기' ? ' src-hand' : '') + '">' + (d.source === '수기' ? '손가락·수기' : '자동') + '</span></div>' +
+          '<div>' + fmtWhenCell(d.last_at) + '</div>' +
+          (isTodayMissed(d) ? '<div class="missed">오늘 미수집</div>' : '') +
         '</div></td>' +
         '<td data-label="당월 총 사용">' + totalCell(useTotal, incTotal, curTotal) + '</td>' +
         '<td data-label="당월 흑백">' + usageCell(d.use_mono, d.inc_mono, d.over_mono, d.cur_mono) + '</td>' +
@@ -1097,10 +1938,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
           '<div class="fee-cell' + (d.fee > 0 ? ' is-over' : '') + '">' + feeText + '</div>' +
           '<div class="dev-sub">' + (overText || '초과 없음') + '</div>' +
         '</div></td>' +
-        '<td data-label="토너">' + tonerCols(d.toner) + '</td>' +
-        '<td data-label="토너 투입">' + injectCell(d) + '</td>' +
-        '<td data-label="마지막 수집">' + fmtWhenCell(d.last_at) + '</td>' +
-        '<td data-label="상태">' + statusCell(d) + '</td>' +
+        '<td data-label="손익">' + econCell(d) + '</td>' +
+        '<td data-label="토너">' + tonerCols(d.toner, d.toner_min) + '</td>' +
+        '<td data-label="소모품·부품">' + injectCell(d) + '</td>' +
       '</tr>';
     });
     body.innerHTML = html;
@@ -1212,12 +2052,12 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     if (!data) return;
     var list = (data.devices || []).filter(deviceMatches);
     if (!list.length) { toast('내보낼 기기가 없습니다.', true); return; }
-    var head = ['거래처', '기기', '기종', '시리얼', '총카운터', '기준월', '월초흑백', '현재흑백', '당월흑백', '기본흑백', '흑백초과',
+    var head = ['거래처', '기기', '관리번호', 'MAC', '기종', '시리얼', '수집출처', '총카운터', '기준월', '월초흑백', '현재흑백', '당월흑백', '기본흑백', '흑백초과',
                 '월초컬러', '현재컬러', '당월컬러', '기본컬러', '컬러초과', '흑백단가', '컬러단가', '예상초과요금',
                 '토너K', '토너C', '토너M', '토너Y', '마지막수집', '상태', '에러경보', '경보내용'];
     var lines = [head.join(',')];
     list.forEach(function (d) {
-      var row = [d.site, d.name, d.model, d.serial, d.total, d.month, d.base_mono, d.cur_mono, d.use_mono, d.inc_mono, d.over_mono,
+      var row = [d.site, d.name, d.admin_no, d.mac, d.model, d.serial, d.source, d.total, d.month, d.base_mono, d.cur_mono, d.use_mono, d.inc_mono, d.over_mono,
                  d.base_color, d.cur_color, d.use_color, d.inc_color, d.over_color, d.rate_mono, d.rate_color, d.fee,
                  d.toner.k, d.toner.c, d.toner.m, d.toner.y, fmtLocal(d.last_at), d.status,
                  hasAlert(d) ? 'Y' : '', d.alert_summary || ''];
@@ -1270,6 +2110,14 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     if (inj) { addToner(Number(inj.dataset.dev), inj.dataset.color, inj); return; }
     var hist = ev.target.closest('[data-hist]');
     if (hist) { openTonerModal(Number(hist.dataset.hist)); return; }
+    var econBtn = ev.target.closest('[data-econ]');
+    if (econBtn) { openEconModal(Number(econBtn.dataset.econ)); return; }
+    var manual = ev.target.closest('[data-manual]');
+    if (manual) { openManualModal(Number(manual.dataset.manual)); return; }
+    var usageBtn = ev.target.closest('[data-history]');
+    if (usageBtn) { openUsage(Number(usageBtn.dataset.history)); return; }
+    var devEdit = ev.target.closest('[data-device-edit]');
+    if (devEdit) { openDeviceModal(Number(devEdit.dataset.deviceEdit)); return; }
     var b = ev.target.closest('.site-btn');
     if (!b) return;
     openCfg(b.dataset.site);
@@ -1290,8 +2138,63 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   document.querySelectorAll('[data-close-toner]').forEach(function (el) {
     el.addEventListener('click', closeTonerModal);
   });
+  document.querySelectorAll('[data-close-manual]').forEach(function (el) {
+    el.addEventListener('click', closeManualModal);
+  });
+  document.querySelectorAll('[data-close-device]').forEach(function (el) {
+    el.addEventListener('click', closeDeviceModal);
+  });
+  document.querySelectorAll('[data-close-econ]').forEach(function (el) {
+    el.addEventListener('click', closeEconModal);
+  });
+  document.getElementById('usageQ').addEventListener('click', loadUsage);
+  document.getElementById('usagePrev').addEventListener('click', function () { setUsageMonth('prev'); });
+  document.getElementById('usageThis').addEventListener('click', function () { setUsageMonth('this'); });
+  document.getElementById('usagePrintBtn').addEventListener('click', printUsage);
+  document.getElementById('usageMailBtn').addEventListener('click', openUsageMail);
+  document.getElementById('usageManualBtn').addEventListener('click', function () {
+    var id = usage.id;
+    closeUsage();
+    if (id) openManualModal(id);
+  });
+  document.getElementById('usageClose').addEventListener('click', closeUsage);
+  ['usageStart', 'usageEnd'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', loadUsage);
+  });
+  document.querySelectorAll('[data-close-mail]').forEach(function (el) {
+    el.addEventListener('click', closeUsageMail);
+  });
+  document.getElementById('mailSend').addEventListener('click', function () { sendUsageMail(this); });
+  document.getElementById('partAdd').addEventListener('click', function () { addPart(this); });
+  document.getElementById('partSelect').addEventListener('change', function () {
+    var opt = this.selectedOptions[0];
+    var costEl = document.getElementById('partCost');
+    if (opt && opt.dataset.cost && Number(opt.dataset.cost) > 0) costEl.placeholder = '단가 ' + nf(opt.dataset.cost);
+    else costEl.placeholder = '단가(선택)';
+  });
+  document.getElementById('manualSave').addEventListener('click', function () { saveManual(this); });
+  document.getElementById('deviceSave').addEventListener('click', function () { saveDevice(this); });
+  document.getElementById('deviceUsage').addEventListener('click', function () {
+    var id = deviceEditId;
+    closeDeviceModal();
+    if (id) openUsage(id);
+  });
+  ['mMono', 'mColor'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      var t = document.getElementById('mTotal');
+      if (t.value !== '') return;
+      var m = Number(document.getElementById('mMono').value || 0);
+      var c = Number(document.getElementById('mColor').value || 0);
+      t.placeholder = '자동 ' + nf(m + c);
+    });
+  });
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape') return;
+    if (!document.getElementById('mailModal').hidden) { closeUsageMail(); return; }
+    if (!document.getElementById('usageLayer').hidden) { closeUsage(); return; }
+    if (!document.getElementById('econModal').hidden) { closeEconModal(); return; }
+    if (!document.getElementById('manualModal').hidden) { closeManualModal(); return; }
+    if (!document.getElementById('deviceModal').hidden) { closeDeviceModal(); return; }
     if (!document.getElementById('tonerModal').hidden) { closeTonerModal(); return; }
     if (!cfgModal.hidden) closeCfg();
   });

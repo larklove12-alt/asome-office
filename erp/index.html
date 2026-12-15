@@ -188,9 +188,36 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
 /* ── 거래명세서 ── */
 #stmtLayer{position:fixed;inset:0;z-index:80;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
+.print-layer{position:fixed;inset:0;z-index:82;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
+.print-layer[hidden]{display:none !important}
 .stmt-actions{display:flex;justify-content:center;gap:8px;margin:0 auto 14px;max-width:210mm}
 .stmt-sheet{width:210mm;max-width:100%;margin:0 auto 30px;background:#fff;padding:13mm 12mm;box-shadow:var(--shadow-l);
   color:#111;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-size:12px;line-height:1.5}
+.btn-dark{background:#0b1727;color:#fff}
+.btn-dark:hover{background:#1e2c3f}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+/* A/S 방문예정일 색 */
+.visit{display:inline-flex;align-items:center;gap:5px;font-weight:800;white-space:nowrap}
+.visit-over{color:#cf1f28}
+.visit-today{color:#b46a00}
+.visit-soon{color:#0f7a4d}
+.visit-none{color:#93a3b8;font-weight:600}
+.badge-status{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;background:#eef3ff;color:#1d4ed8;white-space:nowrap}
+.badge-status.s-진행중{background:#fff8ea;color:#b46a00}
+.badge-status.s-재방문{background:#fdeff0;color:#cf1f28}
+.badge-status.s-완료{background:#eaf7f0;color:#0f7a4d}
+/* 콜카드 */
+.callcard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm;padding:8mm;background:#fff;width:210mm;max-width:100%;margin:0 auto 20px}
+.callcard{border:1.2px solid #0b1727;border-radius:6px;padding:4mm;display:flex;gap:4mm;align-items:center;height:63mm}
+.callcard .cc-main{flex:1;min-width:0}
+.callcard .cc-brand{font-size:9px;font-weight:800;color:#1d4ed8;letter-spacing:.08em}
+.callcard .cc-no{font-size:22px;font-weight:900;color:#0b1727;letter-spacing:-.03em;line-height:1.1;margin-top:2px}
+.callcard .cc-who{font-size:11px;font-weight:800;color:#0b1727;margin-top:3px}
+.callcard .cc-sub{font-size:9px;color:#4a5b70;line-height:1.5;margin-top:2px}
+.callcard .cc-tel{font-size:12px;font-weight:900;color:#0b1727;margin-top:5px}
+.callcard .cc-qr{width:26mm;text-align:center;flex:none}
+.callcard .cc-qr img{width:26mm;height:26mm;display:block}
+.callcard .cc-qr span{display:block;font-size:7px;color:#6d7d91;margin-top:2px;line-height:1.3}
 .stmt-title{text-align:center;font-size:26px;font-weight:800;letter-spacing:14px;margin:2px 0 14px;color:#111}
 .stmt-meta{display:flex;justify-content:space-between;font-size:11px;color:#333;margin-bottom:6px}
 .stmt-biz{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -249,11 +276,19 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 @page{size:A4;margin:10mm}
 @media print{
   body{background:#fff}
-  body > *{display:none !important}
-  #stmtLayer{display:block !important;position:static;background:#fff;padding:0;overflow:visible}
-  #stmtLayer .no-print{display:none !important}
+  body.print-stmt > *{display:none !important}
+  body.print-stmt #stmtLayer{display:block !important;position:static;background:#fff;padding:0;overflow:visible}
+  body.print-bill > *{display:none !important}
+  body.print-bill #billLayer{display:block !important;position:static;background:#fff;padding:0;overflow:visible}
+  body.print-penalty > *{display:none !important}
+  body.print-penalty #penaltyLayer{display:block !important;position:static;background:#fff;padding:0;overflow:visible}
+  body.print-callcard > *{display:none !important}
+  body.print-callcard #callCardLayer{display:block !important;position:static;background:#fff;padding:0;overflow:visible}
+  .stmt-actions,.no-print{display:none !important}
   .stmt-sheet{width:auto;max-width:none;margin:0;box-shadow:none;padding:0}
   .stmt-items tr{page-break-inside:avoid}
+  .callcard-grid{page-break-after:always}
+  .callcard-grid:last-child{page-break-after:auto}
 }
 
 /* ── 반응형 ── */
@@ -320,10 +355,13 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       <nav class="tabs" role="tablist" aria-label="메뉴">
         <button class="tab" role="tab" data-view="dashboard" aria-selected="true">📊 요약</button>
         <button class="tab" role="tab" data-view="sales" aria-selected="false">📤 출고·명세서</button>
+        <button class="tab" role="tab" data-view="billing" aria-selected="false">🧾 청구 마감</button>
         <button class="tab" role="tab" data-view="stock" aria-selected="false">📦 매입·재고</button>
         <button class="tab" role="tab" data-view="clients" aria-selected="false">🏢 거래처</button>
         <button class="tab" role="tab" data-view="rentals" aria-selected="false">🖨️ 임대기기</button>
+        <button class="tab" role="tab" data-view="as" aria-selected="false">🔧 A/S</button>
         <button class="tab" role="tab" data-view="ledger" aria-selected="false">📒 장부</button>
+        <button class="tab" role="tab" data-view="reports" aria-selected="false">📈 보고서</button>
         <button class="tab" role="tab" data-view="settings" aria-selected="false">⚙️ 설정</button>
       </nav>
       <div class="topbar-right">
@@ -416,13 +454,14 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           <h2>거래처</h2>
           <div class="sub">매출처·매입처를 구분해 두면 출고·매입 화면에서 바로 고를 수 있습니다.</div>
         </div>
-        <div class="head-actions"><button class="btn btn-primary btn-sm" id="newClient">+ 거래처 추가</button></div>
+        <div class="head-actions"><button class="btn btn-ghost btn-sm" id="bulkClientBtn">📥 홈택스 일괄 등록</button><button class="btn btn-primary btn-sm" id="newClient">+ 거래처 추가</button></div>
       </div>
       <div class="toolbar">
         <div class="seg" id="clientFilter">
           <button data-f="all" aria-pressed="true">전체</button>
           <button data-f="매출처" aria-pressed="false">매출처</button>
           <button data-f="매입처" aria-pressed="false">매입처</button>
+          <button data-f="unpaid" aria-pressed="false">미수 있음</button>
         </div>
       </div>
       <div class="card"><div class="table-wrap"><table class="tbl" id="clientsTable"></table></div></div>
@@ -440,11 +479,21 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         </div>
       </div>
       <div id="rentalCounterNote"></div>
-      <div class="kpis" id="rentalKpis" style="grid-template-columns:repeat(4,1fr)"></div>
+      <div class="kpis" id="rentalKpis" style="grid-template-columns:repeat(5,1fr)"></div>
+      <div class="toolbar">
+        <div class="seg" id="rentalFilter">
+          <button data-f="all" aria-pressed="true">전체</button>
+          <button data-f="expiring" aria-pressed="false">3개월 내 만료</button>
+          <button data-f="expired" aria-pressed="false">기간 지난 계약</button>
+        </div>
+        <div class="grow"></div>
+        <button class="btn btn-ghost btn-sm" id="callCardBtn">🏷 콜카드 QR 인쇄</button>
+        <button class="btn btn-ghost btn-sm" id="penaltyBtn">💰 해지 위약금</button>
+      </div>
       <div class="card"><div class="table-wrap"><table class="tbl" id="rentalsTable"></table></div></div>
       <p style="margin:12px 2px 0;font-size:.78rem;color:var(--muted);line-height:1.7">
-        수입 = 월 기본 임대료 × (설치월~이번 달) + 카운터 초과요금 &nbsp;·&nbsp;
-        지출 = 초기 기계 매입가 + 투입 토너·부품 매입원가<br>
+        총 수익 = 월 기본 임대료 × (설치월~이번 달) + 카운터 초과요금(누적) &nbsp;·&nbsp;
+        총 원가 = 초기 기계 매입가 + 누적 토너·드럼·부품 매입원가<br>
         토너는 카운터 대시보드에서 <b>K C M Y</b> 를 눌러 투입하면 이 기기의 지출로 자동으로 쌓입니다. 카운터 사이트명을 맞춰 두어야 연결됩니다.
       </p>
     </section>
@@ -475,12 +524,102 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       <div class="card"><div class="table-wrap"><table class="tbl" id="ledgerTable"></table></div></div>
     </section>
 
+    <!-- 청구 마감 -->
+    <section class="view" id="view-billing">
+      <div class="page-head">
+        <div>
+          <h2>청구 마감</h2>
+          <div class="sub">월 마감 때 <b>임대료 + 카운터 초과요금</b>으로 청구서 초안을 만들고, 확인·수정한 뒤 [확정]으로 잠깁니다. 확정 후에는 취소할 수 없습니다.</div>
+        </div>
+        <div class="head-actions">
+          <input class="input" type="month" id="billMonth" style="max-width:160px">
+          <button class="btn btn-ghost btn-sm" id="billRecalc">↻ 초안 다시 계산</button>
+          <button class="btn btn-primary btn-sm" id="billConfirmAll">초안 전체 확정</button>
+        </div>
+      </div>
+      <div id="billNotice"></div>
+      <div class="kpis" id="billKpis" style="grid-template-columns:repeat(4,1fr)"></div>
+      <div class="toolbar">
+        <div class="seg" id="billFilter">
+          <button data-f="all" aria-pressed="true">전체</button>
+          <button data-f="draft" aria-pressed="false">초안</button>
+          <button data-f="confirmed" aria-pressed="false">확정</button>
+        </div>
+        <div class="grow"></div>
+        <button class="btn btn-ghost btn-sm" id="billMailAll">📧 확정분 일괄 메일</button>
+        <button class="btn btn-ghost btn-sm" id="billBoltaAll" title="확정 청구서를 볼타 전자세금계산서로 발행">🧾 볼타 일괄 발행</button>
+      </div>
+      <div class="card"><div class="table-wrap"><table class="tbl" id="billTable"></table></div></div>
+      <p style="margin:12px 2px 0;font-size:.78rem;color:var(--muted);line-height:1.7">
+        초안은 몇 번이든 다시 계산할 수 있고 금액도 직접 고칠 수 있습니다. [확정]을 누르면 그 달 청구가 잠기고, 확정된 건만 메일·홈택스 .xls 로 나갑니다.
+      </p>
+    </section>
+
+    <!-- A/S -->
+    <section class="view" id="view-as">
+      <div class="page-head">
+        <div>
+          <h2>A/S 관리</h2>
+          <div class="sub">접수 → 진행중 → 재방문 → 완료. 방문예정일이 지났으면 빨강, 오늘이면 노랑으로 보입니다. 부품은 완료 전이라도 바로 재고에서 차감됩니다.</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary btn-sm" id="newAs">+ A/S 접수</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="seg" id="asFilter">
+          <button data-f="all" aria-pressed="true">전체</button>
+          <button data-f="접수" aria-pressed="false">접수</button>
+          <button data-f="진행중" aria-pressed="false">진행중</button>
+          <button data-f="재방문" aria-pressed="false">재방문</button>
+          <button data-f="완료" aria-pressed="false">완료</button>
+        </div>
+        <div class="grow"></div>
+        <input class="input" id="asSearch" placeholder="거래처·기기·관리번호 검색" style="max-width:240px">
+      </div>
+      <div class="kpis" id="asKpis" style="grid-template-columns:repeat(4,1fr)"></div>
+      <div class="card"><div class="table-wrap"><table class="tbl" id="asTable"></table></div></div>
+    </section>
+
+    <!-- 보고서 -->
+    <section class="view" id="view-reports">
+      <div class="page-head">
+        <div>
+          <h2>보고서</h2>
+          <div class="sub">매출과 토너 원가, 사용량 추이, A/S 유형을 한 화면에서 봅니다.</div>
+        </div>
+        <div class="head-actions">
+          <input class="input" type="month" id="repFrom" style="max-width:150px">
+          <span style="align-self:center;color:var(--muted)">~</span>
+          <input class="input" type="month" id="repTo" style="max-width:150px">
+          <button class="btn btn-ghost btn-sm" id="repLoad">조회</button>
+          <button class="btn btn-ghost btn-sm" id="repCsv">CSV</button>
+        </div>
+      </div>
+      <div id="reportArea"><div class="empty">기간을 고르고 [조회]를 눌러 주세요.</div></div>
+    </section>
+
     <!-- 설정 -->
     <section class="view" id="view-settings">
       <div class="page-head">
         <div>
           <h2>설정</h2>
           <div class="sub">거래명세서에 찍히는 공급자 정보입니다. 사업자번호·업태·종목을 채워 두세요.</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-head"><h3>볼타 전자세금계산서</h3><span class="hint" id="boltaHint">확인 중…</span></div>
+        <div class="card-pad">
+          <div id="boltaBox"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn-ghost btn-sm" id="boltaTest">연결 테스트 (발행 마감일 조회)</button>
+            <button class="btn btn-ghost btn-sm" id="boltaRefresh">상태 새로고침</button>
+          </div>
+          <p class="hint" style="margin-top:10px;font-size:.78rem;line-height:1.7">
+            발행 순서: 볼타 가입 → 워크스페이스(사업자) 만들기 → <b>공동인증서 등록</b> → 개발자센터 → 연동 만들기 → API 인증키(라이브 <code>live_…</code>) 발급 →
+            서버에 <code>wrangler secret put BOLTA_API_KEY</code> 또는 <code>BOLTA_API_KEY=… python3 deploy.py</code>.<br>
+            키를 넣기 전에도 화면은 그대로 동작하고, 발행 버튼만 안내 문구로 바뀝니다. 테스트 키(<code>test_…</code>)를 넣으면 국세청에 나가지 않고 연습할 수 있습니다.
+          </p>
         </div>
       </div>
       <div class="card" style="margin-bottom:14px">
@@ -652,6 +791,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         <label class="field span-2"><span>관리명 (기기명)</span><input class="input" id="rentalName" placeholder="예: 상무노무법인 1호기 / 어썸-001"></label>
         <label class="field"><span>기종</span><input class="input" id="rentalModel" placeholder="예: iR-ADV C5560i"></label>
         <label class="field"><span>시리얼 (참고용)</span><input class="input" id="rentalSerial" placeholder="속도업하면 시리얼이 겹쳐 참고만 함"></label>
+        <label class="field"><span>관리번호 (콜카드 번호)</span><input class="input" id="rentalAdminNo" placeholder="예: A0007 (비우면 카운터 값을 씀)"></label>
+        <label class="field"><span>계약 시작일</span><input class="input" type="date" id="rentalContractStart"></label>
+        <label class="field"><span>계약 개월</span><input class="input num" type="number" min="0" step="1" id="rentalContractMonths" placeholder="예: 36"></label>
+        <label class="field"><span>계약 종료일 (자동 계산됨·수정 가능)</span><input class="input" type="date" id="rentalContractEnd"></label>
         <label class="field span-2"><span>연결 거래처</span><select class="input" id="rentalClient"></select></label>
         <label class="field span-2"><span>카운터 사이트명 (카운터 대시보드와 똑같이)</span><input class="input" id="rentalSite" list="counterSiteList" placeholder="예: 상무노무법인"><datalist id="counterSiteList"></datalist></label>
         <label class="field"><span>설치일</span><input class="input" type="date" id="rentalInstall"></label>
@@ -749,7 +892,8 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <label class="chk"><input type="checkbox" id="hxSales"> 출고 매출 <small id="hxSalesN"></small></label>
-        <label class="chk"><input type="checkbox" id="hxRent"> 월 임대료 <small id="hxRentN"></small></label>
+        <label class="chk"><input type="checkbox" id="hxInv"> 확정 청구서 기준(임대+초과) <small id="hxInvN"></small></label>
+        <label class="chk"><input type="checkbox" id="hxRent"> 월 임대료(거래처 요금) <small id="hxRentN"></small></label>
         <label class="chk"><input type="checkbox" id="hxIssued"> 발행완료 건 빼기</label>
       </div>
       <div id="hxSummary" style="margin-top:14px"></div>
@@ -767,8 +911,135 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
 <div class="toast" id="toast"></div>
 
+<!-- 청구서 상세·수정 -->
+<div class="modal" id="billModal" hidden>
+  <div class="sheet wide">
+    <div class="sheet-head"><h2 id="billTitle">청구서</h2><button class="close-x" data-close="billModal">×</button></div>
+    <div class="sheet-body" id="billBody"></div>
+    <div class="sheet-foot">
+      <button class="btn btn-ghost" data-close="billModal">닫기</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" id="billPrint">🖨 명세서 인쇄</button>
+      <button class="btn btn-ghost" id="billMail">📧 메일</button>
+      <button class="btn btn-primary" id="billSave">저장</button>
+      <button class="btn btn-dark" id="billConfirm">확정</button>
+    </div>
+  </div>
+</div>
+
+<!-- A/S 접수·처리 -->
+<div class="modal" id="asModal" hidden>
+  <div class="sheet wide">
+    <div class="sheet-head"><h2 id="asTitle">A/S 접수</h2><button class="close-x" data-close="asModal">×</button></div>
+    <div class="sheet-body">
+      <input type="hidden" id="asId">
+      <div class="form-grid">
+        <label class="field span-2"><span>임대기기 (있으면 고르기)</span><select class="input" id="asRental"></select></label>
+        <label class="field span-2"><span>거래처</span><select class="input" id="asClient"></select></label>
+        <label class="field"><span>상태</span><select class="input" id="asStatus">
+          <option>접수</option><option>진행중</option><option>재방문</option><option>완료</option>
+        </select></label>
+        <label class="field"><span>담당 사원</span><input class="input" id="asEngineer" placeholder="예: 지수"></label>
+        <label class="field"><span>방문예정일</span><input class="input" type="date" id="asVisitDate"></label>
+        <label class="field"><span>방문 시간</span><input class="input" id="asVisitTime" placeholder="예: 14:30"></label>
+        <label class="field"><span>요청자</span><input class="input" id="asRequester" placeholder="예: 총무 김과장"></label>
+        <label class="field"><span>연락처</span><input class="input" id="asPhone" placeholder="010-0000-0000"></label>
+        <label class="field span-2"><span>고장 유형</span><input class="input" id="asFault" list="faultList" placeholder="예: 용지걸림 / 출력화질"><datalist id="faultList">
+          <option>출력화질</option><option>스캔화질</option><option>용지걸림</option><option>소음</option><option>소모품불량</option><option>부품불량</option><option>네트워크</option><option>팩스오류</option><option>드라이버오류</option><option>전원문제</option><option>사전점검</option><option>소모품배송</option><option>설치</option><option>철수</option><option>기기교체</option><option>원격대응</option>
+        </datalist></label>
+        <label class="field span-2"><span>고장 증상</span><input class="input" id="asSymptom" placeholder="예: 흑백 인쇄에 세로 줄"></label>
+        <label class="field span-4"><span>처리 내용</span><textarea class="input" id="asHandling" rows="2" style="height:auto;min-height:64px;padding:10px 12px"></textarea></label>
+      </div>
+      <div class="card" style="margin-top:14px;box-shadow:none">
+        <div class="card-head"><h3>부품 차감 (선택)</h3><span class="hint">고르면 <b>완료 전이라도</b> 바로 재고에서 빠지고 기기 원가에 쌓임</span></div>
+        <div class="card-pad" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+          <label class="field" style="min-width:110px"><span>색</span><select class="input" id="asPartColor"><option value="">선택 안 함</option><option>K</option><option>C</option><option>M</option><option>Y</option></select></label>
+          <label class="field" style="min-width:90px"><span>수량</span><input class="input num" type="number" min="1" max="20" value="1" id="asPartQty"></label>
+          <button class="btn btn-ghost btn-sm" id="asPartIssue">부품 차감</button>
+          <div id="asPartInfo" class="hint" style="flex:1;margin:0"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-danger" id="asDelete" hidden>삭제</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" data-close="asModal">취소</button>
+      <button class="btn btn-primary" id="asSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 위약금 계산기 -->
+<div class="modal" id="penaltyModal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><h2>해지 위약금 계산</h2><button class="close-x" data-close="penaltyModal">×</button></div>
+    <div class="sheet-body">
+      <div class="form-grid two">
+        <label class="field span-2"><span>임대기기</span><select class="input" id="penRental"></select></label>
+        <label class="field"><span>해지일</span><input class="input" type="date" id="penEndDate"></label>
+        <label class="field"><span>요율 (%)</span><input class="input num" type="number" min="0" max="100" id="penRate" value="30"></label>
+      </div>
+      <div class="hx-note" style="margin-top:12px">위약금 = <b>최근 3개월 평균요금 × 잔여개월 × 요율 ÷ 100</b>. 평균요금은 월 임대료 + 카운터 초과요금 평균으로 계산합니다.</div>
+      <div id="penResult" style="margin-top:12px"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-ghost" data-close="penaltyModal">닫기</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost" id="penCalc">계산</button>
+      <button class="btn btn-primary" id="penPrint">청구서 인쇄</button>
+    </div>
+  </div>
+</div>
+
+<!-- 홈택스 거래처 일괄 등록 -->
+<div class="modal" id="bulkModal" hidden>
+  <div class="sheet wide">
+    <div class="sheet-head"><h2>홈택스 거래처 일괄 등록</h2><button class="close-x" data-close="bulkModal">×</button></div>
+    <div class="sheet-body">
+      <div class="hx-note">홈택스에서 받은 전자세금계산서 목록(.xls/.xlsx)을 올리면 <b>공급받는자 = 매출처</b>, <b>공급자 = 매입처</b>로 읽어 등록합니다. 이미 있는 사업자번호는 자동으로 건너뜁니다.</div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <input type="file" id="bulkFile" accept=".xls,.xlsx,.csv" class="input" style="max-width:320px;padding:8px">
+        <button class="btn btn-primary btn-sm" id="bulkRun">읽어서 등록</button>
+      </div>
+      <div id="bulkResult" style="margin-top:14px"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-ghost" data-close="bulkModal">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 청구서 인쇄 -->
+<div id="billLayer" class="print-layer" hidden>
+  <div class="stmt-actions no-print">
+    <button class="btn btn-primary btn-sm" id="billPrintGo">🖨 인쇄 / PDF 저장</button>
+    <button class="btn btn-ghost btn-sm" id="billClose">닫기</button>
+  </div>
+  <div class="stmt-sheet" id="billSheet"></div>
+</div>
+
+<!-- 위약금 청구서 인쇄 -->
+<div id="penaltyLayer" class="print-layer" hidden>
+  <div class="stmt-actions no-print">
+    <button class="btn btn-primary btn-sm" id="penPrintGo">🖨 인쇄 / PDF 저장</button>
+    <button class="btn btn-ghost btn-sm" id="penClose">닫기</button>
+  </div>
+  <div class="stmt-sheet" id="penSheet"></div>
+</div>
+
+<!-- 콜카드(QR) 인쇄 -->
+<div id="callCardLayer" class="print-layer" hidden>
+  <div class="stmt-actions no-print">
+    <button class="btn btn-primary btn-sm" id="ccPrintGo">🖨 인쇄 / PDF 저장</button>
+    <button class="btn btn-ghost btn-sm" id="ccClose">닫기</button>
+    <span class="hint" id="ccHint" style="align-self:center"></span>
+  </div>
+  <div id="callCardSheet"></div>
+</div>
+
 <script src="xlsx.full.min.js?v=20261206"></script>
 <script src="hometax-xls.js?v=20261206"></script>
+<script src="qrcode.min.js?v=20261215"></script>
 
 <script>
 (function () {
@@ -786,6 +1057,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     summary: null, today: '', dashMonth: '',
     saleFilter: 'all', saleSearch: '', clientFilter: 'all',
     ledgerMonth: '', ledgerFilter: 'all', ledgerMonthTouched: false,
+    invoices: [], invoiceSummary: null, invoiceMonth: '', billFilter: 'all',
+    asList: [], asStatuses: [], asFilter: 'all', asSearch: '',
+    receivables: null, rentalFilter: 'all', report: null,
+    taxInvoices: [], bolta: { configured: false },
   };
 
   /* ---------- helpers ---------- */
@@ -903,6 +1178,14 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     S.counterInfo = st.counter || { ok: true, sites: [], devices: [] };
     S.tonerMap = st.toner_map || {};
     S.summary = st.summary || null;
+    S.invoices = st.invoices || [];
+    S.invoiceSummary = st.invoice_summary || null;
+    S.invoiceMonth = st.invoice_month || '';
+    S.asList = st.as_list || [];
+    S.asStatuses = st.as_statuses || ['접수', '진행중', '재방문', '완료'];
+    S.receivables = st.receivables || null;
+    S.taxInvoices = st.tax_invoices || [];
+    S.bolta = st.bolta || { configured: false };
     S.today = st.today || today();
     S.dashMonth = (S.summary && S.summary.month) || today().slice(0, 7);
     if (!S.ledgerMonthTouched) S.ledgerMonth = (S.summary && S.summary.month) || today().slice(0, 7);
@@ -945,6 +1228,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       `<div class="kpi ${margin >= 0 ? 'good' : 'warn'}"><div class="lab">매출 − 매입</div><div class="val">${won(margin)}</div><div class="foot">이번 달 차액</div></div>`,
       `<div class="kpi ${(sum.unpaid.total || 0) > 0 ? 'warn' : ''}"><div class="lab">총 미수금</div><div class="val">${won(sum.unpaid.total)}</div><div class="foot">${sum.unpaid.n || 0}건 미수</div></div>`,
       `<div class="kpi ${shortage > 0 ? 'warn' : 'good'}"><div class="lab">재고 0 이하 (소모품)</div><div class="val">${shortage}<small>개 품목</small></div><div class="foot">소모품 ${(sum.stock_consumables && sum.stock_consumables.total) || 0}종 중</div></div>`,
+      `<div class="kpi ${(S.rentals || []).filter((r) => r.active && r.expiring).length ? 'warn' : 'good'}"><div class="lab">3개월 내 만료</div><div class="val">${(S.rentals || []).filter((r) => r.active && r.expiring).length}<small>대</small></div><div class="foot">${(S.rentals || []).filter((r) => r.active && r.expired).length}대는 기간 지남</div></div>`,
     ].join('');
 
     const recentSales = S.sales.slice(0, 5);
@@ -1178,9 +1462,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           <td class="muted">${s.sale_kind === '무상' ? '<span class="badge amber" style="height:20px;font-size:.68rem">무상</span> ' : ''}${esc(s.item_summary || '')}${s.line_count > 1 ? ' 외' : ''}</td>
           <td class="r">${num(s.total)}원</td>
           <td class="c">${saleStatusBadge(s)}</td>
-          <td class="c">${taxBadge(s)}</td>
+          <td class="c">${taxBadge(s)}${boltaStatusBadge(taxBySource()['sale:' + s.id])}</td>
           <td class="c nowrap">
             <button class="btn btn-ghost btn-sm" data-stmt="${s.id}">명세서</button>
+            ${boltaActions('sale', s.id)}
             <button class="btn btn-danger btn-sm" data-del-sale="${s.id}">삭제</button>
           </td>
         </tr>`).join('')}</tbody>`;
@@ -1456,24 +1741,45 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   });
 
   function renderClients() {
-    const rows = S.clients.filter((c) => S.clientFilter === 'all' || c.kind === S.clientFilter);
+    const recvBy = {};
+    ((S.receivables && S.receivables.rows) || []).forEach((r) => {
+      if (r.client_id) recvBy['id' + r.client_id] = r;
+      recvBy['n' + r.client_name] = r;
+    });
+    const recvOf = (c) => recvBy['id' + c.id] || recvBy['n' + c.name] || null;
+    const rows = S.clients.filter((c) => {
+      if (S.clientFilter === 'unpaid') {
+        const r = recvOf(c);
+        return !!(r && r.unpaid > 0);
+      }
+      return S.clientFilter === 'all' || c.kind === S.clientFilter;
+    });
     const t = $('#clientsTable');
     if (!rows.length) { t.innerHTML = '<tbody><tr><td class="empty">거래처가 없습니다.</td></tr></tbody>'; return; }
+    const recvSum = (S.receivables && S.receivables.totals) || { total: 0, paid: 0, unpaid: 0 };
     t.innerHTML = `<thead><tr>
-        <th>구분</th><th>상호</th><th>사업자번호</th><th>대표자</th><th>연락처</th>
-        <th>세금계산서 이메일</th><th class="r">월 임대료</th><th>주소</th><th class="c">관리</th>
-      </tr></thead><tbody>${rows.map((c) => `
+        <th>구분</th><th>상호</th><th>사업자번호</th><th>연락처</th><th class="r">월 임대료</th>
+        <th class="r">매출 합계</th><th class="r">수금</th><th class="r">미수금</th><th class="r">미수율</th><th class="c">관리</th>
+      </tr></thead><tbody>${rows.map((c) => {
+        const r = recvOf(c);
+        return `
         <tr style="${c.active ? '' : 'opacity:.5'}">
           <td><span class="badge ${c.kind === '매입처' ? 'amber' : 'blue'}">${esc(c.kind)}</span></td>
           <td class="name">${esc(c.name)}${Number(c.monthly_rent) > 0 ? ' <span class="badge blue" style="height:20px;font-size:.68rem">임대</span>' : ''}</td>
           <td class="muted nowrap">${esc(c.bizno || '-')}</td>
-          <td class="muted">${esc(c.ceo || '-')}</td>
           <td class="muted nowrap">${esc(c.phone || '-')}</td>
-          <td class="muted">${esc(c.email || '-')}</td>
           <td class="r">${Number(c.monthly_rent) > 0 ? '<b class="pos">' + num(c.monthly_rent) + '원</b>' : '<span class="muted">-</span>'}</td>
-          <td class="muted">${esc(c.address || '-')}</td>
+          <td class="r">${r ? num(r.total) + '원' : '<span class="muted">-</span>'}</td>
+          <td class="r">${r ? num(r.paid) + '원' : '<span class="muted">-</span>'}</td>
+          <td class="r ${r && r.unpaid > 0 ? 'neg' : ''}">${r ? (r.unpaid > 0 ? '<b>' + num(r.unpaid) + '원</b>' : '<span class="muted">0원</span>') : '<span class="muted">-</span>'}</td>
+          <td class="r">${r ? (r.rate > 0 ? '<b>' + r.rate + '%</b>' : '<span class="muted">0%</span>') : '-'}</td>
           <td class="c"><button class="btn btn-ghost btn-sm" data-edit-client="${c.id}">수정</button></td>
-        </tr>`).join('')}</tbody>`;
+        </tr>`;
+      }).join('')}</tbody>
+      <tfoot><tr><th colspan="5" style="text-align:right">거래 원장 합계</th>
+        <th class="r">${num(recvSum.total)}원</th><th class="r">${num(recvSum.paid)}원</th>
+        <th class="r ${recvSum.unpaid > 0 ? 'neg' : ''}">${num(recvSum.unpaid)}원</th>
+        <th class="r">${recvSum.total > 0 ? Math.round((recvSum.unpaid / recvSum.total) * 1000) / 10 + '%' : '-'}</th><th></th></tr></tfoot>`;
   }
 
   $('#clientFilter').addEventListener('click', (e) => {
@@ -1486,14 +1792,20 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
   /* ---------- 임대기기 ---------- */
   function renderRentals() {
-    const list = S.rentals || [];
+    const all = S.rentals || [];
+    const expiring = all.filter((r) => r.active && r.expiring);
+    const expired = all.filter((r) => r.active && r.expired);
+    const list = all.filter((r) => S.rentalFilter === 'all'
+      || (S.rentalFilter === 'expiring' && r.expiring)
+      || (S.rentalFilter === 'expired' && r.expired));
     const t = S.rentalTotals || { income: 0, rent_income: 0, counter_fee: 0, expense: 0, machine: 0, consumable: 0, net: 0, n: 0, months: 0 };
     const recover = t.machine > 0 ? Math.round((t.income / t.machine) * 1000) / 10 : null;
     $('#rentalKpis').innerHTML = [
-      `<div class="kpi accent"><div class="lab">임대 수입 합계</div><div class="val">${won(t.income || 0)}</div><div class="foot">임대료 ${num(t.rent_income || 0)} + 카운터 초과 ${num(t.counter_fee || 0)}</div></div>`,
-      `<div class="kpi"><div class="lab">지출 합계</div><div class="val">${won(t.expense || 0)}</div><div class="foot">기계값 ${num(t.machine || 0)} + 소모품 ${num(t.consumable || 0)}</div></div>`,
-      `<div class="kpi ${(t.net || 0) >= 0 ? 'good' : 'warn'}"><div class="lab">순이익 합계</div><div class="val">${(t.net || 0) >= 0 ? '+' : '−'}${won(Math.abs(t.net || 0))}</div><div class="foot">${t.n || 0}대 · 설치 개월 합 ${t.months || 0}</div></div>`,
+      `<div class="kpi accent"><div class="lab">총 수익 (누적)</div><div class="val">${won(t.income || 0)}</div><div class="foot">임대료 ${num(t.rent_income || 0)} + 카운터 초과 ${num(t.counter_fee || 0)}</div></div>`,
+      `<div class="kpi"><div class="lab">총 원가</div><div class="val">${won(t.expense || 0)}</div><div class="foot">기계값 ${num(t.machine || 0)} + 소모품 ${num(t.consumable || 0)}</div></div>`,
+      `<div class="kpi ${(t.net || 0) >= 0 ? 'good' : 'warn'}"><div class="lab">누적 순이익</div><div class="val">${(t.net || 0) >= 0 ? '+' : '−'}${won(Math.abs(t.net || 0))}</div><div class="foot">${t.n || 0}대 · 설치 개월 합 ${t.months || 0}</div></div>`,
       `<div class="kpi"><div class="lab">기계값 회수율</div><div class="val">${recover === null ? '-' : num(recover) + '<small>%</small>'}</div><div class="foot">수입 ÷ 기계 매입가</div></div>`,
+      `<div class="kpi ${expiring.length ? 'warn' : 'good'}"><div class="lab">3개월 내 만료</div><div class="val">${expiring.length}<small>대</small></div><div class="foot">${expired.length ? '기간 지난 계약 ' + expired.length + '대' : '재계약 챙길 기기'}</div></div>`,
     ].join('');
 
     $('#rentalCounterNote').innerHTML = (S.counterInfo && S.counterInfo.ok === false)
@@ -1506,15 +1818,18 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       return;
     }
     tbl.innerHTML = `<thead><tr>
-        <th>관리명</th><th>거래처</th><th>카운터</th><th>설치</th><th class="r">월 임대료</th>
-        <th class="r">총수입</th><th class="r">총지출</th><th class="r">순이익</th><th class="r">회수율</th><th class="c">관리</th>
+        <th>관리명 / 관리번호</th><th>거래처</th><th>카운터</th><th>설치</th><th class="r">월 임대료</th>
+        <th>계약기간</th><th class="r">총 수익</th><th class="r">총 원가</th><th class="r">누적 순이익</th><th class="r">회수율</th><th class="c">관리</th>
       </tr></thead><tbody>${list.map((r) => `
         <tr style="${r.active ? '' : 'opacity:.5'}">
-          <td class="name">${esc(r.name)}${r.model || r.serial ? `<div class="muted">${esc(r.model || '')}${r.serial ? (r.model ? ' · ' : '') + esc(r.serial) : ''}</div>` : ''}</td>
+          <td class="name">${esc(r.name)}${r.admin_no ? ' <span class="badge gray" style="height:20px;font-size:.68rem">' + esc(r.admin_no) + '</span>' : ''}${r.model || r.serial ? `<div class="muted">${esc(r.model || '')}${r.serial ? (r.model ? ' · ' : '') + esc(r.serial) : ''}</div>` : ''}</td>
           <td class="muted">${esc(r.client_label || '-')}</td>
           <td>${r.site ? `<span class="badge ${r.counter_matched ? 'blue' : 'gray'}" title="${r.counter_matched ? '카운터와 연결됨' : '카운터에서 이 사이트명을 찾지 못함'}">${esc(r.site)}</span>` : '<span class="muted">-</span>'}</td>
           <td class="nowrap">${r.install_date ? dashDate(r.install_date) : '-'}<div class="muted">${r.months ? r.months + '개월' : ''}</div></td>
           <td class="r">${num(r.monthly_rent)}원</td>
+          <td class="nowrap">${r.contract_end_calc
+            ? dashDate(r.contract_end_calc) + '<div class="' + (r.expired ? 'neg' : (r.expiring ? '' : 'muted')) + '" style="font-size:.76rem;font-weight:800">' + (r.expired ? '만료 ' + Math.abs(r.days_left) + '일 지남' : (r.days_left === 0 ? '오늘 만료' : r.days_left + '일 남음')) + '</div>'
+            : '<span class="muted">기간 없음</span>'}</td>
           <td class="r">${num(r.income)}원<div class="muted">${r.counter_fee ? '초과 ' + num(r.counter_fee) + '원' : ''}</div></td>
           <td class="r">${num(r.expense)}원<div class="muted">기계 ${num(r.machine_cost)} · 소모품 ${num((r.toner_cost || 0) + (r.free_cost || 0))}</div></td>
           <td class="r ${r.net >= 0 ? 'pos' : 'neg'}"><b>${r.net >= 0 ? '+' : '−'}${num(Math.abs(r.net))}원</b></td>
@@ -1522,6 +1837,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           <td class="c nowrap">
             <button class="btn btn-ghost btn-sm" data-rental-detail="${r.id}">내역</button>
             <button class="btn btn-ghost btn-sm" data-edit-rental="${r.id}">수정</button>
+            <button class="btn btn-ghost btn-sm" data-penalty="${r.id}" title="해지 위약금 계산">위약금</button>
           </td>
         </tr>`).join('')}</tbody>`;
   }
@@ -1551,6 +1867,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     $('#rentalName').value = r ? r.name : '';
     $('#rentalModel').value = r ? (r.model || '') : '';
     $('#rentalSerial').value = r ? (r.serial || '') : '';
+    $('#rentalAdminNo').value = r ? (r.admin_no || '') : '';
+    $('#rentalContractStart').value = r ? (r.contract_start || '') : '';
+    $('#rentalContractMonths').value = r && Number(r.contract_months) > 0 ? Number(r.contract_months) : '';
+    $('#rentalContractEnd').value = r ? (r.contract_end || '') : '';
     $('#rentalSite').value = r ? (r.site || '') : '';
     $('#rentalInstall').value = r ? (r.install_date || '') : (S.today || today());
     $('#rentalPurchase').value = r ? Number(r.purchase_price) || 0 : 0;
@@ -1574,6 +1894,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       model: $('#rentalModel').value.trim(),
       serial: $('#rentalSerial').value.trim(),
       site: $('#rentalSite').value.trim(),
+      admin_no: $('#rentalAdminNo').value.trim(),
+      contract_start: $('#rentalContractStart').value,
+      contract_months: Math.max(0, Math.round(Number($('#rentalContractMonths').value || 0))),
+      contract_end: $('#rentalContractEnd').value,
       client_id: clientId,
       client_name: clientId && opt ? opt.textContent.split(' · ')[0].trim() : '',
       install_date: $('#rentalInstall').value,
@@ -1601,6 +1925,21 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     } catch (e) { toast(e.message, true); }
   }
   $('#saveRental').addEventListener('click', saveRental);
+  /* 계약 시작일 + 개월 → 종료일 자동 계산(직접 고친 종료일은 덮지 않음) */
+  function autoContractEnd() {
+    const start = $('#rentalContractStart').value;
+    const months = Number($('#rentalContractMonths').value || 0);
+    if (!start || months <= 0) return;
+    const d = new Date(start + 'T00:00:00');
+    if (isNaN(d.getTime())) return;
+    const day = d.getDate();
+    const out = new Date(d.getFullYear(), d.getMonth() + months, day);
+    if (out.getDate() !== day) out.setDate(0);
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    $('#rentalContractEnd').value = out.getFullYear() + '-' + pad(out.getMonth() + 1) + '-' + pad(out.getDate());
+  }
+  $('#rentalContractStart').addEventListener('change', autoContractEnd);
+  $('#rentalContractMonths').addEventListener('input', autoContractEnd);
   $('#deleteRental').addEventListener('click', async () => {
     const id = $('#rentalId').value;
     if (!id) return;
@@ -1754,7 +2093,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   const HX = window.ASOME_HOMETAX || null;
   const hxState = {
     dateMode: 'mixed', typeCode: '02',
-    includeSales: true, includeRent: true, excludeIssued: true,
+    includeSales: true, includeInvoices: true, includeRent: true, excludeIssued: true,
     details: new Map(),
   };
 
@@ -1876,7 +2215,49 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       });
     }
 
-    if (hxState.includeRent) {
+    let invForMonth = (S.invoices || []).filter((x) => String(x.month) === String(month));
+    if (hxState.includeInvoices && (String(S.invoiceMonth) !== String(month) || !invForMonth.length)) {
+      try {
+        const r = await api('/invoices?month=' + encodeURIComponent(month));
+        invForMonth = (r.invoices || []).filter((x) => String(x.month) === String(month));
+      } catch (e) { /* 청구서를 못 읽으면 임대료 기준으로 둔다 */ }
+    }
+    const confirmedInvoices = invForMonth.filter((x) => x.status === '확정');
+    const useInvoices = hxState.includeInvoices && confirmedInvoices.length > 0;
+
+    if (useInvoices) {
+      /* 확정된 청구서(임대료 + 카운터 초과요금)를 거래처별 한 장으로 묶는다 */
+      const groups = {};
+      confirmedInvoices.forEach((x) => {
+        const k = x.client_id ? 'id' + x.client_id : 'n' + x.client_name;
+        if (!groups[k]) groups[k] = { client_id: x.client_id, name: x.client_name, supply: 0, over: 0, n: 0 };
+        groups[k].supply += (Number(x.rent_fee) || 0) + (Number(x.over_fee) || 0);
+        groups[k].over += Number(x.over_fee) || 0;
+        groups[k].n += 1;
+      });
+      Object.keys(groups).forEach((k) => {
+        const g = groups[k];
+        const c = (g.client_id ? clientById(g.client_id) : null) || S.clients.find((x) => x.name === g.name) || { name: g.name };
+        const supply = Math.max(0, Math.round(g.supply));
+        if (supply <= 0) return;
+        const biz = hxDigits(c.bizno);
+        if (biz.length !== 10) { excluded.push({ who: c.name, no: '확정 청구서', why: '사업자등록번호 없음/형식 오류' }); return; }
+        if (!c.email) warnings.push({ level: 'warn', msg: c.name + ': 이메일이 없어 전자세금계산서가 메일로 나가지 않습니다.' });
+        const date = hxState.dateMode === 'today' ? todayYmd : lastDay;
+        const tax = HX.vatOf(supply, 0.1);
+        const itemName = (c.rent_item || '복합기 월 임대료') + (g.over > 0 ? '(초과요금 포함)' : '');
+        included.push({
+          kind: 'inv', who: c.name, no: '청구서 ' + g.n + '건', date, total: supply + tax,
+          model: {
+            date, typeCode: hxState.typeCode, client: hxClient(c),
+            items: [{ name: itemName, spec: '', qty: 1, price: supply, supply, tax }],
+            supply, tax, remark: HX.remarkFor(date, month, ''),
+          },
+        });
+      });
+    }
+
+    if (!useInvoices && hxState.includeRent) {
       rentClients.forEach((c) => {
         const rent = Math.max(0, Math.round(Number(c.monthly_rent) || 0));
         if (rent <= 0) return;
@@ -1898,7 +2279,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       });
     }
 
-    const rentWho = new Set(included.filter((x) => x.kind === 'rent').map((x) => x.who));
+    const rentWho = new Set(included.filter((x) => x.kind === 'rent' || x.kind === 'inv').map((x) => x.who));
     const both = [...new Set(included.filter((x) => x.kind === 'sale' && rentWho.has(x.who)).map((x) => x.who))];
     if (both.length) {
       warnings.push({ level: 'info', msg: both.join(', ') + ' — 출고와 월 임대료가 각각 별도 계산서로 들어갑니다. 임대료가 출고에 이미 들어 있다면 [월 임대료]를 꺼 주세요.' });
@@ -1916,6 +2297,8 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       rentClients: rentClients.length,
       nSale: included.filter((x) => x.kind === 'sale').length,
       nRent: included.filter((x) => x.kind === 'rent').length,
+      nInv: included.filter((x) => x.kind === 'inv').length,
+      nInvoiceDocs: included.filter((x) => x.kind === 'inv').length,
     };
   }
 
@@ -1923,15 +2306,16 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     const parts = Math.max(1, Math.ceil(pkg.models.length / HX.MAX_ROWS));
     $('#hxSalesN').textContent = '(' + pkg.saleTarget + '건' + (pkg.skippedIssued ? ' · 발행완료 ' + pkg.skippedIssued + '건 제외' : '') + ')';
     $('#hxRentN').textContent = '(' + pkg.rentClients + '건)';
+    if ($('#hxInvN')) $('#hxInvN').textContent = '(' + pkg.nInvoiceDocs + '건 확정)';
 
     let html = '<div class="card"><div class="card-head"><h3>내보낼 계산서 ' + pkg.models.length + '건</h3>' +
-      '<span class="hint">출고 ' + pkg.nSale + ' · 임대 ' + pkg.nRent + ' · 파일 ' + parts + '개 · 공급가 ' + num(pkg.supplySum) + '원 · 세액 ' + num(pkg.taxSum) + '원</span></div>';
+      '<span class="hint">출고 ' + pkg.nSale + ' · 청구서 ' + pkg.nInv + ' · 임대 ' + pkg.nRent + ' · 파일 ' + parts + '개 · 공급가 ' + num(pkg.supplySum) + '원 · 세액 ' + num(pkg.taxSum) + '원</span></div>';
     if (!pkg.models.length) {
       html += '<div class="empty">이 달에 내보낼 계산서가 없습니다.</div>';
     } else {
       html += '<div class="table-wrap" style="max-height:260px;overflow:auto"><table class="tbl"><thead><tr>' +
         '<th>구분</th><th>거래처</th><th>번호</th><th class="c">작성일자</th><th class="r">합계</th></tr></thead><tbody>' +
-        pkg.included.map((x) => '<tr><td><span class="badge ' + (x.kind === 'rent' ? 'amber' : 'blue') + '">' + (x.kind === 'rent' ? '임대료' : '출고') + '</span></td>' +
+        pkg.included.map((x) => '<tr><td><span class="badge ' + (x.kind === 'rent' ? 'amber' : (x.kind === 'inv' ? 'green' : 'blue')) + '">' + (x.kind === 'rent' ? '임대료' : (x.kind === 'inv' ? '청구서' : '출고')) + '</span></td>' +
           '<td class="name">' + esc(x.who) + '</td><td class="muted nowrap">' + esc(x.no) + '</td>' +
           '<td class="c nowrap">' + x.date.slice(0, 4) + '.' + x.date.slice(4, 6) + '.' + x.date.slice(6, 8) + '</td>' +
           '<td class="r">' + num(x.total) + '원</td></tr>').join('') +
@@ -1979,6 +2363,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     $('#hxType').value = hxState.typeCode;
     $('#hxSales').checked = hxState.includeSales;
     $('#hxRent').checked = hxState.includeRent;
+    $('#hxInv').checked = hxState.includeInvoices;
     $('#hxIssued').checked = hxState.excludeIssued;
     openModal('hometaxModal');
     await hxRefresh();
@@ -2028,9 +2413,942 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   $('#hxType').addEventListener('change', (e) => { hxState.typeCode = e.target.value; hxRefresh(); });
   $('#hxSales').addEventListener('change', (e) => { hxState.includeSales = e.target.checked; hxRefresh(); });
   $('#hxRent').addEventListener('change', (e) => { hxState.includeRent = e.target.checked; hxRefresh(); });
+  $('#hxInv').addEventListener('change', (e) => { hxState.includeInvoices = e.target.checked; hxRefresh(); });
   $('#hxIssued').addEventListener('change', (e) => { hxState.excludeIssued = e.target.checked; hxRefresh(); });
 
 
+  /* ---------- 청구 마감 ---------- */
+  const billRowById = (id) => (S.invoices || []).find((x) => x.id === Number(id));
+
+  function billMonthValue() {
+    return $('#billMonth').value || S.invoiceMonth || S.dashMonth || today().slice(0, 7);
+  }
+
+  function billStatusBadge(inv) {
+    const done = inv.status === '확정';
+    return `<span class="badge ${done ? 'green' : 'amber'}">${done ? '확정' : '초안'}</span>`;
+  }
+
+  function renderBilling() {
+    const month = S.invoiceMonth || S.dashMonth || today().slice(0, 7);
+    if ($('#billMonth').value !== month) $('#billMonth').value = month;
+    const sum = S.invoiceSummary || { n: 0, draft: 0, confirmed: 0, supply: 0, vat: 0, total: 0, confirmed_total: 0, draft_total: 0 };
+    $('#billKpis').innerHTML = [
+      `<div class="kpi accent"><div class="lab">이번 달 청구 합계</div><div class="val">${won(sum.total || 0)}</div><div class="foot">${sum.n || 0}건 · 부가세 포함</div></div>`,
+      `<div class="kpi ${sum.draft ? 'warn' : 'good'}"><div class="lab">초안</div><div class="val">${sum.draft || 0}<small>건</small></div><div class="foot">${won(sum.draft_total || 0)} · 수정 가능</div></div>`,
+      `<div class="kpi ${sum.confirmed ? 'good' : ''}"><div class="lab">확정</div><div class="val">${sum.confirmed || 0}<small>건</small></div><div class="foot">${won(sum.confirmed_total || 0)} · 잠김</div></div>`,
+      `<div class="kpi"><div class="lab">부가세 합계</div><div class="val">${won(sum.vat || 0)}</div><div class="foot">공급가 ${won(sum.supply || 0)}</div></div>`,
+    ].join('');
+
+    $('#billNotice').innerHTML = sum.confirmed
+      ? `<div class="hx-note warn">확정된 청구서 <b>${sum.confirmed}건</b>은 <b>취소할 수 없습니다</b>. 금액이 틀렸으면 다음 달 청구서에 정정 사항을 메모로 남겨 주세요.</div>`
+      : (sum.n
+        ? '<div class="hx-note">아직 초안 단계입니다. 금액을 확인하고 [확정]을 누르면 그 달 청구가 잠깁니다. 확정 전에는 몇 번이든 다시 계산할 수 있습니다.</div>'
+        : '<div class="hx-note">이 달 청구서가 없습니다. [↻ 초안 다시 계산]을 누르면 임대기기와 카운터 초과요금으로 초안을 만듭니다.</div>');
+
+    const rows = (S.invoices || []).filter((x) => S.billFilter === 'all' || (S.billFilter === 'draft' ? x.status !== '확정' : x.status === '확정'));
+    const t = $('#billTable');
+    if (!rows.length) {
+      t.innerHTML = '<tbody><tr><td class="empty">청구서가 없습니다. [↻ 초안 다시 계산]으로 만들어 보세요.</td></tr></tbody>';
+      return;
+    }
+    t.innerHTML = `<thead><tr>
+        <th>거래처 / 기기</th><th>카운터</th><th class="r">월 임대료</th><th class="r">초과요금</th>
+        <th class="r">공급가액</th><th class="r">부가세</th><th class="r">합계</th><th class="c">상태</th><th class="c">관리</th>
+      </tr></thead><tbody>${rows.map((x) => `
+        <tr>
+          <td class="name">${esc(x.client_name || '-')}
+            <div class="muted">${esc(x.device_name || '')}${x.admin_no ? ' · ' + esc(x.admin_no) : ''}${x.month ? ' · ' + esc(x.month) : ''}</div>
+          </td>
+          <td>${x.site ? `<span class="badge ${x.counter_note ? 'gray' : 'blue'}" title="${esc(x.counter_note || '카운터 연결됨')}">${esc(x.site)}</span>` : '<span class="muted">-</span>'}
+            ${Number(x.over_mono) || Number(x.over_color) ? `<div class="muted">흑백 ${num(x.over_mono)} · 컬러 ${num(x.over_color)} 초과</div>` : ''}
+          </td>
+          <td class="r">${num(x.rent_fee)}원</td>
+          <td class="r ${Number(x.over_fee) ? 'pos' : ''}">${num(x.over_fee)}원</td>
+          <td class="r">${num(x.supply)}원</td>
+          <td class="r">${num(x.vat)}원</td>
+          <td class="r"><b>${num(x.total)}원</b></td>
+          <td class="c">${billStatusBadge(x)}${boltaStatusBadge(taxBySource()['invoice:' + x.id])}${x.mailed_at ? '<div class="muted">메일 ' + dashDate(String(x.mailed_at).slice(0, 10)) + '</div>' : ''}</td>
+          <td class="c nowrap">
+            <button class="btn btn-ghost btn-sm" data-bill="${x.id}">보기</button>
+            ${x.status === '확정'
+              ? `<button class="btn btn-ghost btn-sm" data-bill-mail="${x.id}">메일</button>${boltaActions('invoice', x.id)}`
+              : `<button class="btn btn-primary btn-sm" data-bill-confirm="${x.id}">확정</button>`}
+          </td>
+        </tr>`).join('')}</tbody>`;
+  }
+
+  async function recalcBilling() {
+    const month = billMonthValue();
+    if (!confirm(month.replace('-', '년 ') + '월 청구서 초안을 다시 계산할까요?\n· 확정된 청구서는 그대로 둡니다.\n· 초안은 최신 임대료·카운터 금액으로 덮어씁니다.')) return;
+    const btn = $('#billRecalc');
+    btn.disabled = true;
+    try {
+      const res = await api('/invoices/generate', { method: 'POST', body: { month } });
+      S.ledgerMonth = month; S.ledgerMonthTouched = true;
+      await reload();
+      toast('초안 ' + res.created + '건 계산 · 확정 ' + res.kept_confirmed + '건 유지'
+        + (res.counter_ok ? '' : ' (카운터 읽기 실패: 초과요금 0)'));
+    } catch (e) { toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
+
+  async function confirmBill(id, quiet) {
+    const inv = billRowById(id);
+    if (!inv) return;
+    if (!quiet && !confirm('청구서를 확정할까요?\n\n· ' + (inv.client_name || '') + ' · ' + won(inv.total) + '\n· 확정 후에는 취소할 수 없습니다.')) return;
+    try {
+      await api('/invoices/' + id + '/confirm', { method: 'POST' });
+      await reload();
+      if (!quiet) toast('청구서를 확정했습니다. 이제 메일·홈택스로 보낼 수 있습니다.');
+      return true;
+    } catch (e) { toast(e.message, true); return false; }
+  }
+
+  async function confirmAllBills() {
+    const drafts = (S.invoices || []).filter((x) => x.status !== '확정');
+    if (!drafts.length) return toast('확정할 초안이 없습니다.', true);
+    const total = drafts.reduce((a, x) => a + (Number(x.total) || 0), 0);
+    if (!confirm('초안 ' + drafts.length + '건(합계 ' + won(total) + ')을 모두 확정할까요?\n확정 후에는 취소할 수 없습니다.')) return;
+    let ok = 0;
+    for (const x of drafts) {
+      if (await confirmBill(x.id, true)) ok += 1;
+    }
+    toast(ok + '건을 확정했습니다.');
+  }
+
+  async function mailBill(id, to) {
+    try {
+      const res = await api('/invoices/' + id + '/email', { method: 'POST', body: to ? { to } : {} });
+      toast('청구서를 ' + res.to + ' 로 보냈습니다.');
+      await reload();
+    } catch (e) { toast(e.message, true); }
+  }
+
+  async function mailAllBills() {
+    const done = (S.invoices || []).filter((x) => x.status === '확정');
+    if (!done.length) return toast('확정된 청구서가 없습니다. 먼저 확정해 주세요.', true);
+    if (!confirm('확정 청구서 ' + done.length + '건을 거래처 이메일로 보낼까요?')) return;
+    const btn = $('#billMailAll');
+    btn.disabled = true;
+    try {
+      const res = await api('/invoices/send', { method: 'POST', body: { ids: done.map((x) => x.id) } });
+      const fails = (res.results || []).filter((r) => !r.ok);
+      toast('메일 ' + res.sent + '건 발송' + (fails.length ? ' · 실패 ' + fails.length + '건' : ''), fails.length > 0);
+      if (fails.length) {
+        $('#billNotice').innerHTML = '<div class="hx-note err"><b>보내지 못한 청구서</b><ul>'
+          + fails.map((f) => {
+            const inv = billRowById(f.id);
+            return '<li>' + esc(inv ? (inv.client_name + ' · ' + (inv.device_name || '')) : ('#' + f.id)) + ' — ' + esc(f.error) + '</li>';
+          }).join('') + '</ul>거래처 [수정]에서 이메일을 넣은 뒤 다시 보내 주세요.</div>';
+      }
+      await reload();
+    } catch (e) { toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
+
+  /* ---------- 청구서 상세 ---------- */
+  let billDetail = null;
+
+  function billCounterRows(inv) {
+    const mono = { kind: '흑백', base: Number(inv.base_mono) || 0, cur: Number(inv.cur_mono) || 0, use: Number(inv.use_mono) || 0, inc: Number(inv.inc_mono) || 0, over: Number(inv.over_mono) || 0, rate: Number(inv.rate_mono) || 0 };
+    const color = { kind: '컬러', base: Number(inv.base_color) || 0, cur: Number(inv.cur_color) || 0, use: Number(inv.use_color) || 0, inc: Number(inv.inc_color) || 0, over: Number(inv.over_color) || 0, rate: Number(inv.rate_color) || 0 };
+    [mono, color].forEach((r) => { r.fee = r.over * r.rate; });
+    return [mono, color];
+  }
+
+  async function openBill(id) {
+    $('#billBody').innerHTML = '<div class="empty">불러오는 중…</div>';
+    openModal('billModal');
+    let data;
+    try { data = await api('/invoices/' + id); } catch (e) {
+      $('#billBody').innerHTML = '<div class="hx-note err">' + esc(e.message) + '</div>';
+      return;
+    }
+    billDetail = data;
+    const inv = data.invoice;
+    const locked = inv.status === '확정';
+    const rows = billCounterRows(inv);
+    $('#billTitle').textContent = (inv.client_name || '청구서') + ' · ' + (inv.device_name || '') + ' · ' + String(inv.month || '').replace('-', '년 ') + '월';
+    const dis = locked ? 'disabled' : '';
+    $('#billBody').innerHTML = `
+      <div class="hx-note ${locked ? 'warn' : ''}">
+        ${locked ? '확정된 청구서입니다. 금액·카운트를 고칠 수 없습니다(취소 불가).' : '초안입니다. 금액을 직접 고쳐도 되고 [저장] 후 [확정]하면 잠깁니다.'}
+        ${inv.counter_note ? '<br><span style="color:#a86100">' + esc(inv.counter_note) + '</span>' : ''}
+      </div>
+      <div class="form-grid three" style="margin-top:12px">
+        <label class="field"><span>거래처</span><input class="input" value="${esc(inv.client_name || '')}" disabled></label>
+        <label class="field"><span>기기</span><input class="input" value="${esc(inv.device_name || '')}" disabled></label>
+        <label class="field"><span>카운터 / 관리번호</span><input class="input" value="${esc((inv.site || '-') + (inv.admin_no ? ' · ' + inv.admin_no : ''))}" disabled></label>
+        <label class="field"><span>월 기본 임대료 (공급가)</span><input class="input num" type="number" min="0" id="billRent" value="${Number(inv.rent_fee) || 0}" ${dis}></label>
+        <label class="field"><span>흑백 추가매수 단가</span><input class="input num" type="number" min="0" id="billRateMono" value="${Number(inv.rate_mono) || 0}" ${dis}></label>
+        <label class="field"><span>컬러 추가매수 단가</span><input class="input num" type="number" min="0" id="billRateColor" value="${Number(inv.rate_color) || 0}" ${dis}></label>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table class="tbl">
+        <thead><tr><th>카운트 구분</th><th class="r">이전 카운트</th><th class="r">현재 카운트</th><th class="r">사용량</th>
+          <th class="r">기본매수</th><th class="r">추가매수</th><th class="r">추가단가</th><th class="r">추가요금</th></tr></thead>
+        <tbody>
+          <tr><td>흑백</td><td class="r">${num(rows[0].base)}</td><td class="r">${num(rows[0].cur)}</td><td class="r">${num(rows[0].use)}</td>
+            <td class="r">${num(rows[0].inc)}</td>
+            <td class="r"><input class="input num" type="number" min="0" id="billOverMono" value="${num(rows[0].over).replace(/,/g, '')}" style="width:90px;display:inline-block" ${dis}></td>
+            <td class="r" id="billRateMonoCell">${num(rows[0].rate)}원</td><td class="r" id="billFeeMono">${num(rows[0].fee)}원</td></tr>
+          <tr><td>컬러</td><td class="r">${num(rows[1].base)}</td><td class="r">${num(rows[1].cur)}</td><td class="r">${num(rows[1].use)}</td>
+            <td class="r">${num(rows[1].inc)}</td>
+            <td class="r"><input class="input num" type="number" min="0" id="billOverColor" value="${num(rows[1].over).replace(/,/g, '')}" style="width:90px;display:inline-block" ${dis}></td>
+            <td class="r" id="billRateColorCell">${num(rows[1].rate)}원</td><td class="r" id="billFeeColor">${num(rows[1].fee)}원</td></tr>
+        </tbody>
+      </table></div>
+      <div class="sum-row" style="margin-top:12px">
+        <span>기본요금 <b id="billSumRent">${won(inv.rent_fee)}</b></span>
+        <span>추가사용요금 <b id="billSumOver">${won(inv.over_fee)}</b></span>
+        <span>공급가액 <b id="billSumSupply">${won(inv.supply)}</b></span>
+        <span>부가세 <b id="billSumVat">${won(inv.vat)}</b></span>
+        <span>합계 <b class="big" id="billSumTotal">${won(inv.total)}</b></span>
+      </div>
+      <label class="field" style="margin-top:12px"><span>특약 메모 (명세서에 그대로 찍힘)</span>
+        <textarea class="input" id="billMemo" rows="2" style="height:auto;min-height:56px;padding:10px 12px" ${dis} placeholder="예: 3년 약정 · 기본매수 초과분만 청구">${esc(inv.memo || '')}</textarea></label>`;
+    const recalc = () => {
+      const rent = Math.max(0, Number($('#billRent').value || 0));
+      const rM = Math.max(0, Number($('#billRateMono').value || 0));
+      const rC = Math.max(0, Number($('#billRateColor').value || 0));
+      const oM = Math.max(0, Number($('#billOverMono').value || 0));
+      const oC = Math.max(0, Number($('#billOverColor').value || 0));
+      const over = oM * rM + oC * rC;
+      const supply = rent + over;
+      const vat = Math.round(supply * 0.1);
+      $('#billRateMonoCell').textContent = num(rM) + '원';
+      $('#billRateColorCell').textContent = num(rC) + '원';
+      $('#billFeeMono').textContent = num(oM * rM) + '원';
+      $('#billFeeColor').textContent = num(oC * rC) + '원';
+      $('#billSumRent').textContent = won(rent);
+      $('#billSumOver').textContent = won(over);
+      $('#billSumSupply').textContent = won(supply);
+      $('#billSumVat').textContent = won(vat);
+      $('#billSumTotal').textContent = won(supply + vat);
+    };
+    ['billRent', 'billRateMono', 'billRateColor', 'billOverMono', 'billOverColor'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && !locked) el.addEventListener('input', recalc);
+    });
+    recalc();
+    $('#billSave').hidden = locked;
+    $('#billConfirm').hidden = locked;
+    $('#billPrint').hidden = false;
+    $('#billMail').hidden = !locked;
+  }
+
+  async function saveBill() {
+    if (!billDetail) return;
+    const inv = billDetail.invoice;
+    if (inv.status === '확정') return toast('확정된 청구서는 고칠 수 없습니다.', true);
+    const body = {
+      rent_fee: Math.max(0, Math.round(Number($('#billRent').value || 0))),
+      rate_mono: Math.max(0, Math.round(Number($('#billRateMono').value || 0))),
+      rate_color: Math.max(0, Math.round(Number($('#billRateColor').value || 0))),
+      over_mono: Math.max(0, Math.round(Number($('#billOverMono').value || 0))),
+      over_color: Math.max(0, Math.round(Number($('#billOverColor').value || 0))),
+      memo: $('#billMemo').value,
+    };
+    const btn = $('#billSave');
+    btn.disabled = true;
+    try {
+      await api('/invoices/' + inv.id, { method: 'PATCH', body });
+      await reload();
+      await openBill(inv.id);
+      toast('청구서를 저장했습니다.');
+    } catch (e) { toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
+
+  /* 청구서 인쇄(계약 거래 명세서) */
+  function renderBillSheet(detail) {
+    const inv = detail.invoice;
+    const client = detail.client || {};
+    const sup = detail.supplier || {};
+    const rows = billCounterRows(inv);
+    const monthLabel = String(inv.month || '').replace('-', '년 ') + '월';
+    const totalRows = Math.max(2, rows.length);
+    $('#billSheet').innerHTML = `
+      <div class="stmt-meta">
+        <span>청구서 번호 : ${esc(inv.month || '')}-${esc(inv.admin_no || inv.rental_id || inv.id)}</span>
+        <span>작성일 : ${dashDate(String(inv.issued_at || inv.confirmed_at || inv.created_at || '').slice(0, 10))}</span>
+      </div>
+      <div class="stmt-title">계 약 거 래 명 세 서</div>
+      <table class="stmt-biz">
+        <tr>
+          <th class="side" rowspan="5">공 급 자</th>
+          <th class="lb">등록번호</th><td>${esc(sup.bizno || '')}</td>
+          <th class="side" rowspan="5">공급받는자</th>
+          <th class="lb">등록번호</th><td>${esc(client.bizno || '')}</td>
+        </tr>
+        <tr><th class="lb">상호</th><td>${esc(sup.name || '')}</td><th class="lb">상호</th><td>${esc(inv.client_name || '')}</td></tr>
+        <tr><th class="lb">대표자</th><td>${esc(sup.ceo || '')}</td><th class="lb">대표자</th><td>${esc(client.ceo || '')}</td></tr>
+        <tr><th class="lb">주소</th><td>${esc(sup.address || '')}</td><th class="lb">주소</th><td>${esc(client.address || '')}</td></tr>
+        <tr><th class="lb">전화</th><td>${esc(sup.phone || '')}</td><th class="lb">전화</th><td>${esc(client.phone || '')}</td></tr>
+      </table>
+      <table class="stmt-items">
+        <thead><tr>
+          <th style="width:9%">관리번호</th><th style="width:19%">모델명</th><th style="width:11%">카운트구분</th>
+          <th style="width:10%">이전 카운트</th><th style="width:10%">현재 카운트</th><th style="width:8%">사용량</th>
+          <th style="width:8%">기본매수</th><th style="width:8%">추가매수</th><th style="width:8%">추가단가</th><th style="width:9%">추가요금</th>
+        </tr></thead>
+        <tbody>${rows.map((r) => `<tr>
+          <td class="c">${esc(inv.admin_no || '')}</td><td>${esc(inv.device_name || '')}</td><td class="c">${esc(r.kind)}</td>
+          <td class="r">${num(r.base)}</td><td class="r">${num(r.cur)}</td><td class="r">${num(r.use)}</td>
+          <td class="r">${num(r.inc)}</td><td class="r">${num(r.over)}</td><td class="r">${num(r.rate)}</td><td class="r">${num(r.fee)}</td>
+        </tr>`).join('')}
+        <tr><td colspan="6" class="c">기본요금 합계 (${monthLabel})</td><td colspan="4" class="r">${num(inv.rent_fee)}</td></tr>
+        <tr><td colspan="6" class="c">추가사용요금 합계</td><td colspan="4" class="r">${num(inv.over_fee)}</td></tr>
+        </tbody>
+      </table>
+      <table class="stmt-items" style="margin-top:8px">
+        <tbody>
+          <tr><td style="width:60%">기본 + 추가요금 합계</td><td class="r">${num(Number(inv.rent_fee) + Number(inv.over_fee))}</td></tr>
+          <tr><td>최종 공급가액</td><td class="r">${num(inv.supply)}</td></tr>
+          <tr><td>부가세 (10%)</td><td class="r">${num(inv.vat)}</td></tr>
+          <tr><td><b>최종 합계금액</b></td><td class="r"><b>${num(inv.total)}</b></td></tr>
+        </tbody>
+      </table>
+      <div class="stmt-total">
+        <span>합계금액</span>
+        <span><b>${num(inv.total)}원</b> &nbsp;(금 ${koreanAmount(inv.total)}정)</span>
+      </div>
+      <div class="stmt-note">${[
+        sup.account ? '입금계좌 : ' + sup.account : '',
+        inv.memo ? '특약/메모 : ' + inv.memo : '',
+        '카운터 사이트 : ' + (inv.site || '-') + ' · 관리번호 ' + (inv.admin_no || '-'),
+        sup.email ? '이메일 : ' + sup.email : '',
+      ].filter(Boolean).map(esc).join('\n') || '&nbsp;'}</div>
+      <div class="stmt-sign">
+        <span>위 금액을 청구함</span>
+        <span>${esc(sup.name || '')} 대표 ${esc(sup.ceo || '')}</span>
+        <span class="stamp">(직인)<span>어썸오피스</span></span>
+      </div>`;
+  }
+
+  function printBill() {
+    if (!billDetail) return;
+    renderBillSheet(billDetail);
+    $('#billLayer').hidden = false;
+    document.body.classList.add('print-bill');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => window.print(), 120);
+  }
+
+  function closeBillLayer() {
+    $('#billLayer').hidden = true;
+    document.body.classList.remove('print-bill');
+    document.body.style.overflow = $('#billModal').hidden ? '' : 'hidden';
+  }
+
+  /* ---------- A/S ---------- */
+  function visitLabel(row) {
+    const v = String(row.visit_date || '').slice(0, 10);
+    if (!v) return '<span class="visit visit-none">예정 없음</span>';
+    if (row.status === '완료') {
+      return `<span class="visit" style="color:#5b6f86">${dashDate(v)}${row.visit_time ? ' ' + esc(row.visit_time) : ''} <span class="muted">완료</span></span>`;
+    }
+    const t = today();
+    let cls = 'visit';
+    let suffix = '';
+    if (v < t) { cls += ' visit-over'; suffix = ' (지남)'; }
+    else if (v === t) { cls += ' visit-today'; suffix = ' (오늘)'; }
+    else {
+      const diff = Math.round((new Date(v + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000);
+      cls += diff <= 3 ? ' visit-soon' : '';
+      suffix = ' (' + diff + '일 뒤)';
+    }
+    return `<span class="${cls}">${dashDate(v)}${row.visit_time ? ' ' + esc(row.visit_time) : ''}${suffix}</span>`;
+  }
+
+  function asFiltered() {
+    const q = (S.asSearch || '').trim().toLowerCase();
+    return (S.asList || []).filter((r) => {
+      if (S.asFilter !== 'all' && r.status !== S.asFilter) return false;
+      if (!q) return true;
+      const hay = [r.client_name, r.device_name, r.site, r.no, r.symptom, r.fault_type, r.engineer].join(' ').toLowerCase();
+      return q.split(/\s+/).filter(Boolean).every((w) => hay.indexOf(w) >= 0);
+    });
+  }
+
+  function renderAs() {
+    const list = S.asList || [];
+    const count = (s) => list.filter((r) => r.status === s).length;
+    const overdue = list.filter((r) => r.status !== '완료' && r.visit_date && String(r.visit_date).slice(0, 10) < today()).length;
+    $('#asKpis').innerHTML = [
+      `<div class="kpi accent"><div class="lab">접수</div><div class="val">${count('접수')}<small>건</small></div><div class="foot">아직 방문 전</div></div>`,
+      `<div class="kpi warn"><div class="lab">진행중</div><div class="val">${count('진행중')}<small>건</small></div><div class="foot">방문·처리 중</div></div>`,
+      `<div class="kpi"><div class="lab">재방문</div><div class="val">${count('재방문')}<small>건</small></div><div class="foot">다시 가야 함</div></div>`,
+      `<div class="kpi ${overdue ? 'warn' : 'good'}"><div class="lab">방문일 지남</div><div class="val">${overdue}<small>건</small></div><div class="foot">오늘 안에 처리</div></div>`,
+    ].join('');
+
+    const rows = asFiltered();
+    const t = $('#asTable');
+    if (!rows.length) {
+      t.innerHTML = '<tbody><tr><td class="empty">A/S 접수가 없습니다. [+ A/S 접수]로 첫 건을 넣어 보세요.</td></tr></tbody>';
+      return;
+    }
+    t.innerHTML = `<thead><tr>
+        <th>접수번호</th><th>거래처 / 기기</th><th class="c">상태</th><th>방문예정</th>
+        <th>고장 유형</th><th>증상</th><th>담당</th><th class="c">부품</th><th class="c">관리</th>
+      </tr></thead><tbody>${rows.map((r) => `
+        <tr>
+          <td class="muted nowrap">${esc(r.no)}<div class="muted">${dashDate(String(r.received_at || '').slice(0, 10))}</div></td>
+          <td class="name">${esc(r.client_name || '-')}<div class="muted">${esc(r.device_name || '')}${r.site ? ' · ' + esc(r.site) : ''}</div></td>
+          <td class="c"><span class="badge-status s-${esc(r.status)}">${esc(r.status)}</span></td>
+          <td>${visitLabel(r)}</td>
+          <td class="muted">${esc(r.fault_type || '-')}</td>
+          <td class="muted">${esc(String(r.symptom || '').slice(0, 40))}</td>
+          <td class="muted">${esc(r.engineer || '-')}</td>
+          <td class="c">${r.part_qty ? esc(r.part_color) + ' ' + r.part_qty + '개<div class="muted">' + num(r.part_amount) + '원</div>' : '<span class="muted">-</span>'}</td>
+          <td class="c nowrap">
+            <button class="btn btn-ghost btn-sm" data-as="${r.id}">처리</button>
+            ${r.status !== '완료' ? `<button class="btn btn-primary btn-sm" data-as-done="${r.id}">완료</button>` : ''}
+          </td>
+        </tr>`).join('')}</tbody>`;
+  }
+
+  function fillAsSelects(row) {
+    const rSel = $('#asRental');
+    rSel.innerHTML = '<option value="">(임대기기 없음)</option>' + (S.rentals || []).filter((r) => r.active).map((r) =>
+      `<option value="${r.id}" data-client="${r.client_id || ''}">${esc(r.name)}${r.client_label ? ' · ' + esc(r.client_label) : ''}${r.admin_no ? ' · ' + esc(r.admin_no) : ''}</option>`).join('');
+    rSel.value = row && row.rental_id ? String(row.rental_id) : '';
+    const cSel = $('#asClient');
+    cSel.innerHTML = '<option value="">(거래처 없음)</option>' + S.clients.filter((c) => c.active).map((c) =>
+      `<option value="${c.id}">${esc(c.name)}${c.bizno ? ' · ' + esc(c.bizno) : ''}</option>`).join('');
+    cSel.value = row && row.client_id ? String(row.client_id) : '';
+  }
+
+  function openAs(row) {
+    $('#asTitle').textContent = row ? ('A/S ' + row.no + ' 처리') : 'A/S 접수';
+    $('#asId').value = row ? row.id : '';
+    fillAsSelects(row);
+    $('#asStatus').value = row ? row.status : '접수';
+    $('#asEngineer').value = row ? (row.engineer || '') : '';
+    $('#asVisitDate').value = row ? (row.visit_date || '') : (S.today || today());
+    $('#asVisitTime').value = row ? (row.visit_time || '') : '';
+    $('#asRequester').value = row ? (row.request_by || '') : '';
+    $('#asPhone').value = row ? (row.phone || '') : '';
+    $('#asFault').value = row ? (row.fault_type || '') : '';
+    $('#asSymptom').value = row ? (row.symptom || '') : '';
+    $('#asHandling').value = row ? (row.handling || '') : '';
+    $('#asPartColor').value = '';
+    $('#asPartQty').value = '1';
+    $('#asPartInfo').innerHTML = row && row.part_qty
+      ? '이미 차감한 부품: <b>' + esc(row.part_color) + ' ' + row.part_qty + '개</b> · ' + num(row.part_amount) + '원'
+      : '부품을 넣으면 완료 전이라도 재고에서 바로 빠집니다.';
+    $('#asDelete').hidden = !row;
+    $('#asPartIssue').disabled = !row;
+    $('#asPartIssue').title = row ? '' : '접수를 저장한 뒤 부품을 차감할 수 있습니다';
+    openModal('asModal');
+  }
+
+  async function saveAs() {
+    const id = $('#asId').value;
+    const rentalId = Number($('#asRental').value) || 0;
+    const opt = $('#asRental').selectedOptions[0];
+    const body = {
+      rental_id: rentalId || null,
+      client_id: Number($('#asClient').value) || (opt && opt.dataset.client ? Number(opt.dataset.client) : null),
+      status: $('#asStatus').value,
+      engineer: $('#asEngineer').value.trim(),
+      visit_date: $('#asVisitDate').value,
+      visit_time: $('#asVisitTime').value.trim(),
+      request_by: $('#asRequester').value.trim(),
+      phone: $('#asPhone').value.trim(),
+      fault_type: $('#asFault').value.trim(),
+      symptom: $('#asSymptom').value.trim(),
+      handling: $('#asHandling').value.trim(),
+    };
+    const btn = $('#asSave');
+    btn.disabled = true;
+    try {
+      if (id) await api('/as/' + id, { method: 'PATCH', body });
+      else await api('/as', { method: 'POST', body });
+      closeModal('asModal');
+      await reload();
+      toast(id ? 'A/S 내용을 저장했습니다.' : 'A/S를 접수했습니다.');
+      goto('as');
+    } catch (e) { toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
+
+  async function issueAsPart() {
+    const id = Number($('#asId').value);
+    if (!id) return toast('먼저 A/S를 저장해 주세요.', true);
+    const color = $('#asPartColor').value;
+    if (!color) return toast('부품 색(K/C/M/Y)을 골라 주세요.', true);
+    const qty = Math.max(1, Number($('#asPartQty').value || 1));
+    const btn = $('#asPartIssue');
+    btn.disabled = true;
+    try {
+      const res = await api('/as/' + id + '/part', { method: 'POST', body: { color, qty } });
+      toast(color + ' ' + qty + '개 차감 · 재고 ' + (res.stock === null ? '-' : res.stock) + '개 · ' + won(res.amount));
+      await reload();
+      const row = (S.asList || []).find((r) => r.id === id);
+      if (row) openAs(row);
+    } catch (e) { toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
+
+  async function completeAs(id) {
+    const row = (S.asList || []).find((r) => r.id === Number(id));
+    if (!row) return;
+    if (!confirm((row.client_name || '') + ' · ' + (row.device_name || '') + '\n\nA/S를 완료로 바꿀까요?')) return;
+    try {
+      await api('/as/' + id, { method: 'PATCH', body: { status: '완료' } });
+      await reload();
+      toast('A/S를 완료했습니다.');
+    } catch (e) { toast(e.message, true); }
+  }
+
+  /* ---------- 위약금 ---------- */
+  let penaltyResult = null;
+
+  function openPenalty(rentalId) {
+    const sel = $('#penRental');
+    sel.innerHTML = '<option value="">임대기기 선택</option>' + (S.rentals || []).filter((r) => r.active).map((r) =>
+      `<option value="${r.id}">${esc(r.name)}${r.client_label ? ' · ' + esc(r.client_label) : ''}${r.contract_end_calc ? ' · ~' + r.contract_end_calc : ''}</option>`).join('');
+    sel.value = rentalId ? String(rentalId) : '';
+    $('#penEndDate').value = S.today || today();
+    $('#penRate').value = '30';
+    $('#penResult').innerHTML = '<div class="hint">기기와 해지일을 고르고 [계산]을 눌러 주세요.</div>';
+    penaltyResult = null;
+    openModal('penaltyModal');
+  }
+
+  async function calcPenalty() {
+    const rentalId = Number($('#penRental').value);
+    if (!rentalId) return toast('임대기기를 골라 주세요.', true);
+    const btn = $('#penCalc');
+    btn.disabled = true;
+    try {
+      const res = await api('/penalty/preview', { method: 'POST', body: {
+        rental_id: rentalId, end_date: $('#penEndDate').value, rate: Number($('#penRate').value || 30),
+      }});
+      penaltyResult = res;
+      const r = res.rental;
+      $('#penResult').innerHTML = `
+        <div class="hx-note">
+          <b>${esc(r.name)}</b> · ${esc(r.client_name || '-')}<br>
+          계약 ${r.contract_start ? dashDate(r.contract_start) : '-'} ~ ${r.contract_end ? dashDate(r.contract_end) : '-'} (${r.contract_months || 0}개월)
+          ${r.contract_end ? '' : '<br><span style="color:#a86100">계약 기간이 없습니다. [임대기기]에서 계약시작일·개월을 넣으면 잔여개월이 계산됩니다.</span>'}
+        </div>
+        <div class="table-wrap" style="margin-top:10px"><table class="tbl">
+          <tbody>
+            <tr><td>최근 3개월 평균 초과요금</td><td class="r">${num(res.counter_fee_avg)}원</td></tr>
+            <tr><td>월 기본 임대료</td><td class="r">${num(res.rent_fee)}원</td></tr>
+            <tr><td>평균 월 요금</td><td class="r"><b>${num(res.avg_monthly)}원</b></td></tr>
+            <tr><td>잔여 개월</td><td class="r">${res.remain_months}개월</td></tr>
+            <tr><td>요율</td><td class="r">${res.rate}%</td></tr>
+            <tr><td><b>위약금</b></td><td class="r"><b style="font-size:1.05rem">${num(res.amount)}원</b></td></tr>
+          </tbody>
+        </table></div>
+        ${res.counter_ok ? '' : '<div class="hx-note warn">카운터를 읽지 못해 초과요금을 0으로 계산했습니다(' + esc(res.counter_error || '') + ').</div>'}`;
+    } catch (e) { toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
+
+  function printPenalty() {
+    if (!penaltyResult) return toast('먼저 [계산]을 눌러 주세요.', true);
+    const r = penaltyResult.rental;
+    const sup = S.settings.supplier || {};
+    const client = clientById(r.client_id) || S.clients.find((c) => c.name === r.client_name) || {};
+    $('#penSheet').innerHTML = `
+      <div class="stmt-meta"><span>해지 위약금 청구서</span><span>작성일 : ${dashDate(today())}</span></div>
+      <div class="stmt-title">위 약 금 청 구 서</div>
+      <table class="stmt-biz">
+        <tr><th class="side" rowspan="4">공 급 자</th><th class="lb">등록번호</th><td>${esc(sup.bizno || '')}</td>
+          <th class="side" rowspan="4">청 구 대 상</th><th class="lb">등록번호</th><td>${esc(client.bizno || '')}</td></tr>
+        <tr><th class="lb">상호</th><td>${esc(sup.name || '')}</td><th class="lb">상호</th><td>${esc(r.client_name || '')}</td></tr>
+        <tr><th class="lb">대표자</th><td>${esc(sup.ceo || '')}</td><th class="lb">대표자</th><td>${esc(client.ceo || '')}</td></tr>
+        <tr><th class="lb">전화</th><td>${esc(sup.phone || '')}</td><th class="lb">전화</th><td>${esc(client.phone || '')}</td></tr>
+      </table>
+      <table class="stmt-items">
+        <thead><tr><th style="width:47%">항목</th><th style="width:23%">내용</th><th style="width:30%">금액</th></tr></thead>
+        <tbody>
+          <tr><td>대상 기기</td><td class="c">${esc(r.model || '-')}</td><td class="r">${esc(r.name)}</td></tr>
+          <tr><td>계약 기간</td><td class="c">${r.contract_months || 0}개월</td><td class="r">${r.contract_start ? dashDate(r.contract_start) : '-'} ~ ${r.contract_end ? dashDate(r.contract_end) : '-'}</td></tr>
+          <tr><td>해지일 / 잔여 개월</td><td class="c">${dashDate(penaltyResult.end_date)}</td><td class="r">${penaltyResult.remain_months}개월</td></tr>
+          <tr><td>최근 3개월 평균요금 × 잔여개월 × ${penaltyResult.rate}%</td><td class="c">${num(penaltyResult.avg_monthly)}원</td><td class="r">${num(penaltyResult.amount)}원</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2" class="c">위약금 합계</td><td class="r"><b>${num(penaltyResult.amount)}</b></td></tr></tfoot>
+      </table>
+      <div class="stmt-total"><span>청구금액</span><span><b>${num(penaltyResult.amount)}원</b> &nbsp;(금 ${koreanAmount(penaltyResult.amount)}정)</span></div>
+      <div class="stmt-note">${esc(sup.account ? '입금계좌 : ' + sup.account : '')}</div>
+      <div class="stmt-sign"><span>위 금액을 청구함</span><span>${esc(sup.name || '')} 대표 ${esc(sup.ceo || '')}</span><span class="stamp">(직인)<span>어썸오피스</span></span></div>`;
+    $('#penaltyLayer').hidden = false;
+    document.body.classList.add('print-penalty');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => window.print(), 120);
+  }
+
+  function closePenaltyLayer() {
+    $('#penaltyLayer').hidden = true;
+    document.body.classList.remove('print-penalty');
+    document.body.style.overflow = $('#penaltyModal').hidden ? '' : 'hidden';
+  }
+
+  /* ---------- 콜카드 QR ---------- */
+  function qrDataUrl(text, size) {
+    try {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      return qr.createDataURL(4, 0);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function openCallCards() {
+    const list = (S.rentals || []).filter((r) => r.active);
+    if (!list.length) return toast('등록된 임대기기가 없습니다.', true);
+    const sup = S.settings.supplier || {};
+    const tel = sup.phone || '062-573-0192';
+    const cards = list.map((r) => {
+      const no = r.admin_no || (r.site ? r.site : '') || ('R' + r.id);
+      const url = 'https://asome.co.kr/remote/?no=' + encodeURIComponent(no);
+      const img = qrDataUrl(url, 4);
+      return `<div class="callcard">
+        <div class="cc-main">
+          <div class="cc-brand">${esc(sup.name || '어썸오피스')} A/S CALL</div>
+          <div class="cc-no">${esc(no)}</div>
+          <div class="cc-who">${esc(r.client_label || r.client_name || '')}</div>
+          <div class="cc-sub">${esc(r.model || '')}${r.site ? ' · ' + esc(r.site) : ''}</div>
+          <div class="cc-tel">☎ ${esc(tel)}</div>
+        </div>
+        <div class="cc-qr">${img ? `<img src="${img}" alt="QR">` : ''}<span>원격지원 접속</span></div>
+      </div>`;
+    });
+    let html = '';
+    for (let i = 0; i < cards.length; i += 8) {
+      html += '<div class="callcard-grid">' + cards.slice(i, i + 8).join('') + '</div>';
+    }
+    $('#callCardSheet').innerHTML = html;
+    $('#ccHint').textContent = list.length + '대 · A4 ' + Math.ceil(cards.length / 8) + '장 (한 장에 8개)';
+    $('#callCardLayer').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCallCards() {
+    $('#callCardLayer').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- 홈택스 거래처 일괄 등록 ---------- */
+  function normKey(v) {
+    return String(v == null ? '' : v).replace(/\s+/g, '').replace(/[()]/g, '');
+  }
+
+  async function runBulkClients() {
+    const fileEl = $('#bulkFile');
+    const file = fileEl.files && fileEl.files[0];
+    if (!file) return toast('파일을 골라 주세요.', true);
+    if (typeof XLSX === 'undefined') return toast('엑셀 모듈을 불러오지 못했습니다. 새로고침해 주세요.', true);
+    const box = $('#bulkResult');
+    box.innerHTML = '<div class="empty">파일을 읽는 중…</div>';
+    try {
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const grid = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
+      let headerRow = -1;
+      let header = [];
+      for (let i = 0; i < Math.min(grid.length, 30); i++) {
+        const keys = (grid[i] || []).map(normKey);
+        if (keys.some((k) => k.indexOf('공급받는자상호') >= 0 || k.indexOf('공급자상호') >= 0)) {
+          headerRow = i; header = keys; break;
+        }
+      }
+      if (headerRow < 0) {
+        box.innerHTML = '<div class="hx-note err">홈택스 전자세금계산서 파일에서 <b>공급자상호 / 공급받는자상호</b> 열을 찾지 못했습니다. 홈택스에서 받은 원본 파일인지 확인해 주세요.</div>';
+        return;
+      }
+      const find = (name) => header.findIndex((k) => k === name);
+      const idx = {
+        buyerName: find('공급받는자상호'), buyerBiz: find('공급받는자등록번호'), buyerCeo: find('공급받는자대표자명'),
+        buyerAddr: find('공급받는자주소'), buyerEmail: find('공급받는자이메일'),
+        sellerName: find('공급자상호'), sellerBiz: find('공급자등록번호'), sellerCeo: find('공급자대표자명'),
+        sellerAddr: find('공급자주소'),
+      };
+      const pick = (row, i) => (i >= 0 && row[i] !== undefined ? String(row[i]).trim() : '');
+      const rows = [];
+      const seen = {};
+      for (let r = headerRow + 1; r < grid.length; r++) {
+        const row = grid[r] || [];
+        const buyer = pick(row, idx.buyerName);
+        const buyerBiz = pick(row, idx.buyerBiz);
+        if (buyer) {
+          const k = 'B|' + (buyerBiz || buyer);
+          if (!seen[k]) {
+            seen[k] = 1;
+            rows.push({ kind: '매출처', name: buyer, bizno: buyerBiz, ceo: pick(row, idx.buyerCeo), address: pick(row, idx.buyerAddr), email: pick(row, idx.buyerEmail) });
+          }
+        }
+        const seller = pick(row, idx.sellerName);
+        const sellerBiz = pick(row, idx.sellerBiz);
+        if (seller) {
+          const k = 'S|' + (sellerBiz || seller);
+          if (!seen[k]) {
+            seen[k] = 1;
+            rows.push({ kind: '매입처', name: seller, bizno: sellerBiz, ceo: pick(row, idx.sellerCeo), address: pick(row, idx.sellerAddr), email: '' });
+          }
+        }
+      }
+      if (!rows.length) {
+        box.innerHTML = '<div class="hx-note warn">등록할 거래처를 찾지 못했습니다. 파일에 계산서 행이 있는지 확인해 주세요.</div>';
+        return;
+      }
+      const res = await api('/clients/bulk', { method: 'POST', body: { rows } });
+      await reload();
+      const items = res.items || {};
+      box.innerHTML = `
+        <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+          <div class="kpi good"><div class="lab">신규 등록</div><div class="val">${res.inserted}<small>곳</small></div></div>
+          <div class="kpi"><div class="lab">이미 있어 건너뜀</div><div class="val">${res.passed}<small>곳</small></div></div>
+          <div class="kpi ${res.failed ? 'warn' : ''}"><div class="lab">실패</div><div class="val">${res.failed}<small>곳</small></div></div>
+        </div>
+        <div class="hx-note" style="margin-top:10px">파일에서 거래처 <b>${rows.length}</b>곳을 추렸습니다(사업자번호 기준 중복 제거).</div>
+        ${(items.inserted || []).length ? '<div class="table-wrap" style="max-height:220px;overflow:auto;margin-top:10px"><table class="tbl"><thead><tr><th>구분</th><th>상호</th><th>사업자번호</th></tr></thead><tbody>'
+          + items.inserted.map((x) => '<tr><td><span class="badge ' + (x.kind === '매입처' ? 'amber' : 'blue') + '">' + esc(x.kind) + '</span></td><td class="name">' + esc(x.name) + '</td><td class="muted">' + esc(x.bizno || '-') + '</td></tr>').join('')
+          + '</tbody></table></div>' : ''}
+        ${(items.passed || []).length ? '<div class="hx-note" style="margin-top:8px"><b>건너뛴 거래처</b><ul>' + items.passed.map((x) => '<li>' + esc(x.name) + ' — ' + esc(x.reason) + '</li>').join('') + '</ul></div>' : ''}
+        ${(items.failed || []).length ? '<div class="hx-note err"><b>실패</b><ul>' + items.failed.map((x) => '<li>' + esc(x.name || '(이름없음)') + ' — ' + esc(x.reason) + '</li>').join('') + '</ul></div>' : ''}`;
+      toast('거래처 ' + res.inserted + '곳을 등록했습니다.');
+    } catch (e) {
+      box.innerHTML = '<div class="hx-note err">' + esc(e.message) + '</div>';
+    }
+  }
+
+  /* ---------- 보고서 ---------- */
+  function renderReports() {
+    const rep = S.report;
+    const area = $('#reportArea');
+    if (!rep) { area.innerHTML = '<div class="empty">기간을 고르고 [조회]를 눌러 주세요.</div>'; return; }
+    const monthly = rep.monthly || [];
+    const usage = rep.usage || [];
+    const usageMap = {};
+    usage.forEach((u) => { usageMap[u.month] = u; });
+    const maxSale = Math.max(1, ...monthly.map((m) => m.sale_supply));
+    const rows = monthly.map((m) => {
+      const u = usageMap[m.month] || {};
+      const rateCls = m.toner_rate === null ? '' : (m.toner_rate > 12 ? 'neg' : (m.toner_rate > 8 ? '' : 'pos'));
+      return `<tr>
+        <td class="nowrap">${esc(m.month)}</td>
+        <td class="r"><b>${num(m.sale_supply)}</b><div class="muted">${m.sale_n}건</div></td>
+        <td class="r">${num(m.purchase_supply)}</td>
+        <td class="r">${num(m.toner_amount)}<div class="muted">${num(m.toner_qty)}개</div></td>
+        <td class="r ${rateCls}"><b>${m.toner_rate === null ? '-' : m.toner_rate + '%'}</b></td>
+        <td class="r">${num(m.margin)}</td>
+        <td class="r">${num(u.use_mono || 0)} / ${num(u.use_color || 0)}</td>
+        <td class="r">${num(u.fee || 0)}</td>
+        <td style="width:120px"><div style="height:7px;background:#eef2f8;border-radius:99px;overflow:hidden"><i style="display:block;height:100%;width:${Math.round((m.sale_supply / maxSale) * 100)}%;background:#1d4ed8"></i></div></td>
+      </tr>`;
+    }).join('');
+
+    const asMap = {};
+    (rep.as_types || []).forEach((x) => {
+      if (!asMap[x.fault_type]) asMap[x.fault_type] = { total: 0, status: {} };
+      asMap[x.fault_type].total += x.n;
+      asMap[x.fault_type].status[x.status] = (asMap[x.fault_type].status[x.status] || 0) + x.n;
+    });
+    const asKeys = Object.keys(asMap).sort((a, b) => asMap[b].total - asMap[a].total);
+    const asRows = asKeys.length
+      ? asKeys.map((k) => `<tr><td class="name">${esc(k)}</td>
+          <td class="r"><b>${asMap[k].total}</b></td>
+          <td class="muted">${['접수', '진행중', '재방문', '완료'].map((s) => s + ' ' + (asMap[k].status[s] || 0)).join(' · ')}</td></tr>`).join('')
+      : '<tr><td colspan="3" class="muted">A/S 기록이 없습니다.</td></tr>';
+
+    area.innerHTML = `
+      <div class="kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px">
+        <div class="kpi accent"><div class="lab">기간 매출(공급가)</div><div class="val">${won(rep.totals.sale_supply)}</div><div class="foot">${rep.from} ~ ${rep.to}</div></div>
+        <div class="kpi"><div class="lab">기간 매입(공급가)</div><div class="val">${won(rep.totals.purchase_total)}</div><div class="foot">부가세 포함 합계</div></div>
+        <div class="kpi warn"><div class="lab">토너·부품 원가</div><div class="val">${won(rep.totals.toner_amount)}</div><div class="foot">매출 대비 ${rep.totals.sale_supply ? Math.round((rep.totals.toner_amount / rep.totals.sale_supply) * 1000) / 10 + '%' : '-'}</div></div>
+        <div class="kpi"><div class="lab">A/S 누적</div><div class="val">${rep.as_total}<small>건</small></div><div class="foot">유형별 아래 표</div></div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-head"><h3>매출 vs 토너 원가</h3><span class="hint">원가율 12% 초과면 빨강 · 8% 이하 면 초록</span></div>
+        <div class="table-wrap"><table class="tbl"><thead><tr>
+          <th>월</th><th class="r">매출(공급가)</th><th class="r">매입(공급가)</th><th class="r">토너원가</th>
+          <th class="r">원가율</th><th class="r">차액</th><th class="r">사용량(흑/컬)</th><th class="r">초과요금</th><th>매출 막대</th>
+        </tr></thead><tbody>${rows || '<tr><td colspan="9" class="empty">이 기간에 데이터가 없습니다.</td></tr>'}</tbody></table></div>
+        ${rep.usage_ok ? '' : '<div class="hx-note warn">카운터 사용량을 읽지 못했습니다(' + esc(rep.usage_error || '') + '). 매출·원가만 표시합니다.</div>'}
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>A/S 유형 요약</h3><span class="hint">전체 기간 누적</span></div>
+        <div class="table-wrap"><table class="tbl"><thead><tr><th>고장 유형</th><th class="r">건수</th><th>상태</th></tr></thead><tbody>${asRows}</tbody></table></div>
+      </div>`;
+  }
+
+  async function loadReports() {
+    const to = $('#repTo').value || today().slice(0, 7);
+    const from = $('#repFrom').value || to;
+    const btn = $('#repLoad');
+    btn.disabled = true;
+    try {
+      S.report = await api('/reports?from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(to));
+      renderReports();
+    } catch (e) { toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
+
+  function reportCsv() {
+    const rep = S.report;
+    if (!rep) return toast('먼저 [조회]를 눌러 주세요.', true);
+    const usageMap = {};
+    (rep.usage || []).forEach((u) => { usageMap[u.month] = u; });
+    const head = ['월', '매출공급가', '매출합계', '매출건수', '매입공급가', '매입합계', '토너원가', '토너수량', '원가율(%)', '차액', '사용흑백', '사용컬러', '초과요금'];
+    const lines = [head.join(',')];
+    (rep.monthly || []).forEach((m) => {
+      const u = usageMap[m.month] || {};
+      lines.push([m.month, m.sale_supply, m.sale_total, m.sale_n, m.purchase_supply, m.purchase_total,
+        m.toner_amount, m.toner_qty, m.toner_rate === null ? '' : m.toner_rate, m.margin,
+        u.use_mono || 0, u.use_color || 0, u.fee || 0].join(','));
+    });
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `어썸오피스_보고서_${rep.from}_${rep.to}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    toast('보고서 CSV를 내려받았습니다.');
+  }
+
+  /* ---------- 볼타 전자세금계산서 ---------- */
+  function taxBySource() {
+    const map = {};
+    (S.taxInvoices || []).forEach((t) => {
+      const key = t.source + ':' + t.source_id;
+      if (!map[key] || Number(t.id) > Number(map[key].id)) map[key] = t;
+    });
+    return map;
+  }
+
+  function boltaStatusBadge(t) {
+    if (!t) return '';
+    const label = t.status === '발행완료' ? '볼타 발행완료' : (t.status === '실패' ? '볼타 실패' : '볼타 처리중');
+    const cls = t.status === '발행완료' ? 'green' : (t.status === '실패' ? 'red' : 'amber');
+    const title = [t.message, t.nts_id ? '국세청승인번호 ' + t.nts_id : '', t.ref_id ? '관리번호 ' + t.ref_id : '']
+      .filter(Boolean).join(' · ');
+    return `<span class="badge ${cls}" title="${esc(title)}">${label}</span>`;
+  }
+
+  function boltaActions(kind, id) {
+    const map = taxBySource();
+    const t = map[kind + ':' + id];
+    if (!S.bolta || !S.bolta.configured) {
+      return `<button class="btn btn-ghost btn-sm" disabled title="볼타 API 키를 넣으면 바로 발행할 수 있습니다">볼타 미설정</button>`;
+    }
+    if (!t) return `<button class="btn btn-ghost btn-sm" data-bolta-issue="${kind}:${id}">볼타 발행</button>`;
+    if (t.status === '발행완료') return `<button class="btn btn-ghost btn-sm" data-bolta-status="${t.id}" title="${esc(t.message || '')}">발행완료 ↻</button>`;
+    if (t.status === '실패') return `<button class="btn btn-ghost btn-sm" data-bolta-issue="${kind}:${id}" title="${esc(t.message || '')}">재시도</button>`;
+    return `<button class="btn btn-ghost btn-sm" data-bolta-status="${t.id}" title="${esc(t.message || '')}">상태 확인</button>`;
+  }
+
+  async function issueBolta(spec, btn) {
+    const [kind, rawId] = String(spec).split(':');
+    const id = Number(rawId);
+    if (!kind || !id) return;
+    const label = kind === 'invoice' ? '청구서' : '출고';
+    if (!confirm(label + '를 볼타 전자세금계산서로 발행할까요?\n· 건당 90원(라이브 키 기준)이 차감됩니다.\n· 발행 후 수정은 볼타에서 수정발행으로 해야 합니다.')) return;
+    if (btn) { btn.disabled = true; btn.textContent = '발행 중…'; }
+    try {
+      const res = await api('/tax-invoices/issue', { method: 'POST', body: kind === 'invoice' ? { invoice_id: id } : { sale_id: id } });
+      const t = res.tax_invoice || {};
+      toast(res.duplicate ? '이미 볼타로 요청한 건입니다(' + (t.status || '') + ')' : '볼타에 발행 요청을 보냈습니다 · ' + (t.status || '처리중'));
+      await loadTaxInvoices();
+      await reload();
+      if (t.id) setTimeout(() => refreshBoltaStatus(t.id, null, true), 2500);
+    } catch (e) {
+      toast(e.message, true);
+      await loadTaxInvoices();
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '볼타 발행'; }
+    }
+  }
+
+  async function refreshBoltaStatus(id, btn, quiet) {
+    if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+    try {
+      const res = await api('/tax-invoices/' + id + '/status', { method: 'POST' });
+      const t = res.tax_invoice || {};
+      if (!quiet) toast(t.status === '발행완료' ? '발행완료 · 국세청승인번호 ' + (t.nts_id || '-') : (t.status + ' · ' + (t.message || '')));
+      await loadTaxInvoices();
+      await reload();
+    } catch (e) {
+      if (!quiet) toast(e.message, true);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '상태 확인'; }
+    }
+  }
+
+  async function loadTaxInvoices() {
+    try {
+      const res = await api('/tax-invoices?month=' + encodeURIComponent(S.invoiceMonth || S.dashMonth || today().slice(0, 7)));
+      S.taxInvoices = res.tax_invoices || [];
+      S.bolta = res.bolta || S.bolta;
+    } catch (e) { S.taxInvoices = []; }
+  }
+
+  async function boltaIssueConfirmed() {
+    const targets = (S.invoices || []).filter((x) => x.status === '확정');
+    if (!targets.length) return toast('확정된 청구서가 없습니다.', true);
+    if (!S.bolta || !S.bolta.configured) return toast('볼타 API 키가 아직 없습니다. [설정]의 안내를 먼저 봐 주세요.', true);
+    const map = taxBySource();
+    const todo = targets.filter((x) => {
+      const t = map['invoice:' + x.id];
+      return !t || t.status === '실패';
+    });
+    if (!todo.length) return toast('확정 청구서가 모두 볼타로 발행되었습니다.');
+    const sum = todo.reduce((a, x) => a + (Number(x.total) || 0), 0);
+    if (!confirm('확정 청구서 ' + todo.length + '건(합계 ' + won(sum) + ')을 볼타로 발행할까요?\n건당 90원이 차감됩니다.')) return;
+    const btn = $('#billBoltaAll');
+    btn.disabled = true;
+    try {
+      const res = await api('/tax-invoices/issue-batch', { method: 'POST', body: { invoice_ids: todo.map((x) => x.id) } });
+      const fails = (res.results || []).filter((r) => !r.ok);
+      toast('볼타 발행 요청 ' + res.sent + '건 · 실패 ' + fails.length + '건', fails.length > 0);
+      if (fails.length) {
+        $('#billNotice').innerHTML = '<div class="hx-note err"><b>볼타에서 막힌 건</b><ul>'
+          + fails.map((f) => '<li>' + esc(f.kind === 'invoice' ? '청구서 #' + f.id : '출고 #' + f.id) + ' — ' + esc(f.error) + '</li>').join('')
+          + '</ul>[거래처]의 사업자등록번호·이메일을 확인해 주세요.</div>';
+      }
+      await loadTaxInvoices();
+      await reload();
+    } catch (e) { toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
+
+  function renderBolta() {
+    const box = $('#boltaBox');
+    if (!box) return;
+    const b = S.bolta || { configured: false };
+    $('#boltaHint').textContent = b.configured
+      ? (b.env === 'test' ? '테스트 키 연결 (국세청에 전송되지 않음)' : (b.env === 'live' ? '라이브 키 연결 (실제 발행)' : '키 형식을 확인해 주세요'))
+      : '아직 키가 없습니다';
+    const done = (S.taxInvoices || []).filter((t) => t.status === '발행완료').length;
+    const pending = (S.taxInvoices || []).filter((t) => t.status === '처리중' || t.status === '요청').length;
+    const failed = (S.taxInvoices || []).filter((t) => t.status === '실패').length;
+    box.innerHTML = b.configured
+      ? `<div class="hx-note ${b.env === 'live' ? '' : 'warn'}">
+          <b>${b.env === 'live' ? '라이브 키' : (b.env === 'test' ? '테스트 키' : '알 수 없는 키')}</b> · 이번 달 요청 ${(S.taxInvoices || []).length}건
+          (발행완료 ${done} · 처리중 ${pending} · 실패 ${failed})${b.env === 'live' ? ' · 건당 90원 차감' : ' · 포인트 차감 없음'}
+        </div>`
+      : `<div class="hx-note warn"><b>볼타 API 키가 아직 없습니다.</b><br>화면은 그대로 쓸 수 있고, 키를 넣으면 발행 버튼이 바로 살아납니다.<br>
+          발행할 때 서버에 필요한 값은 <code>BOLTA_API_KEY</code> 하나입니다(라이브 <code>live_…</code> / 테스트 <code>test_…</code>).</div>`;
+  }
+
+  async function boltaTest() {
+    const btn = $('#boltaTest');
+    btn.disabled = true;
+    try {
+      const res = await api('/bolta/test', { method: 'POST' });
+      const due = res.due_date || {};
+      toast('볼타 연결 정상 · ' + (due.dueDate || due.due_date || JSON.stringify(due)).toString());
+    } catch (e) { toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
   /* ---------- 설정 ---------- */
   function renderSettings() {
     const f = $('#settingsForm');
@@ -2154,6 +3472,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         <span class="stamp">(직인)<span>어썸오피스</span></span>
       </div>`;
     $('#stmtLayer').hidden = false;
+    document.body.classList.add('print-stmt');
     document.body.style.overflow = 'hidden';
   }
 
@@ -2220,6 +3539,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
   function closeStatement() {
     $('#stmtLayer').hidden = true;
+    document.body.classList.remove('print-stmt');
     if (!$('#stmtMailModal').hidden) $('#stmtMailModal').hidden = true;
     document.body.style.overflow = '';
   }
@@ -2237,6 +3557,9 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   $$('.modal').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) closeModal(m.id); }));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (!$('#billLayer').hidden) { closeBillLayer(); return; }
+      if (!$('#penaltyLayer').hidden) { closePenaltyLayer(); return; }
+      if (!$('#callCardLayer').hidden) { closeCallCards(); return; }
       const open = $$('.modal').find((m) => !m.hidden);
       if (open) { if (open.id === 'stmtMailModal') closeMailModal(); else closeModal(open.id); }
       else if (!$('#stmtLayer').hidden) closeStatement();
@@ -2303,6 +3626,33 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     const editItem = e.target.closest('[data-edit-item]');
     if (editItem) return openItem(itemById(editItem.dataset.editItem));
 
+    const billView = e.target.closest('[data-bill]');
+    if (billView) return openBill(Number(billView.dataset.bill));
+
+    const billConfirm = e.target.closest('[data-bill-confirm]');
+    if (billConfirm) return confirmBill(Number(billConfirm.dataset.billConfirm));
+
+    const billMailBtn = e.target.closest('[data-bill-mail]');
+    if (billMailBtn) return mailBill(Number(billMailBtn.dataset.billMail));
+
+    const asOpen = e.target.closest('[data-as]');
+    if (asOpen) {
+      const row = (S.asList || []).find((r) => r.id === Number(asOpen.dataset.as));
+      return openAs(row || null);
+    }
+
+    const asDone = e.target.closest('[data-as-done]');
+    if (asDone) return completeAs(Number(asDone.dataset.asDone));
+
+    const pen = e.target.closest('[data-penalty]');
+    if (pen) return openPenalty(Number(pen.dataset.penalty));
+
+    const boltaIssue = e.target.closest('[data-bolta-issue]');
+    if (boltaIssue) return issueBolta(boltaIssue.dataset.boltaIssue, boltaIssue);
+
+    const boltaStatus = e.target.closest('[data-bolta-status]');
+    if (boltaStatus) return refreshBoltaStatus(Number(boltaStatus.dataset.boltaStatus), boltaStatus);
+
     const editClient = e.target.closest('[data-edit-client]');
     if (editClient) return openClient(clientById(editClient.dataset.editClient));
 
@@ -2320,6 +3670,112 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   $('#newItem').addEventListener('click', () => openItem(null));
   $('#newClient').addEventListener('click', () => openClient(null));
   $('#newRental').addEventListener('click', () => openRental(null));
+  $('#bulkClientBtn').addEventListener('click', () => { $('#bulkResult').innerHTML = ''; openModal('bulkModal'); });
+  $('#bulkRun').addEventListener('click', runBulkClients);
+
+  /* 청구 마감 */
+  $('#billRecalc').addEventListener('click', recalcBilling);
+  $('#billConfirmAll').addEventListener('click', confirmAllBills);
+  $('#billMailAll').addEventListener('click', mailAllBills);
+  $('#billBoltaAll').addEventListener('click', boltaIssueConfirmed);
+  $('#boltaTest').addEventListener('click', boltaTest);
+  $('#boltaRefresh').addEventListener('click', async () => {
+    try {
+      await loadTaxInvoices();
+      S.bolta = (await api('/bolta/config')).bolta || S.bolta;
+      renderBolta();
+      renderBilling();
+      toast('볼타 상태를 새로 읽었습니다.');
+    } catch (e) { toast(e.message, true); }
+  });
+  $('#billMonth').addEventListener('change', (e) => {
+    S.invoiceMonth = e.target.value || today().slice(0, 7);
+    api('/invoices?month=' + encodeURIComponent(S.invoiceMonth)).then((res) => {
+      S.invoices = res.invoices || [];
+      S.invoiceSummary = res.summary || null;
+      renderBilling();
+    }).catch((err) => toast(err.message, true));
+  });
+  $('#billFilter').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    S.billFilter = b.dataset.f;
+    $$('#billFilter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderBilling();
+  });
+  $('#billSave').addEventListener('click', saveBill);
+  $('#billConfirm').addEventListener('click', async () => {
+    if (!billDetail) return;
+    const id = billDetail.invoice.id;
+    if (await confirmBill(id)) { closeModal('billModal'); openBill(id); }
+  });
+  $('#billPrint').addEventListener('click', printBill);
+  $('#billPrintGo').addEventListener('click', () => window.print());
+  $('#billClose').addEventListener('click', closeBillLayer);
+  $('#billMail').addEventListener('click', () => {
+    if (!billDetail) return;
+    const email = (billDetail.client && billDetail.client.email) || '';
+    const to = prompt('받는 사람 이메일', email);
+    if (to === null) return;
+    mailBill(billDetail.invoice.id, to.trim());
+  });
+
+  /* A/S */
+  $('#newAs').addEventListener('click', () => openAs(null));
+  $('#asSave').addEventListener('click', saveAs);
+  $('#asPartIssue').addEventListener('click', issueAsPart);
+  $('#asRental').addEventListener('change', () => {
+    const opt = $('#asRental').selectedOptions[0];
+    if (opt && opt.dataset.client) $('#asClient').value = opt.dataset.client;
+  });
+  $('#asDelete').addEventListener('click', async () => {
+    const id = Number($('#asId').value);
+    if (!id) return;
+    if (!confirm('이 A/S 접수를 삭제할까요?')) return;
+    try {
+      await api('/as/' + id, { method: 'DELETE' });
+      closeModal('asModal');
+      await reload();
+      toast('A/S 접수를 삭제했습니다.');
+    } catch (e) { toast(e.message, true); }
+  });
+  $('#asFilter').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    S.asFilter = b.dataset.f;
+    $$('#asFilter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderAs();
+  });
+  $('#asSearch').addEventListener('input', (e) => { S.asSearch = e.target.value; renderAs(); });
+
+  /* 위약금 */
+  $('#penaltyBtn').addEventListener('click', () => openPenalty(0));
+  $('#penCalc').addEventListener('click', calcPenalty);
+  $('#penPrint').addEventListener('click', printPenalty);
+  $('#penPrintGo').addEventListener('click', () => window.print());
+  $('#penClose').addEventListener('click', closePenaltyLayer);
+
+  /* 콜카드 */
+  $('#callCardBtn').addEventListener('click', openCallCards);
+  $('#ccPrintGo').addEventListener('click', () => {
+    document.body.classList.add('print-callcard');
+    setTimeout(() => window.print(), 100);
+  });
+  $('#ccClose').addEventListener('click', () => { document.body.classList.remove('print-callcard'); closeCallCards(); });
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('print-callcard', 'print-bill', 'print-penalty', 'print-stmt');
+  });
+
+  /* 보고서 */
+  $('#repLoad').addEventListener('click', loadReports);
+  $('#repCsv').addEventListener('click', reportCsv);
+  $('#rentalFilter').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    S.rentalFilter = b.dataset.f;
+    $$('#rentalFilter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderRentals();
+  });
   $('#refreshBtn').addEventListener('click', async () => {
     try { await reload(); toast('새로고침했습니다.'); } catch (e) { toast(e.message, true); }
   });
@@ -2330,12 +3786,24 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     renderStock();
     renderClients();
     renderRentals();
+    renderBilling();
+    renderAs();
     renderLedger();
+    renderReports();
+    renderBolta();
     renderSettings();
   }
 
   /* ---------- 시작 ---------- */
   (async function boot() {
+    const cur = today().slice(0, 7);
+    if (!$('#repTo').value) $('#repTo').value = cur;
+    if (!$('#repFrom').value) {
+      const d = new Date();
+      const from = new Date(d.getFullYear(), d.getMonth() - 5, 1);
+      $('#repFrom').value = from.getFullYear() + '-' + String(from.getMonth() + 1).padStart(2, '0');
+    }
+    if (!$('#billMonth').value) $('#billMonth').value = cur;
     const saved = localStorage.getItem(KEY_STORE);
     if (!saved) { lockScreen(''); return; }
     try {
