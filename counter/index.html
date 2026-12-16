@@ -21,7 +21,7 @@
   --amber:#b46a00; --amber-50:#fff8ea;
   --red:#cf1f28; --red-50:#fdeff0;
   --green:#0f7a4d; --green-50:#eaf7f0;
-  --r:18px; --max:1180px;
+  --r:18px; --max:1240px;
   --shadow-s:0 1px 2px rgba(11,23,39,.05), 0 2px 6px rgba(11,23,39,.04);
   --shadow-m:0 18px 40px -26px rgba(11,23,39,.34);
 }
@@ -183,9 +183,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .tbl{width:100%; min-width:1060px; border-collapse:collapse}
 .tbl th{
   text-align:left; font-size:.72rem; font-weight:800; color:var(--muted); letter-spacing:.02em;
-  background:#fbfdff; padding:10px 9px; border-bottom:1px solid var(--line); white-space:nowrap;
+  background:#fbfdff; padding:10px 7px; border-bottom:1px solid var(--line); white-space:nowrap;
 }
-.tbl td{padding:12px 9px; border-bottom:1px solid #f1f5fa; vertical-align:middle; font-size:.88rem}
+.tbl td{padding:12px 7px; border-bottom:1px solid #f1f5fa; vertical-align:middle; font-size:.88rem}
 .tbl tr:last-child td{border-bottom:0}
 .tbl tr.is-fail td{background:#fbfbfc}
 .tbl td:first-child > div{min-width:176px}
@@ -325,7 +325,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .ec-more td:first-child{font-variant-numeric:tabular-nums; font-weight:800; color:var(--ink-2); width:44px}
 
 /* ── 토너 투입 (+1) ───────────────────────────────────── */
-.inject{display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-width:120px}
+.inject{display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-width:112px}
 .inj{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   width:24px; height:38px; border-radius:8px; border:1px solid var(--line-2); background:#fff;
   font-size:.66rem; font-weight:800; color:var(--muted); line-height:1.1; transition:all .14s ease}
@@ -492,18 +492,18 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .site-foot{max-width:var(--max); margin:0 auto; padding:22px 20px 34px; border-top:1px solid var(--line); font-size:.78rem; color:#93a3b8; line-height:1.7}
 .site-foot b{color:#6d7d91; font-weight:800}
 
-@media (max-width:1179px) and (min-width:721px){
+@media (max-width:1279px) and (min-width:721px){
   /* 좁은 노트북·창에서는 여백을 줄여 스크롤 없이 한눈에 보이게 */
   .tbl{min-width:0}
-  .tbl th, .tbl td{padding-left:7px; padding-right:7px}
+  .tbl th, .tbl td{padding-left:6px; padding-right:6px}
   .tbl td:first-child > div{min-width:148px}
-  .usage{min-width:84px}
-  .usage-total{min-width:78px}
+  .usage{min-width:80px}
+  .usage-total{min-width:76px}
   .tot-use{font-size:1rem}
-  .toner{width:20px}
+  .toner{width:19px}
   .toners{gap:3px}
   .inj{width:22px}
-  .inject{min-width:106px}
+  .inject{min-width:100px}
   .badge{font-size:.7rem; padding:4px 8px}
   .when{font-size:.72rem}
   .when-at{font-size:.68rem}
@@ -1419,6 +1419,7 @@ window.CANON_ERR = {
     tab: 'live',
     errCases: [],
     errLocal: false,
+    errReady: null,      /* 해결사례 첫 로드(에러 모달을 처음 열 때) */
     sup: null,
     supLocal: false,
     supNeedOnly: false,
@@ -1661,6 +1662,13 @@ window.CANON_ERR = {
       state.errCases = caseStoreLoad();
     });
   }
+  /* 해결사례는 로그인 직후가 아니라 에러 코드 모달을 처음 열 때 한 번만 받는다.
+     (첫 화면에서 서버 요청 한 번을 덜어 로딩을 앞당긴다) */
+  function ensureErrCases() {
+    if (state.errReady) return state.errReady;
+    state.errReady = loadErrCases().then(function (r) { return r; }, function () { return null; });
+    return state.errReady;
+  }
   function errCaseFamily(code) { return errNorm(code).slice(0, 4); }
   function errCasesFor(code) {
     var fam = errCaseFamily(code);
@@ -1898,6 +1906,14 @@ window.CANON_ERR = {
     var input = document.getElementById('errInput');
     input.value = code || '';
     runErrSearch();
+    if (!state.errReady) {
+      /* 첫 열기: 사례를 받아 온 뒤 한 번 더 그린다(사례 적는 중이면 건드리지 않는다) */
+      ensureErrCases().then(function () {
+        if (errModalEl.hidden) return;
+        if (document.querySelector('#errResults [data-case-form]:not([hidden])')) return;
+        runErrSearch();
+      });
+    }
     try { input.focus(); } catch (e) {}
   }
   function closeErrModal() { if (errModalEl) errModalEl.hidden = true; }
@@ -1985,15 +2001,18 @@ window.CANON_ERR = {
   function unlock() {
     gate.hidden = true;
     app.hidden = false;
-    loadAll();
-    loadErrCases();
-    loadTonerSupply();  /* 탭 배지를 미리 채워 둔다 */
+    loadAll();          /* 현황 표만 먼저 그린다 — 에러 사례·토너 보급은 필요할 때 */
     window.scrollTo(0, 0);
   }
   function lock(announce) {
     try { window.sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
     state.key = '';
     state.data = null;
+    state.errReady = null;
+    state.errCases = [];
+    state.errLocal = false;
+    state.sup = null;
+    state.supLocal = false;
     try { pwInput.value = ''; } catch (e) {}
     app.hidden = true;
     gate.hidden = false;
