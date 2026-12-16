@@ -452,7 +452,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       <div class="page-head">
         <div>
           <h2>거래처</h2>
-          <div class="sub">매출처·매입처를 구분해 두면 출고·매입 화면에서 바로 고를 수 있습니다.</div>
+          <div class="sub">매출처·매입처를 구분해 두면 출고·매입 화면에서 바로 고를 수 있습니다. 카운터에 등록된 거래처는 자동으로 여기에 나타납니다.</div>
         </div>
         <div class="head-actions"><button class="btn btn-ghost btn-sm" id="bulkClientBtn">📥 홈택스 일괄 등록</button><button class="btn btn-primary btn-sm" id="newClient">+ 거래처 추가</button></div>
       </div>
@@ -472,7 +472,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       <div class="page-head">
         <div>
           <h2>임대기기 · 기기별 손익</h2>
-          <div class="sub">기계값과 투입한 토너·부품 원가를 빼서 기기별 순이익(+ / −)과 기계값 회수율을 봅니다.</div>
+          <div class="sub">기계값과 투입한 토너·부품 원가를 빼서 기기별 순이익(+ / −)과 기계값 회수율을 봅니다. 카운터에 등록된 기기는 자동으로 나타납니다.</div>
         </div>
         <div class="head-actions">
           <button class="btn btn-primary btn-sm" id="newRental">+ 임대기기 등록</button>
@@ -1053,7 +1053,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   const S = {
     settings: { supplier: {} },
     items: [], clients: [], sales: [], purchases: [],
-    rentals: [], rentalTotals: null, counterInfo: { ok: true, sites: [], devices: [] }, tonerMap: {},
+    rentals: [], rentalTotals: null, counterInfo: { ok: true, sites: [], devices: [] }, counterSync: null, tonerMap: {},
     summary: null, today: '', dashMonth: '',
     saleFilter: 'all', saleSearch: '', clientFilter: 'all',
     ledgerMonth: '', ledgerFilter: 'all', ledgerMonthTouched: false,
@@ -1176,6 +1176,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     S.rentals = st.rentals || [];
     S.rentalTotals = st.rental_totals || null;
     S.counterInfo = st.counter || { ok: true, sites: [], devices: [] };
+    S.counterSync = st.counter_sync || null;
     S.tonerMap = st.toner_map || {};
     S.summary = st.summary || null;
     S.invoices = st.invoices || [];
@@ -1765,7 +1766,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         return `
         <tr style="${c.active ? '' : 'opacity:.5'}">
           <td><span class="badge ${c.kind === '매입처' ? 'amber' : 'blue'}">${esc(c.kind)}</span></td>
-          <td class="name">${esc(c.name)}${Number(c.monthly_rent) > 0 ? ' <span class="badge blue" style="height:20px;font-size:.68rem">임대</span>' : ''}</td>
+          <td class="name">${esc(c.name)}${Number(c.monthly_rent) > 0 ? ' <span class="badge blue" style="height:20px;font-size:.68rem">임대</span>' : ''}${c.source === 'counter' ? ' <span class="badge gray" style="height:20px;font-size:.68rem" title="카운터 대시보드에서 자동 등록됨">카운터</span>' : ''}</td>
           <td class="muted nowrap">${esc(c.bizno || '-')}</td>
           <td class="muted nowrap">${esc(c.phone || '-')}</td>
           <td class="r">${Number(c.monthly_rent) > 0 ? '<b class="pos">' + num(c.monthly_rent) + '원</b>' : '<span class="muted">-</span>'}</td>
@@ -1808,9 +1809,15 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       `<div class="kpi ${expiring.length ? 'warn' : 'good'}"><div class="lab">3개월 내 만료</div><div class="val">${expiring.length}<small>대</small></div><div class="foot">${expired.length ? '기간 지난 계약 ' + expired.length + '대' : '재계약 챙길 기기'}</div></div>`,
     ].join('');
 
-    $('#rentalCounterNote').innerHTML = (S.counterInfo && S.counterInfo.ok === false)
-      ? `<div class="hx-note warn" style="margin-bottom:12px">카운터 초과요금을 읽지 못했습니다 — ${esc(S.counterInfo.error || '연결 실패')}. 지금은 임대료만으로 계산했습니다.</div>`
-      : '';
+    const autoNew = all.filter((r) => r.active && r.source === 'counter'
+      && !(Number(r.purchase_price) > 0) && !(Number(r.monthly_rent) > 0));
+    $('#rentalCounterNote').innerHTML =
+      ((S.counterInfo && S.counterInfo.ok === false)
+        ? `<div class="hx-note warn" style="margin-bottom:12px">카운터 초과요금을 읽지 못했습니다 — ${esc(S.counterInfo.error || '연결 실패')}. 지금은 임대료만으로 계산했습니다.</div>`
+        : '')
+      + (autoNew.length
+        ? `<div class="hx-note" style="margin-bottom:12px">카운터에서 자동 등록된 기기 <b>${autoNew.length}대</b>가 아직 매입가·월 임대료가 비어 있습니다. 기기 줄의 [수정]을 눌러 넣으면 손익이 계산됩니다.</div>`
+        : '');
 
     const tbl = $('#rentalsTable');
     if (!list.length) {
@@ -1822,7 +1829,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         <th>계약기간</th><th class="r">총 수익</th><th class="r">총 원가</th><th class="r">누적 순이익</th><th class="r">회수율</th><th class="c">관리</th>
       </tr></thead><tbody>${list.map((r) => `
         <tr style="${r.active ? '' : 'opacity:.5'}">
-          <td class="name">${esc(r.name)}${r.admin_no ? ' <span class="badge gray" style="height:20px;font-size:.68rem">' + esc(r.admin_no) + '</span>' : ''}${r.model || r.serial ? `<div class="muted">${esc(r.model || '')}${r.serial ? (r.model ? ' · ' : '') + esc(r.serial) : ''}</div>` : ''}</td>
+          <td class="name">${esc(r.name)}${r.admin_no ? ' <span class="badge gray" style="height:20px;font-size:.68rem">' + esc(r.admin_no) + '</span>' : ''}${r.source === 'counter' ? ' <span class="badge gray" style="height:20px;font-size:.68rem" title="카운터 대시보드에서 자동 등록됨">카운터</span>' : ''}${r.model || r.serial ? `<div class="muted">${esc(r.model || '')}${r.serial ? (r.model ? ' · ' : '') + esc(r.serial) : ''}</div>` : ''}</td>
           <td class="muted">${esc(r.client_label || '-')}</td>
           <td>${r.site ? `<span class="badge ${r.counter_matched ? 'blue' : 'gray'}" title="${r.counter_matched ? '카운터와 연결됨' : '카운터에서 이 사이트명을 찾지 못함'}">${esc(r.site)}</span>` : '<span class="muted">-</span>'}</td>
           <td class="nowrap">${r.install_date ? dashDate(r.install_date) : '-'}<div class="muted">${r.months ? r.months + '개월' : ''}</div></td>
