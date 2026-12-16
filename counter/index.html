@@ -255,6 +255,75 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .missed{color:var(--amber); font-weight:800}
 .dup-flag{margin-top:4px; font-size:.68rem; font-weight:800; color:#a86100}
 
+/* ── 수집 지연 배지·필터 (v1.6.0) ─────────────────────── */
+.dbg{display:inline-flex; align-items:center; gap:3px; margin-top:3px; padding:2px 7px;
+  border-radius:999px; border:1px solid var(--line-2); background:#f3f6fa; color:#6d7d91;
+  font-size:.66rem; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.dbg-fresh{background:var(--green-50); color:var(--green); border-color:#cfe9dc}
+.dbg-recent{background:#f3f6fa; color:#6d7d91; border-color:#e2e9f2}
+.dbg-warn{background:var(--amber-50); color:var(--amber); border-color:#f3dfb5}
+.dbg-alert{background:var(--red-50); color:var(--red); border-color:#f6d3d6}
+.dbg-long{background:#fbe9ea; color:#7c1d22; border-color:#e6b8bd; box-shadow:inset 0 0 0 1px rgba(124,29,34,.08)}
+.dbg-never{background:#eceff3; color:#5d6470; border-color:#d9dee5; border-style:dashed}
+.fbtn .cnt{display:inline-block; min-width:17px; margin-left:5px; padding:0 4px; border-radius:999px;
+  background:#eef2f8; color:#63758c; font-size:.7rem; font-weight:900; text-align:center; font-variant-numeric:tabular-nums}
+.fbtn[aria-pressed="true"] .cnt{background:#dbe6ff; color:var(--blue)}
+.fbtn .cnt.zero{opacity:.42}
+.fbtn.fb-d3{border-color:#f3dfb5}
+.fbtn.fb-d7{border-color:#f6d3d6}
+.fbtn.fb-d30{border-color:#e6b8bd}
+.fbtn.fb-d3[aria-pressed="true"]{background:var(--amber-50); border-color:#eccf95; color:var(--amber)}
+.fbtn.fb-d7[aria-pressed="true"]{background:var(--red-50); border-color:#f2c3c7; color:var(--red)}
+.fbtn.fb-d30[aria-pressed="true"]{background:#fbe9ea; border-color:#e0a9af; color:#7c1d22}
+
+/* ── 에러 코드 한글 사전 (v1.6.0) ─────────────────────── */
+.dev-status-box{margin-top:14px; padding-top:12px; border-top:1px solid var(--line)}
+.dev-status-box:empty{display:none}
+.dev-status-head{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.dev-status-head .when{margin:0}
+.dev-status-alert{margin-top:7px; padding:6px 9px; border-radius:9px; background:var(--red-50); border:1px solid #f6d3d6;
+  color:#9d1a21; font-size:.76rem; font-weight:700; line-height:1.5}
+.ec-hint{margin-top:6px; padding:6px 8px; border-radius:9px; background:#fff; border:1px dashed #f0c9cc;
+  font-size:.72rem; font-weight:700; color:#7d2b31; line-height:1.45}
+.ec-hint b{color:#8c1b22; font-weight:800}
+.ec-hint .ec-a{display:block; margin-top:2px; color:#8f5560; font-weight:600}
+.ec-chip{display:inline-flex; align-items:center; margin:0 5px 2px 0; padding:1px 7px; border-radius:999px;
+  border:1px solid #f0c9cc; background:#fff; color:#9d1a21; font-size:.68rem; font-weight:900;
+  font-variant-numeric:tabular-nums; vertical-align:middle}
+.ec-chip:hover{border-color:var(--red); color:var(--red)}
+.ec-search{display:flex; gap:7px; margin-top:12px}
+.ec-search input{flex:1; min-width:0; height:44px; padding:0 12px; border:1.5px solid var(--line-2); border-radius:11px;
+  background:#fbfdff; font-size:.95rem; font-weight:700; color:var(--ink)}
+.ec-search input:focus{outline:0; border-color:var(--blue); box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+.ec-list{margin-top:12px; max-height:min(56vh,480px); overflow-y:auto; display:flex; flex-direction:column; gap:9px; padding-right:3px}
+.ec-card{border:1px solid var(--line); border-radius:12px; background:#fff; padding:11px 12px}
+.ec-card.hit{border-color:#c8d9ff; box-shadow:0 8px 20px -16px rgba(29,78,216,.8)}
+.ec-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.ec-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.84rem; font-weight:900; color:var(--blue); letter-spacing:-.01em}
+.ec-name{font-size:.85rem; font-weight:800; color:var(--ink)}
+.ec-sec{font-size:.68rem; font-weight:800; color:#8093a8; background:#f3f6fa; border-radius:999px; padding:2px 7px}
+.ec-cause{margin:7px 0 0; font-size:.79rem; font-weight:600; color:var(--body); line-height:1.5}
+.ec-cause b{color:var(--muted); font-weight:800; margin-right:4px}
+.ec-act{margin:6px 0 0; padding-left:17px; font-size:.78rem; font-weight:600; color:#3f536b; line-height:1.55}
+.ec-act li{margin-top:3px}
+.ec-warn{margin:7px 0 0; font-size:.75rem; font-weight:700; color:var(--red); line-height:1.5}
+.ec-note{margin-top:6px; font-size:.72rem; font-weight:700; color:var(--amber)}
+.ec-subs{display:flex; flex-wrap:wrap; gap:4px; margin-top:8px}
+.ec-sub{font-size:.68rem; font-weight:800; color:#63758c; border:1px solid var(--line-2); border-radius:999px;
+  padding:2px 7px; background:#fbfdff; text-align:left}
+.ec-sub:hover{border-color:var(--blue); color:var(--blue)}
+.ec-guide{font-size:.8rem; font-weight:600; color:var(--muted); line-height:1.6}
+.ec-guide b{color:var(--ink-2); font-weight:800}
+.ec-empty{padding:20px 12px; text-align:center; color:var(--muted); font-size:.84rem; line-height:1.6}
+.ec-empty b{color:var(--ink-2)}
+.ec-foot{margin-top:4px; font-size:.68rem; color:#93a3b8; font-weight:600; line-height:1.5}
+.ec-more{margin-top:12px; border-top:1px solid var(--line); padding-top:9px}
+.ec-more summary{font-size:.76rem; font-weight:800; color:#63758c; cursor:pointer}
+.ec-more table{width:100%; border-collapse:collapse; margin-top:7px; font-size:.72rem}
+.ec-more th{text-align:left; font-weight:800; color:var(--muted); padding:4px 5px; border-bottom:1px solid var(--line)}
+.ec-more td{padding:4px 5px; border-bottom:1px solid #f1f5fa; font-weight:600; color:var(--body)}
+.ec-more td:first-child{font-variant-numeric:tabular-nums; font-weight:800; color:var(--ink-2); width:44px}
+
 /* ── 토너 투입 (+1) ───────────────────────────────────── */
 .inject{display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-width:120px}
 .inj{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
@@ -298,6 +367,78 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .when-at{display:block; font-size:.7rem; color:#93a3b8; font-weight:700; font-variant-numeric:tabular-nums}
 .empty{padding:44px 20px; text-align:center; color:var(--muted); font-size:.9rem}
 .empty b{display:block; color:var(--ink-2); font-size:1rem; margin-bottom:6px}
+
+/* ── 수집기 연결 배지·현장 해결사례 (v1.7.0) ─────────────── */
+.agb{display:inline-flex; align-items:center; gap:3px; margin-top:4px; padding:2px 7px;
+  border-radius:999px; border:1px solid var(--line-2); background:#f3f6fa; color:#6d7d91;
+  font-size:.66rem; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+.agb-on{background:var(--green-50); color:var(--green); border-color:#cfe9dc}
+.agb-wait{background:var(--amber-50); color:var(--amber); border-color:#f3dfb5}
+.agb-done{background:var(--blue-50); color:var(--blue); border-color:#c8d9ff}
+.agb-fail{background:var(--red-50); color:var(--red); border-color:#f6d3d6}
+.agb-off{background:#eceff3; color:#5d6470; border-color:#d9dee5; border-style:dashed}
+.ec-cases{margin-top:9px; padding-top:8px; border-top:1px dashed var(--line-2)}
+.ec-cases-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:.72rem; font-weight:800; color:#8093a8}
+.ec-cases-head b{color:var(--ink-2); font-size:.76rem}
+.ec-cases-head .sp{margin-left:auto}
+.ec-tip{margin-top:5px; padding:6px 9px; border-radius:8px; background:#f5faf6; border:1px solid #d8ecdf;
+  color:#1f6440; font-size:.74rem; font-weight:700; line-height:1.5}
+.ec-tip b{color:#14512f; font-weight:800}
+.ec-tip ul{margin:3px 0 0; padding-left:15px; font-weight:600}
+.ec-tip li{margin-top:3px}
+.ec-case{margin-top:5px; display:flex; gap:7px; align-items:flex-start; padding:6px 9px;
+  border-radius:8px; background:#fbfdff; border:1px solid var(--line)}
+.ec-case .body{min-width:0; flex:1}
+.ec-case .meta{font-size:.66rem; font-weight:800; color:#8093a8}
+.ec-case .note{font-size:.77rem; font-weight:700; color:var(--ink-2); line-height:1.45; overflow-wrap:anywhere}
+.ec-case .del{flex:none; width:22px; height:22px; border-radius:50%; border:1px solid var(--line-2);
+  background:#fff; color:#9aa9bb; font-size:.8rem; font-weight:900; line-height:1}
+.ec-case .del:hover{border-color:var(--red); color:var(--red)}
+.ec-case-form{margin-top:6px; display:grid; grid-template-columns:1fr 1fr; gap:5px}
+.ec-case-form[hidden]{display:none !important}
+.ec-case-form input, .ec-case-form textarea{border:1.5px solid var(--line-2); border-radius:8px; background:#fbfdff;
+  font-size:.78rem; font-weight:700; color:var(--ink); padding:0 9px; height:34px; min-width:0}
+.ec-case-form textarea{grid-column:1/-1; height:auto; min-height:56px; padding:7px 9px; font-weight:600; line-height:1.5; resize:vertical}
+.ec-case-form input:focus, .ec-case-form textarea:focus{outline:0; border-color:var(--blue); box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.ec-case-form .acts{grid-column:1/-1; display:flex; gap:6px; margin-top:2px}
+.ec-case-form .msg{grid-column:1/-1; font-size:.72rem; font-weight:800; color:var(--red); min-height:0}
+.ec-local-note{margin-top:5px; font-size:.68rem; font-weight:700; color:var(--amber)}
+
+/* ── 토너 보급 (v1.7.0) ──────────────────────────────── */
+.sup-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px}
+.sup-kpi{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; box-shadow:var(--shadow-s)}
+.sup-kpi dt{font-size:.74rem; font-weight:800; color:var(--muted)}
+.sup-kpi dd{margin:6px 0 0; font-size:1.16rem; font-weight:800; color:var(--ink); letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.sup-kpi dd small{font-size:.76rem; font-weight:700; color:var(--muted); margin-left:2px}
+.sup-kpi .sub{margin-top:3px; font-size:.72rem; color:#93a3b8; font-weight:600}
+.sup-kpi.hot dd{color:var(--red)}
+.sup-kpi.warn dd{color:var(--amber)}
+.sup-bar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:14px; padding:10px 12px;
+  background:#f7faff; border:1px dashed var(--line-2); border-radius:12px; font-size:.79rem; font-weight:700; color:var(--muted); line-height:1.55}
+.sup-bar b{color:var(--ink-2); font-weight:800}
+.sup-bar .btn{margin-left:auto; flex:none}
+.sup-tbl{min-width:980px}
+.sup-tbl td{vertical-align:top}
+.sup-tbl tr.is-need td{background:#fffafa}
+.sup-tbl tr.is-hot td{background:#fff5f5}
+.sup-dev{min-width:150px}
+.sup-dev .nm{font-size:.82rem; font-weight:700; color:var(--muted); margin-top:2px}
+.sup-days{font-variant-numeric:tabular-nums; font-weight:800; color:var(--ink-2); font-size:.82rem; line-height:1.5}
+.sup-days .hot{color:var(--red)}
+.sup-days .warn{color:var(--amber)}
+.sup-days small{display:block; font-size:.7rem; font-weight:700; color:#93a3b8}
+.sup-perday{font-size:.76rem; font-weight:700; color:var(--muted); line-height:1.5; font-variant-numeric:tabular-nums}
+.sup-perday b{color:var(--ink-2); font-weight:800}
+.sup-perday .none{color:#b3bfcd}
+.sup-stk{display:flex; flex-wrap:wrap; gap:4px}
+.sup-stk i{font-style:normal; font-size:.7rem; font-weight:800; padding:2px 7px; border-radius:999px;
+  border:1px solid var(--line-2); background:#fbfdff; color:#5b6f86; font-variant-numeric:tabular-nums}
+.sup-stk i.zero{background:var(--red-50); border-color:#f6d3d6; color:var(--red)}
+.sup-stk i.low{background:var(--amber-50); border-color:#f3dfb5; color:var(--amber)}
+.sup-stk i.none{color:#b3bfcd; border-style:dashed; background:#fff}
+.sup-actions{display:flex; flex-direction:column; gap:5px; align-items:flex-start}
+.sup-need{font-size:.72rem; font-weight:800; color:var(--red); line-height:1.4}
+.sup-need.none{color:#93a3b8; font-weight:700}
 
 /* ── 월별 ─────────────────────────────────────────────── */
 .month-block{margin-top:14px}
@@ -464,6 +605,26 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   .usage-scroll-hint{display:block}
   .usage-foot{font-size:9px}
 }
+@media (max-width:720px){
+  .ec-list{max-height:50vh}
+  .ec-card{padding:10px}
+  .ec-act{font-size:.76rem}
+  .dbg{font-size:.64rem}
+  /* 필터가 늘어나 검색창이 짜부라지지 않게 검색은 한 줄 전체 */
+  .search{flex:1 0 100%; order:4; margin-left:0}
+  .toolbar .btn{flex:1}
+}
+@media (max-width:720px){
+  .sup-kpis{grid-template-columns:repeat(2,1fr)}
+  .sup-kpi dd{font-size:1rem}
+  .sup-bar{padding:9px 10px}
+  .sup-bar .btn{margin-left:0; width:100%}
+  .sup-tbl{min-width:0}
+  .ec-case-form{grid-template-columns:1fr}
+  .ec-case-form .acts .btn{flex:1}
+  .ec-cases-head .sp{margin-left:0}
+  .agb{font-size:.64rem}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
 </style>
 </head>
@@ -527,6 +688,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         <span class="chip">당월 총 사용 <b id="metaUseTotal">-</b></span>
         <span class="chip">현재 카운터 합계 <b id="metaTotal">-</b></span>
         <span class="chip">오늘 미수집 <b id="metaMissed">-</b></span>
+        <span class="chip">지연 3일+ <b id="metaDelay">-</b></span>
         <span class="chip">중복 시리얼 <b id="metaDup">-</b></span>
         <span class="chip">마지막 갱신 <b id="metaUpdated">-</b></span>
         <span class="chip">수집 주기 <b>매일 1회</b></span>
@@ -550,6 +712,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
         <button class="tab" role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true">현황</button>
         <button class="tab" role="tab" id="tab-month" aria-controls="panel-month" aria-selected="false">월별 요약</button>
         <button class="tab" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false">수집 로그</button>
+        <button class="tab" role="tab" id="tab-supply" aria-controls="panel-supply" aria-selected="false">토너 보급<b class="cnt" id="tabSupplyCnt">0</b></button>
         <button class="tab" role="tab" id="tab-set" aria-controls="panel-set" aria-selected="false">설정</button>
       </div>
 
@@ -562,6 +725,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
             <button class="fbtn" type="button" data-filter="toner" aria-pressed="false">토너 부족</button>
             <button class="fbtn" type="button" data-filter="replace" aria-pressed="false">교체 필요</button>
             <button class="fbtn" type="button" data-filter="today" aria-pressed="false">오늘 미수집</button>
+            <button class="fbtn fb-d3" type="button" data-filter="delay3" aria-pressed="false" title="3일 이상 7일 미만 수집이 끊긴 기기">지연 3~7일<b class="cnt" id="cntDelay3">0</b></button>
+            <button class="fbtn fb-d7" type="button" data-filter="delay7" aria-pressed="false" title="7일 이상 30일 미만 수집이 끊긴 기기">지연 7~30일<b class="cnt" id="cntDelay7">0</b></button>
+            <button class="fbtn fb-d30" type="button" data-filter="delay30" aria-pressed="false" title="30일 이상 또는 수집 기록이 아예 없는 기기">30일+<b class="cnt" id="cntDelay30">0</b></button>
             <button class="fbtn" type="button" data-filter="stale" aria-pressed="false">48시간 미수집</button>
             <button class="fbtn" type="button" data-filter="dup" aria-pressed="false">중복 시리얼</button>
             <button class="fbtn" type="button" data-filter="over" aria-pressed="false">초과 발생</button>
@@ -574,6 +740,10 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
           <button class="btn btn-ghost btn-sm" type="button" id="csvBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
             CSV 내보내기
+          </button>
+          <button class="btn btn-ghost btn-sm" type="button" id="errBtn" title="캐논 에러 코드 한글 사전 (E808 등 코드로 검색)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 8h7"/><path d="M8 12h7"/><path d="M8 16h4"/></svg>
+            에러 코드
           </button>
         </div>
         <div class="panel">
@@ -596,6 +766,28 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
           </table>
           </div>
           <div id="deviceEmpty" class="empty" hidden><b>표시할 기기가 없습니다.</b>수집기가 한 번 보내면 여기에 나타납니다.</div>
+        </div>
+      </section>
+
+      <!-- 토너 보급 -->
+      <section id="panel-supply" role="tabpanel" aria-labelledby="tab-supply" hidden>
+        <dl class="sup-kpis" id="supKpis"></dl>
+        <div class="sup-bar">
+          <span>최근 <b>30일</b> 잔량 추이로 색별 일평균 소모와 <b>예상 소진일(D-n)</b>을 계산하고, ERP(매입·재고)의 토너 재고와 맞춰 봅니다.
+            잔량 <b>20% 이하</b> 또는 <b>14일 안에 바닥</b>인 기기가 먼저 오릅니다. 추이가 모자라면 잔량이 적은 기기부터 보여 줍니다.</span>
+          <button class="fbtn" type="button" id="supOnly" aria-pressed="false">보급 필요만</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="supReload">↻ 다시 계산</button>
+        </div>
+        <div class="panel">
+          <div class="tbl-wrap">
+            <table class="tbl sup-tbl" id="supTbl">
+              <thead>
+                <tr><th>거래처 / 기기</th><th>색별 잔량</th><th>일평균 소모</th><th>예상 소진</th><th>ERP 토너 재고</th><th>보급</th></tr>
+              </thead>
+              <tbody id="supBody"></tbody>
+            </table>
+          </div>
+          <div id="supEmpty" class="empty" hidden><b>보급할 기기가 없습니다.</b>모든 기기 토너가 넉넉합니다. 잔량이 떨어지면 여기에 오릅니다.</div>
         </div>
       </section>
 
@@ -667,7 +859,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
               · <b>총 사용</b>은 당월 흑백+컬러 합계, <b>현재</b>는 기기에 찍힌 현재 카운터입니다.<br>
               · 기기 줄의 <b>K C M Y</b> 숫자를 누르면 토너 1개 투입으로 기록되고, ERP 재고와 임대기기 원가에 바로 반영됩니다.<br>
               · <b>관리번호</b>는 속도업으로 시리얼이 겹치는 기기를 구분하는 이름표입니다. [기기정보]에서 직접 고칠 수 있습니다.<br>
-              · 수집이 끊긴 기기는 [✍ 수기]로 지금 카운터를 직접 넣을 수 있습니다(출처가 <b>손가락·수기</b>로 표시).
+              · 수집이 끊긴 기기는 [✍ 수기]로 지금 카운터를 직접 넣을 수 있습니다(출처가 <b>손가락·수기</b>로 표시).<br>
+              · 마지막 수집 뒤 경과일을 <b>오늘 / 1일 전 / n일 전</b> 배지로 보여 주고, <b>3~7일·7~30일·30일+</b> 필터로 끊긴 기기만 골라 볼 수 있습니다.<br>
+              · 에러가 뜨면 코드 아래에 <b>한글 원인과 1차 점검</b>이 붙고, [에러 코드]에서 E808처럼 코드만 넣어도 찾을 수 있습니다.
             </p>
             <div class="token-box" style="margin-top:14px; font-family:inherit; font-size:.8rem; color:var(--muted)">
               화면에 보이는 숫자는 <b>예상치</b>입니다. 청구 전에 한 번 더 확인해 주세요.
@@ -770,8 +964,13 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       <div class="field"><label for="dMac">MAC 주소</label><input id="dMac" type="text" maxlength="17" placeholder="AA:BB:CC:DD:EE:FF"></div>
       <div class="field full" id="dSerialBox"><label>시리얼 / IP</label><div class="token-box" id="dSerial" style="font-family:inherit"></div></div>
     </div>
+    <div id="dStatusBox" class="dev-status-box"></div>
     <div class="actions">
-      <button class="btn btn-ghost btn-sm" type="button" id="deviceUsage" style="margin-right:auto">📊 사용내역</button>
+      <span style="display:flex; gap:8px; flex-wrap:wrap; margin-right:auto">
+        <button class="btn btn-ghost btn-sm" type="button" id="deviceCollect">⟳ 지금 수집</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="deviceScan">프린터 점검</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="deviceUsage">📊 사용내역</button>
+      </span>
       <button class="btn btn-primary btn-sm" type="button" id="deviceSave">저장</button>
       <button class="btn btn-ghost btn-sm" type="button" data-close-device="1">취소</button>
     </div>
@@ -847,6 +1046,359 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   </div>
 </div>
 
+<!-- 캐논 에러 코드 한글 사전 -->
+<div class="modal" id="errModal" hidden>
+  <div class="modal-bg" data-close-err="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="errTitle" style="max-width:680px">
+    <button class="modal-close" type="button" data-close-err="1" aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <h3 id="errTitle">캐논 에러 코드 사전</h3>
+    <p class="hint">기기에 뜬 코드를 그대로 넣으면 <b>한글 원인</b>과 <b>현장 1차 점검 순서</b>가 나옵니다. (C5560i·C5550i 기준)</p>
+    <div class="ec-search">
+      <input id="errInput" type="search" inputmode="search" autocomplete="off" placeholder="예) E808 / E808-0000 / 정착 / 팬 / 토너" aria-label="에러 코드 또는 증상 검색">
+      <button class="btn btn-primary btn-sm" type="button" id="errGo">찾기</button>
+    </div>
+    <div class="ec-list" id="errResults"></div>
+  </div>
+</div>
+
+<script>
+/* 캐논 imageRUNNER ADVANCE C5500 시리즈 에러 코드 한글 사전 (카운터 v1.6.0)
+   원본: awesome-office/canon-c5560-error-codes.md — Canon C5500 Series Service Manual Rev.3.0 정리본
+   · main : 대분류(앞 3자리) — 한글 이름(n)·계통(s)·위치(l)·원인(c)·조치(a)·주의(w)
+   · sub  : 세부 코드 — 한글 원인(n)·조치(a). 조치가 없으면 대분류 조치를 그대로 쓴다.
+   · alert / status : SNMP 경보(prtAlertTable)·기기 상태(hrPrinterStatus) 코드
+   키에 "E002-0003~0005"처럼 범위를 쓰면 읽을 때 펼쳐진다. */
+window.CANON_ERR = {
+  rev: "C5500 시리즈 서비스 매뉴얼 Rev.3.0 · 2026-11-30 정리",
+  main: {
+    "E001": { n: "정착 온도 이상 상승", s: "정착기", l: "본체(05)", c: "서미스터가 규정 이상 온도를 검출함(소프트웨어·하드웨어 검출)", a: ["COPIER > DISPLAY > ANALOG 에서 FIX-E·FIX-E2·FIX-E3·FIX-C·FIX-F·FIX-R 온도 확인", "임계값보다 낮으면 COPIER > FUNCTION > CLEAR > ERR → 전원 OFF/ON", "임계값 이상이면 하네스·커넥터 → 냉각팬 FM5·FM6와 팬 셔터 → 서미스터·Film Assembly 순으로 점검·교환", "수리 후 다시 CLEAR > ERR"], w: "필름 유닛을 교환하기 전에는 전원을 켜지 마세요.", x: ["에러가 뜨자마자 전원을 껐다 켜면 다시 뜨는 경우가 많습니다. 그때 COPIER > DISPLAY > ANALOG의 FIX-E 값부터 읽어 두면 서미스터인지 히터인지 갈립니다.", "필름(정착 벨트)이 찢어져 있으면 종이 조각부터 제거하고 교환하세요. 찢어진 채로 돌리면 드럼·전사부까지 오염됩니다."] },
+    "E002": { n: "정착 온도 상승 불충분", s: "정착기", l: "본체(05)", c: "히터를 켠 뒤 정해진 시간 안에 규정 온도까지 오르지 못함", a: ["CLEAR > ERR → 전원 OFF/ON", "하네스·커넥터(특히 드로어 유닛 J5012 접점) 확인", "서미스터·Film Assembly 교환", "DC 컨트롤러 교환 전 DSRAMBUP 백업 → 교환 → DSRAMRES 복원"], w: "겨울 저온, 같은 콘센트에 다른 대형기, 히터 접점 마모에서 자주 납니다.", x: ["겨울철 아침 첫 출력에서 자주 뜨는데, 실제로는 예열 부족이 많습니다. 실내 10도 아래면 전원을 넣고 2~3분 두었다가 다시 써 보세요.", "같은 멀티탭에 대형기·난방기를 같이 꽂으면 예열 중 전압이 떨어져 반복됩니다. 단독 콘센트로 바꿔 확인하세요.", "드로어 유닛(J5012) 접점이 검게 타 있으면 접점 청소만으로 잡히는 경우가 있습니다."] },
+    "E003": { n: "인쇄 중 정착 온도 저하", s: "정착기", l: "본체(05)", c: "인쇄 제어 중 정착 온도가 비정상으로 떨어짐", a: ["E002와 같은 순서: CLEAR > ERR → 하네스 → 서미스터·필름 유닛 → DC 컨트롤러", "정착 냉각팬 셔터가 열린 채 걸려 있는지 먼저 눈으로 확인"], w: "두꺼운 용지 연속 출력, 팬 셔터 걸림에서 잘 뜼니다." },
+    "E004": { n: "서미스터 단선 · 정착 릴레이 융착", s: "정착기 안전회로", l: "본체(05)", c: "서미스터 단선·커넥터 빠짐, 또는 AC 드라이버의 정착 릴레이 융착", a: ["(0000) 정착 어셈블리 장착 상태 확인 → 하네스 UN1/J122↔J5012↔TH1·TH2 → 서미스터·Film Assembly", "(0001) AC Driver PCB(UN6) 교환 → DC Controller PCB(UN1) 교환"], w: "릴레이가 붙으면 히터가 계속 ON 상태가 됩니다. 부품 교환 전 반복 시험 인쇄 금지(E004-0001).", x: ["E004-0001이 뜨면 전원 코드를 바로 뽑고 반복 출력을 멈추세요. 히터가 계속 켜진 상태일 수 있습니다.", "서미스터 하네스가 정착 유닛을 넣다가 빠지는 경우가 흔합니다. 유닛을 다시 넣고 커넥터 걸림을 눈으로 확인하세요."] },
+    "E009": { n: "정착 압력·해제 타임아웃", s: "정착 압력 기구", l: "본체(05)", c: "압력 인가·해제 후 5초 안에 압력 센서 ON/OFF를 보지 못함", a: ["전원 OFF/ON → 정착 어셈블리 장착 확인", "하네스 UN2/J215↔M21, UN1/J172·J170↔UN2/J203·J202 확인", "정착 모터 M21·Fixing Drive Assembly·압력 센서 점검·교환"], w: "0002는 압력 해제 캠 주변에 비산한 그리스 제거가 먼저입니다." },
+    "E012": { n: "드럼 모터 · ITB 모터 회전 이상", s: "드럼·1차전사 구동", l: "본체(05)", c: "드림(YMC·Bk) 모터 회전속도 이상 또는 ITB 모터 락 신호 오류", a: ["하네스 UN2/J226↔M1·M4 확인", "ITB 어긋남 여부 확인(E075와 함께 뜨면 ITB부터)", "Drum Motor·ITB Motor, Feed/Drum Driver PCB 점검·교환"] },
+    "E013": { n: "폐토너 교반·이송 모터", s: "폐토너 계통", l: "본체(05)", c: "폐토너 교반(M45)·이송(M26) 모터 회전 오류", a: ["폐토너 용기 토너량·막힘 확인", "하네스 UN2/J224↔J6204↔M45, UN3/J306↔J755↔M26 확인", "모터 교환"] },
+    "E014": { n: "정착 모터 락", s: "정착기 구동", l: "본체(05)", c: "정착 모터(M21) 락 오류", a: ["정착 어셈블리 장착 상태 확인", "하네스 UN2/J215↔M21/J6084 확인", "정착 모터·Film Assembly 교환"] },
+    "E020": { n: "ATR 센서(토너 농도) 출력 이상", s: "현상기 토너 농도 제어", l: "본체(05)", c: "현상기 토너 농도(ATR) 센서·패치 출력이 규정 범위를 벗어남", a: ["현상기·드림 유닛 장착 상태 확인(xx24·xx34)", "노광창·드림 유닛 오염 제거", "하네스 UN20/J609↔J5093~J5096 → ATR 센서(TS5~TS8) → 현상기 순으로 점검·교환(xxA8~xxB9)"], w: "서브코드 앞 두 자리 = 색(01 Y · 02 M · 03 C · 04 Bk). xx24/xx34 = 이니셜라이즈 SigD 하한/상한, xxA8/xxA9 = 인쇄 중 출력 하한/상한, xxB8/xxB9 = 제어전압 2.5V 미만/4.5V 이상.", x: ["색 서브코드(01 Y · 02 M · 03 C · 04 Bk)부터 확인해 어느 현상기인지 정하세요.", "드림·현상기 오염으로 뜨는 경우가 많아 노광창과 ATR 센서 창을 마른 천으로 닦고 CLEAR > ERR 뒤 다시 보면 잡힙니다.", "토너를 오래 비운 채로 돌리면 ATR 값이 틀어져 같은 색에서 반복됩니다. 잔량 10% 아래로 두지 마세요."] },
+    "E021": { n: "현상 모터 · 현상 스크류", s: "현상기 구동", l: "본체(05)", c: "현상 모터 락 또는 현상 스크류 회전 검출 실패", a: ["현상기 기어를 손으로 돌려 걸림 확인 → 안 돌면 현상기 교환", "하네스 UN2/J225↔M5~M8 확인", "ATR 센서 하네스·Process Unit Relay PCB(UN20) 점검"] },
+    "E025": { n: "토너병 · 호퍼 · 내부 도어", s: "토너 공급", l: "본체(05)", c: "토너병 모터·호퍼 모터 회전 오류 또는 토너병 내부 도어 열림 미검출", a: ["토너병을 손으로 반시계 회전 — 무거우면 토너병 교환", "Set-on Hopper의 병 구동 기어를 손으로 돌려 확인 → 무거우면 어셈블리 교환", "(01C0류) 도어 개폐 동작 확인 → Bottle Cover Open/Close Switch 장착 확인 → Set-on Drive Assembly 기어로 도어 개폐 확인", "하네스·부품 점검·교환"], x: ["토너병을 빼서 손으로 반시계로 돌려 보세요. 뻑뻑하면 병 교체로 끝나는 경우가 대부분입니다.", "병은 새것인데 같은 코드가 뜨면 호퍼 쪽 구동 기어(플라스틱 이빨) 마모가 흔합니다. 기어만 갈면 됩니다.", "토너를 보충한 직후라면 내부 도어가 반쯤 닫혀 있는지 확인하세요."] },
+    "E027": { n: "현상기 토너 공급 불량", s: "토너 공급", l: "본체(05)", c: "토너 공급 스크류 회전 센서가 정해진 시간 안에 회전을 보지 못함", a: ["현상기 쪽 Developing Coupling 파손 확인", "본체 Main Drive Assembly 쪽 Coupling 파손 확인", "하네스·부품 점검·교환"], w: "서브코드 = 색(0100 Y · 0200 M · 0300 C · 0400 Bk)." },
+    "E029": { n: "패치 센서 · 레지 셔터 솔레노이드", s: "화상 보정", l: "본체(05)", c: "패치 센서 LED 광량 이상 또는 레지 셔터 솔레노이드 동작 오류", a: ["패치 센서 오염 제거", "레지 셔터 솔레노이드 SL1 동작 확인", "하네스 UN1/J125↔UN49/J1253, UN3/J305↔SL1/J6064 점검·교환"] },
+    "E074": { n: "ITB 접촉·해제 타임아웃", s: "1차 전사(ITB) 접촉·해제 기구", l: "본체(05)", c: "ITB 접촉·해제 동작에서 홈포지션을 검출하지 못함", a: ["하네스 UN3/J303↔UN60/J700·J701↔PS22·PS23 확인", "전사 분리 센서(PS22·PS23)·ITB Displacement Sensor PCB 점검·교환"] },
+    "E075": { n: "ITB 어긋남(스티어링) 제어", s: "ITB 스티어링", l: "본체(05)", c: "ITB 자동 어긋남 보정이 위치를 잡지 못함", a: ["ITB 어셈블리를 분리해 좌측 전방을 비트는 느낌으로 잡고 ITB 모터를 반시계로 돌려 중앙에 오게 조정", "Secondary Transfer Inner Roller 점검·교환", "COPIER > FUNCTION > MISC-P > ITB-INIT 실행", "COPIER > DISPLAY > MISC > ITB-POS·ITB-POS2가 기준 밖이면 ITB 정렬 실행", "ITB Steering Sensor(PS24)·Displacement Control Motor(M14)·UN60 점검·교환"], x: ["ITB가 한쪽으로 밀려 있으면 먼저 MISC-P > ITB-INIT을 돌려 보세요. 그것으로 중앙에 오면 센서까지 갈 필요 없습니다.", "ITB를 분리했다가 넣은 뒤 뜨는 경우가 흔합니다. 좌우 스티어링 롤러가 홈에 제대로 걸렸는지 확인하세요."] },
+    "E100": { n: "레이저 스캐너(BD·폴리곤)", s: "노광(레이저) 유닛", l: "본체(05)", c: "BD(빔 검출) 신호 미검출 또는 폴리곤 미러 노광 타이밍 보정 미완료", a: ["Riser PCB(J9)↔Laser Driver PCB 사이 소구경 동축 케이블 확인", "DC 컨트롤러(UN1/J171)↔Laser Driver PCB 하네스 확인", "Laser Driver PCB(Y UN13·M UN12·C UN15·Bk UN14) 교환", "BD 미검출이 반복되면 레이저 유닛 교환"] },
+    "E102": { n: "레이저 스캐너 EEPROM", s: "노광(레이저) 유닛", l: "본체(05)", c: "레이저 스캐너 EEPROM 체크섬 오류", a: ["동축 케이블·Laser Driver PCB·Riser PCB 점검·교환"] },
+    "E112": { n: "레이저 셔터", s: "노광 셔터", l: "본체(05)", c: "레이저 셔터 홈포지션을 검출하지 못함", a: ["셔터 모터(M28) 장착 확인", "센서 픃래그(PS29) 파손·변헝 확인", "하네스 UN2/J224·Feed/Drum Driver PCB 점검·교환"] },
+    "E197": { n: "DC 컨트롤러 직렬 통신", s: "보드 간 통신", l: "본체(05)", c: "DC 컨트롤러와 각 보드·유닛 사이 통신 오류", a: ["서브코드에 나온 하네스·커넥터 확인(레이저·드라이버·메인 컨트롤러)", "E197-2000(내부 ASIC)이면 DC 컨트롤러 PCB(UN1) 교환"] },
+    "E199": { n: "고압 시퀀스 로그(고장 아님)", s: "고압 제어 로그", l: "본체(05)", c: "고장 코드가 아니라 로그 수집용 코드", a: ["고압 유닛(1차 전사·대전·현상) 접점 오염 확인", "반복되면 디버그 로그를 수집해 서비스(판매사)에 전달"] },
+    "E202": { n: "리더·DADF 스캐너 홈포지션", s: "원고 읽기 광학계", l: "리더(04)", c: "스캐너 유닛이 홈포지션을 찾지 못하거나 위치가 이상함", a: ["하네스·커넥터 확인(리더 UN_BO2/J102·J108, DADF J408)", "홈포지션 센서(PS_A1 / PS_A9) 확인", "리더는 스캐너 모터, DADF는 Glass Movement Gear·픃래그 점검·교환"] },
+    "E227": { n: "리더 계통 24V 전원", s: "리더 전원", l: "리더(04)", c: "전원 ON 시 리더·DADF 보드가 24V를 보지 못함", a: ["UN_BO1/J104↔DADF Driver PCB/J402, UN_BO1/J4↔Relay PCB/J407 확인", "Relay PCB/J405↔24V Power Supply PCB/J834 확인"] },
+    "E240": { n: "메인 ↔ DC 컨트롤러 통신", s: "보드 간 통신", l: "본체(05)", c: "Main Controller와 DC Controller 사이 통신 오류", a: ["UN1/J100·J101↔Riser J2·J10 하네스 확인", "Riser PCB → Main Controller PCB → DC Controller PCB 순으로 점검·교환"] },
+    "E246": { n: "시스템 에러", s: "시스템", l: "시스템(00)", c: "기기 내부 시스템 에러", a: ["COPIER > DISPLAY > ERR로 앞뒤 코드를 함께 확인", "현장에서 다를 것이 없으면 서비스(판매사)에 연락"] },
+    "E247": { n: "시스템 에러", s: "시스템", l: "시스템(00)", c: "기기 내부 시스템 에러", a: ["COPIER > DISPLAY > ERR로 앞뒤 코드를 함께 확인", "현장에서 다를 것이 없으면 서비스(판매사)에 연락"] },
+    "E248": { n: "리더 백업값 EEPROM", s: "리더 컨트롤러", l: "리더(04)", c: "리더 백업값 읽기·쓰기·검사 오류", a: ["리더 컨트롤러 PCB 교환"], w: "교환 전 RSRAMBUP 백업, 교환 후 RSRAMRES 복원." },
+    "E260": { n: "전원(3.3V/5V) 이상", s: "전원", l: "본체(05)", c: "기동 시 3.3VA 또는 5V 전원 이상", a: ["(0001) Environment Sensor(UN50/J810)·고압 PCB 하네스·DC 컨트롤러 확인", "(0002) 5V 계통 센서 하네스, UN2/J214↔J5012, UN2/J216↔J5032, Feed/Drum Driver PCB 확인"] },
+    "E280": { n: "리더 컨트롤러 통신", s: "리더 컨트롤러", l: "리더(04)", c: "리더 컨트롤러와 스캐너 유닛 사이 통신 미완료 또는 FFC 단선", a: ["UN_BO2/J1101↔UN_BO1/J105 연결, FFC 삽입 상태·손상 확인", "DADF는 UN_BO1/J4↔DADF Driver PCB/J401 확인"] },
+    "E302": { n: "원고 앞/뒷면 셰이딩", s: "CCD/CIS 셰이딩", l: "리더(04)", c: "셰이딩 보정값이 규격 밖이거나 셰이딩 RAM 접근 오류", a: ["플래튼 유리·스트림 리드 유리·백색 기준판·미러 청소 후 셰이딩 재실행", "하네스(UN_BO2/J1101↔UN_BO1/J105, DADF J4↔J401) 확인", "Reader Scanner Unit·리더 컨트롤러 PCB 점검"], w: "셰이딩 오류는 대부분 유리·백색판 오염입니다. 부품 교환 전에 청소부터." },
+    "E350": { n: "시스템 에러", s: "시스템", l: "시스템(00)", c: "기기 내부 시스템 에러", a: ["서비스(판매사)에 연락", "COPIER > DISPLAY > ERR로 앞뒤 코드를 함께 확인"] },
+    "E351": { n: "메인 컨트롤러 통신 오류", s: "메인 컨트롤러", l: "시스템(00)", c: "Main Controller PCB 통신 오류", a: ["메인 컨트롤러 PCB 점검·교환", "서비스(판매사)에 연락"] },
+    "E354": { n: "시스템 에러", s: "시스템", l: "시스템(00)", c: "기기 내부 시스템 에러", a: ["서비스(판매사)에 연락"] },
+    "E355": { n: "시스템 에러", s: "시스템", l: "시스템(00)", c: "기기 내부 시스템 에러", a: ["서비스(판매사)에 연락"] },
+    "E400": { n: "리더 ↔ DADF 통신", s: "리더-DADF 통신", l: "리더(04)", c: "리더 컨트롤러와 DADF Driver PCB 통신 오류·하네스 단선", a: ["UN_BO1/J4↔DADF Driver PCB/J401, UN_BO1/J104↔J402 확인", "DADF Driver PCB·리더 컨트롤러 PCB 점검·교환"] },
+    "E412": { n: "DADF 냉각팬", s: "DADF", l: "리더(04)", c: "팬 정지·회전 검출이 신호와 반대", a: ["DADF Cooling Fan(FAN_A1) 교환", "DADF Driver PCB 점검"] },
+    "E423": { n: "리더 컨트롤러 SDRAM", s: "리더 컨트롤러", l: "리더(04)", c: "SDRAM 접근·데이터 검사 오류", a: ["리더 컨트롤러 PCB(UN_BO1) 교환"] },
+    "E490": { n: "스캐너·DADF 기종 불일치", s: "구성 인식", l: "리더(04)", c: "다른 기종의 스캐너·DADF가 장착됨", a: ["해당 기종용 스캐너·DADF로 교체", "DADF는 COPIER > OPTION > CUSTOM > SCANTYPE 설정값 일치 확인"] },
+    "E501": { n: "본체 ↔ 피니셔 통신", s: "피니셔(옵션)", l: "옵션(02)", c: "DC 컨트롤러와 피니셔 컨트롤러 통신 오류", a: ["DC 컨트롤러↔Finisher Controller PCB 하네스·커넥터 확인", "Finisher Controller PCB 교환"] },
+    "E503": { n: "피니셔 내부 보드 간 통신", s: "피니셔(옵션)", l: "옵션(02)", c: "피니셔↔중철·펀처·버퍼패스 컨트롤러 통신 오류", a: ["해당 컨트롤러 사이 하네스 확인", "Finisher Controller PCB(PCB101) 교환"] },
+    "E505": { n: "피니셔·펀처 보드 데이터 오류", s: "피니셔(옵션)", l: "옵션(02)", c: "기록값과 읽기값이 다름", a: ["해당 컨트롤러 PCB(피니셔/펀처/버퍼패스) 교환"] },
+    "E514": { n: "어시스트 모터(피니셔)", s: "피니셔(옵션)", l: "옵션(02)", c: "어시스트·종이끝 어시스트 모터가 HP 센서를 벗어나지·잡지 못함", a: ["Assist HP Sensor(PS7)·모터(M5·M113) 커넥터 확인", "센서 픃래그 걸림·이물 제거", "모터·센서 교환 → Finisher Controller PCB"] },
+    "E516": { n: "패들 모터(피니셔)", s: "피니셔(옵션)", l: "옵션(02)", c: "종이 접기 패들이 HP 센서를 보지 못함", a: ["Paper Fold HP Sensor(PS8)·Paddle Motor(M10) 확인·교환"] },
+    "E530": { n: "정렬판 모터(피니셔)", s: "피니셔(옵션)", l: "옵션(02)", c: "앞·뒤 정렬판이 HP 센서를 벗어나지·잡지 못함", a: ["정렬판 HP 센서(PS4·PS5) 픃래그·이물 확인", "정렬 모터(M3·M4) 확인·교환"] },
+    "E531": { n: "스테이플러(피니셔)", s: "피니셔(옵션)", l: "옵션(02)", c: "스테이플 모터가 0.4초 안에 HP 센서 ON/OFF를 하지 못함", a: ["스테이플러 유닛(모터·센서 일체) 교환", "하네스·Finisher Controller PCB 확인"], w: "스테이플 걸림·빈 카트리지도 같은 코드가 뜼니다. 스테이플 카트리지부터 눈으로 확인." },
+    "E532": { n: "스테이플러 이동 모터", s: "피니셔(옵션)", l: "옵션(02)", c: "스테이플러 시프트가 HP 센서를 보지 못함", a: ["Stapler Shift HP 센서(PS11)·모터(M7) 확인·교환"] },
+    "E535": { n: "리턴벨트·스윙가이드 모터", s: "피니셔(옵션)", l: "옵션(02)", c: "1초 안에 HP 센서 ON/OFF 실패(H1) 또는 스윙 가이드(Y1) 이상", a: ["Return Belt HP 센서(PS3)·모터(M2) 확인", "Swing Guide 센서(PS119)·모터(M110) 확인·교환"] },
+    "E537": { n: "앞/뒤 정렬판 모터", s: "피니셔(옵션)", l: "옵션(02)", c: "1·5초 안에 HP 센서 ON/OFF 실패", a: ["Front/Rear Alignment HP 센서(PS4·PS5)·모터(M3·M4) 확인·교환"] },
+    "E540": { n: "트레이 시프트·종이 높이", s: "피니셔(옵션)", l: "옵션(02)", c: "스택 트레이가 5초 안에 종이높이 센서 ON을 보지 못함", a: ["Stack Tray Paper Height 센서(PS9)·Tray Shift 모터(M6) 확인", "Y1은 Paper Surface 센서(PBA101~103) 하네스 확인"] },
+    "E551": { n: "피니셔 냉각팬(Y1)", s: "피니셔(옵션)", l: "옵션(02)", c: "동작 중 락 검출 또는 정지 시 락 해제 실패", a: ["Cooling Fan(FM101) 회전·커넥터 확인 → 교환", "Finisher Controller PCB 점검"] },
+    "E553": { n: "배지 시프트·플래퍼 모터(Y1)", s: "피니셔(옵션)", l: "옵션(02)", c: "배지 시프트·플래퍼·스택 배지 모터가 HP 센서를 보지 못함", a: ["Escape Delivery Roller 센서(PS112)·모터(M106) 확인·교환", "Flapper 센서(PS105)·모터(M104) 확인·교환"] },
+    "E554": { n: "안전 스위치(Y1)", s: "피니셔(옵션)", l: "옵션(02)", c: "스윙 가이드 안전스위치·앞커버 스위치 상태 이상", a: ["Swing Guide Safety Switch(SW102)·앞커버 스위치 장착·동작 확인", "Stack Tray Shift 모터(M105) 하네스 확인"] },
+    "E577": { n: "패들 모터(중철·피니셔)", s: "피니셔(옵션)", l: "옵션(02)", c: "리턴 벨트·중철 패들이 HP 센서를 보지 못함", a: ["Return Belt HP 센서(PS3), Saddle Paddle HP 센서(PS206) 확인", "패들·중철 급지 모터(M201) 확인·교환"] },
+    "E578": { n: "리턴롤러 리프트 모터(Y1)", s: "피니셔(옵션)", l: "옵션(02)", c: "리턴롤러가 HP 센서를 보지 못함", a: ["Return Roller HP 센서(PS121)·리프트 모터(M111) 확인·교환"] },
+    "E57B": { n: "종이끝 밀기 가이드 모터(Y1)", s: "피니셔(옵션)", l: "옵션(02)", c: "종이끝 가이드가 HP 센서를 보지 못함", a: ["Paper End Pushing Guide HP 센서(PS122)·모터(M112) 확인·교환"] },
+    "E583": { n: "트레이 보조 가이드 모터(Y1)", s: "피니셔(옵션)", l: "옵션(02)", c: "보조 가이드가 HP 센서를 보지 못함", a: ["스택 트레이·격자형 하부 가이드 분리 후 하부 배지롤러 후방 부시가 빠졌는지 확인", "부시 지지판 분리(나사 1개) → 부시 분리 → E링과 부시 사이에 와서 XD1-1106-235 삽입", "나사 2개 풀고 기어를 돌려 보조 가이드를 약 10mm 뺀 뒤 조임", "SORTER > FUNCTION > MTR-CHK 에 17 입력 → MTR-ON으로 M109 동작 확인"], w: "대책 적용 이전 기기(Staple Finisher-Y1 WEU02657 / Booklet Finisher-Y1 WEY00839 이전)에서 발생. 구형 롤러 FM1-H272-000은 신형 -010으로 교체." },
+    "E590": { n: "펀치(펀처)", s: "펀처(옵션)", l: "옵션(02)", c: "펀치 HP 센서를 벗어나지·잡지 못함", a: ["Punch HP 센서(S5·S6)·Punch Motor Clock 센서(S7) 확인", "Puncher Relay PCB·모터 점검·교환"] },
+    "E593": { n: "펀치 시프트·가로등록", s: "펀처(옵션)", l: "옵션(02)", c: "펀치 이동 중 센서 검출 실패", a: ["Punch Horizontal Registration HP 센서(S1)·모터(M1) 확인", "Punch Slide HP 센서(PS302)·시프트 모터(M302) 확인·교환"] },
+    "E5F0": { n: "중철 종이끝 스토퍼(Y1)", s: "중철(옵션)", l: "옵션(02)", c: "스토퍼가 HP 센서를 보지 못함", a: ["Saddle Paper End Stopper HP 센서(PS210)·모터(M206) 확인·교환"] },
+    "E5F1": { n: "중철 배지 모터(Y1)", s: "중철(옵션)", l: "옵션(02)", c: "0.2초 이상 락(클록 오류)", a: ["Saddle Delivery Motor Clock 센서(PS211)·모터(M207) 확인·교환"] },
+    "E5F3": { n: "중철 정렬 모터(Y1)", s: "중철(옵션)", l: "옵션(02)", c: "정렬 모터가 HP 센서를 보지 못함", a: ["Saddle Alignment HP 센서(PS207)·모터(M203) 확인·교환"] },
+    "E5F4": { n: "중철 스티처(Y1)", s: "중철(옵션)", l: "옵션(02)", c: "스티처 모터가 HP 센서를 보지 못함", a: ["Saddle Stitcher HP 센서(PS215)·모터(M208) 확인·교환"], w: "중철 계열은 Saddle Stitcher Controller PCB로 하네스가 직접 들어갑니다. 피니셔 컨트롤러를 바꿔도 안 되면 이 보드·하네스 확인." },
+    "E5F6": { n: "중철 접이·종이 밀기(Y1)", s: "중철(옵션)", l: "옵션(02)", c: "종이 밀기판·접이 모터가 HP 센서를 보지 못함", a: ["Saddle Paper Pushing Plate HP 센서(PS208)·모터(M204)·클록 센서(PS212) 확인·교환"] },
+    "E5F8": { n: "중철 전환 레버(Y1)", s: "중철(옵션)", l: "옵션(02)", c: "전환 레버 모터가 HP 센서를 보지 못함", a: ["Saddle Switching Lever HP 센서(PS205)·모터(M202) 확인·교환"] },
+    "E5FA": { n: "중철 그리퍼(Y1)", s: "중철(옵션)", l: "옵션(02)", c: "그리퍼가 HP 센서를 보지 못함", a: ["Saddle Gripper HP 센서(PS209)·모터(M205) 확인·교환"] },
+    "E602": { n: "HDD 오류", s: "메인 컨트롤러 + HDD", l: "시스템(00)", c: "HDD 접근 실패·미포맷 — 시스템이 정상 기동하지 않았을 수 있음", a: ["SATA 하네스·커넥터 삽입 상태 확인", "COPIER > FUNCTION > SYSTEM > CHK-TYPE 1 → HD-CHECK → 전원 OFF/ON", "필요 데이터 백업 후 CHK-TYPE 1 → HD-CLEAR(해당 파티션), CHK-TYPE 0 → HD-CLEAR(전체)", "세이프 모드(2+8 기동)에서 포맷 후 SST/USB로 시스템 SW 재설치", "HDD·메인 컨트롤러 PCB 교환"], w: "HD-CHECK로 지워져도 재발하는 것이 정상입니다. 2~5단계를 생략하지 마세요." },
+    "E604": { n: "화상 메모리 부족", s: "메인 컨트롤러 메모리", l: "시스템(00)", c: "Main Controller 화상 메모리 부족·불량", a: ["Main Controller PCB 메모리를 표시된 값(512/1024/1536) 이상으로 확보"] },
+    "E613": { n: "화상 메모리 부족", s: "메인 컨트롤러 메모리", l: "시스템(00)", c: "Main Controller 화상 메모리 부족·불량", a: ["Main Controller PCB 메모리를 표시된 값(512/1024/1536) 이상으로 확보"] },
+    "E614": { n: "SATA Flash PCB", s: "메인 컨트롤러 + Flash", l: "시스템(00)", c: "Flash PCB 미인식·미포맷·파일시스템 오류", a: ["전원 OFF → SATA Flash PCB 재장착", "세이프 모드(2+8)에서 Flash Format (SST/USB)", "SATA Flash PCB 교환 후 시스템 SW 재설치", "Main Controller PCB 교환"] },
+    "E615": { n: "암호화 모듈 자가진단", s: "암호화", l: "시스템(00)", c: "암호화 라이브러리 자가진단 오류", a: ["필요한 어플리케이션 재설치·백업 데이터 복원 후 재확인", "해소되지 않으면 로그 수집 후 서비스 요청"] },
+    "E674": { n: "팩스 보드 / 팩스 구성", s: "팩스", l: "팩스(07)", c: "팩스 보드 통신·모댐 오류 또는 라이선스와 보드 구성 불일치", a: ["Fax Board↔Riser PCB 하네스 → Fax Board → Riser PCB → Main Controller PCB 순으로 점검·교환", "(0100) 전원 OFF/ON, 반복되면 팩스 올클리어 후 잡 조작 없이 전원 OFF/ON", "(0300·0301) IP Fax 라이선스와 보드 구성을 일치"] },
+    "E677": { n: "프린트 서버(옵션)", s: "프린트 서버", l: "옵션(00)", c: "프린트 서버 팬·보드 오류", a: ["팬 전원·하네스 확인 → 팬 교환", "CPU 팬이면 보드 교환 → 프린트 서버 재설치", "(0080) 케이블 확인 후 전원 OFF/ON → 재설치"] },
+    "E713": { n: "본체 ↔ 피니셔 통신", s: "피니셔(옵션)", l: "본체(05)", c: "본체와 피니셔 컨트롤러 통신 타임아웃·데이터 오류", a: ["UN1/J110·UN5/J403↔Relay Path Unit↔Finisher Controller PCB 하네스 확인", "Relay Path Unit·피니셔 컨트롤러 PCB 점검·교환"] },
+    "E719": { n: "코인벤더 / 카드리더", s: "과금장비", l: "시스템(00)", c: "과금장비·카드리더 통신 오류", a: ["과금장비↔본체 케이블 단선 확인 — 과금장비를 연결한 상태에서 에러 해제", "신형 카드리더는 COPIER > FUNCTION > CLEAR > CARD 실행 후 CLEAR > ERR", "(0004) 미지원 기종에 연결했다면 분리"] },
+    "E720": { n: "피니셔 기종 불일치", s: "피니셔(옵션)", l: "시스템(00)", c: "호환되지 않는 피니셔 연결", a: ["Staple Finisher-Y1 또는 Booklet Finisher-Y1 연결"] },
+    "E730": { n: "HDD 접근 오류", s: "메인 컨트롤러 + HDD", l: "시스템(00)", c: "HDD 접근 실패", a: ["HDD 포맷 + 시스템 SW 재설치", "하네스 확인 → HDD 교환"] },
+    "E731": { n: "SURF 보드 · 영상 데이터", s: "메인 컨트롤러", l: "시스템(00)", c: "SURF Board 미인식·초기화 실패 또는 영상 데이터 미전송", a: ["Main Controller PCB 점검·교환"] },
+    "E732": { n: "리더 ↔ 메인 컨트롤러 통신", s: "보드 간 통신", l: "시스템(00)", c: "리더 컨트롤러와 메인 컨트롤러 통신 오류", a: ["UN_BO1/J109↔Riser J7 하네스 확인", "리더·메인 컨트롤러 PCB 점검·교환"], w: "0F01·0F20~0F23은 자동 재부팅으로 복구되는 통신 오류라 조치가 필요 없습니다." },
+    "E733": { n: "DC ↔ 메인 컨트롤러 통신", s: "보드 간 통신", l: "본체(05)·시스템(00)", c: "DC 컨트롤러와 메인 컨트롤러 통신 오류", a: ["UN1/J100·J101↔Riser J2·J10 하네스 확인", "Riser PCB → 메인·DC 컨트롤러 PCB 순으로 점검·교환"], w: "0F00~0F02는 조치 불필요, 9999는 피니셔 연결정보 오류라 전원 OFF/ON." },
+    "E743": { n: "DDI 통신", s: "리더-메인 통신", l: "리더(04)", c: "리더 PLD와 메인 컨트롤러 통신 오류", a: ["UN_BO1/J109↔Riser J7 하네스·PCB 확인", "0001(시퀀스 오류)은 전원 OFF/ON"] },
+    "E744": { n: "언어파일·펌웨어 불일치", s: "시스템 SW", l: "시스템(00)", c: "언어파일이 부트 버전과 비호환·용량 과다·미발견", a: ["SST/USB로 올바른 언어파일(또는 전체 SW) 재설치", "(2000) 해당 기종용 ECO-ID PCB로 교체", "(5000) 팩스 보드 장착 후에는 시스템 SW를 최신으로 업그레이드"] },
+    "E746": { n: "음성·화상해석 보드 / TPM", s: "옵션 보드", l: "시스템(00)", c: "Image Analysis Board·TPM 자가점검·통신 오류", a: ["보드 재장착 → 교환 → 펌웨어 확인", "TPM은 PCB·하네스 점검 후 교체·재설정", "(0034) TPM 설정 ON 상태에서 HDD 클리어 시 발생 — TPM 해제 후 재작업"] },
+    "E747": { n: "리더 보드(ASIC) 이상", s: "리더 컨트롤러", l: "시스템(00)", c: "리더 계통 보드 통신 중 ASIC 예기치 인터럽트 — 142개 서브코드 모두 같은 원인", a: ["UN_BO1/J109↔Riser PCB 하네스·커넥터 확인", "리더 컨트롤러 PCB 교환(리더 데이터는 RSRAMBUP 백업)", "메인 컨트롤러 PCB 교환"], w: "서브코드 번호는 내부 식별자입니다. 현장에서 구분할 필요 없이 같은 조치입니다." },
+    "E748": { n: "메인 컨트롤러 접근 / Flash", s: "메인 컨트롤러", l: "시스템(00)", c: "메인 컨트롤러 칩·메모리 접근 오류, IPL·OS 미발견", a: ["(2000·2021~2026) Main Controller PCB 접근 오류 → PCB 교환", "(2010) Main Controller↔HDD 케이블 분리 후 전원 ON으로 코드 변화 확인 → 백업 → 세이프 모드 Flash Format → Flash PCB 교환·재설치", "(2011·2012) SATA Flash PCB 교환"], w: "E748-9000은 서비스(판매사) 연락." },
+    "E749": { n: "옵션 구성 변경", s: "구성 인식", l: "시스템(00)", c: "옵션 구성 변경 미검출", a: ["전원 OFF/ON"] },
+    "E753": { n: "시스템 SW 업데이트 실패", s: "시스템 SW", l: "시스템(00)", c: "시스템 소프트웨어 다운로드 실패", a: ["전원 OFF/ON", "SST/USB로 시스템 SW 재설치", "Flash PCB 교환 후 재설치", "로그 수집 후 서비스 요청"] },
+    "E760": { n: "메인 컨트롤러 내부 오류", s: "메인 컨트롤러", l: "시스템(00)", c: "Main Controller PCB 내부 오류", a: ["Main Controller PCB 점검·교환"] },
+    "E804": { n: "전원부 냉각팬", s: "팬", l: "본체(05)", c: "Power Supply Cooling Fan(FM3) 락 검출", a: ["UN5/J412↔FM3/J6122 하네스·커넥터 확인", "팬이 손으로 안 돌면 Power Supply Cooling Fan 교환", "Relay PCB 점검"], w: "팬 오류는 실제 팬 불량보다 필터·배기 막힘, 커넥터 빠짐이 많습니다. 기기를 벽에 붙여 두면(측면 10cm 미만) 반복됩니다.", x: ["팬 소리부터 들어 보세요. 소리는 나는데 코드가 뜨면 커넥터·검출 쪽, 소리가 없으면 팬 자체입니다.", "기기 뒷면·측면 10cm 안에 벽이나 서류함이 있으면 열이 못 빠져 반복됩니다. 자리부터 띄우세요.", "팬 필터가 먼지로 막혀 있으면 청소만으로 잡힙니다."] },
+    "E805": { n: "정착 배기팬", s: "팬", l: "본체(05)", c: "Fixing Heat Exhaust Fan 1·2 회전 오류", a: ["UN2/J217↔FM1/J6066, FM2/J6067 하네스 확인", "팬 교환 → Feed/Drum Driver PCB 점검"] },
+    "E806": { n: "배지팬 · 2차전사 배기팬", s: "팬", l: "본체(05)", c: "Delivery Fan 1·2 또는 Secondary Transfer Exhaust Fan 회전 오류", a: ["UN2/J213↔FM7/J6061, UN3/J301↔FM9/J3012, FM8/J6071 하네스 확인", "팬 교환"] },
+    "E807": { n: "공정 카트리지 팬", s: "팬", l: "본체(05)", c: "Process Cartridge Fan(전·후) 회전 오류", a: ["UN2/J224↔FM4/J6124, FM10/J6123 확인", "팬 교환"] },
+    "E808": { n: "제로 크로스 오류", s: "정착기·전원", l: "본체(05)", c: "정착 릴레이를 켠 뒤 제로 크로스 신호가 들어오지 않음", a: ["벽 콘센트 전압 확인 — 부적합하면 다른(단독) 콘센트로 연결", "UN1/J173↔UN6/J505 하네스 확인", "AC Driver PCB(UN6) → DC Controller PCB(UN1) 순으로 점검·교환"], w: "멀티탭에 다른 대형기와 함께 꽂힌 경우가 흔합니다. 콘센트 단독 연결부터 확인하세요.", x: ["멀티탭에 다른 대형기·난방기를 같이 꽂았는지부터 보세요. 단독 콘센트로 옮기면 대부분 해결됩니다.", "오래된 건물 끝 콘센트처럼 전압이 떨어지는 곳에서 반복됩니다. 다른 콘센트로 옮겨 확인하세요.", "정전·순간정전 직후 한 번 뜨고 다시 안 뜨면 그대로 써도 됩니다. 반복되면 하네스부터 보세요."] },
+    "E840": { n: "정착 셔터 HP", s: "정착기", l: "본체(05)", c: "정착 셔터가 홈포지션을 찾지 못함", a: ["Fixing Shutter Motor(M27/J6059) 커넥터 확인", "UN2/J214↔Drawer Unit↔Fixing Relay PCB 확인", "Feed/Drum Driver PCB 점검"] },
+    "E880": { n: "컨트롤러 팬", s: "팬", l: "시스템(00)", c: "Controller Fan(FM11) 락 검출 또는 HDD Cooling Fan 락", a: ["팬 커넥터 확인 → 눈으로 회전 확인", "안 돌면 팬 교환, 돌면 Main Controller PCB 교환", "(0005) HDD Cooling Fan 교환"] },
+    "E881": { n: "보드 과열", s: "메인 컨트롤러", l: "시스템(00)", c: "메인 컨트롤러 CPU 온도 이상", a: ["방문 중 재현되면 Main Controller PCB 교환", "로그에만 있으면 컨트롤러 팬·흐기구 먼지 제거, 팬 옆 10cm 이내면 공간 확보 요청"] },
+    "E882": { n: "메인 전원 스위치", s: "전원", l: "본체(05)", c: "스위치 내 솔레노이드 불량으로 메인 전원이 OFF 되지 않음", a: ["Riser PCB 휴즈 FU5 단선이면 하네스·커넥터(쇼트·끼임) 점검 → Riser PCB 교환", "FU5 정상이면 하네스 단선 확인 → 메인 전원 스위치 교환 → DC Controller PCB"] },
+    "E996": { n: "잼 로그 수집(고장 아님)", s: "로그 수집", l: "본체(05)·리더(04)", c: "잼·디버그 로그를 모으라는 트리거 코드", a: ["잼 원인(급지로·센서·롤러 마모)부터 확인", "반복되면 로그를 수집해 서비스(판매사)에 전달"] }
+  },
+
+  /* ── 세부 코드 (앞이 대분류, 뒤가 서브코드) ─────────────────
+     조치(a)를 안 적으면 대분류의 조치 순서를 그대로 보여 준다. */
+  sub: {
+    "E001-0001": { n: "메인 서미스터 고온 (ANALOG > FIX-E)", c: "283℃ 이상 검출" },
+    "E001-0002": { n: "전면 서미스터 고온 (FIX-E2)", c: "295℃ 이상 검출" },
+    "E001-0003": { n: "후면 서미스터 고온 (FIX-E3)", c: "295℃ 이상 검출" },
+    "E001-0004": { n: "필름 중앙 서미스터 고온 (FIX-C)", c: "260℃ 이상 검출" },
+    "E001-0005": { n: "필름 전면 서미스터 고온 (FIX-F)", c: "275℃ 이상 검출" },
+    "E001-0006": { n: "필름 후면 서미스터 고온 (FIX-R)", c: "275℃ 이상 검출" },
+    "E001-0007": { n: "하드웨어 회로가 고온 검출", c: "서미스터 회로 자체 검출 — 필름 유닛 교환 전 전원 켜지 말 것" },
+    "E002-0001": { n: "히터 ON 후 메인 서미스터 온도 상승 없음" },
+    "E002-0002": { n: "60초가 지나도 기동 제어(startup control) 미완료" },
+    "E002-0003~0005": { n: "메인·전방·후방 서미스터 온도 상승 이상" },
+    "E002-0006~0008": { n: "필름 중앙·전방·후방 서미스터 온도 상승 없음" },
+    "E002-0009~0011": { n: "필름 중앙·전방·후방 서미스터 온도 상승 이상" },
+    "E003-0001": { n: "인쇄 제어 중 메인 서미스터 비정상 저온" },
+    "E003-0002~0003": { n: "서버 서미스터 전방·후방 비정상 저온" },
+    "E003-0004~0006": { n: "필름 서미스터 중앙·전방·후방 비정상 저온" },
+    "E003-0007": { n: "필름 서미스터 전방-후방 온도차 이상" },
+    "E004-0000": { n: "서미스터 단선 · 커넥터 빠짐", c: "정착 서미스터 단선 또는 커넥터 접촉 불량" },
+    "E004-0001": { n: "정착 릴레이 융착 (AC Driver PCB)", c: "정착 릴레이가 붙어 히터가 계속 ON — 반복 시험 인쇄 금지" },
+    "E009-0000": { n: "정착 압력 타임아웃", c: "압력 인가 시작 후 5초 내 압력 센서 ON 미검출" },
+    "E009-0001": { n: "정착 해제 타임아웃", c: "압력 해제 시작 후 5초 내 OFF 미검출" },
+    "E009-0002": { n: "압력 위치에서 기어 정지 실패", c: "압력 인가 위치에서 기어가 10회 내 정지하지 못함 — 압력 해제 캠 주변 그리스 제거" },
+    "E012-0101": { n: "YMC 드럼 모터 회전속도 이상" },
+    "E012-0401": { n: "Bk 드럼 모터 회전속도 이상" },
+    "E012-1000": { n: "ITB 구동 중 락 신호 오류" },
+    "E012-1001": { n: "ITB 구동 시작 시 락 신호 연속 검출" },
+    "E013-0001": { n: "폐토너 교반 모터(M45) 회전 오류" },
+    "E013-0002": { n: "폐토너 이송 모터(M26) 회전 오류" },
+    "E014-0001": { n: "정착 모터(M21) 락" },
+    "E020-0124": { n: "Y 현상기 이니셜라이즈 패치 출력 하한 미만" },
+    "E020-0134": { n: "Y 현상기 이니셜라이즈 패치 출력 상한 초과" },
+    "E020-01A8": { n: "Y ATR 센서 인쇄 중 출력 하한 미만" },
+    "E020-01A9": { n: "Y ATR 센서 인쇄 중 출력 상한 초과" },
+    "E020-01B8": { n: "Y 이니셜라이즈 제어전압 2.5V 미만" },
+    "E020-01B9": { n: "Y 이니셜라이즈 제어전압 4.5V 이상" },
+    "E021-0100": { n: "Y 현상 모터 락 신호 연속 검출" },
+    "E021-0120": { n: "Y 현상 스크류 회전 검출 실패(ATR 샘플링 편차 12 이하)" },
+    "E025-0100": { n: "Y 토너병 모터 회전 오류" },
+    "E025-0150": { n: "호퍼 모터 오류 — ATR 출력(Vsig_ind) 40 이하 연속 검출" },
+    "E025-0151": { n: "호퍼 모터 오류 — ATR 출력 231 이상 연속 검출" },
+    "E025-01C0": { n: "Y 토너병 내부 도어 열림 미검출" },
+    "E027-0100": { n: "Y 현상기 토너 공급 불량" },
+    "E029-1000": { n: "패치 센서 오류 — B&W용 LED 광량 이상" },
+    "E029-1001": { n: "패치 센서 오류 — 컬러용 LED 광량 이상" },
+    "E029-6001": { n: "레지 셔터 솔레노이드(SL1) 오류" },
+    "E074-0001": { n: "해제 동작 중 전사 분리 센서 2 홈포지션 미검출" },
+    "E074-0002": { n: "접촉 동작 중 전사 분리 센서 1 홈포지션 미검출" },
+    "E074-0003": { n: "전사 분리 센서 1·2가 동시에 홈포지션 검출" },
+    "E075-0002": { n: "ITB 스티어링 센서 홈포지션 신호 변화 없음" },
+    "E075-0003": { n: "ITB가 후방 끝단(최대 어긋남)" },
+    "E075-0004": { n: "위치 검출 불가(Displacement Control Sensor 오류)" },
+    "E075-0005": { n: "ITB 스티어링 센서 홈포지션 오류" },
+    "E075-0006": { n: "규정 시간 내 평형 위치 미검출" },
+    "E075-0103": { n: "ITB가 전방 끝단(최대 어긋남)" },
+    "E100-0100": { n: "Y·M 레이저 스캐너 동작 중 BD 신호 미검출" },
+    "E100-0102": { n: "Y·M 폴리곤 미러 노광 타이밍 보정 미완료" },
+    "E100-0300": { n: "C·Bk 레이저 스캐너 동작 중 BD 신호 미검출" },
+    "E100-0302": { n: "C·Bk 폴리곤 미러 노광 타이밍 보정 미완료" },
+    "E102-0101": { n: "Y·M 레이저 스캐너 EEPROM 체크섬 오류" },
+    "E102-0301": { n: "C·Bk 레이저 스캐너 EEPROM 체크섬 오류" },
+    "E112-0000": { n: "레이저 셔터 홈포지션 미검출" },
+    "E112-0001": { n: "셔터 닫힘 상태에서 홈포지션 미검출" },
+    "E112-0002": { n: "셔터 열림 상태에서 홈포지션 변화 미검출" },
+    "E197-0000": { n: "DC 컨트롤러 ↔ 레이저(Y·M) 통신 오류" },
+    "E197-0100": { n: "DC 컨트롤러 ↔ 레이저(C·Bk) 통신 오류" },
+    "E197-2000": { n: "DC 컨트롤러 내부 ASIC(HV_KONA) 통신 오류 — UN1 교환" },
+    "E197-2001": { n: "DC 컨트롤러 ↔ Side Paper Deck 통신 오류" },
+    "E197-2002": { n: "DC 컨트롤러 ↔ Front Driver PCB 통신 오류" },
+    "E197-2003": { n: "DC 컨트롤러 ↔ Main Controller PCB 통신 오류" },
+    "E197-2004~2005": { n: "DC 컨트롤러 ↔ Feed/Drum Driver PCB 통신 오류" },
+    "E202-0001": { n: "리더 스캔 시작 시 홈포지션 미검출" },
+    "E202-0002": { n: "리더 스캔 완료 시 홈포지션 미검출" },
+    "E202-0003~0004": { n: "리더 작업 시작·완료 시 위치 이상" },
+    "E202-0101~0102": { n: "DADF 스캔 시작·완료 시 홈포지션 미검출" },
+    "E227-0001": { n: "전원 ON 시 리더 컨트롤러 24V 미검출" },
+    "E227-0101": { n: "전원 ON 시 DADF Driver PCB 24V 미검출" },
+    "E240-0002": { n: "메인 ↔ DC 컨트롤러 통신 오류" },
+    "E248-0001": { n: "리더 백업값 읽기 오류" },
+    "E248-0002": { n: "리더 백업값 쓰기 실패" },
+    "E248-0003": { n: "쓰기 완료 후 검사에서 오류" },
+    "E260-0001": { n: "기동 시 3.3VA 전원 이상" },
+    "E260-0002": { n: "CPU 기동 시 5V 전원 이상" },
+    "E280-0001~0002": { n: "리더 ↔ 스캐너 유닛 통신 미완료 · FFC 단선" },
+    "E280-0101~0102": { n: "리더 ↔ DADF 스캐너 유닛 통신 미완료 · FFC 단선" },
+    "E302-0001~0002": { n: "원고 앞면 백색·흑색 셰이딩 오류" },
+    "E302-0101~0102": { n: "원고 뒷면 백색·흑색 셰이딩 오류" },
+    "E400-0001~0002": { n: "리더 컨트롤러 ↔ DADF Driver PCB 통신 오류" },
+    "E400-0003": { n: "리더 ↔ DADF 하네스 단선" },
+    "E412-0005": { n: "정지 신호 후에도 팬 회전 검출" },
+    "E412-0006": { n: "회전 신호 후 팬 정지 검출" },
+    "E423-0001": { n: "SDRAM 접근·데이터 검사 오류" },
+    "E490-0001": { n: "다른 기종 스캐너 장착" },
+    "E490-0101": { n: "다른 기종 DADF 장착 — SCANTYPE 설정 확인" },
+    "E501-0000": { n: "본체 ↔ 피니셔 통신 오류(Finisher-H1)" },
+    "E503-0021~0022": { n: "피니셔 ↔ 중철 유닛 통신 오류" },
+    "E503-0031~0032": { n: "피니셔 ↔ 펀처 유닛 통신 오류" },
+    "E503-0061~0062": { n: "Finisher Controller PCB 내부 IC 통신 오류" },
+    "E505-0001": { n: "피니셔 기록값과 읽기값이 다름" },
+    "E514-0002": { n: "어시스트 HP 센서(PS7) ON 미검출" },
+    "E514-8001": { n: "어시스트 모터가 HP 센서에서 벗어나지 못함" },
+    "E514-8002": { n: "종이끝 어시스트 벨트 미검출" },
+    "E516-0001~0002": { n: "종이 접기 패들 HP 센서 OFF·ON 미검출" },
+    "E530-8001~8002": { n: "정렬판 HP 센서 OFF·ON 미검출" },
+    "E531-8001~8002": { n: "스테이플 모터 0.4초 내 HP 센서 OFF·ON 미검출" },
+    "E532-8001~8002": { n: "스테이플러 시프트 HP 센서 OFF·ON 미검출" },
+    "E535-0001~0002": { n: "리턴벨트 모터 1초 내 HP 센서 OFF·ON 미검출" },
+    "E540-8001": { n: "5초 내 종이높이 센서 ON 미검출" },
+    "E540-8002": { n: "3.5초 내 센서 상태 이상" },
+    "E551-0003~0004": { n: "피니셔 쿨링팬 락 검출·해제 실패" },
+    "E554-8001": { n: "안전 스위치 ON 오류(Y1)" },
+    "E577-8001~8002": { n: "중철 패들 미검출" },
+    "E578-8001~8002": { n: "리턴롤러 HP 센서 OFF·ON 미검출" },
+    "E57B-8001~8002": { n: "종이끝 밀기 가이드 HP 센서 OFF·ON 미검출" },
+    "E583-8001~8002": { n: "보조 가이드 HP 센서 OFF·ON 미검출" },
+    "E590-0002": { n: "펀치 초기화 정지 후 HP 센서 미검출" },
+    "E590-8001~8002": { n: "펀치 모터 0.2초 내 HP 센서 OFF·미검출" },
+    "E593-0001~0002": { n: "가로등록 모터 37mm 이동 시 센서 미검출" },
+    "E593-8001~8002": { n: "펀치 시프트 9mm·37mm 이동 시 센서 미검출" },
+    "E5F0-8001~8002": { n: "중철 종이끝 스토퍼 HP 센서 OFF·ON 미검출" },
+    "E5F1-8003": { n: "중철 배지 모터 0.2초 이상 락" },
+    "E5F3-8001~8002": { n: "중철 정렬 모터 HP 센서 미검출" },
+    "E5F4-8001~8002": { n: "중철 스티처 모터 HP 센서 미검출" },
+    "E5F6-8001~8003": { n: "중철 접이·종이 밀기 모터·클록 센서 미검출" },
+    "E5F8-8001~8002": { n: "중철 전환 레버 모터 HP 센서 미검출" },
+    "E5FA-8001~8002": { n: "중철 그리퍼 모터 HP 센서 미검출" },
+    "E602-0001": { n: "HDD Ready 실패·미포맷 (시스템 미기동)" },
+    "E602-1201~1211": { n: "라이선스 관련 영역 — HD-CHECK만으로는 재발 잦음, 부품 교환까지 진행" },
+    "E602-1301~1311": { n: "시스템 영역 — HD-CHECK만으로는 재발 잦음, 부품 교환까지 진행" },
+    "E602-2000": { n: "기동 후 파일시스템 I/O 오류" },
+    "E602-2002": { n: "암호화 보드 고장 — SST로 키 클리어 후 재설치" },
+    "E602-5001": { n: "HDD 옵션 보드 설치 절차 오류 — 옵션 보드 뗐다 HDD만 연결해 기동 후 재설치" },
+    "E602-5002": { n: "비정품 HDD 검출 — 정품 HDD로 교환 후 포맷·SW 재설치" },
+    "E602-FF01~FF11": { n: "원인 미분류 HDD 오류 — 하네스 → 포맷·재설치 → HDD 교환" },
+    "E604-0512": { n: "화상 메모리 부족(512) — Main Controller 메모리를 512 이상으로" },
+    "E604-1024": { n: "화상 메모리 부족(1024) — Main Controller 메모리를 1024 이상으로" },
+    "E604-1536": { n: "화상 메모리 부족(1536) — Main Controller 메모리를 1536 이상으로" },
+    "E613-0512": { n: "화상 메모리 부족(512) — Main Controller 메모리를 512 이상으로" },
+    "E613-1024": { n: "화상 메모리 부족(1024) — Main Controller 메모리를 1024 이상으로" },
+    "E613-1536": { n: "화상 메모리 부족(1536) — Main Controller 메모리를 1536 이상으로" },
+    "E614-0001": { n: "Flash PCB 미인식·미포맷" },
+    "E614-0002": { n: "기동 시 파일시스템 초기화 실패" },
+    "E614-0006": { n: "Bootable 미발견" },
+    "E615-0001": { n: "암호화 라이브러리 자가진단 오류" },
+    "E674-0001~0002": { n: "팩스 보드 통신 오류(규정 획수)" },
+    "E674-0100": { n: "팩스 통신정보 쓰기 실패 — 전원 OFF/ON, 반복 시 팩스 올클리어" },
+    "E674-0300~0301": { n: "IP Fax 라이선스와 보드 구성 불일치" },
+    "E677-0001~0003": { n: "프린트 서버 배기팬 이상" },
+    "E677-0004~0010": { n: "프린트 서버 CPU 팬 이상" },
+    "E677-0080": { n: "기동 시 마더보드 체크 오류" },
+    "E713-0010": { n: "피니셔 통신 타임아웃" },
+    "E713-0011": { n: "NACK 재전송 연속 검출" },
+    "E719-0004": { n: "코인벤더 미지원 기종에 연결 — 분리" },
+    "E719-0031": { n: "신형 카드리더 기동 통신 실패 — CLEAR > CARD 후 CLEAR > ERR" },
+    "E719-0032": { n: "운용 중 카드리더 통신 실패" },
+    "E730-C001": { n: "HDD 접근 오류" },
+    "E732-0001": { n: "리더 ↔ 메인 컨트롤러 통신 오류" },
+    "E732-0F01": { n: "재부팅으로 복구되는 통신 오류 — 조치 불필요" },
+    "E732-8888": { n: "다른 기종 스캐너 검출 — 해당 기종 리더로 교체" },
+    "E733-0000~0002": { n: "DC ↔ 메인 컨트롤러 통신 오류" },
+    "E733-0F00~0F02": { n: "재부팅으로 복구되는 통신 오류 — 조치 불필요" },
+    "E733-9999": { n: "피니셔 연결정보 오류 — 전원 OFF/ON" },
+    "E743-0000": { n: "리더 PLD ↔ 메인 컨트롤러 통신 오류" },
+    "E744-0001": { n: "언어파일이 Bootable 버전과 비호환" },
+    "E744-2000": { n: "기동 시 잘못된 컨트롤러 펌웨어 검출 — ECO-ID PCB로 교체" },
+    "E746-0031": { n: "메인 컨트롤러 ↔ TPM 통신 오류" },
+    "E748-2010": { n: "IPL 미발견·HDD 미인식" },
+    "E748-2011~2012": { n: "OS 미발견·세이프 모드 OS 설치 불가 — SATA Flash PCB 교환" },
+    "E749-0006": { n: "옵션 구성 변경 미검출 — 전원 OFF/ON" },
+    "E753-0001": { n: "시스템 SW 업데이트 실패" },
+    "E760-0001": { n: "메인 컨트롤러 내부 오류" },
+    "E804-0000": { n: "전원부 냉각팬(FM3) 락 검출", c: "Power Supply Cooling Fan 회전 감시에서 락 검출" },
+    "E805-0000~0001": { n: "정착 배기팬 1·2 회전 오류" },
+    "E806-0000~0001": { n: "배지팬 1·2 회전 오류" },
+    "E806-0002": { n: "2차 전사 배기팬 회전 오류" },
+    "E807-0000~0001": { n: "공정 카트리지 팬(후·전) 회전 오류" },
+    "E808-0000": { n: "정착 릴레이 ON 후 제로 크로스 신호 미검출", c: "정착 릴레이를 켰는데 제로 크로스 신호가 들어오지 않음", a: ["벽 콘센트 전압 확인 — 멀티탭이면 단독 콘센트로 바꿔 확인", "UN1/J173↔UN6/J505 하네스·커넥터 확인", "AC Driver PCB(UN6) → DC Controller PCB(UN1) 순으로 교환"] },
+    "E840-0000": { n: "정착 셔터 홈포지션 오류" },
+    "E880-0001~0003": { n: "컨트롤러 팬(FM11) 락 검출" },
+    "E880-0005": { n: "HDD 쿨링팬 락" },
+    "E881-0001": { n: "메인 컨트롤러 CPU 온도 이상" },
+    "E882-0002": { n: "메인 전원 스위치 오류 — 전원이 OFF 되지 않음" },
+    "E996-0071": { n: "ADF 잼 로그 수집 요청" },
+    "E996-0CA1~0CA7": { n: "프린터 연속 잼 로그 수집 요청" },
+    "E996-0CA9~0CAC": { n: "프린터 연속 잼 로그 수집 요청" }
+  },
+
+  /* SNMP prtAlertTable 경보 코드 */
+  alert: {
+    "1": "기타 경보", "2": "알 수 없는 경보", "3": "용지 걸림", "4": "도어 열림", "5": "용지 부족",
+    "6": "용지 없음", "7": "토너 부족", "8": "토너 없음", "9": "배지 실패(page punt)", "10": "커버 열림",
+    "11": "금지함 없음", "12": "배지함 없음", "13": "토너·소모품 미장착", "14": "배지함 거의 참",
+    "15": "배지함 가득 참", "16": "금지함 비어 있음", "17": "정기 점검 시기 지남"
+  },
+
+  /* SNMP hrPrinterStatus 기기 상태 */
+  status: { "1": "기타", "2": "알 수 없음", "3": "대기(정상)", "4": "인쇄 중", "5": "경고", "6": "점검 중", "7": "오류(정지)" },
+
+  /* hrPrinterDetectedErrorState 비트 */
+  bit: {
+    "용지 부족": "lowPaper", "용지 없음": "noPaper", "토너 부족": "lowToner", "토너 없음": "noToner",
+    "도어 열림": "doorOpen", "용지 걸림": "jammed", "오프라인": "offline", "서비스 요청": "serviceRequested",
+    "금지함 없음": "inputTrayMissing", "배지함 없음": "outputTrayMissing", "토너·소모품 미장착": "markerSupplyMissing",
+    "배지함 거의 참": "outputNearFull", "배지함 가득 참": "outputFull", "금지함 비어 있음": "inputTrayEmpty",
+    "정기 점검 시기 지남": "overduePreventMaint"
+  }
+};
+
+/* "E002-0003~0005" 같은 범위 키를 실제 코드로 펼친다 (16진 서브코드 대사 지원). */
+(function () {
+  var src = window.CANON_ERR.sub, out = {}, k;
+  function hex(n, w) { var s = n.toString(16).toUpperCase(); while (s.length < w) s = "0" + s; return s; }
+  for (k in src) {
+    if (!Object.prototype.hasOwnProperty.call(src, k)) continue;
+    var m = k.indexOf("~") >= 0 ? k.match(/^(E[0-9A-F]{3})-([0-9A-F]+)~([0-9A-F]+)$/i) : null;
+    if (!m) { out[k] = src[k]; continue; }
+    var from = parseInt(m[2], 16), to = parseInt(m[3], 16), w = m[2].length;
+    if (isNaN(from) || isNaN(to) || to < from || to - from > 64) { out[k] = src[k]; continue; }
+    for (var i = from; i <= to; i++) {
+      var code = m[1] + "-" + hex(i, w);
+      out[code] = out[code] || src[k];
+    }
+  }
+  window.CANON_ERR.sub = out;
+})();
+</script>
+
 <script>
 (function () {
   'use strict';
@@ -864,8 +1416,15 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     q: '',
     data: null,
     econ: null,
-    tab: 'live'
+    tab: 'live',
+    errCases: [],
+    errLocal: false,
+    sup: null,
+    supLocal: false,
+    supNeedOnly: false,
+    supBusy: false
   };
+  var CASE_KEY = 'asome-counter-error-cases';
 
   var gate = document.getElementById('gate');
   var gateCard = document.getElementById('gateCard');
@@ -934,6 +1493,452 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     return p[0] + '년 ' + Number(p[1]) + '월';
   }
 
+  /* ── 수집 지연 3단계 (v1.6.0) ───────────────────────────────
+     마지막 수집이 서울 날짜로 며칠 전인지 센다. Worker 가 주는 days_since 가
+     있으면 그걸 쓰고(배포 전 구버전이면 last_at 으로 직접 계산), 지연 단계는
+     3~6일=주의 · 7~29일=경고 · 30일~=장기 · 기록없음 으로 나눈다. */
+  var DELAY_STAGE = {
+    fresh: { cls: 'dbg-fresh', tag: '' },
+    recent: { cls: 'dbg-recent', tag: '' },
+    warn: { cls: 'dbg-warn', tag: '주의' },
+    alert: { cls: 'dbg-alert', tag: '경고' },
+    long: { cls: 'dbg-long', tag: '장기 미수집' },
+    never: { cls: 'dbg-never', tag: '' }
+  };
+
+  function kstDayNum(d) {
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+      var t = Date.parse(s.slice(0, 10) + 'T00:00:00Z');
+      if (!isNaN(t)) return t / 86400000;
+    } catch (e) { /* 구형 브라우저는 아래로 */ }
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+
+  function daysFromIso(iso) {
+    if (!iso) return null;
+    var t = Date.parse(iso);
+    if (isNaN(t)) return null;
+    var n = Math.round(kstDayNum(new Date()) - kstDayNum(new Date(t)));
+    return n < 0 ? 0 : n;
+  }
+
+  function delayDays(d) {
+    if (!d) return null;
+    if (typeof d.days_since === 'number') return d.days_since;
+    if (d.days_since === null) return null;
+    return daysFromIso(d.last_at);
+  }
+
+  function delayStage(d) {
+    if (d && d.delay_stage && DELAY_STAGE[d.delay_stage]) return d.delay_stage;
+    var n = delayDays(d);
+    if (n === null) return 'never';
+    if (n < 1) return 'fresh';
+    if (n < 3) return 'recent';
+    if (n < 7) return 'warn';
+    if (n < 30) return 'alert';
+    return 'long';
+  }
+
+  function delayBadge(d) {
+    var st = delayStage(d);
+    var meta = DELAY_STAGE[st] || DELAY_STAGE.recent;
+    var n = delayDays(d);
+    var text = n === null ? '기록 없음' : (n < 1 ? '오늘' : n + '일 전');
+    var title = n === null ? '카운터를 한 번도 받지 않은 기기입니다' : '마지막 수집 ' + n + '일 전';
+    return '<span class="dbg ' + meta.cls + '" title="' + esc(title) + '">' + esc(text) +
+      (meta.tag ? ' · ' + esc(meta.tag) : '') + '</span>';
+  }
+
+  /* ── 캐논 에러 코드 한글 사전 (v1.6.0) ───────────────────── */
+  var ERR = window.CANON_ERR || null;
+  var ERR_COLOR = { '01': 'Y(노랑)', '02': 'M(마젠타)', '03': 'C(청록)', '04': 'Bk(검정)' };
+  var ERR_COLOR_FAMILY = { E020: 1, E021: 1, E025: 1, E027: 1 };
+
+  function errNorm(raw) {
+    var s = String(raw == null ? '' : raw).toUpperCase().replace(/[\s_·]/g, '');
+    if (!s) return '';
+    if (/^[0-9A-F]{3}(-?[0-9A-F]{3,4})?$/.test(s)) s = 'E' + s;
+    return s.replace(/^E([0-9A-F]{3})([0-9A-F]{3,4})$/, 'E$1-$2');
+  }
+  /* E5F0·E57B 처럼 대분류에 문자가 섞이는 피니셔 코드도 있다. */
+  function errIsCode(s) { return /^E[0-9A-F]{3}(-[0-9A-F]{3,4})?$/.test(s); }
+
+  function errSubsOf(mainCode) {
+    if (!ERR) return [];
+    var out = [];
+    for (var k in ERR.sub) {
+      if (Object.prototype.hasOwnProperty.call(ERR.sub, k) && k.indexOf(mainCode + '-') === 0) out.push(k);
+    }
+    return out.sort();
+  }
+
+  function errEntry(raw) {
+    if (!ERR) return null;
+    var key = errNorm(raw);
+    if (!key) return null;
+    var out = { code: key, kind: 'none', main: null, entry: null, color: '', approx: false };
+    if (ERR.main[key]) { out.main = ERR.main[key]; out.kind = 'main'; return out; }
+    if (ERR.sub[key]) {
+      out.entry = ERR.sub[key];
+      out.main = ERR.main[key.slice(0, 4)] || null;
+      out.kind = 'sub';
+      return out;
+    }
+    if (errIsCode(key) && key.length > 4) {
+      out.main = ERR.main[key.slice(0, 4)] || null;
+      var fam = key.slice(0, 4);
+      var m = key.match(/^(E[0-9A-F]{3})-(0[1-4])([0-9A-F]{2})$/i);
+      if (m && ERR_COLOR_FAMILY[fam] && m[2] !== '01') {
+        var alt = m[1] + '-01' + m[3].toUpperCase();
+        if (ERR.sub[alt]) {
+          var base = ERR.sub[alt];
+          var letter = { '01': 'Y', '02': 'M', '03': 'C', '04': 'Bk' }[m[2]];
+          var nm = base.n || '';
+          var first = nm.split(' ')[0];
+          if (first === 'Y' || first === 'M' || first === 'C' || first === 'Bk') nm = letter + nm.slice(first.length);
+          out.entry = { n: nm, c: base.c, a: base.a, w: base.w };
+          out.color = ERR_COLOR[m[2]] || '';
+          out.kind = 'sub'; out.approx = true; out.approxSub = alt;
+          return out;
+        }
+      }
+      if (out.main) out.kind = 'main';
+      return out;
+    }
+    return null;
+  }
+
+  function errTextSearch(raw) {
+    if (!ERR) return [];
+    var words = String(raw || '').toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    function hit(hay) {
+      var h = String(hay || '').toLowerCase();
+      for (var i = 0; i < words.length; i++) { if (h.indexOf(words[i]) < 0) return false; }
+      return true;
+    }
+    var cards = [], k, e;
+    for (k in ERR.main) {
+      if (!Object.prototype.hasOwnProperty.call(ERR.main, k)) continue;
+      e = ERR.main[k];
+      if (hit(k + ' ' + (e.n || '') + ' ' + (e.s || '') + ' ' + (e.c || '') + ' ' + (e.a || []).join(' '))) {
+        cards.push({ code: k, kind: 'main', main: e, entry: null, color: '', approx: false });
+      }
+    }
+    for (k in ERR.sub) {
+      if (!Object.prototype.hasOwnProperty.call(ERR.sub, k)) continue;
+      e = ERR.sub[k];
+      if (hit(k + ' ' + (e.n || '') + ' ' + (e.c || ''))) {
+        cards.push({ code: k, kind: 'sub', main: ERR.main[k.slice(0, 4)] || null, entry: e, color: '', approx: false });
+      }
+    }
+    return cards;
+  }
+
+  /* ── 현장 해결사례 저장·표시 (v1.7.0) ───────────────────────
+     서버(D1 · error_cases)에 먼저 저장하고, 구 Worker·미연결이면
+     이 브라우저(localStorage)에만 저장해 화면이 그대로 동작하게 한다. */
+  function caseStoreLoad() {
+    try {
+      var raw = window.localStorage.getItem(CASE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function caseStoreSave(list) {
+    try { window.localStorage.setItem(CASE_KEY, JSON.stringify((list || []).slice(0, 200))); } catch (e) {}
+  }
+  function loadErrCases() {
+    state.errCases = caseStoreLoad();
+    return api('/api/error-cases').then(function (res) {
+      state.errLocal = false;
+      if (res && res.cases) state.errCases = res.cases;
+      return res;
+    }).catch(function () {
+      state.errLocal = true;
+      state.errCases = caseStoreLoad();
+    });
+  }
+  function errCaseFamily(code) { return errNorm(code).slice(0, 4); }
+  function errCasesFor(code) {
+    var fam = errCaseFamily(code);
+    if (!fam) return [];
+    return (state.errCases || []).filter(function (c) {
+      return errCaseFamily(c.code) === fam;
+    }).sort(function (a, b) {
+      return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+    });
+  }
+  function errTipsOf(item) {
+    var ent = item.entry || {};
+    var main = item.main || {};
+    if (ent.x && ent.x.length) return ent.x;
+    return (main.x || []);
+  }
+  function fmtAgo(iso) {
+    if (!iso) return '';
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    var mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (mins < 1) return '방금';
+    if (mins < 60) return mins + '분 전';
+    var hours = Math.round(mins / 60);
+    if (hours < 24) return hours + '시간 전';
+    var days = Math.round(hours / 24);
+    return days + '일 전';
+  }
+  function errCaseRow(c) {
+    var meta = [c.site, c.model].filter(Boolean).join(' · ');
+    return '<div class="ec-case" data-case-id="' + esc(String(c.id || '')) + '">' +
+      '<div class="body"><div class="meta">' + (meta ? esc(meta) + ' · ' : '') + esc(fmtWhen(c.created_at)) + '</div>' +
+      '<div class="note">' + esc(c.note || '') + '</div></div>' +
+      '<button class="del" type="button" data-case-del="' + esc(String(c.id || '')) + '" aria-label="해결사례 지우기" title="지우기">×</button>' +
+      '</div>';
+  }
+  function errCasesHtml(item) {
+    var code = esc(item.code);
+    var tips = errTipsOf(item);
+    var cases = errCasesFor(item.code);
+    var html = '<div class="ec-cases">' +
+      '<div class="ec-cases-head"><b>현장 해결사례</b><span>기록 ' + cases.length + '건</span>' +
+      '<button class="ec-sub sp" type="button" data-case-add="' + code + '">＋ 해결사례 적기</button></div>';
+    if (tips.length) {
+      html += '<div class="ec-tip"><b>사전 기본 팁</b><ul>' +
+        tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+    }
+    cases.forEach(function (c) { html += errCaseRow(c); });
+    html += '<div class="ec-case-form" data-case-form="' + code + '" hidden>' +
+      '<input type="text" data-case-site maxlength="60" placeholder="거래처 (선택)" aria-label="거래처">' +
+      '<input type="text" data-case-model maxlength="60" placeholder="기종 (선택)" aria-label="기종">' +
+      '<textarea data-case-note maxlength="300" placeholder="해결 내용 — 예: 콘센트 단독 연결로 해결" aria-label="해결 내용"></textarea>' +
+      '<div class="msg" data-case-msg></div>' +
+      '<div class="acts"><button class="btn btn-primary btn-sm" type="button" data-case-save="' + code + '">저장</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-case-cancel="' + code + '">취소</button></div>' +
+      '</div>';
+    if (state.errLocal) {
+      html += '<div class="ec-local-note">서버에 저장하지 못했습니다. 지금 적는 사례는 이 브라우저에만 보관됩니다.</div>';
+    }
+    return html + '</div>';
+  }
+
+  function addErrCase(code, formEl) {
+    if (!formEl) return;
+    var site = formEl.querySelector('[data-case-site]').value.trim();
+    var model = formEl.querySelector('[data-case-model]').value.trim();
+    var note = formEl.querySelector('[data-case-note]').value.trim();
+    var msg = formEl.querySelector('[data-case-msg]');
+    if (note.length < 2) { if (msg) msg.textContent = '해결 내용을 2자 이상 적어 주세요.'; return; }
+    var btn = formEl.querySelector('[data-case-save]');
+    if (btn) btn.disabled = true;
+    var done = function () {
+      if (btn) btn.disabled = false;
+      runErrSearch();
+    };
+    api('/api/error-cases', { method: 'POST', body: { code: code, site: site, model: model, note: note } })
+      .then(function (res) {
+        state.errLocal = false;
+        if (res && res.case) state.errCases = [res.case].concat(state.errCases || []);
+        toast('해결사례를 저장했습니다.');
+        done();
+      }, function () {
+        var list = caseStoreLoad();
+        list.unshift({ id: 'L' + Date.now(), code: errNorm(code), site: site, model: model, note: note,
+          created_at: new Date().toISOString() });
+        caseStoreSave(list);
+        state.errLocal = true;
+        state.errCases = list;
+        toast('서버에 저장하지 못해 이 브라우저에만 저장했습니다.');
+        done();
+      });
+  }
+
+  function delErrCase(id, code) {
+    if (!id) return;
+    if (!window.confirm('이 해결사례를 지울까요? 되돌릴 수 없습니다.')) return;
+    var localDel = function () {
+      var list = caseStoreLoad().filter(function (c) { return String(c.id) !== String(id); });
+      caseStoreSave(list);
+      state.errCases = (state.errCases || []).filter(function (c) { return String(c.id) !== String(id); });
+      renderErrCode(code);
+    };
+    if (String(id).charAt(0) === 'L') { localDel(); toast('이 브라우저에 저장한 사례를 지웠습니다.'); return; }
+    api('/api/error-cases/' + encodeURIComponent(id), { method: 'DELETE' }).then(function () {
+      state.errCases = (state.errCases || []).filter(function (c) { return String(c.id) !== String(id); });
+      toast('해결사례를 지웠습니다.');
+      renderErrCode(code);
+    }, function () {
+      localDel();
+      toast('서버에서 지우지 못해 이 브라우저에서만 지웠습니다.', true);
+    });
+  }
+
+  /* 저장·삭제 뒤에는 지금 보고 있는 코드만 다시 그린다 */
+  function renderErrCode(code) {
+    var input = document.getElementById('errInput');
+    if (input && input.value.trim()) { runErrSearch(); return; }
+    if (code) { openErrModal(code); return; }
+    runErrSearch();
+  }
+
+  function errCardHtml(item) {
+    var main = item.main || {};
+    var ent = item.entry || {};
+    var name = ent.n || main.n || '';
+    var cause = ent.c || (!item.entry ? main.c : '') || '';
+    var acts = (ent.a && ent.a.length) ? ent.a : (main.a || []);
+    var warn = ent.w || main.w || '';
+    var sec = main.s ? main.s + (main.l ? ' · ' + main.l : '') : '';
+    var html = '<div class="ec-card' + (item.kind === 'sub' ? ' hit' : '') + '">' +
+      '<div class="ec-head"><span class="ec-code">' + esc(item.code) + '</span>' +
+      (name ? '<span class="ec-name">' + esc(name) + '</span>' : '') +
+      (item.color ? '<span class="ec-sec">' + esc(item.color) + '</span>' : '') +
+      (sec && (item.kind !== 'sub' || item.approx) ? '<span class="ec-sec">' + esc(sec) + '</span>' : '') +
+      '</div>';
+    if (item.approx) html += '<div class="ec-note">기기에 찍힌 번호와 꼭 같은 세부코드는 사전에 없습니다. 같은 계통의 세부코드' + (item.approxSub ? '(<b>' + esc(item.approxSub) + '</b>)' : '') + '로 안내합니다.</div>';
+    if (cause) html += '<p class="ec-cause"><b>원인</b>' + esc(cause) + '</p>';
+    if (acts.length) {
+      html += '<ol class="ec-act">' + acts.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ol>';
+    }
+    if (warn) html += '<p class="ec-warn">주의 · ' + esc(warn) + '</p>';
+    html += errCasesHtml(item);
+    var subs = errSubsOf(item.code.slice(0, 4));
+    if (subs.length && item.kind !== 'sub') {
+      html += '<div class="ec-subs">' + subs.slice(0, 14).map(function (s) {
+        var se = ERR.sub[s] || {};
+        return '<button class="ec-sub" type="button" data-err="' + esc(s) + '" title="' + esc(se.n || s) + '">' + esc(s) + '</button>';
+      }).join('') + '</div>';
+    }
+    if (item.kind === 'sub' && main.n) {
+      html += '<div class="ec-subs"><button class="ec-sub" type="button" data-err="' + esc(item.code.slice(0, 4)) + '">' +
+        esc(item.code.slice(0, 4)) + ' ' + esc(main.n) + ' (대분류)</button></div>';
+    }
+    return html + '</div>';
+  }
+
+  function errAlertCard(num) {
+    var name = (ERR.alert || {})[String(num)];
+    if (!name) return '';
+    return '<div class="ec-card hit"><div class="ec-head"><span class="ec-code">경보 ' + esc(num) + '</span>' +
+      '<span class="ec-name">' + esc(name) + '</span><span class="ec-sec">SNMP 경보 코드</span></div>' +
+      '<p class="ec-cause"><b>의미</b>기기 SNMP(prtAlertTable)가 알려 주는 경보 종류입니다. 에러 코드와 같이 뜨면 에러 코드 쪽을 먼저 보세요.</p></div>';
+  }
+
+  function errSearch(raw) {
+    var code = errNorm(raw);
+    if (code && errIsCode(code)) {
+      var one = errEntry(code);
+      var cards = [];
+      if (one && (one.main || one.entry)) {
+        if (!one.entry && one.main && one.code.length > 4) {
+          var subs = errSubsOf(one.code.slice(0, 4));
+          one.approx = true;
+          if (subs.length === 1) {
+            one.entry = ERR.sub[subs[0]];
+            one.approxSub = subs[0];
+            one.kind = 'sub';
+          }
+        }
+        cards.push(one);
+      }
+      return cards;
+    }
+    if (/^\d{1,2}$/.test(String(raw || '').trim())) {
+      var ac = errAlertCard(String(raw).trim());
+      if (ac) return [{ html: ac }];
+    }
+    return errTextSearch(raw);
+  }
+
+  function errAlertTableHtml() {
+    if (!ERR || !ERR.alert) return '';
+    var rows = [];
+    for (var k in ERR.alert) { if (Object.prototype.hasOwnProperty.call(ERR.alert, k)) rows.push([k, ERR.alert[k]]); }
+    rows.sort(function (a, b) { return Number(a[0]) - Number(b[0]); });
+    return '<details class="ec-more"><summary>경보·상태 코드 표 (SNMP)</summary>' +
+      '<table><thead><tr><th>코드</th><th>뜻</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') +
+      '</tbody></table>' +
+      '<p class="ec-foot">기기 상태 코드: ' + Object.keys(ERR.status || {}).map(function (k) { return k + '=' + ERR.status[k]; }).join(' · ') + '</p></details>';
+  }
+
+  function errGuideHtml() {
+    var picks = ['E001', 'E020', 'E025', 'E100', 'E197', 'E202', 'E602', 'E744', 'E808', 'E881'];
+    return '<div class="ec-guide">코드(예: <b>E808</b> · <b>E808-0000</b>) 또는 증상을 넣어 보세요. <b>정착</b> · <b>팬</b> · <b>토너</b> · <b>HDD</b> 처럼 한글 단어로도 찾힙니다.</div>' +
+      '<div class="ec-subs" style="margin-top:10px">' + picks.map(function (c) {
+        var e = (ERR && ERR.main) ? ERR.main[c] : null;
+        return e ? '<button class="ec-sub" type="button" data-err="' + c + '">' + c + ' ' + esc(e.n) + '</button>' : '';
+      }).join('') + '</div>' +
+      errAlertTableHtml();
+  }
+
+  function runErrSearch() {
+    var box = document.getElementById('errResults');
+    var q = document.getElementById('errInput').value.trim();
+    if (!ERR) {
+      box.innerHTML = '<div class="ec-empty">에러 코드 사전을 불러오지 못했습니다.<br>페이지를 새로 고침해 주세요.</div>';
+      return;
+    }
+    if (!q) { box.innerHTML = errGuideHtml(); return; }
+    var cards = errSearch(q);
+    if (!cards.length) {
+      box.innerHTML = '<div class="ec-empty"><b>' + esc(q) + '</b> — 사전에서 찾지 못했습니다.<br>' +
+        '앞 세 자리(예: E808)만 넣거나 증상(정착·팬·토너)으로 찾아보세요.</div>';
+      return;
+    }
+    box.innerHTML = cards.slice(0, 10).map(function (c) { return c.html || errCardHtml(c); }).join('') +
+      '<div class="ec-foot">사전: ' + esc(ERR.rev) + '. C5760·C5750 계열은 세부코드가 다를 수 있으니 기기 코드표로 한 번 더 확인하세요.</div>';
+  }
+
+  var errModalEl = document.getElementById('errModal');
+  function openErrModal(code) {
+    if (!errModalEl) return;
+    errModalEl.hidden = false;
+    var input = document.getElementById('errInput');
+    input.value = code || '';
+    runErrSearch();
+    try { input.focus(); } catch (e) {}
+  }
+  function closeErrModal() { if (errModalEl) errModalEl.hidden = true; }
+
+  function errCodesIn(text) {
+    if (!ERR || !text) return [];
+    var out = [], seen = {};
+    var re = /E\s?([0-9A-F]{3})(?:\s?[-\s]?\s?([0-9A-F]{3,4}))?/gi, m;
+    var s = String(text);
+    while ((m = re.exec(s)) !== null) {
+      var code = 'E' + m[1] + (m[2] ? '-' + m[2] : '');
+      if (seen[code]) continue;
+      seen[code] = 1;
+      if (errEntry(code)) out.push(code);
+      if (out.length >= 3) break;
+    }
+    return out;
+  }
+
+  /* 기기 줄에 코드가 보이면 바로 한글 원인 + 1차 조치를 붙인다. */
+  function cutText(s, n) {
+    s = String(s == null ? '' : s);
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+  function errHintBlock(d) {
+    if (!ERR) return '';
+    var texts = [d.alert_summary || '', d.status || '', d.printer_status || ''];
+    (d.alerts || []).forEach(function (a) { texts.push([a.text, a.description, a.code_label].filter(Boolean).join(' ')); });
+    var codes = errCodesIn(texts.join(' '));
+    if (!codes.length) return '';
+    var rows = codes.map(function (c) {
+      var e = errEntry(c);
+      if (!e || (!e.main && !e.entry)) return '';
+      var name = (e.main && e.main.n) || (e.entry && e.entry.n) || '';
+      var act = (e.entry && e.entry.a && e.entry.a[0]) || (e.main && e.main.a && e.main.a[0]) || '';
+      return '<div class="ec-hint"><button class="ec-chip" type="button" data-err="' + esc(c) + '" title="에러 코드 사전 열기">' + esc(c) + '</button>' +
+        '<b>' + esc(name) + '</b>' + (act ? '<span class="ec-a">1차 · ' + esc(cutText(act, 44)) + '</span>' : '') + '</div>';
+    }).filter(Boolean).join('');
+    return rows;
+  }
+
   /* ── 서버 통신 ────────────────────────────────────────── */
   function request(base, path, options) {
     options = options || {};
@@ -981,6 +1986,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     gate.hidden = true;
     app.hidden = false;
     loadAll();
+    loadErrCases();
+    loadTonerSupply();  /* 탭 배지를 미리 채워 둔다 */
     window.scrollTo(0, 0);
   }
   function lock(announce) {
@@ -1087,6 +2094,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 
     var okCount = 0, tonerCount = 0, staleCount = 0, alertCount = 0, feeTotal = 0, overMono = 0, overColor = 0;
     var useTotalAll = 0, curTotalAll = 0, missedCount = 0, dupCount = 0;
+    var delayCount = { warn: 0, alert: 0, long: 0, never: 0 };
     devices.forEach(function (d) {
       if (!isStale(d) && !d.failed) okCount += 1;
       if (isLowToner(d)) tonerCount += 1;
@@ -1094,6 +2102,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       if (isTodayMissed(d)) missedCount += 1;
       if (isDup(d)) dupCount += 1;
       if (hasAlert(d)) alertCount += 1;
+      var ds = delayStage(d);
+      if (delayCount[ds] !== undefined) delayCount[ds] += 1;
       feeTotal += d.fee || 0;
       overMono += d.over_mono || 0;
       overColor += d.over_color || 0;
@@ -1113,6 +2123,11 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     document.getElementById('kpiStale').innerHTML = nf(staleCount) + '<small>대</small>';
     document.getElementById('metaMissed').textContent = nf(missedCount) + '대';
     document.getElementById('metaDup').textContent = dupCount ? nf(dupCount) + '대' : '없음';
+    var delayAny = delayCount.warn + delayCount.alert + delayCount.long + delayCount.never;
+    document.getElementById('metaDelay').textContent = nf(delayAny) + '대';
+    setDelayCount('cntDelay3', delayCount.warn);
+    setDelayCount('cntDelay7', delayCount.alert);
+    setDelayCount('cntDelay30', delayCount.long + delayCount.never);
     document.getElementById('kpiFee').innerHTML = nf(feeTotal) + '<small>원</small>';
     document.getElementById('kpiFeeSub').textContent = '흑백 ' + nf(overMono) + '매 · 컬러 ' + nf(overColor) + '매 초과';
     renderEconStrip();
@@ -1122,6 +2137,17 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     renderMonths();
     renderLogs();
     fillSettings();
+    var tabCnt = document.getElementById('tabSupplyCnt');
+    if (tabCnt) tabCnt.textContent = String(state.sup && state.sup.stats && state.sup.stats.need !== undefined
+      ? state.sup.stats.need : devices.filter(isLowToner).length);
+    if (state.sup) renderSupply();
+  }
+
+  function setDelayCount(id, n) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = String(n);
+    el.className = 'cnt' + (n ? '' : ' zero');
   }
 
   function deviceMatches(d) {
@@ -1129,6 +2155,9 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     if (state.filter === 'toner' && !isLowToner(d)) return false;
     if (state.filter === 'replace' && !isReplace(d)) return false;
     if (state.filter === 'today' && !isTodayMissed(d)) return false;
+    if (state.filter === 'delay3' && delayStage(d) !== 'warn') return false;
+    if (state.filter === 'delay7' && delayStage(d) !== 'alert') return false;
+    if (state.filter === 'delay30' && !(delayStage(d) === 'long' || delayStage(d) === 'never')) return false;
     if (state.filter === 'dup' && !isDup(d)) return false;
     if (state.filter === 'stale' && !isStale(d)) return false;
     if (state.filter === 'over' && !isOver(d)) return false;
@@ -1808,6 +2837,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     document.getElementById('dMac').value = d.mac || '';
     document.getElementById('dSerial').innerHTML = '시리얼 <b>' + esc(d.serial || '-') + '</b> · IP <b>' + esc(d.ip || '-') + '</b>' +
       ' · 기종 ' + esc(d.model || '-');
+    document.getElementById('dStatusBox').innerHTML = deviceStatusHtml(d);
     document.getElementById('deviceModal').hidden = false;
   }
   function closeDeviceModal() { document.getElementById('deviceModal').hidden = true; }
@@ -1888,6 +2918,293 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     return '<span class="badge badge-ok"><span class="dot"></span>정상</span>';
   }
 
+  /* ── 수집기 원격 명령 · 마지막 접속 (v1.7.0) ─────────────── */
+  function agentBadge(d) {
+    if (!d) return '';
+    var p = d.pending_cmd;
+    if (p) {
+      var label = p.command === 'scan_printers' ? '프린터 점검' : '지금 수집';
+      return '<span class="agb agb-wait" title="명령 시각 ' + esc(fmtWhen(p.created_at)) + '">⏳ ' + label + ' 대기 중</span>';
+    }
+    var last = d.last_cmd;
+    if (last && last.status === 'failed') {
+      return '<span class="agb agb-fail" title="' + esc(last.result || '') + '">✕ 명령 실패' +
+        (last.updated_at ? ' · ' + fmtAgo(last.updated_at) : '') + '</span>';
+    }
+    if (last && last.status === 'done' && d.agent_online && last.updated_at) {
+      return '<span class="agb agb-done" title="' + esc(last.result || '') + '">✓ 지금 수집 완료 · ' + fmtAgo(last.updated_at) + '</span>';
+    }
+    if (d.agent_last_seen) {
+      return '<span class="agb ' + (d.agent_online ? 'agb-on' : 'agb-off') + '" title="수집기 마지막 접속 ' + esc(fmtWhen(d.agent_last_seen)) + '">' +
+        (d.agent_online ? '● 수집기 접속 중' : '○ 수집기 ' + fmtAgo(d.agent_last_seen)) + '</span>';
+    }
+    return '<span class="agb agb-off" title="수집기가 아직 한 번도 접속하지 않았습니다">수집기 미연결</span>';
+  }
+
+  function sendCommand(deviceId, command, btn) {
+    var d = devById(deviceId);
+    if (!d) return;
+    var label = command === 'scan_printers' ? '프린터 점검' : '지금 수집';
+    if (btn) btn.disabled = true;
+    api('/api/commands', { method: 'POST', body: { site: d.site, ip: d.ip, command: command } }).then(function (res) {
+      if (btn) btn.disabled = false;
+      var cmd = (res && res.command) || { command: command, status: 'pending', created_at: new Date().toISOString() };
+      d.pending_cmd = cmd;
+      if (state.data) renderDevices();
+      var box = document.getElementById('dStatusBox');
+      if (box && document.getElementById('deviceModal') && !document.getElementById('deviceModal').hidden) {
+        box.innerHTML = deviceStatusHtml(d);
+      }
+      toast(label + ' 명령을 보냈습니다. ' + (d.agent_online ? '수집기가 1분 안에 확인합니다.' : '수집기가 켜져 있을 때 실행됩니다.'));
+      setTimeout(function () { if (state.key) loadAll(); }, 8000);
+    }, function (err) {
+      if (btn) btn.disabled = false;
+      toast('명령을 보내지 못했습니다: ' + err.message + ' (서버 업데이트가 필요할 수 있습니다)', true);
+    });
+  }
+
+  /* ── 토너 보급 (v1.7.0) ──────────────────────────────── */
+  var SUP_RANK = { urgent: 0, soon: 1, ok: 2, unknown: 3 };
+  function supRank(urgency) {
+    return Object.prototype.hasOwnProperty.call(SUP_RANK, urgency) ? SUP_RANK[urgency] : 3;
+  }
+
+  function supplyUrgency(item) {
+    if (!item.levels || !item.levels.length) return 'unknown';
+    var urgentLevel = item.levels.some(function (l) { return l <= 20; });
+    var urgentDays = (item.days || []).some(function (d) { return d !== null && d !== undefined && d <= 14; });
+    if (urgentLevel || urgentDays) return 'urgent';
+    var soonLevel = item.levels.some(function (l) { return l <= 35; });
+    var soonDays = (item.days || []).some(function (d) { return d !== null && d !== undefined && d <= 30; });
+    if (soonLevel || soonDays) return 'soon';
+    return 'ok';
+  }
+
+  function supplyStats(items) {
+    var need = items.filter(function (i) { return i.need; }).length;
+    var urgent = items.filter(function (i) { return i.urgency === 'urgent'; }).length;
+    var soon = items.filter(function (i) { return i.urgency === 'soon'; }).length;
+    var unknown = items.filter(function (i) { return i.urgency === 'unknown'; }).length;
+    var hot = items.filter(function (i) {
+      return (i.days_min !== null && i.days_min !== undefined && i.days_min <= 7) ||
+        (i.toner_min !== null && i.toner_min !== undefined && i.toner_min <= 10);
+    }).length;
+    var trend = items.filter(function (i) {
+      return TONER_COLORS.some(function (c) {
+        var t = i.colors[c.toLowerCase()] || {};
+        return t.per_day !== null && t.per_day !== undefined;
+      });
+    }).length;
+    return { devices: items.length, need: need, urgent: urgent, soon: soon, unknown: unknown, hot: hot, trend: trend };
+  }
+
+  /* 구 Worker·서버 미연결이면 잔량만으로 같은 화면을 만든다(추이 없이). */
+  function supplyFallback() {
+    var devs = (state.data && state.data.devices) || [];
+    var items = devs.map(function (d) {
+      var colors = {}, levels = [], need = [];
+      TONER_COLORS.forEach(function (c) {
+        var key = c.toLowerCase();
+        var raw = (d.toner || {})[key];
+        var v = (raw === null || raw === undefined) ? null : Number(raw);
+        colors[key] = { level: v, per_day: null, days_left: null, empty_date: '', source: v === null ? 'none' : 'level', samples: 0 };
+        if (v !== null) levels.push(v);
+        if (v !== null && v <= 20) need.push({ color: c, level: v, days_left: null, empty_date: '' });
+      });
+      var item = {
+        device_id: d.id, site: d.site, name: d.name, admin_no: d.admin_no, model: d.model, ip: d.ip, last_at: d.last_at,
+        colors: colors, levels: levels, days: [], need_colors: need,
+        toner_min: levels.length ? Math.min.apply(null, levels) : null, days_min: null
+      };
+      item.urgency = supplyUrgency(item);
+      item.need = item.urgency === 'urgent' || need.length > 0;
+      return item;
+    });
+    items.sort(function (a, b) {
+      var r = supRank(a.urgency) - supRank(b.urgency);
+      if (r) return r;
+      var la = a.toner_min === null ? 999 : a.toner_min;
+      var lb = b.toner_min === null ? 999 : b.toner_min;
+      if (la !== lb) return la - lb;
+      return (a.site + a.name).localeCompare(b.site + b.name);
+    });
+    return {
+      ok: true, days: 30, local: true, items: items,
+      stock: { available: false, error: '서버에 연결하지 못해 ERP 재고를 읽지 못했습니다.', by_color: {} },
+      stats: supplyStats(items)
+    };
+  }
+
+  function loadTonerSupply() {
+    var body = document.getElementById('supBody');
+    if (!body) return Promise.resolve();
+    if (state.supBusy) return Promise.resolve();
+    state.supBusy = true;
+    if (!state.sup) body.innerHTML = '<tr><td colspan="6" style="padding:22px;text-align:center;color:var(--muted);font-weight:700">계산 중…</td></tr>';
+    return api('/api/toner-supply?days=30').then(function (res) {
+      state.supBusy = false;
+      state.sup = res;
+      state.supLocal = false;
+      renderSupply();
+    }, function () {
+      state.supBusy = false;
+      state.sup = supplyFallback();
+      state.supLocal = true;
+      renderSupply();
+    });
+  }
+
+  function supBars(item) {
+    var html = '<div class="toners">';
+    TONER_COLORS.forEach(function (c) {
+      var t = item.colors[c.toLowerCase()] || {};
+      var v = t.level;
+      var cls = (v === null || v === undefined) ? '' : (v <= 10 ? ' crit' : (v <= 25 ? ' low' : ''));
+      html += '<div class="toner' + cls + '"><div class="t">' + c + '</div>' +
+        '<div class="g"><i style="height:' + (v === null || v === undefined ? 0 : Math.max(0, Math.min(100, v))) + '%"></i></div>' +
+        '<div class="p">' + (v === null || v === undefined ? '-' : v) + '</div></div>';
+    });
+    return html + '</div>';
+  }
+
+  function supPerDay(item) {
+    var anyTrend = false;
+    var parts = TONER_COLORS.map(function (c) {
+      var t = item.colors[c.toLowerCase()] || {};
+      if (t.per_day === null || t.per_day === undefined) return '<span class="none">' + c + ' —</span>';
+      anyTrend = true;
+      var v = t.per_day < 0.01 ? '<0.01' : t.per_day.toFixed(2);
+      return '<b>' + c + '</b> ' + v + '%/일';
+    });
+    return '<div class="sup-perday">' + parts.join(' · ') +
+      (anyTrend ? '' : '<span style="display:block;font-size:.7rem;color:#b3bfcd;font-weight:700">추이 부족 — 잔량으로만</span>') + '</div>';
+  }
+
+  function supEmpty(item) {
+    var rows = [];
+    TONER_COLORS.forEach(function (c) {
+      var t = item.colors[c.toLowerCase()] || {};
+      if (t.level === null || t.level === undefined) return;
+      if (t.days_left === null || t.days_left === undefined) return;
+      rows.push({ c: c, d: t.days_left, date: t.empty_date, level: t.level });
+    });
+    rows.sort(function (a, b) { return a.d - b.d; });
+    if (!rows.length) {
+      return '<div class="sup-days">' + (item.toner_min === null || item.toner_min === undefined
+        ? '—' : '잔량 ' + item.toner_min + '%') + '<small>추이 쌓는 중</small></div>';
+    }
+    var top = rows[0];
+    var cls = top.d <= 14 ? 'hot' : (top.d <= 30 ? 'warn' : '');
+    return '<div class="sup-days"><span class="' + cls + '">' + top.c + ' · D-' + top.d + '</span>' +
+      '<small>' + esc(top.date || '') + ' 예상</small>' +
+      (rows[1] ? '<small>' + rows[1].c + ' · D-' + rows[1].d + '</small>' : '') + '</div>';
+  }
+
+  function supStock(stock) {
+    if (!stock || !stock.available) return '<span style="font-size:.74rem;font-weight:700;color:#b3bfcd">ERP 미연결</span>';
+    var html = '<div class="sup-stk">';
+    TONER_COLORS.forEach(function (c) {
+      var e = (stock.by_color || {})[c] || {};
+      var has = e.items && e.items.length;
+      var qty = has ? (e.total === undefined ? 0 : e.total) : null;
+      var cls = qty === null ? ' none' : (qty <= 0 ? ' zero' : (qty <= 2 ? ' low' : ''));
+      html += '<i class="' + cls.trim() + '" title="' + esc(has ? e.items.map(function (it) { return it.name + ' ' + it.stock + '개'; }).join(' / ') : 'ERP에 이 색 토너 품목이 없습니다') + '">' +
+        c + ' ' + (qty === null ? '–' : qty) + '</i>';
+    });
+    return html + '</div>';
+  }
+
+  function renderSupply() {
+    var body = document.getElementById('supBody');
+    if (!body) return;
+    var res = state.sup || { items: [], stats: {}, stock: {} };
+    var stats = res.stats || supplyStats(res.items || []);
+    var stock = res.stock || {};
+    var all = res.items || [];
+    var items = all.filter(function (i) { return !state.supNeedOnly || i.need; });
+    var stockTxt = stock.available
+      ? TONER_COLORS.map(function (c) {
+        var e = (stock.by_color || {})[c] || {};
+        return c + ' ' + (e.items && e.items.length ? (e.total === undefined ? 0 : e.total) : '–');
+      }).join(' · ')
+      : 'ERP 미연결';
+    document.getElementById('supKpis').innerHTML =
+      '<div class="sup-kpi hot"><dt>보급 필요</dt><dd>' + nf(stats.need || 0) + '<small>대</small></dd>' +
+        '<div class="sub">잔량 20% 이하 · 14일 안 소진</div></div>' +
+      '<div class="sup-kpi warn"><dt>오늘·내일 교체</dt><dd>' + nf(stats.hot || 0) + '<small>대</small></dd>' +
+        '<div class="sub">D-7 이내 · 잔량 10% 이하</div></div>' +
+      '<div class="sup-kpi"><dt>추이 계산</dt><dd>' + nf(stats.trend === undefined ? supplyStats(all).trend : stats.trend) + '<small>대</small></dd>' +
+        '<div class="sub">최근 ' + (res.days || 30) + '일 잔량 변화</div></div>' +
+      '<div class="sup-kpi"><dt>ERP 토너 재고</dt><dd style="font-size:.98rem">' + esc(stockTxt) + '</dd>' +
+        '<div class="sub">' + (stock.available ? '매입·재고 기준 · 색별 합계' : 'ERP에 연결하지 못했습니다') + '</div></div>';
+    var cnt = document.getElementById('tabSupplyCnt');
+    if (cnt) cnt.textContent = String(stats.need || 0);
+    var only = document.getElementById('supOnly');
+    if (only) only.setAttribute('aria-pressed', String(!!state.supNeedOnly));
+
+    if (!items.length) {
+      document.getElementById('supTbl').hidden = true;
+      document.getElementById('supEmpty').hidden = false;
+      document.getElementById('supEmpty').innerHTML = state.supNeedOnly
+        ? '<b>보급이 필요한 기기가 없습니다.</b>모든 기기 토너가 넉넉합니다.'
+        : '<b>표시할 기기가 없습니다.</b>수집기가 한 번 보내면 여기에 나타납니다.';
+      return;
+    }
+    document.getElementById('supTbl').hidden = false;
+    document.getElementById('supEmpty').hidden = true;
+    var html = '';
+    items.forEach(function (i) {
+      var needTxt = (i.need_colors || []).length
+        ? i.need_colors.map(function (n) {
+          return n.color + (n.days_left !== null && n.days_left !== undefined ? ' D-' + n.days_left : ' ' + n.level + '%');
+        }).join(' · ')
+        : '';
+      html += '<tr class="' + (i.urgency === 'urgent' ? 'is-hot' : (i.need ? 'is-need' : '')) + '">' +
+        '<td data-label="거래처"><div class="sup-dev">' +
+          '<button class="site-btn" type="button" data-site="' + esc(i.site) + '">' + esc(i.site) + '</button>' +
+          '<div class="nm">' + esc(i.name || i.model || '-') + ' · ' + esc(i.admin_no || '관리번호 없음') + '</div>' +
+          '<div class="nm">' + (i.last_at ? '수집 ' + fmtAgo(i.last_at) : '수집 기록 없음') + '</div>' +
+        '</div></td>' +
+        '<td data-label="색별 잔량">' + supBars(i) + '</td>' +
+        '<td data-label="일평균 소모">' + supPerDay(i) + '</td>' +
+        '<td data-label="예상 소진">' + supEmpty(i) + '</td>' +
+        '<td data-label="ERP 재고">' + supStock(stock) + '</td>' +
+        '<td data-label="보급"><div class="sup-actions">' +
+          '<span class="sup-need' + (needTxt ? '' : ' none') + '">' + (needTxt || '보급 불필요') + '</span>' +
+          '<button class="inj-more" type="button" data-sup-toner="' + i.device_id + '" title="토너 투입 기록">＋ 토너 투입</button>' +
+        '</div></td></tr>';
+    });
+    if (state.supLocal) {
+      html += '<tr><td colspan="6" style="padding:10px 12px;font-size:.74rem;font-weight:700;color:var(--amber)">' +
+        '서버의 보급 예측(추이·ERP 재고)을 불러오지 못해 잔량만으로 보여 줍니다. Worker v1.7.0 배포 뒤 다시 확인해 주세요.</td></tr>';
+    }
+    body.innerHTML = html;
+  }
+
+  function deviceStatusHtml(d) {
+    var last = d.last_cmd;
+    var html = '<div class="dev-status-head">' + statusCell(d) + delayBadge(d) +
+      '<span class="when">' + (d.last_at ? '마지막 수집 ' + fmtLocal(d.last_at) : '수집 기록 없음') + '</span></div>' +
+      (d.alert_summary ? '<div class="dev-status-alert">⚠ ' + esc(d.alert_summary) + '</div>' : '') +
+      errHintBlock(d) +
+      '<div class="dev-status-head" style="margin-top:8px">' + agentBadge(d) +
+      '<span class="when">' + (d.agent_last_seen
+        ? '수집기 마지막 접속 ' + fmtLocal(d.agent_last_seen) + (d.agent_version ? ' · v' + esc(d.agent_version) : '')
+        : '수집기 접속 기록이 없습니다 (수집기 1.2.0부터 기록)') + '</span></div>';
+    if (d.pending_cmd) {
+      html += '<div class="ec-hint" style="border-color:#f3dfb5;background:#fffaf0;color:#8a5a00">' +
+        '<b>' + esc(d.pending_cmd.command === 'scan_printers' ? '프린터 점검' : '지금 수집') + '</b> 명령이 ' +
+        esc(fmtWhen(d.pending_cmd.created_at)) + '에 등록되어 수집기를 기다립니다.' +
+        '<span class="ec-a">수집기가 켜져 있으면 1분 안에 실행되고, 하루 1회 실행 설정만 되어 있으면 다음 실행 때 처리됩니다.</span></div>';
+    } else if (last && last.updated_at) {
+      html += '<div class="ec-hint" style="border-color:var(--line-2);background:#fbfdff;color:#5b6f86">' +
+        '마지막 명령 · ' + esc(last.command === 'scan_printers' ? '프린터 점검' : '지금 수집') + ' ' +
+        (last.status === 'done' ? '완료' : (last.status === 'failed' ? '실패' : '대기')) + ' (' + esc(fmtWhen(last.updated_at)) + ')' +
+        (last.result ? '<span class="ec-a">' + esc(last.result) + '</span>' : '') + '</div>';
+    }
+    return html;
+  }
+
   function renderDevices() {
     var data = state.data;
     var list = (data.devices || []).filter(deviceMatches);
@@ -1917,18 +3234,21 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
           '<div class="dev-sub">' + esc(d.name || d.model || '-') + (d.serial ? ' · ' + esc(d.serial) : '') + (d.plan ? ' · ' + esc(d.plan) : '') + '</div>' +
           '<div class="status-cell">' + statusCell(d) + '</div>' +
           '<div class="row-acts">' +
+            '<button class="inj-more" type="button" data-collect="' + d.id + '" title="수집기에 지금 수집 명령 보내기">⟳ 지금 수집</button>' +
             '<button class="inj-more" type="button" data-history="' + d.id + '" title="일별 사용량 내역 · 인쇄 · 메일">📊 사용내역</button>' +
             '<button class="inj-more" type="button" data-manual="' + d.id + '" title="수기 카운트 입력">✍ 수기</button>' +
             '<button class="inj-more" type="button" data-device-edit="' + d.id + '" title="관리번호·MAC 수정">기기정보</button>' +
           '</div>' +
           alertBox(d) +
+          errHintBlock(d) +
         '</div></td>' +
         '<td data-label="관리번호"><div class="ident">' +
           '<b>' + esc(d.admin_no || '미부여') + '</b>' +
           '<span class="mac">' + esc(d.mac || 'MAC 미확인') + '</span>' +
           (d.serial_dup ? '<div class="dup-flag">⚠ 시리얼 중복</div>' : '') +
           '<div style="margin-top:5px"><span class="src' + (d.source === '수기' ? ' src-hand' : '') + '">' + (d.source === '수기' ? '손가락·수기' : '자동') + '</span></div>' +
-          '<div>' + fmtWhenCell(d.last_at) + '</div>' +
+          '<div>' + fmtWhenCell(d.last_at) + delayBadge(d) + '</div>' +
+          '<div>' + agentBadge(d) + '</div>' +
           (isTodayMissed(d) ? '<div class="missed">오늘 미수집</div>' : '') +
         '</div></td>' +
         '<td data-label="당월 총 사용">' + totalCell(useTotal, incTotal, curTotal) + '</td>' +
@@ -2054,12 +3374,13 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     if (!list.length) { toast('내보낼 기기가 없습니다.', true); return; }
     var head = ['거래처', '기기', '관리번호', 'MAC', '기종', '시리얼', '수집출처', '총카운터', '기준월', '월초흑백', '현재흑백', '당월흑백', '기본흑백', '흑백초과',
                 '월초컬러', '현재컬러', '당월컬러', '기본컬러', '컬러초과', '흑백단가', '컬러단가', '예상초과요금',
-                '토너K', '토너C', '토너M', '토너Y', '마지막수집', '상태', '에러경보', '경보내용'];
+                '토너K', '토너C', '토너M', '토너Y', '마지막수집', '수집지연(일)', '상태', '에러경보', '경보내용'];
     var lines = [head.join(',')];
     list.forEach(function (d) {
       var row = [d.site, d.name, d.admin_no, d.mac, d.model, d.serial, d.source, d.total, d.month, d.base_mono, d.cur_mono, d.use_mono, d.inc_mono, d.over_mono,
                  d.base_color, d.cur_color, d.use_color, d.inc_color, d.over_color, d.rate_mono, d.rate_color, d.fee,
-                 d.toner.k, d.toner.c, d.toner.m, d.toner.y, fmtLocal(d.last_at), d.status,
+                 d.toner.k, d.toner.c, d.toner.m, d.toner.y, fmtLocal(d.last_at),
+                 (delayDays(d) === null ? '기록없음' : delayDays(d)), d.status,
                  hasAlert(d) ? 'Y' : '', d.alert_summary || ''];
       lines.push(row.map(function (v) {
         var s = v === null || v === undefined ? '' : String(v);
@@ -2080,10 +3401,11 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   /* ── 탭 ──────────────────────────────────────────────── */
   function selectTab(name) {
     state.tab = name;
-    ['live', 'month', 'log', 'set'].forEach(function (n) {
+    ['live', 'month', 'log', 'supply', 'set'].forEach(function (n) {
       document.getElementById('tab-' + n).setAttribute('aria-selected', String(n === name));
       document.getElementById('panel-' + n).hidden = n !== name;
     });
+    if (name === 'supply' && (!state.sup || state.supLocal)) loadTonerSupply();
   }
 
   /* ── 이벤트 ──────────────────────────────────────────── */
@@ -2095,6 +3417,56 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     loadAll().then(function () { b.disabled = false; toast('최신 상태로 갱신했습니다.'); }, function () { b.disabled = false; });
   });
   document.getElementById('csvBtn').addEventListener('click', exportCsv);
+  document.getElementById('errBtn').addEventListener('click', function () { openErrModal(''); });
+  document.getElementById('errGo').addEventListener('click', runErrSearch);
+  document.getElementById('errInput').addEventListener('input', runErrSearch);
+  document.getElementById('errInput').addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); runErrSearch(); }
+  });
+  document.getElementById('errResults').addEventListener('click', function (ev) {
+    var add = ev.target.closest('[data-case-add]');
+    if (add) {
+      var form = document.querySelector('[data-case-form="' + add.dataset.caseAdd + '"]');
+      if (form) {
+        form.hidden = false;
+        add.hidden = true;
+        var note = form.querySelector('[data-case-note]');
+        if (note) { try { note.focus(); } catch (e) {} }
+      }
+      return;
+    }
+    var save = ev.target.closest('[data-case-save]');
+    if (save) {
+      addErrCase(save.dataset.caseSave, save.closest('[data-case-form]'));
+      return;
+    }
+    var cancel = ev.target.closest('[data-case-cancel]');
+    if (cancel) {
+      var cform = cancel.closest('[data-case-form]');
+      if (cform) cform.hidden = true;
+      var addBtn = document.querySelector('[data-case-add="' + cancel.dataset.caseCancel + '"]');
+      if (addBtn) addBtn.hidden = false;
+      return;
+    }
+    var del = ev.target.closest('[data-case-del]');
+    if (del) {
+      var code = '';
+      var row = del.closest('.ec-case');
+      if (row && row.parentNode) {
+        var addBtn2 = row.parentNode.querySelector('[data-case-add]');
+        if (addBtn2) code = addBtn2.dataset.caseAdd;
+      }
+      delErrCase(del.dataset.caseDel, code);
+      return;
+    }
+    var b = ev.target.closest('[data-err]');
+    if (!b) return;
+    document.getElementById('errInput').value = b.dataset.err;
+    runErrSearch();
+  });
+  document.querySelectorAll('[data-close-err]').forEach(function (el) {
+    el.addEventListener('click', closeErrModal);
+  });
   document.getElementById('searchInput').addEventListener('input', function () {
     state.q = this.value.trim().toLowerCase();
     renderDevices();
@@ -2106,6 +3478,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     renderAll();
   });
   document.getElementById('deviceBody').addEventListener('click', function (ev) {
+    var collect = ev.target.closest('[data-collect]');
+    if (collect) { sendCommand(Number(collect.dataset.collect), 'collect_now', collect); return; }
     var inj = ev.target.closest('.inj');
     if (inj) { addToner(Number(inj.dataset.dev), inj.dataset.color, inj); return; }
     var hist = ev.target.closest('[data-hist]');
@@ -2118,6 +3492,8 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     if (usageBtn) { openUsage(Number(usageBtn.dataset.history)); return; }
     var devEdit = ev.target.closest('[data-device-edit]');
     if (devEdit) { openDeviceModal(Number(devEdit.dataset.deviceEdit)); return; }
+    var errCode = ev.target.closest('[data-err]');
+    if (errCode) { openErrModal(errCode.dataset.err); return; }
     var b = ev.target.closest('.site-btn');
     if (!b) return;
     openCfg(b.dataset.site);
@@ -2179,6 +3555,27 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     closeDeviceModal();
     if (id) openUsage(id);
   });
+  document.getElementById('deviceCollect').addEventListener('click', function () {
+    if (deviceEditId) sendCommand(deviceEditId, 'collect_now', this);
+  });
+  document.getElementById('deviceScan').addEventListener('click', function () {
+    if (deviceEditId) sendCommand(deviceEditId, 'scan_printers', this);
+  });
+  document.getElementById('supReload').addEventListener('click', function () {
+    state.sup = null;
+    loadTonerSupply().then(function () { toast('보급 예측을 다시 계산했습니다.'); });
+  });
+  document.getElementById('supOnly').addEventListener('click', function () {
+    state.supNeedOnly = !state.supNeedOnly;
+    this.setAttribute('aria-pressed', String(state.supNeedOnly));
+    renderSupply();
+  });
+  document.getElementById('supBody').addEventListener('click', function (ev) {
+    var toner = ev.target.closest('[data-sup-toner]');
+    if (toner) { openTonerModal(Number(toner.dataset.supToner)); return; }
+    var site = ev.target.closest('.site-btn');
+    if (site) { openCfg(site.dataset.site); return; }
+  });
   ['mMono', 'mColor'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', function () {
       var t = document.getElementById('mTotal');
@@ -2190,6 +3587,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
   });
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape') return;
+    if (!document.getElementById('errModal').hidden) { closeErrModal(); return; }
     if (!document.getElementById('mailModal').hidden) { closeUsageMail(); return; }
     if (!document.getElementById('usageLayer').hidden) { closeUsage(); return; }
     if (!document.getElementById('econModal').hidden) { closeEconModal(); return; }
@@ -2272,7 +3670,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     }
   });
 
-  ['tab-live', 'tab-month', 'tab-log', 'tab-set'].forEach(function (id) {
+  ['tab-live', 'tab-month', 'tab-log', 'tab-supply', 'tab-set'].forEach(function (id) {
     document.getElementById(id).addEventListener('click', function () {
       selectTab(id.replace('tab-', ''));
     });
