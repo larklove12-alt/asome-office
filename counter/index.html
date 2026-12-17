@@ -392,6 +392,34 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .ec-case-form .msg{grid-column:1/-1; font-size:.72rem; font-weight:800; color:var(--red); min-height:0}
 .ec-local-note{margin-top:5px; font-size:.68rem; font-weight:700; color:var(--amber)}
 
+/* ── 해결사례 사진 (v1.8.1) ─────────────────────────────── */
+.ec-photos{margin-top:5px; display:flex; flex-wrap:wrap; gap:5px}
+.ec-photo{display:block; width:60px; height:60px; border-radius:7px; border:1px solid var(--line-2);
+  background:#eef3f9; object-fit:cover; cursor:zoom-in}
+.ec-photo:hover{border-color:var(--blue)}
+.ec-photo-pick{grid-column:1/-1; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.ec-photo-hint{font-size:.68rem; font-weight:700; color:#8093a8}
+.ec-photo-thumbs{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:7px}
+.ec-photo-thumbs:empty{display:none}
+.ec-thumb{position:relative; width:60px; height:60px}
+.ec-thumb img{width:60px; height:60px; border-radius:7px; border:1px solid var(--line-2); object-fit:cover; background:#eef3f9}
+.ec-thumb .rm{position:absolute; top:-6px; right:-6px; width:19px; height:19px; border-radius:50%;
+  border:1px solid var(--line-2); background:#fff; color:#7e8ea1; font-size:.7rem; font-weight:900; line-height:1;
+  display:flex; align-items:center; justify-content:center; padding:0}
+.ec-thumb .rm:hover{border-color:var(--red); color:var(--red)}
+.ec-thumb.up img{opacity:.45}
+.ec-thumb.up::after{content:'올리는 중'; position:absolute; inset:0; display:flex; align-items:center;
+  justify-content:center; font-size:.56rem; font-weight:800; color:var(--blue)}
+.photo-lb{position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center;
+  padding:14px; background:rgba(8,14,22,.9)}
+.photo-lb[hidden]{display:none !important}
+.photo-lb img{max-width:100%; max-height:calc(100vh - 90px); border-radius:10px; background:#fff;
+  box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.photo-lb .lb-close{position:absolute; top:12px; right:12px; width:38px; height:38px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.14); color:#fff;
+  font-size:1.1rem; font-weight:900; line-height:1}
+.photo-lb .lb-close:hover{background:rgba(255,255,255,.26)}
+
 /* ── 토너 보급 (v1.7.0) ──────────────────────────────── */
 .sup-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px}
 .sup-kpi{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; box-shadow:var(--shadow-s)}
@@ -1028,6 +1056,12 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     <div class="ec-grp-bar" id="errGroups" aria-label="공통 증상 그룹"></div>
     <div class="ec-list" id="errResults"></div>
   </div>
+</div>
+
+<!-- 해결사례 사진 크게 보기 (라이트박스) -->
+<div class="photo-lb" id="ecLightbox" hidden>
+  <button class="lb-close" type="button" data-photo-close="1" aria-label="닫기">✕</button>
+  <img id="ecLightboxImg" alt="해결사례 사진">
 </div>
 
 <script>
@@ -1760,11 +1794,28 @@ window.CANON_ERR = {
   }
   function errCaseRow(c) {
     var meta = [c.site, c.model].filter(Boolean).join(' · ');
+    var photos = casePhotos(c);
     return '<div class="ec-case" data-case-id="' + esc(String(c.id || '')) + '">' +
       '<div class="body"><div class="meta">' + (meta ? esc(meta) + ' · ' : '') + esc(fmtWhen(c.created_at)) + '</div>' +
-      '<div class="note">' + esc(c.note || '') + '</div></div>' +
+      '<div class="note">' + esc(c.note || '') + '</div>' +
+      (photos.length ? '<div class="ec-photos">' + photos.map(function (k) {
+        return '<img class="ec-photo" loading="lazy" decoding="async" src="' + esc(casePhotoUrl(k)) + '"' +
+          ' data-photo="' + esc(k) + '" alt="해결사례 사진" title="눌러서 크게 보기">';
+      }).join('') + '</div>' : '') +
+      '</div>' +
       '<button class="del" type="button" data-case-del="' + esc(String(c.id || '')) + '" aria-label="해결사례 지우기" title="지우기">×</button>' +
       '</div>';
+  }
+  /* 사진은 서버(R2)에 올린 키만 저장한다. 화면 주소는 워커가 1년 캐시로 바로 준다. */
+  function casePhotos(c) {
+    if (!c || !c.photos) return [];
+    var list = c.photos;
+    if (typeof list === 'string') { try { list = JSON.parse(list); } catch (e) { return []; } }
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (k) { return typeof k === 'string' && k.indexOf('error-cases/') === 0; }).slice(0, 3);
+  }
+  function casePhotoUrl(key) {
+    return API_BASES[state.base] + '/api/error-cases/photo/' + String(key).split('/').map(encodeURIComponent).join('/');
   }
   function errCasesHtml(item) {
     var code = esc(item.code);
@@ -1782,6 +1833,10 @@ window.CANON_ERR = {
       '<input type="text" data-case-site maxlength="60" placeholder="거래처 (선택)" aria-label="거래처">' +
       '<input type="text" data-case-model maxlength="60" placeholder="기종 (선택)" aria-label="기종">' +
       '<textarea data-case-note maxlength="300" placeholder="해결 내용 — 예: 콘센트 단독 연결로 해결" aria-label="해결 내용"></textarea>' +
+      '<div class="ec-photo-pick"><button class="btn btn-ghost btn-sm" type="button" data-case-pick="' + code + '">📷 사진 추가</button>' +
+      '<span class="ec-photo-hint">최대 3장 · 긴 변 1000px로 자동 축소</span>' +
+      '<input type="file" accept="image/*" multiple data-case-file hidden aria-label="해결사례 사진 선택"></div>' +
+      '<div class="ec-photo-thumbs" data-case-thumbs></div>' +
       '<div class="msg" data-case-msg></div>' +
       '<div class="acts"><button class="btn btn-primary btn-sm" type="button" data-case-save="' + code + '">저장</button>' +
       '<button class="btn btn-ghost btn-sm" type="button" data-case-cancel="' + code + '">취소</button></div>' +
@@ -1792,29 +1847,169 @@ window.CANON_ERR = {
     return html + '</div>';
   }
 
+  /* ── 해결사례 사진 (v1.8.1) ───────────────────────────────
+     고른 사진은 브라우저에서 긴 변 1000px·JPEG 0.80 으로 줄여 서버(R2)에 올리고,
+     사례에는 올린 키만 붙인다. 서버가 구버전·미연결이면 사진 없이 저장된다. */
+  var CASE_PHOTO_MAX = 3;
+  var CASE_PHOTO_EDGE = 1000;
+  var CASE_PHOTO_QUALITY = 0.8;
+
+  function formPhotos(formEl) {
+    if (!formEl) return [];
+    if (!formEl._photos) formEl._photos = [];
+    return formEl._photos;
+  }
+
+  function compressCasePhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var url = window.URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          if (!w || !h) throw new Error('사진 크기를 알 수 없습니다.');
+          var scale = Math.min(1, CASE_PHOTO_EDGE / Math.max(w, h));
+          var cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(w * scale));
+          cv.height = Math.max(1, Math.round(h * scale));
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          window.URL.revokeObjectURL(url);
+          if (!cv.toBlob) throw new Error('이 브라우저에서는 사진을 줄일 수 없습니다.');
+          cv.toBlob(function (blob) {
+            if (blob) resolve(blob);
+            else reject(new Error('사진을 줄이지 못했습니다.'));
+          }, 'image/jpeg', CASE_PHOTO_QUALITY);
+        } catch (err) {
+          window.URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = function () {
+        window.URL.revokeObjectURL(url);
+        reject(new Error('이 사진을 읽지 못했습니다(HEIC 등). 휴대폰에서 JPEG로 저장해 보세요.'));
+      };
+      img.src = url;
+    });
+  }
+
+  function uploadCasePhoto(blob) {
+    var base = API_BASES[state.base];
+    var headers = { 'Content-Type': 'image/jpeg' };
+    if (state.key) headers['X-Dash-Key'] = state.key;
+    return fetch(base + '/api/error-cases/photo', { method: 'POST', headers: headers, body: blob })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          if (res.status === 401) {
+            var err = new Error('unauthorized');
+            err.unauthorized = true;
+            throw err;
+          }
+          if (!res.ok || body.ok === false) throw new Error(body.error || ('사진 업로드 실패 ' + res.status));
+          return body;
+        });
+      });
+  }
+
+  function renderFormThumbs(formEl) {
+    var box = formEl && formEl.querySelector('[data-case-thumbs]');
+    if (!box) return;
+    box.innerHTML = formPhotos(formEl).map(function (key) {
+      return '<div class="ec-thumb"><img src="' + esc(casePhotoUrl(key)) + '" alt="붙일 사진" loading="lazy">' +
+        '<button class="rm" type="button" data-photo-del="' + esc(key) + '" aria-label="사진 빼기" title="빼기">×</button></div>';
+    }).join('');
+  }
+
+  function addCasePhotos(formEl, files) {
+    if (!formEl) return;
+    var msg = formEl.querySelector('[data-case-msg]');
+    var list = formPhotos(formEl);
+    var picked = Array.prototype.slice.call(files || []).filter(function (f) {
+      return f && f.type && f.type.indexOf('image/') === 0;
+    });
+    if (!picked.length) return;
+    var room = CASE_PHOTO_MAX - list.length;
+    if (room <= 0) {
+      if (msg) msg.textContent = '사진은 최대 ' + CASE_PHOTO_MAX + '장까지만 붙일 수 있습니다.';
+      return;
+    }
+    if (picked.length > room) {
+      picked = picked.slice(0, room);
+      if (msg) msg.textContent = '사진은 최대 ' + CASE_PHOTO_MAX + '장까지 — ' + room + '장만 올립니다.';
+    } else if (msg) {
+      msg.textContent = '';
+    }
+    formEl._uploading = (formEl._uploading || 0) + picked.length;
+    if (formEl._uploading > 0 && msg) msg.textContent = '사진 올리는 중…';
+    var chain = Promise.resolve();
+    picked.forEach(function (file, idx) {
+      chain = chain.then(function () {
+        return compressCasePhoto(file).then(uploadCasePhoto).then(function (res) {
+          if (res && res.key) formPhotos(formEl).push(res.key);
+          renderFormThumbs(formEl);
+        });
+      }).catch(function (err) {
+        if (msg) msg.textContent = (err && err.message) ? err.message : '사진을 올리지 못했습니다.';
+      }).then(function () {
+        formEl._uploading = Math.max(0, (formEl._uploading || 1) - 1);
+        if (formEl._uploading === 0 && msg && msg.textContent === '사진 올리는 중…') msg.textContent = '';
+      });
+      return idx;
+    });
+    return chain;
+  }
+
+  function removeFormPhoto(formEl, key) {
+    if (!formEl) return;
+    formEl._photos = formPhotos(formEl).filter(function (k) { return k !== key; });
+    renderFormThumbs(formEl);
+  }
+
+  function openCaseLightbox(key) {
+    var box = document.getElementById('ecLightbox');
+    var img = document.getElementById('ecLightboxImg');
+    if (!box || !img || !key) return;
+    img.src = casePhotoUrl(key);
+    box.hidden = false;
+  }
+
+  function closeCaseLightbox() {
+    var box = document.getElementById('ecLightbox');
+    if (!box || box.hidden) return false;
+    box.hidden = true;
+    var img = document.getElementById('ecLightboxImg');
+    if (img) { img.removeAttribute('src'); }
+    return true;
+  }
+
   function addErrCase(code, formEl) {
     if (!formEl) return;
     var site = formEl.querySelector('[data-case-site]').value.trim();
     var model = formEl.querySelector('[data-case-model]').value.trim();
     var note = formEl.querySelector('[data-case-note]').value.trim();
+    var photos = formPhotos(formEl).slice(0, CASE_PHOTO_MAX);
     var msg = formEl.querySelector('[data-case-msg]');
     if (note.length < 2) { if (msg) msg.textContent = '해결 내용을 2자 이상 적어 주세요.'; return; }
+    if (formEl._uploading) { if (msg) msg.textContent = '사진을 올리는 중입니다. 잠시 뒤 다시 저장해 주세요.'; return; }
     var btn = formEl.querySelector('[data-case-save]');
     if (btn) btn.disabled = true;
     var done = function () {
       if (btn) btn.disabled = false;
       runErrSearch();
     };
-    api('/api/error-cases', { method: 'POST', body: { code: code, site: site, model: model, note: note } })
+    api('/api/error-cases', { method: 'POST', body: { code: code, site: site, model: model, note: note, photos: photos } })
       .then(function (res) {
         state.errLocal = false;
         if (res && res.case) state.errCases = [res.case].concat(state.errCases || []);
-        toast('해결사례를 저장했습니다.');
+        toast(photos.length ? '해결사례를 사진 ' + photos.length + '장과 함께 저장했습니다.' : '해결사례를 저장했습니다.');
         done();
       }, function () {
         var list = caseStoreLoad();
         list.unshift({ id: 'L' + Date.now(), code: errNorm(code), site: site, model: model, note: note,
-          created_at: new Date().toISOString() });
+          photos: photos, created_at: new Date().toISOString() });
         caseStoreSave(list);
         state.errLocal = true;
         state.errCases = list;
@@ -3372,6 +3567,20 @@ window.CANON_ERR = {
     if (ev.key === 'Enter') { ev.preventDefault(); runErrSearch(); }
   });
   document.getElementById('errResults').addEventListener('click', function (ev) {
+    var photo = ev.target.closest('[data-photo]');
+    if (photo) { openCaseLightbox(photo.dataset.photo); return; }
+    var photoDel = ev.target.closest('[data-photo-del]');
+    if (photoDel) {
+      removeFormPhoto(photoDel.closest('[data-case-form]'), photoDel.dataset.photoDel);
+      return;
+    }
+    var pick = ev.target.closest('[data-case-pick]');
+    if (pick) {
+      var form0 = pick.closest('[data-case-form]');
+      var fileInput = form0 && form0.querySelector('[data-case-file]');
+      if (fileInput) fileInput.click();
+      return;
+    }
     var add = ev.target.closest('[data-case-add]');
     if (add) {
       var form = document.querySelector('[data-case-form="' + add.dataset.caseAdd + '"]');
@@ -3391,7 +3600,7 @@ window.CANON_ERR = {
     var cancel = ev.target.closest('[data-case-cancel]');
     if (cancel) {
       var cform = cancel.closest('[data-case-form]');
-      if (cform) cform.hidden = true;
+      if (cform) { cform.hidden = true; cform._photos = []; renderFormThumbs(cform); }
       var addBtn = document.querySelector('[data-case-add="' + cancel.dataset.caseCancel + '"]');
       if (addBtn) addBtn.hidden = false;
       return;
@@ -3412,6 +3621,18 @@ window.CANON_ERR = {
     document.getElementById('errInput').value = b.dataset.err;
     runErrSearch();
   });
+  document.getElementById('errResults').addEventListener('change', function (ev) {
+    var input = ev.target.closest('[data-case-file]');
+    if (!input) return;
+    var form = input.closest('[data-case-form]');
+    addCasePhotos(form, input.files);
+    try { input.value = ''; } catch (e) {}
+  });
+  (function bindLightbox() {
+    var lb = document.getElementById('ecLightbox');
+    if (!lb) return;
+    lb.addEventListener('click', function () { closeCaseLightbox(); });
+  })();
   document.querySelectorAll('[data-close-err]').forEach(function (el) {
     el.addEventListener('click', closeErrModal);
   });
@@ -3524,6 +3745,7 @@ window.CANON_ERR = {
   });
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape') return;
+    if (closeCaseLightbox()) return;
     if (!document.getElementById('errModal').hidden) { closeErrModal(); return; }
     if (!document.getElementById('mailModal').hidden) { closeUsageMail(); return; }
     if (!document.getElementById('usageLayer').hidden) { closeUsage(); return; }
