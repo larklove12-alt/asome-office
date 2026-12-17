@@ -185,6 +185,23 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 .sum-row .big{font-size:1.12rem;color:var(--blue)}
 .lr-head{display:grid;grid-template-columns:minmax(0,1fr) 78px 110px 100px 34px;gap:8px;
   font-size:.72rem;font-weight:800;color:var(--muted);padding:0 2px}
+/* v1.8 — 최근 출고 단가 힌트 · 발주 필요 알림 */
+.lr .row-hint{grid-column:1 / -1;display:flex;align-items:center;gap:6px;margin-top:-4px;font-size:.76rem;font-weight:700;
+  color:var(--muted);background:none;border:0;padding:0;text-align:left;cursor:pointer;min-height:0;height:auto;line-height:1.4}
+.lr .row-hint b{color:var(--blue);font-weight:900;font-variant-numeric:tabular-nums}
+.lr .row-hint .hint-apply{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;
+  background:var(--blue-50);color:var(--blue);border:1px solid #dbe6fb;font-size:.7rem;font-weight:800}
+.lr .row-hint:hover .hint-apply{background:var(--blue);color:#fff;border-color:var(--blue)}
+.alert-banner{margin-bottom:14px;padding:12px 14px;border-radius:13px;background:var(--red-50);border:1px solid #f6cccf;color:#8f1620}
+.alert-banner .ab-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem;font-weight:800}
+.alert-banner .ab-head b{font-size:.95rem;font-weight:900}
+.alert-banner .ab-sub{font-size:.76rem;font-weight:700;color:#a0424a;margin-left:2px}
+.alert-banner .ab-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.alert-banner .ab-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #f6cccf;border-radius:999px;
+  padding:4px 10px;font-size:.77rem;font-weight:700;color:#8f1620}
+.alert-banner .ab-chip b{font-weight:900}
+.alert-banner .ab-chip small{color:var(--red);font-weight:900;margin-left:1px}
+.stock-alert-line{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:4px;font-size:.72rem;font-weight:800;color:var(--red);white-space:nowrap}
 
 /* ── 거래명세서 ── */
 #stmtLayer{position:fixed;inset:0;z-index:80;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
@@ -385,6 +402,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           <button class="btn btn-primary btn-sm" id="dashSale">+ 출고 등록</button>
         </div>
       </div>
+      <div id="dashAlerts"></div>
       <div class="kpis" id="kpis"></div>
       <div class="grid-2">
         <div class="card">
@@ -437,6 +455,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           <button class="btn btn-primary btn-sm" id="newPurchase">+ 매입 입고</button>
         </div>
       </div>
+      <div id="stockAlerts"></div>
       <div class="card" style="margin-bottom:14px">
         <div class="card-head"><h3>품목 · 재고</h3><span class="hint" id="stockHint"></span></div>
         <div class="table-wrap"><table class="tbl" id="itemsTable"></table></div>
@@ -737,8 +756,9 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         <label class="field"><span>기본 출고단가</span><input class="input num" id="itemSale" type="number" min="0" placeholder="0"></label>
         <label class="field"><span>최근 매입단가</span><input class="input num" id="itemPurchase" type="number" min="0" placeholder="0"></label>
         <label class="field span-2"><span>기초 재고 (지금 사무실에 있는 수량)</span><input class="input num" id="itemOpening" type="number" placeholder="0"></label>
+        <label class="field span-2"><span>안전재고 (최소 수량 · 이하로 떨어지면 발주 필요 알림)</span><input class="input num" id="itemSafety" type="number" min="0" placeholder="0"></label>
       </div>
-      <p class="hint" style="margin-top:10px;font-size:.78rem;color:var(--muted)">기본 출고단가는 출고 등록 때 자동으로 채워집니다. 비워 두면 0원으로 시작합니다.</p>
+      <p class="hint" style="margin-top:10px;font-size:.78rem;color:var(--muted)">기본 출고단가는 출고 등록 때 자동으로 채워집니다. 비워 두면 0원으로 시작합니다. 안전재고를 0으로 두면 발주 알림을 하지 않습니다.</p>
     </div>
     <div class="sheet-foot">
       <button class="btn btn-danger" id="deleteItem" hidden>삭제</button>
@@ -1060,7 +1080,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     invoices: [], invoiceSummary: null, invoiceMonth: '', billFilter: 'all',
     asList: [], asStatuses: [], asFilter: 'all', asSearch: '',
     receivables: null, rentalFilter: 'all', report: null,
-    taxInvoices: [], bolta: { configured: false },
+    taxInvoices: [], bolta: { configured: false }, recentPrices: [],
   };
 
   /* ---------- helpers ---------- */
@@ -1187,6 +1207,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     S.receivables = st.receivables || null;
     S.taxInvoices = st.tax_invoices || [];
     S.bolta = st.bolta || { configured: false };
+    S.recentPrices = st.recent_prices || [];
     S.today = st.today || today();
     S.dashMonth = (S.summary && S.summary.month) || today().slice(0, 7);
     if (!S.ledgerMonthTouched) S.ledgerMonth = (S.summary && S.summary.month) || today().slice(0, 7);
@@ -1204,6 +1225,37 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   const clientById = (id) => S.clients.find((c) => c.id === Number(id));
   const rentalById = (id) => (S.rentals || []).find((r) => r.id === Number(id));
 
+  /* ---------- v1.8: 최근 출고 단가 · 안전재고 알림 ---------- */
+  const normPriceKey = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+  function recentPriceFor(clientId, item) {
+    if (!clientId || !item) return null;
+    const cid = Number(clientId);
+    const list = S.recentPrices || [];
+    let hit = list.find((p) => Number(p.client_id) === cid && p.item_id && Number(p.item_id) === Number(item.id));
+    if (!hit) {
+      const nm = normPriceKey(item.name);
+      hit = list.find((p) => Number(p.client_id) === cid && !p.item_id && normPriceKey(p.name) === nm);
+    }
+    return hit || null;
+  }
+  function safetyAlerts() {
+    return (S.items || [])
+      .filter((i) => i.active && Number(i.safety_stock) > 0 && Number(i.stock) <= Number(i.safety_stock))
+      .map((i) => ({ ...i, shortage: Math.max(0, Number(i.safety_stock) - Number(i.stock)) }))
+      .sort((a, b) => b.shortage - a.shortage || String(a.name).localeCompare(String(b.name), 'ko'));
+  }
+  function alertBannerHtml(alerts, sub) {
+    if (!alerts.length) return '';
+    const chips = alerts.map((i) => {
+      const u = esc(i.unit === 'EA' ? '' : (i.unit || ''));
+      return `<span class="ab-chip">${esc(i.name)} <span class="num">재고 ${num(i.stock)}${u} / 안전 ${num(i.safety_stock)}${u}</span> <small>부족 ${num(i.shortage)}${u}</small></span>`;
+    }).join('');
+    return `<div class="alert-banner" role="status">
+      <div class="ab-head"><span class="badge red">발주 필요</span><b>${alerts.length}종</b><span class="ab-sub">${esc(sub || '안전재고 이하로 떨어졌습니다. 매입 입고를 챙겨 주세요.')}</span></div>
+      <div class="ab-list">${chips}</div>
+    </div>`;
+  }
+
   /* ---------- 화면 전환 ---------- */
   function goto(view) {
     $$('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.view === view)));
@@ -1220,6 +1272,8 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     const purTotal = sum.purchases.total || 0;
     const margin = saleTotal - purTotal;
     const shortage = (sum.stock_consumables && sum.stock_consumables.shortage) || 0;
+    const alerts = safetyAlerts();
+    $('#dashAlerts').innerHTML = alertBannerHtml(alerts, '안전재고 이하로 떨어졌습니다. 매입 입고를 챙겨 주세요.');
 
     $('#dashSub').textContent = S.dashMonth.replace('-', '년 ') + '월 매출·매입과 미수금';
 
@@ -1229,6 +1283,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       `<div class="kpi ${margin >= 0 ? 'good' : 'warn'}"><div class="lab">매출 − 매입</div><div class="val">${won(margin)}</div><div class="foot">이번 달 차액</div></div>`,
       `<div class="kpi ${(sum.unpaid.total || 0) > 0 ? 'warn' : ''}"><div class="lab">총 미수금</div><div class="val">${won(sum.unpaid.total)}</div><div class="foot">${sum.unpaid.n || 0}건 미수</div></div>`,
       `<div class="kpi ${shortage > 0 ? 'warn' : 'good'}"><div class="lab">재고 0 이하 (소모품)</div><div class="val">${shortage}<small>개 품목</small></div><div class="foot">소모품 ${(sum.stock_consumables && sum.stock_consumables.total) || 0}종 중</div></div>`,
+      `<div class="kpi ${alerts.length ? 'warn' : 'good'}"><div class="lab">발주 필요</div><div class="val">${alerts.length}<small>종</small></div><div class="foot">안전재고 이하</div></div>`,
       `<div class="kpi ${(S.rentals || []).filter((r) => r.active && r.expiring).length ? 'warn' : 'good'}"><div class="lab">3개월 내 만료</div><div class="val">${(S.rentals || []).filter((r) => r.active && r.expiring).length}<small>대</small></div><div class="foot">${(S.rentals || []).filter((r) => r.active && r.expired).length}대는 기간 지남</div></div>`,
     ].join('');
 
@@ -1268,12 +1323,73 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       <input class="input num row-price" type="number" min="0" step="1" value="0">
       <span class="amt row-supply">0원</span>
       <button class="btn btn-ghost btn-icon row-del" title="행 삭제">×</button>
+      <button type="button" class="row-hint" hidden></button>
     </div>`;
+  }
+
+  /* 유상 출고 때 고른 거래처 id. 무상 투입이면 0 (최근 단가 힌트 없음). */
+  function saleClientId() {
+    if ($('#saleKind').value === '무상') return 0;
+    return Number($('#saleClient').value || 0);
+  }
+
+  /* 행 아래에 「최근 단가: OO원 · 날짜 [적용]」을 그린다. */
+  function updateSaleRowHint(row) {
+    const hintEl = $('.row-hint', row);
+    if (!hintEl) return;
+    const free = $('#saleKind').value === '무상';
+    const sel = $('.row-item', row);
+    const it = sel && sel.value ? itemById(sel.value) : null;
+    const recent = free ? null : recentPriceFor(saleClientId(), it);
+    if (!recent || !recent.unit_price) {
+      delete row.dataset.recentPrice;
+      hintEl.hidden = true;
+      hintEl.innerHTML = '';
+      return;
+    }
+    row.dataset.recentPrice = String(recent.unit_price);
+    hintEl.hidden = false;
+    hintEl.title = '눌러서 이 단가를 단가 입력칸에 채웁니다';
+    hintEl.innerHTML = `최근 단가: <b>${won(recent.unit_price)}</b> · ${esc(recent.date)} <span class="hint-apply">적용</span>`;
+  }
+  function updateAllSaleRowHints() {
+    $$('#saleLines .lr').forEach(updateSaleRowHint);
+  }
+
+  /* 빈 단가칸(또는 자동으로 채운 칸)을 거래처 최근 단가로 채운다. */
+  function autoFillRowPrice(row) {
+    const free = $('#saleKind').value === '무상';
+    const priceEl = $('.row-price', row);
+    if (!priceEl || free) return;
+    const sel = $('.row-item', row);
+    const it = sel && sel.value ? itemById(sel.value) : null;
+    if (!it) return;
+    const cur = parseInt(priceEl.value || '0', 10) || 0;
+    if (cur > 0 && row.dataset.autoPrice !== '1') return; // 사용자가 직접 넣은 단가는 건드리지 않는다
+    const recent = recentPriceFor(saleClientId(), it);
+    const opt = sel.selectedOptions[0];
+    const def = opt ? Number(opt.dataset.price || 0) : 0;
+    const next = (recent && recent.unit_price) ? recent.unit_price : def;
+    priceEl.value = next;
+    if (next > 0) row.dataset.autoPrice = '1'; else delete row.dataset.autoPrice;
+  }
+
+  function applyRecentPrice(row) {
+    const price = Number(row.dataset.recentPrice || 0);
+    const priceEl = $('.row-price', row);
+    if (!price || !priceEl || priceEl.disabled) return;
+    priceEl.value = price;
+    row.dataset.autoPrice = '1';
+    recalcSale();
+    updateSaleRowHint(row);
+    toast('최근 단가 ' + won(price) + '으로 단가칸을 채웠습니다.');
   }
 
   function addSaleRow() {
     $('#saleLines').insertAdjacentHTML('beforeend', saleRowHtml());
     recalcSale();
+    const rows = $$('#saleLines .lr');
+    updateSaleRowHint(rows[rows.length - 1]);
   }
 
   function recalcSale() {
@@ -1315,6 +1431,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     $('#saleFreeNote').hidden = !free;
     if (free) fillSaleRentals();
     recalcSale();
+    updateAllSaleRowHints();
   }
 
   function fillSaleRentals() {
@@ -1329,18 +1446,32 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
   $('#saleKind').addEventListener('change', toggleSaleKind);
 
-  $('#saleLines').addEventListener('input', recalcSale);
+  $('#saleClient').addEventListener('change', () => {
+    $$('#saleLines .lr').forEach((row) => {
+      autoFillRowPrice(row);
+      updateSaleRowHint(row);
+    });
+    recalcSale();
+  });
+
+  $('#saleLines').addEventListener('input', (e) => {
+    if (e.target.classList.contains('row-price')) delete e.target.closest('.lr').dataset.autoPrice;
+    recalcSale();
+  });
   $('#saleLines').addEventListener('change', (e) => {
     if (e.target.classList.contains('row-item')) {
       const row = e.target.closest('.lr');
-      const opt = e.target.selectedOptions[0];
-      const price = opt ? Number(opt.dataset.price || 0) : 0;
-      const hasPrice = parseInt($('.row-price', row).value || '0', 10) > 0;
-      if (price && !hasPrice) $('.row-price', row).value = price;
+      autoFillRowPrice(row);
+      updateSaleRowHint(row);
     }
     recalcSale();
   });
   $('#saleLines').addEventListener('click', (e) => {
+    const hint = e.target.closest('.row-hint');
+    if (hint) {
+      applyRecentPrice(hint.closest('.lr'));
+      return;
+    }
     if (e.target.classList.contains('row-del')) {
       const rows = $$('#saleLines .lr');
       if (rows.length > 1) e.target.closest('.lr').remove();
@@ -1348,6 +1479,8 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         $('.row-item', rows[0]).value = '';
         $('.row-qty', rows[0]).value = 1;
         $('.row-price', rows[0]).value = 0;
+        delete rows[0].dataset.autoPrice;
+        updateSaleRowHint(rows[0]);
       }
       recalcSale();
     }
@@ -1589,27 +1722,36 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     const items = S.items;
     const active = items.filter((i) => i.active);
     const shortage = active.filter((i) => i.kind === '소모품' && i.stock <= 0).length;
-    $('#stockHint').textContent = `품목 ${active.length}종 · 소모품 재고 0 이하 ${shortage}종`;
+    const alerts = safetyAlerts();
+    $('#stockAlerts').innerHTML = alertBannerHtml(alerts, '안전재고 이하로 떨어졌습니다. [+ 매입 입고]로 채워 주세요.');
+    $('#stockHint').textContent = `품목 ${active.length}종 · 소모품 재고 0 이하 ${shortage}종 · 발주 필요 ${alerts.length}종`;
 
     const t = $('#itemsTable');
     if (!items.length) {
       t.innerHTML = '<tbody><tr><td class="empty">품목이 없습니다. [+ 품목 추가]로 등록하세요.</td></tr></tbody>';
     } else {
       t.innerHTML = `<thead><tr>
-          <th>품목</th><th>구분</th><th>규격</th><th class="r">현재 재고</th>
+          <th>품목</th><th>구분</th><th>규격</th><th class="r">현재 재고</th><th class="r">안전재고</th>
           <th class="r">최근 매입단가</th><th class="r">기본 출고단가</th><th class="c">관리</th>
-        </tr></thead><tbody>${items.map((i) => `
-          <tr style="${i.active ? '' : 'opacity:.5'}">
+        </tr></thead><tbody>${items.map((i) => {
+          const unit = esc(i.unit === 'EA' ? '' : (i.unit || ''));
+          const safety = Math.max(0, Number(i.safety_stock) || 0);
+          const alert = !!i.active && safety > 0 && Number(i.stock) <= safety;
+          const short = alert ? safety - Number(i.stock) : 0;
+          return `
+          <tr style="${i.active ? '' : 'opacity:.5'}${alert ? ';background:#fffafa' : ''}">
             <td class="name">${esc(i.name)}${i.kind === '기기' ? ' <span class="badge blue" style="height:20px;font-size:.68rem">기기</span>' : ''}</td>
             <td class="muted">${esc(i.kind)}</td>
             <td class="muted">${esc(i.spec || '-')}</td>
-            <td class="r"><b class="${i.stock <= 0 ? 'neg' : ''}">${num(i.stock)}${esc(i.unit === 'EA' ? '' : i.unit)}</b></td>
+            <td class="r"><b class="${i.stock <= 0 ? 'neg' : ''}">${num(i.stock)}${unit}</b>${alert ? `<div class="stock-alert-line"><span class="badge red" style="height:20px;font-size:.68rem">발주 필요</span>부족 ${num(short)}${unit}</div>` : ''}</td>
+            <td class="r">${safety > 0 ? num(safety) + unit : '<span class="muted">-</span>'}</td>
             <td class="r">${num(i.last_purchase_price)}원</td>
             <td class="r">${num(i.sale_price)}원</td>
             <td class="c nowrap">
               <button class="btn btn-ghost btn-sm" data-edit-item="${i.id}">수정</button>
             </td>
-          </tr>`).join('')}</tbody>`;
+          </tr>`;
+        }).join('')}</tbody>`;
     }
 
     const p = $('#purchasesTable');
@@ -1641,6 +1783,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     $('#itemSale').value = item ? item.sale_price : 0;
     $('#itemPurchase').value = item ? item.purchase_price : 0;
     $('#itemOpening').value = item ? item.opening_stock : 0;
+    $('#itemSafety').value = item ? (item.safety_stock || 0) : 0;
     $('#deleteItem').hidden = !item;
     openModal('itemModal');
   }
@@ -1655,6 +1798,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       sale_price: Number($('#itemSale').value || 0),
       purchase_price: Number($('#itemPurchase').value || 0),
       opening_stock: Number($('#itemOpening').value || 0),
+      safety_stock: Math.max(0, Math.round(Number($('#itemSafety').value || 0))),
       active: 1,
     };
     if (!body.name) return toast('품목명을 넣어 주세요.', true);
