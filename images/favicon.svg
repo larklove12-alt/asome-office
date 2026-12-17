@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="234 229 555 564" role="img" aria-label="어썸오피스">
+  <defs>
+    <linearGradient id="legL" x1="0.85" y1="0.05" x2="0.05" y2="0.95">
+      <stop offset="0" stop-color="#2f7ff2"/>
+      <stop offset=".45" stop-color="#1d57dc"/>
+      <stop offset="1" stop-color="#1a2496"/>
+    </linearGradient>
+    <linearGradient id="legR" x1="0.12" y1="0" x2="0.95" y2="0.95">
+      <stop offset="0" stop-color="#141b86"/>
+      <stop offset=".45" stop-color="#1b44c8"/>
+      <stop offset="1" stop-color="#2a7bf0"/>
+    </linearGradient>
+    <radialGradient id="ribbon" cx="0.5" cy="0.18" r="0.85">
+      <stop offset="0" stop-color="#2a82f4"/>
+      <stop offset=".55" stop-color="#1c55d8"/>
+      <stop offset="1" stop-color="#193bad"/>
+    </radialGradient>
+    <clipPath id="markClip" clip-rule="evenodd">
+      <path d="M444.5 255H578.5L762.5 655 676.7 767 511.5 676 346.4 767 259.6 655Z M511.5 403 427.9 587.2 511.5 553.5 595.1 587.2Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#markClip)">
+    <path fill="url(#legL)" d="M444.5 255H578.5L346.4 767 259.6 655Z"/>
+    <path fill="url(#legR)" d="M444.5 255H578.5L762.5 655 676.7 767Z"/>
+    <path fill="url(#ribbon)" d="M259.6 655 511.5 553.5 595.1 587.2 676.7 767 511.5 676 346.4 767 427.9 587.2Z"/>
+    <g stroke="#101a6e" stroke-opacity=".35" fill="none" stroke-width="7">
+      <path d="M578.5 255 346.4 767"/>
+      <path d="M444.5 255 676.7 767"/>
+      <path d="M259.6 655 511.5 553.5 595.1 587.2"/>
+    </g>
+  </g>
+</svg>

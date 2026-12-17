@@ -65,7 +65,9 @@
 <meta name="twitter:description" content="캐논 A3 컬러 복합기 4기종, 월 100,000원부터. 분당 50~60매 컬러 복합기, 흑백 3,000매·컬러 300매 포함. 전남·광주 전 지역 방문 설치.">
 <meta name="twitter:image" content="https://asome.co.kr/images/og-cover.jpg">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M19 47 32 17l13 30' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M24.5 38h15' stroke='white' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="images/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -160,10 +162,9 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 .logo{display:flex; align-items:center; gap:10px; flex:none}
 .logo-mark{
   width:34px; height:34px; border-radius:10px; flex:none;
-  background:linear-gradient(150deg,#2f62ff,#1a3fbe);
-  display:grid; place-items:center; color:#fff; box-shadow:0 6px 14px -8px rgba(29,78,216,.9);
+  display:block;
 }
-.logo-mark svg{width:20px; height:20px}
+.logo-mark img{width:100%; height:100%; display:block; object-fit:contain}
 .logo-txt{display:flex; flex-direction:column; line-height:1.05}
 .logo-txt b{font-size:1.12rem; font-weight:800; color:var(--ink); letter-spacing:-0.04em}
 .logo-txt span{font-size:.62rem; font-weight:700; letter-spacing:.16em; color:#93a3b8; margin-top:3px}
@@ -171,7 +172,6 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 /* 헤더 로고 (푸터 로고와 같은 마크, 헤더에서만 크게) */
 .header .logo{gap:11px}
 .header .logo-mark{width:38px; height:38px; border-radius:11px}
-.header .logo-mark svg{width:22px; height:22px}
 .header .logo-txt b{font-size:1.16rem}
 .header .logo-txt span{font-size:.6rem; letter-spacing:.13em; margin-top:4px; color:#8fa0b5}
 
@@ -542,6 +542,10 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 .footer-top{display:grid; grid-template-columns:1.15fr 1fr; gap:36px; padding-bottom:30px; border-bottom:1px solid rgba(255,255,255,.09)}
 .footer .logo-txt b{color:#fff}
 .footer .logo-txt span{color:#7d8fa6}
+.footer .logo-mark{
+  width:38px; height:38px; border-radius:12px; background:#fff; padding:4px;
+  box-shadow:0 10px 22px -12px rgba(2,8,20,.7);
+}
 .footer-brand p{margin-top:16px; max-width:34em; color:#93a5ba; line-height:1.75}
 .footer-brand .blog{
   display:inline-flex; align-items:center; gap:7px; margin-top:18px; padding:9px 14px;
@@ -644,7 +648,6 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
 @media (max-width:720px){
   :root{--header-h:64px}
   .header .logo-mark{width:34px; height:34px; border-radius:10px}
-  .header .logo-mark svg{width:19px; height:19px}
   .header .logo-txt b{font-size:1.04rem}
   .hdr-btn{height:42px; padding:0 15px; font-size:.9rem}
   .hdr-actions .hdr-kakao{display:none}
@@ -678,6 +681,7 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
   .hdr-call b{font-size:.88rem}
   .hdr-menu{width:42px; height:42px}
   .logo-mark{width:30px; height:30px}
+  .footer .logo-mark{width:32px; height:32px; border-radius:10px; padding:3px}
   .logo-txt b{font-size:1rem}
   .steps{grid-template-columns:1fr}
   .card-actions{grid-template-columns:1fr}
@@ -1193,7 +1197,7 @@ body.rate-lock{overflow:hidden}
   <div class="hdr">
     <a class="logo" href="#top" aria-label="어썸오피스 홈">
       <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 12 5l6 14"/><path d="M8.6 14.6h6.8"/></svg>
+        <img src="images/logo-mark.png" alt="" width="256" height="260">
       </span>
       <span class="logo-txt"><b>어썸오피스</b><span>AWESOME OFFICE · 복사기 임대</span></span>
     </a>
@@ -2148,7 +2152,7 @@ body.rate-lock{overflow:hidden}
       <div class="footer-brand">
         <div class="logo">
           <span class="logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 12 5l6 14"/><path d="M8.6 14.6h6.8"/></svg>
+            <img src="images/logo-mark.png" alt="" width="256" height="260">
           </span>
           <span class="logo-txt"><b>어썸오피스</b><span>AWESOME OFFICE</span></span>
         </div>
