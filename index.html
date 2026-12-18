@@ -1230,6 +1230,12 @@ body.rate-lock{overflow:hidden}
 .case-banner-actions{display:flex; flex-wrap:wrap; gap:9px; flex:none}
 .case-banner-actions .btn{height:48px; font-size:.92rem; border-radius:12px}
 .case-note{margin-top:16px; text-align:center; font-size:.78rem; color:var(--muted); line-height:1.6}
+.case-more{display:flex; justify-content:center; margin-top:20px}
+.case-more .btn{height:48px; border-radius:12px; font-size:.92rem}
+.case-more .btn svg{width:16px; height:16px}
+.case-link{display:inline-flex; align-items:center; gap:5px; justify-self:start; margin-top:7px; font-size:.78rem; font-weight:800; color:var(--blue); letter-spacing:-.01em}
+.case-link::after{content:"\2192"}
+.case-link:hover{text-decoration:underline; text-underline-offset:3px}
 
 @media (max-width:980px){
   .finder{grid-template-columns:1fr}
@@ -1708,36 +1714,6 @@ body.rate-lock{overflow:hidden}
 
       <article class="case">
         <div class="case-photo">
-          <span class="case-tag">남구 봉선동</span>
-          <picture>
-            <source type="image/webp" srcset="assets/cases/case-bongseon-academy.webp">
-            <img src="assets/cases/case-bongseon-academy.jpg" alt="광주 남구 봉선동 영어학원에 설치한 캐논 iR ADV C5560i A3 컬러 복합기" width="900" height="1125" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="case-body">
-          <p class="case-meta">남구 봉선동 · 영어학원</p>
-          <h3>캐논 iR ADV C5560i</h3>
-          <p class="case-line">강의실 앞 통로에 붙여 두어, 수업 자료를 챙기러 가는 길에 바로 뽑을 수 있게 자리를 잡았습니다.</p>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="case-photo">
-          <span class="case-tag">서구 금호동</span>
-          <picture>
-            <source type="image/webp" srcset="assets/cases/case-geumho-academy.webp">
-            <img src="assets/cases/case-geumho-academy.jpg" alt="광주 서구 금호동 수학학원 복도에 설치한 캐논 iR ADV C5550i A3 컬러 복합기" width="900" height="1125" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="case-body">
-          <p class="case-meta">서구 금호동 · 수학학원</p>
-          <h3>캐논 iR ADV C5550i</h3>
-          <p class="case-line">교실 문 바로 옆 유리창 벽면에 자리를 잡아, 학생들이 지나다니는 복도 통로는 비켜 두었습니다.</p>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="case-photo">
           <span class="case-tag">서구 상무지구</span>
           <picture>
             <source type="image/webp" srcset="assets/cases/case-sangmu-office.webp">
@@ -1748,9 +1724,9 @@ body.rate-lock{overflow:hidden}
           <p class="case-meta">서구 상무지구 · 노무법인 사무실</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">서류가 쌓이는 책장 옆자리에 두고, 4단 용지함을 A4 위주로 세팅해 서류 출력이 몰려도 바로 나오게 했습니다.</p>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224510810889" target="_blank" rel="noopener">설치기 글 보기</a>
         </div>
       </article>
-
       <article class="case">
         <div class="case-photo">
           <span class="case-tag">담양군</span>
@@ -1763,9 +1739,9 @@ body.rate-lock{overflow:hidden}
           <p class="case-meta">담양군 · 병원 원무실</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">창구 뒤 벽면 자리에 벽과 간격을 띄워 두고, 점검할 때 앞면 커버를 바로 열 수 있게 정리했습니다.</p>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224514144372" target="_blank" rel="noopener">설치기 글 보기</a>
         </div>
       </article>
-
       <article class="case">
         <div class="case-photo">
           <span class="case-tag">북구 동천동</span>
@@ -1778,9 +1754,39 @@ body.rate-lock{overflow:hidden}
           <p class="case-meta">북구 동천동 · 직업전문학교</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">유리문 폭과 경사로를 먼저 재고, 무거운 기기를 옮길 동선을 교무 공간까지 확인했습니다.</p>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224500874261" target="_blank" rel="noopener">설치기 글 보기</a>
         </div>
       </article>
-
+      <article class="case">
+        <div class="case-photo">
+          <span class="case-tag">남구 봉선동</span>
+          <picture>
+            <source type="image/webp" srcset="assets/cases/case-bongseon-academy.webp">
+            <img src="assets/cases/case-bongseon-academy.jpg" alt="광주 남구 봉선동 영어학원에 설치한 캐논 iR ADV C5560i A3 컬러 복합기" width="900" height="1125" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="case-body">
+          <p class="case-meta">남구 봉선동 · 영어학원</p>
+          <h3>캐논 iR ADV C5560i</h3>
+          <p class="case-line">강의실 앞 통로에 붙여 두어, 수업 자료를 챙기러 가는 길에 바로 뽑을 수 있게 자리를 잡았습니다.</p>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224504769224" target="_blank" rel="noopener">설치기 글 보기</a>
+        </div>
+      </article>
+      <article class="case">
+        <div class="case-photo">
+          <span class="case-tag">서구 금호동</span>
+          <picture>
+            <source type="image/webp" srcset="assets/cases/case-geumho-academy.webp">
+            <img src="assets/cases/case-geumho-academy.jpg" alt="광주 서구 금호동 수학학원 복도에 설치한 캐논 iR ADV C5550i A3 컬러 복합기" width="900" height="1125" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="case-body">
+          <p class="case-meta">서구 금호동 · 수학학원</p>
+          <h3>캐논 iR ADV C5550i</h3>
+          <p class="case-line">교실 문 바로 옆 유리창 벽면에 자리를 잡아, 학생들이 지나다니는 복도 통로는 비켜 두었습니다.</p>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224515837002" target="_blank" rel="noopener">설치기 글 보기</a>
+        </div>
+      </article>
       <article class="case">
         <div class="case-photo">
           <span class="case-tag">남구 봉선동</span>
@@ -1793,10 +1799,18 @@ body.rate-lock{overflow:hidden}
           <p class="case-meta">남구 봉선동 · 영어학원</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">1단·4단은 A4, 2단은 A3, 3단은 B4로 나누어 시험지와 교재를 크기별로 바로 뽑게 세팅했습니다.</p>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224504769224" target="_blank" rel="noopener">설치기 글 보기</a>
         </div>
       </article>
 
     </div>
+
+    <p class="case-more">
+      <a class="btn btn-ghost" href="https://blog.naver.com/awesome-office" target="_blank" rel="noopener">
+        블로그에서 설치 사례 더 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </p>
 
     <div class="case-banner">
       <div class="case-banner-txt">
@@ -2244,7 +2258,7 @@ body.rate-lock{overflow:hidden}
 
       <details>
         <summary><span class="q">Q</span>기본 포함 매수는 어떻게 되나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <div class="a">4기종 모두 <strong>월 기본 흑백 3,000매 · 컬러 300매</strong>가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며, 사용량이 많으면 비지니스 옵션으로 조정할 수 있습니다.</div>
+        <div class="a">4기종 모두 <strong>월 기본 흑백 3,000매 · 컬러 300매</strong>가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며, 사용량이 많으면 비즈니스 옵션으로 조정할 수 있습니다.</div>
       </details>
 
       <details>
@@ -3177,7 +3191,7 @@ body.rate-lock{overflow:hidden}
     {
       "@type": "Question",
       "name": "기본 포함 매수는 어떻게 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "4기종 모두 월 기본 흑백 3,000매·컬러 300매가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며 사용량이 많으면 비지니스 옵션으로 조정할 수 있습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "4기종 모두 월 기본 흑백 3,000매·컬러 300매가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며 사용량이 많으면 비즈니스 옵션으로 조정할 수 있습니다." }
     },
     {
       "@type": "Question",
