@@ -1867,8 +1867,14 @@ window.CANON_ERR = {
     return state.errReady;
   }
   function errCaseFamily(code) { return errNorm(code).slice(0, 4); }
-  /* iR-ADV 58 전용 보기 — model에 58이 들어간 사례(58시리즈 · 55·57·58시리즈) */
-  function is58Case(c) { return /58/.test(String((c && c.model) || '')); }
+  /* iR-ADV 58 전용 보기 — model에 58이 들어간 사례(58시리즈 · 55·57·58시리즈).
+     37·38·57·58 공용처럼 옛 계열이 앞에 붙은 사례는 기존 55·57 사전에 둔다. */
+  function is58Case(c) {
+    var m = String((c && c.model) || '');
+    if (!/58/.test(m)) return false;
+    if (/(^|[·,\s])3[78]([·,]|$|\s)/.test(m)) return false;
+    return true;
+  }
   function errCasesFor(code) {
     var fam = errCaseFamily(code);
     if (!fam) return [];
