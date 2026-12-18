@@ -512,6 +512,17 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 .agree label button{color:var(--blue); font-weight:800; text-decoration:underline; text-underline-offset:2px}
 .form .btn{height:52px; margin-top:4px}
 .form-foot{font-size:.76rem; color:#93a3b8; text-align:center; line-height:1.6}
+.form-reassure{display:flex; align-items:flex-start; gap:7px; padding:9px 12px; border-radius:10px; background:#f0f7ff; border:1px solid #dbe7fb; font-size:.8rem; font-weight:700; color:#1e40af; line-height:1.5; letter-spacing:-.01em}
+.form-reassure svg{width:15px; height:15px; flex:none; margin-top:1px}
+.form-more{border:1px solid var(--line-2); border-radius:13px; background:#f8fafd; overflow:hidden}
+.form-more summary{display:flex; align-items:center; gap:8px; padding:13px 14px; cursor:pointer; list-style:none; font-size:.86rem; font-weight:800; color:var(--ink-2); letter-spacing:-.02em}
+.form-more summary::-webkit-details-marker{display:none}
+.form-more summary::before{content:"+"; width:20px; height:20px; flex:none; border-radius:7px; background:var(--blue-50); color:var(--blue); border:1px solid #dbe6ff; display:grid; place-items:center; font-size:.92rem; font-weight:800; line-height:1}
+.form-more[open] summary::before{content:"−"}
+.form-more summary em{font-style:normal; font-weight:600; font-size:.78rem; color:var(--muted)}
+.form-more summary:hover{background:#f2f7fd}
+.form-more-body{display:grid; gap:14px; padding:14px 14px 16px; border-top:1px dashed var(--line-2); background:#fff}
+.form-more-hint{font-size:.78rem; color:var(--muted); line-height:1.55}
 
 .form-done{display:none; text-align:center; padding:8px 0 2px}
 .form-done.is-on{display:block; animation:pop .3s ease}
@@ -579,12 +590,15 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 
 /* ── 모바일 하단 바 ─────────────────────────────────────── */
 .mobile-bar{
-  position:fixed; left:0; right:0; bottom:0; z-index:70; display:none; gap:8px;
-  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  position:fixed; left:0; right:0; bottom:0; z-index:70; display:none; gap:6px;
+  padding:10px 10px calc(10px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
   border-top:1px solid var(--line); box-shadow:0 -12px 30px -26px rgba(11,23,39,.6);
 }
-.mobile-bar .btn{height:48px; font-size:.93rem; border-radius:12px; flex:1}
+.mobile-bar .btn{height:48px; padding:0 8px; gap:5px; font-size:.86rem; border-radius:12px; flex:1 1 0; min-width:0; text-decoration:none}
+.mobile-bar .btn svg{width:17px; height:17px}
+.mobile-bar .btn-kakao-bar{background:#FEE500; color:#3C1E1E; border-color:#f0d600; box-shadow:0 10px 22px -16px rgba(60,30,30,.55)}
+.mobile-bar .btn-kakao-bar:hover{background:#ffe93a; border-color:#e2c900}
 
 /* ── 다이얼로그 ─────────────────────────────────────────── */
 dialog{
@@ -835,7 +849,9 @@ article[id]{scroll-margin-top:calc(var(--header-h) + 24px)}
   .card-actions .btn-kakao{width:40px; padding:0}
 }
 @media (max-width:860px){
+  /* 모바일 하단 바에 카톡 상담이 생겨 떠 있는 카톡 버튼은 숨긴다 */
   .kakao-fab{
+    display:none;
     right:14px; bottom:calc(78px + env(safe-area-inset-bottom));
     height:50px; padding:0 16px 0 13px; gap:7px; font-size:.88rem;
   }
@@ -1163,6 +1179,37 @@ body.rate-lock{overflow:hidden}
 .factions .btn{height:47px; font-size:.92rem; border-radius:12px}
 .factions .btn svg{width:17px; height:17px}
 
+/* 결과 카드 바로 아래 · 연락처 1칸 미니 접수 */
+.fquick{margin-top:14px; padding:14px; border:1px solid #c9daf7; border-radius:15px; background:linear-gradient(160deg,#f4f9ff 0%,#eaf2ff 100%)}
+.fquick-form[hidden]{display:none}
+.fquick-head{display:grid; gap:3px; margin-bottom:10px}
+.fquick-head b{display:flex; align-items:center; gap:6px; font-size:.92rem; color:var(--ink); letter-spacing:-.02em}
+.fquick-head b svg{width:16px; height:16px; flex:none; color:var(--blue)}
+.fquick-head span{font-size:.78rem; color:var(--muted); line-height:1.5}
+.fquick-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px}
+.fquick-row input{width:100%; min-width:0; font:inherit; font-size:.9rem; font-weight:600; color:var(--ink); background:#fff; border:1px solid var(--line-2); border-radius:11px; padding:11px 12px; appearance:none}
+.fquick-row input::placeholder{color:#a7b4c4; font-weight:500}
+.fquick-row input:focus{outline:none; border-color:#8fb0ec; box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+.fquick.is-error .fquick-row input{border-color:#e08b8b; background:#fffafa}
+.fquick-row .btn{height:46px; padding:0 14px; gap:6px; font-size:.87rem; border-radius:11px}
+.fquick-row .btn svg{width:16px; height:16px}
+.fquick-error{display:none; margin-top:7px; font-size:.76rem; font-weight:700; color:#c02a2a}
+.fquick.is-error .fquick-error{display:block}
+.fquick-note{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:3px 10px; margin-top:9px; font-size:.75rem; color:var(--muted); line-height:1.5}
+.fquick-note b{color:var(--blue); font-weight:800}
+.fquick-privacy{margin-top:4px; font-size:.72rem; color:#93a3b8; line-height:1.5}
+.fquick-privacy button{color:var(--blue); font-weight:800; text-decoration:underline; text-underline-offset:2px}
+.fquick-done{display:none; gap:6px}
+.fquick-done.is-on{display:grid; animation:pop .28s ease}
+.fquick-done b{display:flex; align-items:center; gap:7px; font-size:.92rem; color:#15803d; letter-spacing:-.02em}
+.fquick-done b svg{width:18px; height:18px; flex:none}
+.fquick-done.is-fallback b{color:#b45309}
+.fquick-done p{font-size:.8rem; color:var(--body); line-height:1.55}
+.fquick-fallback{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
+.fquick-fallback[hidden]{display:none}
+.fquick-fallback a{font-size:.78rem; font-weight:800; color:var(--blue); border:1px solid #c9daf7; border-radius:9px; padding:7px 11px; background:#fff}
+.fquick-again{justify-self:start; margin-top:2px; font-size:.74rem; font-weight:800; color:var(--muted); text-decoration:underline; text-underline-offset:3px}
+
 /* ── 실제 설치 현장 갤러리 ─────────────────────────────── */
 .cases{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.8vw,20px)}
 .case{display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow-s); transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease}
@@ -1194,6 +1241,9 @@ body.rate-lock{overflow:hidden}
   .fopt small{font-size:.75rem}
   .fcard{padding:13px}
   .fprice b{font-size:1.16rem}
+  .fquick{padding:12px}
+  .fquick-row{grid-template-columns:1fr}
+  .fquick-row .btn{width:100%}
   .case-banner{flex-direction:column; align-items:stretch}
   .case-banner-actions{display:grid; grid-template-columns:1fr 1fr}
   .case-banner-actions .btn{width:100%}
@@ -1413,8 +1463,35 @@ body.rate-lock{overflow:hidden}
         <div id="finderBody" hidden aria-live="polite">
           <div class="fcards" id="finderCards"></div>
           <p class="fnote" id="finderNote"></p>
+
+          <!-- 결과 카드 바로 아래 · 연락처 1칸 미니 접수 -->
+          <div class="fquick" id="finderQuick">
+            <form class="fquick-form" id="finderQuickForm" novalidate>
+              <div class="fquick-head">
+                <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h11A1.5 1.5 0 0 1 18 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4V5.5Z"/></svg>이 조건으로 바로 상담 신청</b>
+                <span>연락처 하나만 남겨 주시면 위 추천 조건을 함께 전달해 드립니다.</span>
+              </div>
+              <div class="fquick-row">
+                <input id="fq-phone" name="phone" type="tel" placeholder="연락처 (010-0000-0000)" autocomplete="tel" inputmode="tel" aria-label="연락처" required>
+                <button class="btn btn-primary" type="submit">이 조건으로 상담 신청</button>
+              </div>
+              <p class="fquick-error">연락처를 정확히 입력해 주세요.</p>
+              <p class="fquick-note"><b>상담 연락은 요청하실 때만 드립니다.</b><span>가격 비교만 하셔도 괜찮아요</span></p>
+              <p class="fquick-privacy">신청하시면 <button type="button" class="js-privacy">개인정보 수집·이용</button>에 동의하는 것으로 봅니다.</p>
+            </form>
+            <div class="fquick-done" id="finderQuickDone" role="status" aria-live="polite">
+              <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span id="fqDoneTitle">상담 신청이 접수되었습니다</span></b>
+              <p id="fqDoneText">남겨주신 연락처로 상담 시간 내에 연락드리겠습니다. 위 맞춤 찾기 조건도 함께 전달했습니다.</p>
+              <div class="fquick-fallback" id="fqFallback" hidden>
+                <a href="tel:0625730192">062-573-0192 전화하기</a>
+                <a href="#" id="fqMail">메일로 보내기</a>
+              </div>
+              <button type="button" class="fquick-again" id="fqAgain">연락처 다시 입력하기</button>
+            </div>
+          </div>
+
           <div class="factions">
-            <button type="button" class="btn btn-primary" id="finderQuote">
+            <button type="button" class="btn btn-ghost" id="finderQuote">
               이 조건으로 견적 문의
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h11A1.5 1.5 0 0 1 18 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4V5.5Z"/></svg>
             </button>
@@ -2038,15 +2115,15 @@ body.rate-lock{overflow:hidden}
       <!-- 폼 -->
       <div class="form-card">
         <h3>견적 문의 남기기</h3>
-        <p>남겨주신 연락처로 상담 시간 내에 연락드립니다.</p>
+        <p>연락처와 이름만 남겨 주시면 됩니다. 기종과 조건은 연락드려 함께 정합니다.</p>
 
         <form class="form" id="quoteForm" novalidate>
           <!-- 스팸 방지용(사람에게는 보이지 않음) -->
           <input type="text" name="_honey" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <div class="form-row">
             <div class="field" data-field>
-              <label for="f-name">이름 <span class="req">*</span></label>
-              <input id="f-name" name="name" type="text" placeholder="홍길동" autocomplete="name" required>
+              <label for="f-name">이름 / 회사명 <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" placeholder="홍길동 · 어썸상사" autocomplete="name" required>
               <span class="err">이름을 입력해 주세요.</span>
             </div>
             <div class="field" data-field>
@@ -2056,27 +2133,57 @@ body.rate-lock{overflow:hidden}
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="f-area">설치 지역</label>
-              <input id="f-area" name="area" type="text" placeholder="예) 광산구 우산동">
-            </div>
-            <div class="field">
-              <label for="f-model">관심 모델</label>
-              <select id="f-model" name="model">
-                <option value="">아직 모르겠어요 (추천 받기)</option>
-                <option>캐논 iR ADV C5550i</option>
-                <option>캐논 iR ADV C5560i</option>
-                <option>캐논 iR ADV DX C5750i</option>
-                <option>캐논 iR ADV DX C5760i</option>
-              </select>
-            </div>
-          </div>
+          <p class="form-reassure">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+            상담 연락은 요청하실 때만 드립니다. 가격 비교만 하셔도 괜찮아요.
+          </p>
 
-          <div class="field">
-            <label for="f-msg">문의 내용</label>
-            <textarea id="f-msg" name="message" placeholder="월 사용량(대략), 사용 인원, 필요한 기능(복사·스캔·팩스) 등을 적어주시면 더 정확히 안내드립니다."></textarea>
-          </div>
+          <details class="form-more" id="quoteMore">
+            <summary>추가 정보 입력 <em>(선택 · 건너뛰어도 괜찮아요)</em></summary>
+            <div class="form-more-body">
+              <p class="form-more-hint">설치 지역이나 원하시는 기종을 아시면 적어 주세요. 몰라도 상담하며 함께 정해 드립니다.</p>
+              <div class="form-row">
+                <div class="field">
+                  <label for="f-area">설치 지역</label>
+                  <input id="f-area" name="area" type="text" placeholder="예) 광산구 우산동">
+                </div>
+                <div class="field">
+                  <label for="f-model">관심 모델</label>
+                  <select id="f-model" name="model">
+                    <option value="">아직 모르겠어요 (추천 받기)</option>
+                    <option>캐논 iR ADV C5550i</option>
+                    <option>캐논 iR ADV C5560i</option>
+                    <option>캐논 iR ADV DX C5750i</option>
+                    <option>캐논 iR ADV DX C5760i</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="f-volume">월 출력량 (대략)</label>
+                  <select id="f-volume" name="volume">
+                    <option value="">잘 모르겠어요</option>
+                    <option>흑백 3,000매 · 컬러 300매 안팎</option>
+                    <option>흑백 4,000~5,000매</option>
+                    <option>흑백 6,000매 이상</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-term">희망 약정 기간</label>
+                  <select id="f-term" name="term">
+                    <option value="">상담해서 정할게요</option>
+                    <option>3년(36개월)</option>
+                    <option>2년(24개월)</option>
+                    <option>1년(12개월)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-msg">문의 내용</label>
+                <textarea id="f-msg" name="message" placeholder="사용 인원, 필요한 기능(복사·스캔·팩스), 도입 시기 등을 적어주시면 더 정확히 안내드립니다."></textarea>
+              </div>
+            </div>
+          </details>
 
           <div class="field" data-field>
             <div class="agree">
@@ -2090,7 +2197,7 @@ body.rate-lock{overflow:hidden}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11.5 16-7-6.2 16-2.6-6.4L4 11.5Z"/></svg>
             견적 문의 보내기
           </button>
-          <p class="form-foot">문의 내용은 확인 후 순차적으로 연락드리며, 급하신 경우 전화 주시면 바로 도와드립니다.</p>
+          <p class="form-foot">상담 연락은 요청하실 때만 드립니다. 급하신 경우 062-573-0192로 전화 주시면 바로 도와드립니다.</p>
         </form>
 
         <div class="form-done" id="formDone" role="status" aria-live="polite">
@@ -2233,8 +2340,12 @@ body.rate-lock{overflow:hidden}
 <!-- 모바일 하단 고정 바 -->
 <div class="mobile-bar" aria-label="빠른 상담">
   <a class="btn btn-ghost" href="tel:0625730192">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h2.5l1.6 4-2 1.4a12 12 0 0 0 6.9 6.9l1.4-2 4 1.6v2.5A2.6 2.6 0 0 1 18.4 20C10.5 19.4 4.6 13.5 4 5.6A2.6 2.6 0 0 1 6.6 3Z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h2.5l1.6 4-2 1.4a12 12 0 0 0 6.9 6.9l1.4-2 4 1.6v2.5A2.6 2.6 0 0 1 18.4 20C10.5 19.4 4.6 13.5 4 5.6A2.6 2.6 0 0 1 6.6 3Z"/></svg>
     전화 상담
+  </a>
+  <a class="btn btn-kakao-bar" href="https://open.kakao.com/o/siIXl2Yi" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 상담 (새 창)">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.1c-5.05 0-9.14 3.2-9.14 7.14 0 2.53 1.64 4.74 4.13 5.98-.18.66-.66 2.43-.76 2.8-.12.46.17.44.36.32.15-.1 2.36-1.61 3.33-2.27.67.1 1.36.16 2.08.16 5.05 0 9.14-3.2 9.14-7.14S17.05 3.1 12 3.1Z"/></svg>
+    카톡 상담
   </a>
   <a class="btn btn-primary" href="#quote">견적 문의</a>
 </div>
@@ -2459,6 +2570,7 @@ body.rate-lock{overflow:hidden}
   var nameInput = document.getElementById('f-name');
   var phoneInput = document.getElementById('f-phone');
   var agreeBox = document.getElementById('f-agree');
+  var quoteMore = document.getElementById('quoteMore');
 
   Array.prototype.slice.call(document.querySelectorAll('.js-quote')).forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -2474,6 +2586,8 @@ body.rate-lock{overflow:hidden}
           msg.value = (msg.value ? msg.value + '\n' : '') + '문의 모델: ' + model;
         }
       }
+      /* 관심 모델이 접혀 있는 '추가 정보 입력' 안에 있으므로 펼쳐서 보여 준다 */
+      if (quoteMore) quoteMore.open = true;
       document.getElementById('quote').scrollIntoView({ behavior: 'smooth', block: 'start' });
       window.setTimeout(function () { nameInput.focus({ preventScroll: true }); }, 480);
     });
@@ -2493,6 +2607,54 @@ body.rate-lock{overflow:hidden}
     var f = fieldOf(input);
     if (f) f.classList.toggle('has-error', !!on);
   }
+
+  /* 견적 접수 공통부 — #quote 폼과 콘30초 맞춤 찾기 미니 접수에서 함께 사용 */
+  function quoteSubject(data) { return '[어썸오피스] 견적 문의 - ' + data.name; }
+  function buildQuoteMailto(data) {
+    var lines = [
+      '이름: ' + data.name,
+      '연락처: ' + data.phone,
+      '설치 지역: ' + (data.area || '-'),
+      '관심 모델: ' + (data.model || '추천 요청')
+    ];
+    if (data.volume) lines.push('월 출력량: ' + data.volume);
+    if (data.term) lines.push('희망 약정: ' + data.term);
+    lines.push('', '문의 내용:', data.message || '-', '');
+    return 'mailto:awesome-office@naver.com?subject=' +
+      encodeURIComponent(quoteSubject(data)) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+  function submitQuoteRequest(data, honey) {
+    var payload = {
+      name: data.name,
+      phone: data.phone,
+      area: data.area || '',
+      model: data.model || '추천 요청',
+      volume: data.volume || '',
+      term: data.term || '',
+      message: data.message || '',
+      _subject: quoteSubject(data),
+      _template: 'table',
+      _captcha: 'false',
+      _honey: honey || ''
+    };
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    return fetch(MAIL_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; });
+    }).then(function (json) {
+      if (timer) window.clearTimeout(timer);
+      return !!(json && (json.success === true || json.success === 'true'));
+    }).catch(function () {
+      if (timer) window.clearTimeout(timer);
+      return false;
+    });
+  }
+  window.asomeQuoteApi = { submit: submitQuoteRequest, mailto: buildQuoteMailto };
 
   function validate() {
     var ok = true;
@@ -2521,17 +2683,22 @@ body.rate-lock{overflow:hidden}
       phone: phoneInput.value.trim(),
       area: document.getElementById('f-area').value.trim(),
       model: modelSelect.value,
+      volume: document.getElementById('f-volume').value,
+      term: document.getElementById('f-term').value,
       message: document.getElementById('f-msg').value.trim()
     };
 
     doneSummary.innerHTML = '';
-    [
+    var rows = [
       ['이름', data.name],
       ['연락처', data.phone],
       ['지역', data.area || '-'],
-      ['모델', data.model || '추천 요청'],
-      ['문의', data.message || '-']
-    ].forEach(function (row) {
+      ['모델', data.model || '추천 요청']
+    ];
+    if (data.volume) rows.push(['출력량', data.volume]);
+    if (data.term) rows.push(['약정', data.term]);
+    rows.push(['문의', data.message || '-']);
+    rows.forEach(function (row) {
       var p = document.createElement('p');
       var s = document.createElement('span');
       s.textContent = row[0];
@@ -2540,15 +2707,7 @@ body.rate-lock{overflow:hidden}
       doneSummary.appendChild(p);
     });
 
-    var subject = '[어썸오피스] 견적 문의 - ' + data.name;
-    var body =
-      '이름: ' + data.name + '\n' +
-      '연락처: ' + data.phone + '\n' +
-      '설치 지역: ' + (data.area || '-') + '\n' +
-      '관심 모델: ' + (data.model || '추천 요청') + '\n\n' +
-      '문의 내용:\n' + (data.message || '-') + '\n';
-    doneMail.setAttribute('href', 'mailto:awesome-office@naver.com?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+    doneMail.setAttribute('href', buildQuoteMailto(data));
 
     var submitBtn = form.querySelector('button[type="submit"]');
     var btnHTML = submitBtn ? submitBtn.innerHTML : '';
@@ -2579,40 +2738,12 @@ body.rate-lock{overflow:hidden}
       submitBtn.textContent = '보내는 중…';
     }
 
-    var payload = {
-      name: data.name,
-      phone: data.phone,
-      area: data.area,
-      model: data.model || '추천 요청',
-      message: data.message,
-      _subject: subject,
-      _template: 'table',
-      _captcha: 'false',
-      _honey: document.getElementById('f-honey').value
-    };
-
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 15000) : null;
-
-    fetch(MAIL_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; });
-    }).then(function (json) {
-      var ok = json && (json.success === true || json.success === 'true');
-      if (timer) window.clearTimeout(timer);
-      showDone(ok);
-    }).catch(function () {
-      if (timer) window.clearTimeout(timer);
-      showDone(false);
-    });
+    submitQuoteRequest(data, document.getElementById('f-honey').value).then(showDone);
   });
 
   document.getElementById('formReset').addEventListener('click', function () {
     form.reset();
+    if (quoteMore) quoteMore.open = false;
     form.style.display = '';
     donePanel.classList.remove('is-on');
     donePanel.classList.remove('is-fallback');
@@ -3105,12 +3236,109 @@ body.rate-lock{overflow:hidden}
   var note = document.getElementById('finderNote');
   var condBox = document.getElementById('finderCond');
 
+  /* 결과 카드 바로 아래 · 연락처 1칸 미니 접수 */
+  var quick = document.getElementById('finderQuick');
+  var quickForm = document.getElementById('finderQuickForm');
+  var quickInput = document.getElementById('fq-phone');
+  var quickDone = document.getElementById('finderQuickDone');
+  var quickDoneTitle = document.getElementById('fqDoneTitle');
+  var quickDoneText = document.getElementById('fqDoneText');
+  var quickFallback = document.getElementById('fqFallback');
+  var quickMail = document.getElementById('fqMail');
+  var quickAgain = document.getElementById('fqAgain');
+  var quickSending = false;
+  var quickSubmitted = false;
+
   var state = { size: null, vol: null, budget: null };
   var picked = [];
   var lastBlock = '';
   var complete = false;
 
   function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function conditionBlock() {
+    return [
+      '[30초 맞춤 추천]',
+      '· 사용 인원: ' + LABEL.size[state.size],
+      '· 월 예상 출력: ' + LABEL.vol[state.vol],
+      '· 예산·선호: ' + LABEL.budget[state.budget],
+      '· 추천 기종: ' + picked.map(function (p) { return p.m.name + ' (월 ' + won(p.m.base) + '원)'; }).join(' / ')
+    ].join('\n');
+  }
+
+  function resetQuick() {
+    if (!quick || !quickForm || !quickDone) return;
+    quickSubmitted = false;
+    quickSending = false;
+    quick.classList.remove('is-error');
+    quickForm.hidden = false;
+    quickDone.classList.remove('is-on');
+    quickDone.classList.remove('is-fallback');
+    if (quickInput) quickInput.value = '';
+    var qBtn = quickForm.querySelector('button[type="submit"]');
+    if (qBtn) { qBtn.disabled = false; qBtn.textContent = '이 조건으로 상담 신청'; }
+  }
+
+  if (quick && quickForm) {
+    quickInput.addEventListener('input', function () { quick.classList.remove('is-error'); });
+
+    quickForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (quickSending || !picked.length) return;
+      var digits = quickInput.value.replace(/[^0-9]/g, '');
+      if (digits.length < 8) {
+        quick.classList.add('is-error');
+        quickInput.focus();
+        return;
+      }
+      quick.classList.remove('is-error');
+
+      var top = picked[0].m;
+      var data = {
+        name: '맞춤찾기 간편 접수',
+        phone: quickInput.value.trim(),
+        area: '',
+        model: top.name,
+        volume: LABEL.vol[state.vol].split('(')[0],
+        term: '',
+        message: conditionBlock() + '\n· 접수 경로: 30초 맞춤 찾기 결과에서 바로 상담 신청 (연락처만 입력 · 이름·지역은 상담 시 확인)'
+      };
+
+      var api = window.asomeQuoteApi;
+      var qBtn = quickForm.querySelector('button[type="submit"]');
+      var qBtnHTML = qBtn ? qBtn.innerHTML : '';
+      quickSending = true;
+      if (qBtn) { qBtn.disabled = true; qBtn.textContent = '보내는 중…'; }
+
+      var request = api ? api.submit(data, '') : Promise.resolve(false);
+      request.then(function (ok) {
+        quickSending = false;
+        if (qBtn) { qBtn.disabled = false; qBtn.innerHTML = qBtnHTML; }
+        quickSubmitted = true;
+        /* 미니 접수 성공도 견적 문의와 같은 네이버 신청완료(lead) 전환으로 집계 */
+        if (ok && typeof window.asomeNvConversion === 'function') window.asomeNvConversion('lead');
+        quickForm.hidden = true;
+        quickDone.classList.toggle('is-fallback', !ok);
+        quickDone.classList.add('is-on');
+        if (ok) {
+          quickDoneTitle.textContent = '상담 신청이 접수되었습니다';
+          quickDoneText.textContent = '남겨주신 연락처로 상담 시간 내에 연락드리겠습니다. 위 맞춤 찾기 조건도 함께 전달했습니다.';
+        } else {
+          quickDoneTitle.textContent = '자동 접수가 되지 않았습니다';
+          quickDoneText.textContent = '아래 전화 또는 메일로 보내주시면 바로 확인하겠습니다. 위 맞춤 찾기 조건은 그대로 담아 둡니다.';
+        }
+        if (quickMail) quickMail.setAttribute('href', api ? api.mailto(data) : '#');
+        quickFallback.hidden = !!ok;
+      });
+    });
+
+    if (quickAgain) {
+      quickAgain.addEventListener('click', function () {
+        resetQuick();
+        quickInput.focus();
+      });
+    }
+  }
 
   /* 답변 별 가중치 — 속도·스캔부·예산·규모 순으로 점수를 쌓고 높은 순으로 추린다 */
   function score(m, a) {
@@ -3239,6 +3467,7 @@ body.rate-lock{overflow:hidden}
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
       step.classList.add('is-done');
+      if (quickSubmitted) resetQuick();
       render();
     });
   });
@@ -3250,6 +3479,7 @@ body.rate-lock{overflow:hidden}
     complete = false;
     optButtons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     Array.prototype.slice.call(root.querySelectorAll('.fstep')).forEach(function (s) { s.classList.remove('is-done'); });
+    resetQuick();
     render();
   });
 
@@ -3266,13 +3496,7 @@ body.rate-lock{overflow:hidden}
       }
     }
 
-    var block = [
-      '[30초 맞춤 추천]',
-      '· 사용 인원: ' + LABEL.size[state.size],
-      '· 월 예상 출력: ' + LABEL.vol[state.vol],
-      '· 예산·선호: ' + LABEL.budget[state.budget],
-      '· 추천 기종: ' + picked.map(function (p) { return p.m.name + ' (월 ' + won(p.m.base) + '원)'; }).join(' / ')
-    ].join('\n');
+    var block = conditionBlock();
 
     var msg = document.getElementById('f-msg');
     if (msg) {
@@ -3284,6 +3508,10 @@ body.rate-lock{overflow:hidden}
       lastBlock = block;
       msg.dispatchEvent(new Event('input', { bubbles: true }));
     }
+
+    /* 관심 모델·문의 내용이 '추가 정보 입력' 안에 있으므로 펼쳐서 보여 준다 */
+    var more = document.getElementById('quoteMore');
+    if (more) more.open = true;
 
     var quote = document.getElementById('quote');
     if (quote) quote.scrollIntoView({ behavior: 'smooth', block: 'start' });
