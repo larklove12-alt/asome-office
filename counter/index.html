@@ -789,6 +789,10 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 9h8"/><path d="M8 12.5h8"/><path d="M8 16h5"/></svg>
             iR-ADV 58
           </button>
+          <button class="btn btn-ghost btn-sm" type="button" id="err35Btn" title="iR-ADV 33·35·37·38·39 시리즈 전용 현장 해결사례 (E302·E749·DOOR·IQ·JAM)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7 9.5h4"/><path d="M13 9.5h4"/><path d="M7 14h10"/></svg>
+            35·37·38
+          </button>
         </div>
         <div class="panel">
           <div class="tbl-wrap">
@@ -1087,6 +1091,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     <div class="ec-tabs" role="tablist" aria-label="에러 자료 보기 전환">
       <button class="ec-tab" type="button" data-ec-tab="dict" aria-pressed="true">에러 코드 사전<span class="n">55·57</span></button>
       <button class="ec-tab" type="button" data-ec-tab="58" aria-pressed="false">iR-ADV 58 전용<span class="n">C58 시리즈</span></button>
+      <button class="ec-tab" type="button" data-ec-tab="35" aria-pressed="false">35·37·38 전용<span class="n">33~39 시리즈</span></button>
     </div>
     <div class="ec-search">
       <input id="errInput" type="search" inputmode="search" autocomplete="off" placeholder="예) E808 / DOOR / 문열림 / 정착 / 팬 / 토너" aria-label="에러 코드 또는 증상 검색">
@@ -1094,10 +1099,11 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     </div>
     <div class="ec-58bar" id="errGroups" aria-label="에러 코드·증상 필터"></div>
     <div class="ec-58bar" id="err58Codes" aria-label="iR-ADV 58 코드 필터" hidden></div>
+    <div class="ec-58bar" id="err35Codes" aria-label="35·37·38 코드 필터" hidden></div>
     <div class="ec-scope-bar" id="errScopeBar">
       <span class="ec-scope-lab">해결사례 기종</span>
       <button class="ec-scope" type="button" data-ec-scope="557" aria-pressed="true">55·57 기본</button>
-      <button class="ec-scope" type="button" data-ec-scope="all" aria-pressed="false">전체(58 포함)</button>
+      <button class="ec-scope" type="button" data-ec-scope="all" aria-pressed="false">전체(58·35 포함)</button>
     </div>
     <div class="ec-list" id="errResults"></div>
   </div>
@@ -1617,9 +1623,10 @@ window.CANON_ERR = {
     errCases: [],
     errLocal: false,
     errReady: null,      /* 해결사례 첫 로드(에러 모달을 처음 열 때) */
-    errMode: 'dict',     /* 'dict' 에러 코드 사전 | '58' iR-ADV 58 전용 */
+    errMode: 'dict',     /* 'dict' 에러 코드 사전 | '58' iR-ADV 58 전용 | '35' iR-ADV 35·37·38 전용 */
     errScope: '557',     /* 해결사례 기종 범위: '557' 55·57 기본 | 'all' 전체(58 포함) */
     err58Code: '',       /* iR-ADV 58 전용 화면에서 고른 코드 */
+    err35Code: '',       /* iR-ADV 35·37·38 전용 화면에서 고른 코드 */
     sup: null,
     supLocal: false,
     supNeedOnly: false,
@@ -1893,12 +1900,24 @@ window.CANON_ERR = {
     if (/(^|[·,\s])3[78]([·,]|$|\s)/.test(m)) return false;
     return true;
   }
+  /* iR-ADV 33·35·37·38·39 전용 보기 — model에 33/35/37/38/39시리즈가 들어간 사례.
+     3530·3730 같은 모델명(5550·3530 · 3530·3730·5550)도 포함한다. */
+  function is353738Case(c) {
+    var m = String((c && c.model) || '');
+    return /3[35789]/.test(m);
+  }
+  /* 순수 33·35·37·38·39 전용 사례(모델명에 55/57/58이 없음) → 55·57 기본 화면에서는 뺀다.
+     35·37·55·57시리즈 · 5550·3530 · 37·38·57·58시리즈 같은 공용 사례는 55·57에도 둔다. */
+  function is353738Only(c) {
+    var m = String((c && c.model) || '');
+    return is353738Case(c) && !/5[578]/.test(m);
+  }
   function errCasesFor(code) {
     var fam = errCaseFamily(code);
     if (!fam) return [];
     return (state.errCases || []).filter(function (c) {
       if (errCaseFamily(c.code) !== fam) return false;
-      if (state.errScope !== 'all' && is58Case(c)) return false;
+      if (state.errScope !== 'all' && (is58Case(c) || is353738Only(c))) return false;
       return true;
     }).sort(function (a, b) {
       return String(b.created_at || '').localeCompare(String(a.created_at || ''));
@@ -1909,6 +1928,14 @@ window.CANON_ERR = {
     if (!fam) return [];
     return (state.errCases || []).filter(function (c) {
       return is58Case(c) && errCaseFamily(c.code) === fam;
+    });
+  }
+  /* 55·57 기본 화면에서 빠지는 순수 33·35·37·38·39 전용 사례(안내 링크용) */
+  function errCases35For(code) {
+    var fam = errCaseFamily(code);
+    if (!fam) return [];
+    return (state.errCases || []).filter(function (c) {
+      return is353738Only(c) && errCaseFamily(c.code) === fam;
     });
   }
   function errTipsOf(item) {
@@ -1971,6 +1998,11 @@ window.CANON_ERR = {
       if (hidden58) {
         html += '<div class="ec-58note">iR-ADV 58 시리즈 사례 ' + hidden58 + '건은 ' +
           '<button class="ec-58link" type="button" data-58open="' + code + '">[iR-ADV 58]</button> 전용 화면에서 볼 수 있습니다.</div>';
+      }
+      var hidden35 = errCases35For(item.code).length;
+      if (hidden35) {
+        html += '<div class="ec-58note">35·37·38 시리즈 사례 ' + hidden35 + '건은 ' +
+          '<button class="ec-58link" type="button" data-35open="' + code + '">[35·37·38]</button> 전용 화면에서 볼 수 있습니다.</div>';
       }
     }
     html += '<div class="ec-case-form" data-case-form="' + code + '" hidden>' +
@@ -2304,7 +2336,7 @@ window.CANON_ERR = {
   function errScopeCases() {
     var list = state.errCases || [];
     if (state.errScope === 'all') return list.slice();
-    return list.filter(function (c) { return !is58Case(c); });
+    return list.filter(function (c) { return !is58Case(c) && !is353738Only(c); });
   }
   function errChipCounts() {
     var cases = errScopeCases(), counts = {};
@@ -2351,14 +2383,14 @@ window.CANON_ERR = {
   /* [에러 코드] 기본 화면 — 55·57 해결사례 전체를 에러코드 순서대로 펼친다. */
   function errDictOverviewHtml() {
     var cases = errScopeCases().sort(errCaseCmp);
-    var scopeLab = state.errScope === 'all' ? '전체(58 포함)' : '55·57';
+    var scopeLab = state.errScope === 'all' ? '전체(58·35 포함)' : '55·57';
     var html = '<div class="ec-58count">' + scopeLab + ' 현장 해결사례 ' + cases.length + '건 · 에러코드 순</div>';
     if (!cases.length) {
       html += '<div class="ec-empty">해결사례가 아직 없습니다.</div>';
     } else {
       html += '<div class="ec-58grid">' + cases.map(err58Card).join('') + '</div>';
     }
-    html += '<div class="ec-guide" style="margin-top:10px">위 코드 칩이나 코드(예: <b>E808</b>)·증상(정착·팬·토너·문열림)을 검색하면 <b>사전 설명과 조치</b>를 함께 보여 줍니다. 코드가 없는 증상은 <b>공통 증상 그룹</b>(DOOR·HV·IQ·JAM·PCB·SETUP)으로 모았습니다.<br>iR-ADV C58 시리즈 전용 해결사례는 상단 <b>[iR-ADV 58 전용]</b> 탭에서 따로 볼 수 있습니다.</div>' +
+    html += '<div class="ec-guide" style="margin-top:10px">위 코드 칩이나 코드(예: <b>E808</b>)·증상(정착·팬·토너·문열림)을 검색하면 <b>사전 설명과 조치</b>를 함께 보여 줍니다. 코드가 없는 증상은 <b>공통 증상 그룹</b>(DOOR·HV·IQ·JAM·PCB·SETUP)으로 모았습니다.<br>iR-ADV C58 시리즈 전용 해결사례는 상단 <b>[iR-ADV 58 전용]</b> 탭에서, 35·37·38시리즈 사례는 <b>[35·37·38 전용]</b> 탭에서 따로 볼 수 있습니다.</div>' +
       errAlertTableHtml();
     return html;
   }
@@ -2432,6 +2464,58 @@ window.CANON_ERR = {
     box.innerHTML = html;
   }
 
+  /* ── iR-ADV 35·37·38 전용 보기 (v1.9.3) ───────────────────────
+     model에 33·35·37·38·39시리즈가 들어간 해결사례만 모아 한눈에 펼치고,
+     코드 칩·증상 키워드로 거른다. 목록과 코드 칩은 에러코드 오름차순. */
+  function err35All() { return (state.errCases || []).filter(is353738Case); }
+  function err35Codes() {
+    var seen = {}, out = [];
+    err35All().forEach(function (c) {
+      var k = errChipKey(c.code);
+      if (k && !seen[k]) { seen[k] = 1; out.push(k); }
+    });
+    return out.sort(errCmpCode);
+  }
+  function renderErr35Codes() {
+    var bar = document.getElementById('err35Codes');
+    if (!bar) return;
+    if (state.errMode !== '35') { bar.hidden = true; bar.innerHTML = ''; return; }
+    bar.hidden = false;
+    var all = err35All();
+    var html = '<button class="ec-58chip" type="button" data-35code="" aria-pressed="' + (state.err35Code === '' ? 'true' : 'false') + '">전체<span>' + all.length + '</span></button>';
+    err35Codes().forEach(function (k) {
+      var n = all.filter(function (c) { return errChipKey(c.code) === k; }).length;
+      html += '<button class="ec-58chip" type="button" data-35code="' + esc(k) + '" aria-pressed="' + (state.err35Code === k ? 'true' : 'false') + '">' + esc(k) + '<span>' + n + '</span></button>';
+    });
+    bar.innerHTML = html;
+  }
+  function runErr35View() {
+    var box = document.getElementById('errResults');
+    if (!box) return;
+    var input = document.getElementById('errInput');
+    var raw = input ? input.value.trim() : '';
+    var words = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    var code = state.err35Code;
+    var list = err35All().filter(function (c) {
+      if (code && errCaseFamily(c.code) !== errCaseFamily(code)) return false;
+      if (!words.length) return true;
+      var hay = (String(c.code || '') + ' ' + String(c.model || '') + ' ' + String(c.note || '')).toLowerCase();
+      for (var i = 0; i < words.length; i++) { if (hay.indexOf(words[i]) < 0) return false; }
+      return true;
+    }).sort(errCaseCmp);
+    renderErr35Codes();
+    var html = '<div class="ec-58count">iR-ADV 35·37·38 시리즈 현장 해결사례 ' + list.length + '건' +
+      (code ? ' · ' + esc(code) : '') + (raw ? ' · 검색 “' + esc(raw) + '”' : '') + '</div>';
+    if (!list.length) {
+      html += '<div class="ec-empty"><b>' + esc(raw || code || '사례') + '</b> — 해당하는 35·37·38시리즈 사례가 없습니다.<br>' +
+        '다른 코드(예: E302·E749·DOOR·IQ·JAM)나 증상 키워드(도어·힌지·레지스트)로 찾아보세요.</div>';
+    } else {
+      html += '<div class="ec-58grid">' + list.map(err58Card).join('') + '</div>';
+    }
+    html += '<div class="ec-foot">iR-ADV 33·35·37·38·39시리즈(3530·3730 등 포함) 현장 수리·조치 사례입니다. 55·57·58 공용 사례도 함께 보입니다. 사진을 누르면 크게 볼 수 있습니다.</div>';
+    box.innerHTML = html;
+  }
+
   function markErrScope() {
     var bar = document.getElementById('errScopeBar');
     if (!bar) return;
@@ -2440,12 +2524,13 @@ window.CANON_ERR = {
     });
   }
   function setErrMode(mode, code) {
-    state.errMode = (mode === '58') ? '58' : 'dict';
+    state.errMode = (mode === '58') ? '58' : (mode === '35' ? '35' : 'dict');
     state.err58Code = '';
-    if (state.errMode === '58' && code) {
-      var ck = errNorm(code);
-      if (/^(DOOR|JAM|IQ|HV|PCB|SETUP)$/.test(ck) || errIsCode(ck)) state.err58Code = ck;
-    }
+    state.err35Code = '';
+    var ck = errNorm(code);
+    var isCodeOrGroup = /^(DOOR|JAM|IQ|HV|PCB|SETUP)$/.test(ck) || errIsCode(ck);
+    if (state.errMode === '58' && code && isCodeOrGroup) state.err58Code = ck;
+    if (state.errMode === '35' && code && isCodeOrGroup) state.err35Code = ck;
     var title = document.getElementById('errTitle'), hint = document.getElementById('errHint');
     var input = document.getElementById('errInput'), grp = document.getElementById('errGroups'), scope = document.getElementById('errScopeBar');
     Array.prototype.forEach.call(document.querySelectorAll('.ec-tab'), function (b) {
@@ -2457,6 +2542,12 @@ window.CANON_ERR = {
       if (input) input.placeholder = '예) E753 / E009 / E197 / 우도어 / 빽깔림 / 소음';
       if (grp) grp.hidden = true;
       if (scope) scope.hidden = true;
+    } else if (state.errMode === '35') {
+      if (title) title.textContent = 'iR-ADV 35·37·38 전용 해결사례';
+      if (hint) hint.innerHTML = 'iR-ADV 33·35·37·38·39시리즈(<b>3530·3730 등</b>) 현장 수리·조치 사례를 에러코드 순서대로 모았습니다. 코드 칩을 누르거나 <b>도어 · 힌지 · 레지스트 센서</b> 같은 증상 키워드로 찾아보세요. 55·57 공용 사례도 함께 보입니다.';
+      if (input) input.placeholder = '예) E302 / E749 / DOOR / JAM / 도어 / 힌지';
+      if (grp) grp.hidden = true;
+      if (scope) scope.hidden = true;
     } else {
       if (title) title.textContent = '캐논 에러 코드 사전';
       if (hint) hint.innerHTML = '기기에 뜬 코드를 그대로 넣으면 <b>한글 원인</b>과 <b>현장 1차 점검 순서</b>가 나옵니다. 아래에 55·57 <b>현장 해결사례 전체</b>가 <b>에러코드 순서대로</b> 펼쳐집니다. (C5560i·C5550i 기준)';
@@ -2466,13 +2557,16 @@ window.CANON_ERR = {
     }
     markErrScope();
     renderErr58Codes();
+    renderErr35Codes();
   }
 
   function runErrSearch() {
     var box = document.getElementById('errResults');
     var q = document.getElementById('errInput').value.trim();
     if (state.errMode === '58') { runErr58View(); return; }
+    if (state.errMode === '35') { runErr35View(); return; }
     renderErr58Codes();
+    renderErr35Codes();
     renderErrGroups();
     markErrGroups();
     if (!ERR) {
@@ -2496,7 +2590,7 @@ window.CANON_ERR = {
     errModalEl.hidden = false;
     setErrMode(mode || 'dict', code);
     var input = document.getElementById('errInput');
-    input.value = (state.errMode === '58') ? '' : (code || '');
+    input.value = (state.errMode === '58' || state.errMode === '35') ? '' : (code || '');
     runErrSearch();
     if (!state.errReady) {
       /* 첫 열기: 사례를 받아 온 뒤 한 번 더 그린다(사례 적는 중이면 건드리지 않는다) */
@@ -2606,6 +2700,7 @@ window.CANON_ERR = {
     state.errMode = 'dict';
     state.errScope = '557';
     state.err58Code = '';
+    state.err35Code = '';
     state.sup = null;
     state.supLocal = false;
     try { pwInput.value = ''; } catch (e) {}
@@ -3863,6 +3958,7 @@ window.CANON_ERR = {
   document.getElementById('csvBtn').addEventListener('click', exportCsv);
   document.getElementById('errBtn').addEventListener('click', function () { openErrModal('', 'dict'); });
   document.getElementById('err58Btn').addEventListener('click', function () { openErrModal('', '58'); });
+  document.getElementById('err35Btn').addEventListener('click', function () { openErrModal('', '35'); });
   document.querySelectorAll('.ec-tab').forEach(function (b) {
     b.addEventListener('click', function () {
       setErrMode(b.getAttribute('data-ec-tab'));
@@ -3893,6 +3989,16 @@ window.CANON_ERR = {
       runErr58View();
     });
   })();
+  (function bindErr35Codes() {
+    var bar = document.getElementById('err35Codes');
+    if (!bar) return;
+    bar.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-35code]');
+      if (!b) return;
+      state.err35Code = errNorm(b.getAttribute('data-35code') || '');
+      runErr35View();
+    });
+  })();
   document.getElementById('errGo').addEventListener('click', runErrSearch);
   renderErrGroups();
   (function bindErrGroups() {
@@ -3916,6 +4022,13 @@ window.CANON_ERR = {
     if (open58) {
       document.getElementById('errInput').value = '';
       setErrMode('58', open58.getAttribute('data-58open'));
+      runErrSearch();
+      return;
+    }
+    var open35 = ev.target.closest('[data-35open]');
+    if (open35) {
+      document.getElementById('errInput').value = '';
+      setErrMode('35', open35.getAttribute('data-35open'));
       runErrSearch();
       return;
     }
