@@ -791,7 +791,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
           </button>
           <button class="btn btn-ghost btn-sm" type="button" id="err35Btn" title="iR-ADV 33·35·37·38·39 시리즈 전용 현장 해결사례 (E302·E749·DOOR·IQ·JAM)">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7 9.5h4"/><path d="M13 9.5h4"/><path d="M7 14h10"/></svg>
-            35·37·38
+            35·37·38·39
           </button>
         </div>
         <div class="panel">
@@ -1091,7 +1091,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     <div class="ec-tabs" role="tablist" aria-label="에러 자료 보기 전환">
       <button class="ec-tab" type="button" data-ec-tab="dict" aria-pressed="true">에러 코드 사전<span class="n">55·57</span></button>
       <button class="ec-tab" type="button" data-ec-tab="58" aria-pressed="false">iR-ADV 58 전용<span class="n">C58 시리즈</span></button>
-      <button class="ec-tab" type="button" data-ec-tab="35" aria-pressed="false">35·37·38 전용<span class="n">33~39 시리즈</span></button>
+      <button class="ec-tab" type="button" data-ec-tab="35" aria-pressed="false">35·37·38·39 전용<span class="n">33~39 시리즈</span></button>
     </div>
     <div class="ec-search">
       <input id="errInput" type="search" inputmode="search" autocomplete="off" placeholder="예) E808 / DOOR / 문열림 / 정착 / 팬 / 토너" aria-label="에러 코드 또는 증상 검색">
@@ -1099,7 +1099,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
     </div>
     <div class="ec-58bar" id="errGroups" aria-label="에러 코드·증상 필터"></div>
     <div class="ec-58bar" id="err58Codes" aria-label="iR-ADV 58 코드 필터" hidden></div>
-    <div class="ec-58bar" id="err35Codes" aria-label="35·37·38 코드 필터" hidden></div>
+    <div class="ec-58bar" id="err35Codes" aria-label="35·37·38·39 코드 필터" hidden></div>
     <div class="ec-scope-bar" id="errScopeBar">
       <span class="ec-scope-lab">해결사례 기종</span>
       <button class="ec-scope" type="button" data-ec-scope="557" aria-pressed="true">55·57 기본</button>
@@ -1623,10 +1623,10 @@ window.CANON_ERR = {
     errCases: [],
     errLocal: false,
     errReady: null,      /* 해결사례 첫 로드(에러 모달을 처음 열 때) */
-    errMode: 'dict',     /* 'dict' 에러 코드 사전 | '58' iR-ADV 58 전용 | '35' iR-ADV 35·37·38 전용 */
+    errMode: 'dict',     /* 'dict' 에러 코드 사전 | '58' iR-ADV 58 전용 | '35' iR-ADV 35·37·38·39 전용 */
     errScope: '557',     /* 해결사례 기종 범위: '557' 55·57 기본 | 'all' 전체(58 포함) */
     err58Code: '',       /* iR-ADV 58 전용 화면에서 고른 코드 */
-    err35Code: '',       /* iR-ADV 35·37·38 전용 화면에서 고른 코드 */
+    err35Code: '',       /* iR-ADV 35·37·38·39 전용 화면에서 고른 코드 */
     sup: null,
     supLocal: false,
     supNeedOnly: false,
@@ -2001,8 +2001,8 @@ window.CANON_ERR = {
       }
       var hidden35 = errCases35For(item.code).length;
       if (hidden35) {
-        html += '<div class="ec-58note">35·37·38 시리즈 사례 ' + hidden35 + '건은 ' +
-          '<button class="ec-58link" type="button" data-35open="' + code + '">[35·37·38]</button> 전용 화면에서 볼 수 있습니다.</div>';
+        html += '<div class="ec-58note">35·37·38·39 시리즈 사례 ' + hidden35 + '건은 ' +
+          '<button class="ec-58link" type="button" data-35open="' + code + '">[35·37·38·39]</button> 전용 화면에서 볼 수 있습니다.</div>';
       }
     }
     html += '<div class="ec-case-form" data-case-form="' + code + '" hidden>' +
@@ -2390,7 +2390,7 @@ window.CANON_ERR = {
     } else {
       html += '<div class="ec-58grid">' + cases.map(err58Card).join('') + '</div>';
     }
-    html += '<div class="ec-guide" style="margin-top:10px">위 코드 칩이나 코드(예: <b>E808</b>)·증상(정착·팬·토너·문열림)을 검색하면 <b>사전 설명과 조치</b>를 함께 보여 줍니다. 코드가 없는 증상은 <b>공통 증상 그룹</b>(DOOR·HV·IQ·JAM·PCB·SETUP)으로 모았습니다.<br>iR-ADV C58 시리즈 전용 해결사례는 상단 <b>[iR-ADV 58 전용]</b> 탭에서, 35·37·38시리즈 사례는 <b>[35·37·38 전용]</b> 탭에서 따로 볼 수 있습니다.</div>' +
+    html += '<div class="ec-guide" style="margin-top:10px">위 코드 칩이나 코드(예: <b>E808</b>)·증상(정착·팬·토너·문열림)을 검색하면 <b>사전 설명과 조치</b>를 함께 보여 줍니다. 코드가 없는 증상은 <b>공통 증상 그룹</b>(DOOR·HV·IQ·JAM·PCB·SETUP)으로 모았습니다.<br>iR-ADV C58 시리즈 전용 해결사례는 상단 <b>[iR-ADV 58 전용]</b> 탭에서, 35·37·38·39시리즈 사례는 <b>[35·37·38·39 전용]</b> 탭에서 따로 볼 수 있습니다.</div>' +
       errAlertTableHtml();
     return html;
   }
@@ -2464,7 +2464,7 @@ window.CANON_ERR = {
     box.innerHTML = html;
   }
 
-  /* ── iR-ADV 35·37·38 전용 보기 (v1.9.3) ───────────────────────
+  /* ── iR-ADV 35·37·38·39 전용 보기 (v1.9.3) ───────────────────────
      model에 33·35·37·38·39시리즈가 들어간 해결사례만 모아 한눈에 펼치고,
      코드 칩·증상 키워드로 거른다. 목록과 코드 칩은 에러코드 오름차순. */
   function err35All() { return (state.errCases || []).filter(is353738Case); }
@@ -2504,10 +2504,10 @@ window.CANON_ERR = {
       return true;
     }).sort(errCaseCmp);
     renderErr35Codes();
-    var html = '<div class="ec-58count">iR-ADV 35·37·38 시리즈 현장 해결사례 ' + list.length + '건' +
+    var html = '<div class="ec-58count">iR-ADV 35·37·38·39 시리즈 현장 해결사례 ' + list.length + '건' +
       (code ? ' · ' + esc(code) : '') + (raw ? ' · 검색 “' + esc(raw) + '”' : '') + '</div>';
     if (!list.length) {
-      html += '<div class="ec-empty"><b>' + esc(raw || code || '사례') + '</b> — 해당하는 35·37·38시리즈 사례가 없습니다.<br>' +
+      html += '<div class="ec-empty"><b>' + esc(raw || code || '사례') + '</b> — 해당하는 35·37·38·39시리즈 사례가 없습니다.<br>' +
         '다른 코드(예: E302·E749·DOOR·IQ·JAM)나 증상 키워드(도어·힌지·레지스트)로 찾아보세요.</div>';
     } else {
       html += '<div class="ec-58grid">' + list.map(err58Card).join('') + '</div>';
@@ -2543,7 +2543,7 @@ window.CANON_ERR = {
       if (grp) grp.hidden = true;
       if (scope) scope.hidden = true;
     } else if (state.errMode === '35') {
-      if (title) title.textContent = 'iR-ADV 35·37·38 전용 해결사례';
+      if (title) title.textContent = 'iR-ADV 35·37·38·39 전용 해결사례';
       if (hint) hint.innerHTML = 'iR-ADV 33·35·37·38·39시리즈(<b>3530·3730 등</b>) 현장 수리·조치 사례를 에러코드 순서대로 모았습니다. 코드 칩을 누르거나 <b>도어 · 힌지 · 레지스트 센서</b> 같은 증상 키워드로 찾아보세요. 55·57 공용 사례도 함께 보입니다.';
       if (input) input.placeholder = '예) E302 / E749 / DOOR / JAM / 도어 / 힌지';
       if (grp) grp.hidden = true;
