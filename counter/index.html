@@ -1083,7 +1083,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
     <h3 id="errTitle">캐논 에러 코드 사전</h3>
-    <p class="hint" id="errHint">기기에 뜬 코드를 그대로 넣으면 <b>한글 원인</b>과 <b>현장 1차 점검 순서</b>가 나옵니다. 코드가 없는 증상은 아래 <b>공통 증상 그룹</b>에서 찾으세요. (C5560i·C5550i 기준)</p>
+    <p class="hint" id="errHint">기기에 뜬 코드를 그대로 넣으면 <b>한글 원인</b>과 <b>현장 1차 점검 순서</b>가 나옵니다. 아래에 55·57 <b>현장 해결사례 전체</b>가 <b>에러코드 순서대로</b> 펼쳐집니다. (C5560i·C5550i 기준)</p>
     <div class="ec-tabs" role="tablist" aria-label="에러 자료 보기 전환">
       <button class="ec-tab" type="button" data-ec-tab="dict" aria-pressed="true">에러 코드 사전<span class="n">55·57</span></button>
       <button class="ec-tab" type="button" data-ec-tab="58" aria-pressed="false">iR-ADV 58 전용<span class="n">C58 시리즈</span></button>
@@ -1092,7 +1092,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       <input id="errInput" type="search" inputmode="search" autocomplete="off" placeholder="예) E808 / DOOR / 문열림 / 정착 / 팬 / 토너" aria-label="에러 코드 또는 증상 검색">
       <button class="btn btn-primary btn-sm" type="button" id="errGo">찾기</button>
     </div>
-    <div class="ec-grp-bar" id="errGroups" aria-label="공통 증상 그룹"></div>
+    <div class="ec-58bar" id="errGroups" aria-label="에러 코드·증상 필터"></div>
     <div class="ec-58bar" id="err58Codes" aria-label="iR-ADV 58 코드 필터" hidden></div>
     <div class="ec-scope-bar" id="errScopeBar">
       <span class="ec-scope-lab">해결사례 기종</span>
@@ -1117,7 +1117,7 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
    · alert / status : SNMP 경보(prtAlertTable)·기기 상태(hrPrinterStatus) 코드
    키에 "E002-0003~0005"처럼 범위를 쓰면 읽을 때 펼쳐진다. */
 window.CANON_ERR = {
-  rev: "C5500 시리즈 서비스 매뉴얼 Rev.3.0 · 2026-11-30 정리",
+  rev: "C5500 시리즈 서비스 매뉴얼 Rev.3.0 + 해외 기술공보·DX C5800 매뉴얼 보강 (2026-12-18)",
   main: {
     "E001": { n: "정착 온도 이상 상승", s: "정착기", l: "본체(05)", c: "서미스터가 규정 이상 온도를 검출함(소프트웨어·하드웨어 검출)", a: ["COPIER > DISPLAY > ANALOG 에서 FIX-E·FIX-E2·FIX-E3·FIX-C·FIX-F·FIX-R 온도 확인", "임계값보다 낮으면 COPIER > FUNCTION > CLEAR > ERR → 전원 OFF/ON", "임계값 이상이면 하네스·커넥터 → 냉각팬 FM5·FM6와 팬 셔터 → 서미스터·Film Assembly 순으로 점검·교환", "수리 후 다시 CLEAR > ERR"], w: "필름 유닛을 교환하기 전에는 전원을 켜지 마세요.", x: ["에러가 뜨자마자 전원을 껐다 켜면 다시 뜨는 경우가 많습니다. 그때 COPIER > DISPLAY > ANALOG의 FIX-E 값부터 읽어 두면 서미스터인지 히터인지 갈립니다.", "필름(정착 벨트)이 찢어져 있으면 종이 조각부터 제거하고 교환하세요. 찢어진 채로 돌리면 드럼·전사부까지 오염됩니다."] },
     "E002": { n: "정착 온도 상승 불충분", s: "정착기", l: "본체(05)", c: "히터를 켠 뒤 정해진 시간 안에 규정 온도까지 오르지 못함", a: ["CLEAR > ERR → 전원 OFF/ON", "하네스·커넥터(특히 드로어 유닛 J5012 접점) 확인", "서미스터·Film Assembly 교환", "DC 컨트롤러 교환 전 DSRAMBUP 백업 → 교환 → DSRAMRES 복원"], w: "겨울 저온, 같은 콘센트에 다른 대형기, 히터 접점 마모에서 자주 납니다.", x: ["겨울철 아침 첫 출력에서 자주 뜨는데, 실제로는 예열 부족이 많습니다. 실내 10도 아래면 전원을 넣고 2~3분 두었다가 다시 써 보세요.", "같은 멀티탭에 대형기·난방기를 같이 꽂으면 예열 중 전압이 떨어져 반복됩니다. 단독 콘센트로 바꿔 확인하세요.", "드로어 유닛(J5012) 접점이 검게 타 있으면 접점 청소만으로 잡히는 경우가 있습니다."] },
@@ -1128,7 +1128,7 @@ window.CANON_ERR = {
     "E013": { n: "폐토너 교반·이송 모터", s: "폐토너 계통", l: "본체(05)", c: "폐토너 교반(M45)·이송(M26) 모터 회전 오류", a: ["폐토너 용기 토너량·막힘 확인", "하네스 UN2/J224↔J6204↔M45, UN3/J306↔J755↔M26 확인", "모터 교환"] },
     "E014": { n: "정착 모터 락", s: "정착기 구동", l: "본체(05)", c: "정착 모터(M21) 락 오류", a: ["정착 어셈블리 장착 상태 확인", "하네스 UN2/J215↔M21/J6084 확인", "정착 모터·Film Assembly 교환"] },
     "E020": { n: "ATR 센서(토너 농도) 출력 이상", s: "현상기 토너 농도 제어", l: "본체(05)", c: "현상기 토너 농도(ATR) 센서·패치 출력이 규정 범위를 벗어남", a: ["현상기·드림 유닛 장착 상태 확인(xx24·xx34)", "노광창·드림 유닛 오염 제거", "하네스 UN20/J609↔J5093~J5096 → ATR 센서(TS5~TS8) → 현상기 순으로 점검·교환(xxA8~xxB9)"], w: "서브코드 앞 두 자리 = 색(01 Y · 02 M · 03 C · 04 Bk). xx24/xx34 = 이니셜라이즈 SigD 하한/상한, xxA8/xxA9 = 인쇄 중 출력 하한/상한, xxB8/xxB9 = 제어전압 2.5V 미만/4.5V 이상.", x: ["색 서브코드(01 Y · 02 M · 03 C · 04 Bk)부터 확인해 어느 현상기인지 정하세요.", "드림·현상기 오염으로 뜨는 경우가 많아 노광창과 ATR 센서 창을 마른 천으로 닦고 CLEAR > ERR 뒤 다시 보면 잡힙니다.", "토너를 오래 비운 채로 돌리면 ATR 값이 틀어져 같은 색에서 반복됩니다. 잔량 10% 아래로 두지 마세요."] },
-    "E021": { n: "현상 모터 · 현상 스크류", s: "현상기 구동", l: "본체(05)", c: "현상 모터 락 또는 현상 스크류 회전 검출 실패", a: ["현상기 기어를 손으로 돌려 걸림 확인 → 안 돌면 현상기 교환", "하네스 UN2/J225↔M5~M8 확인", "ATR 센서 하네스·Process Unit Relay PCB(UN20) 점검"] },
+    "E021": { n: "현상 모터 · 현상 스크류", s: "현상기 구동", l: "본체(05)", c: "현상 모터 락 또는 현상 스크류 회전 검출 실패", a: ["현상기 기어를 손으로 돌려 걸림 확인 → 안 돌면 현상기 교환", "하네스 UN2/J225↔M5~M8 확인", "ATR 센서 하네스·Process Unit Relay PCB(UN20) 점검"], x: ["E021-0120(현상 스크류 회전 검출)이면 현상기 토너 농도 센서 커넥터가 빠졌는지, 결로가 있었는지 먼저 보세요."] },
     "E025": { n: "토너병 · 호퍼 · 내부 도어", s: "토너 공급", l: "본체(05)", c: "토너병 모터·호퍼 모터 회전 오류 또는 토너병 내부 도어 열림 미검출", a: ["토너병을 손으로 반시계 회전 — 무거우면 토너병 교환", "Set-on Hopper의 병 구동 기어를 손으로 돌려 확인 → 무거우면 어셈블리 교환", "(01C0류) 도어 개폐 동작 확인 → Bottle Cover Open/Close Switch 장착 확인 → Set-on Drive Assembly 기어로 도어 개폐 확인", "하네스·부품 점검·교환"], x: ["토너병을 빼서 손으로 반시계로 돌려 보세요. 뻑뻑하면 병 교체로 끝나는 경우가 대부분입니다.", "병은 새것인데 같은 코드가 뜨면 호퍼 쪽 구동 기어(플라스틱 이빨) 마모가 흔합니다. 기어만 갈면 됩니다.", "토너를 보충한 직후라면 내부 도어가 반쯤 닫혀 있는지 확인하세요."] },
     "E027": { n: "현상기 토너 공급 불량", s: "토너 공급", l: "본체(05)", c: "토너 공급 스크류 회전 센서가 정해진 시간 안에 회전을 보지 못함", a: ["현상기 쪽 Developing Coupling 파손 확인", "본체 Main Drive Assembly 쪽 Coupling 파손 확인", "하네스·부품 점검·교환"], w: "서브코드 = 색(0100 Y · 0200 M · 0300 C · 0400 Bk)." },
     "E029": { n: "패치 센서 · 레지 셔터 솔레노이드", s: "화상 보정", l: "본체(05)", c: "패치 센서 LED 광량 이상 또는 레지 셔터 솔레노이드 동작 오류", a: ["패치 센서 오염 제거", "레지 셔터 솔레노이드 SL1 동작 확인", "하네스 UN1/J125↔UN49/J1253, UN3/J305↔SL1/J6064 점검·교환"] },
@@ -1214,7 +1214,7 @@ window.CANON_ERR = {
     "E880": { n: "컨트롤러 팬", s: "팬", l: "시스템(00)", c: "Controller Fan(FM11) 락 검출 또는 HDD Cooling Fan 락", a: ["팬 커넥터 확인 → 눈으로 회전 확인", "안 돌면 팬 교환, 돌면 Main Controller PCB 교환", "(0005) HDD Cooling Fan 교환"] },
     "E881": { n: "보드 과열", s: "메인 컨트롤러", l: "시스템(00)", c: "메인 컨트롤러 CPU 온도 이상", a: ["방문 중 재현되면 Main Controller PCB 교환", "로그에만 있으면 컨트롤러 팬·흐기구 먼지 제거, 팬 옆 10cm 이내면 공간 확보 요청"] },
     "E882": { n: "메인 전원 스위치", s: "전원", l: "본체(05)", c: "스위치 내 솔레노이드 불량으로 메인 전원이 OFF 되지 않음", a: ["Riser PCB 휴즈 FU5 단선이면 하네스·커넥터(쇼트·끼임) 점검 → Riser PCB 교환", "FU5 정상이면 하네스 단선 확인 → 메인 전원 스위치 교환 → DC Controller PCB"] },
-    "E996": { n: "잼 로그 수집(고장 아님)", s: "로그 수집", l: "본체(05)·리더(04)", c: "잼·디버그 로그를 모으라는 트리거 코드", a: ["잼 원인(급지로·센서·롤러 마모)부터 확인", "반복되면 로그를 수집해 서비스(판매사)에 전달"] }
+    "E996": { n: "잼 로그 수집(고장 아님)", s: "로그 수집", l: "본체(05)·리더(04)", c: "잼·디버그 로그를 모으라는 트리거 코드", a: ["잼 원인(급지로·센서·롤러 마모)부터 확인", "반복되면 로그를 수집해 서비스(판매사)에 전달"], x: ["연속 잼(예: E996-0CAB)이 이어지면 코드보다 잼 원인부터 확인하세요.", "Level 2 COPIER > OPTION > FNC-SW > JM-ERR-D = 1이면 첫 잼부터 에러 처리됩니다."] }
   },
 
   /* ── 공통 증상 그룹 (증상만 있고 코드가 없는 사례 모음) ─────────
@@ -1245,7 +1245,7 @@ window.CANON_ERR = {
       n: "용지걸림 · 급지/배지/양면 잼",
       s: "공통 증상 그룹",
       l: "카세트 · 양면기 · 정착기 · 반송부",
-      c: "급지·반송·배지 경로에서 용지를 제대로 넘기지 못해 잼(010A·010D·020B·0A0B·0A0C·0B00·0C10·피니셔 1002 등)이 반복됨. 롤러 마모뿐 아니라 센서 이탈·클립 고정 불량, 커버 부싱·가이드 틀어짐, 이물(테이프·실)이 원인인 경우가 많다.",
+      c: "급지·반송·배지 경로에서 용지를 제대로 넘기지 못해 잼(010A·010D·0205·020B·0211·0212·110A·0106·0A01~0A04·0A0A·0A0B·0A0C·0B00·0C10·1C14·1F87·피니셔 1002 등)이 반복됨. 롤러 마모뿐 아니라 센서 이탈·클립 고정 불량, 클러치·풀리 이탈, 커버 부싱·가이드 틀어짐, 이물(테이프·실)이 원인인 경우가 많다.",
       a: [
         "급지 픽업·피드·리타드 롤러의 마모·오염 확인 → 세척 후에도 밀리면 교체. 다매급지는 3차 급지 커플러·급지 앗세이까지 확인.",
         "양면기 잼(010A, 45시리즈 010D) — 양면기 센서 이탈 확인 → 빠지지 않게 클립으로 고정하고 좌우측 상단 커버를 열어 양면기 배선 점검.",
@@ -1255,7 +1255,13 @@ window.CANON_ERR = {
         "카세트 락 잠김·리프트 센서 이탈 확인 — 카세트가 조금씩 앞으로 나오며 용지없음이 뜨는 증상.",
         "C58 0A0A 잼 — DRUM DRIVER PCB의 J204 소켓 접촉 확인 후 PCB 교체(High FM2-X966 · Low 40ppm FM2-X967).",
         "옵션카세트(3·4단) 용지인식불량 — 전원 ON·잔여전류 상태에서 옵션카세트를 설치하면 소켓 퓨즈가 끊긴다. PAPER FEED DRIVER PCB ASSEMBLY 교체(IRAC5840 FM2-X969 · 5850/5860/5870 FM2-X968).",
-        "C58 양면 JAM 0109 — 반전부 플래퍼를 손으로 반복해 눌러 부드럽게 움직이게 하고, 그래도 같으면 반전부(FM1-T681-000) 교체."
+        "C58 양면 JAM 0109 — 반전부 플래퍼를 손으로 반복해 눌러 부드럽게 움직이게 하고, 그래도 같으면 반전부(FM1-T681-000) 교체.",
+        "0205·0A01~0A04 잼 — 카세트 분리롤러가 밀려 겹침: 지지판 나사 배면에 셈 XD1-1104-139 장착 후 증상 급지원에만 피드 롤러 FL0-2885-000·분리 롤러 FL0-1674-000 동시 교체.",
+        "0211·0212·110A 잼 — Buffer Pass 타이밍벨트 30T/40T 풀리 이탈: 풀리 FE8-8793-000 + E링 XD9-0136-000 교체.",
+        "010A·020A 잼(잼 제거 중 발생) — 2·3번 배출 유닛 역전 센서 플래그 이탈: 플래그 리밋 시트 FL4-2314-000 부착·압착.",
+        "0A0A 잼(55시리즈) — PS39 하네스가 프레임 중계 커넥터를 지나는 구간의 변형 핀 확인·교정.",
+        "0106 잼(흑백만) — ITB 구동 벨트 기어 파손 확인·교체. 수동 급지 스큐는 셔터 FE4-5153-000 + 가이드 FL1-0724-010 동시 교체.",
+        "1F87 잼(이너피니셔) — 내부 사이드 플레이트 HP 센서 케이블 탈락 → 4G3-0671-010 교체. 110A/1109 잼(새들 피니셔)은 PS401 센서 재장착."
       ],
       w: "잼 해제 후 같은 위치에서 반복되면 롤러보다 센서·부싱처럼 눈에 안 띄는 곳부터 보세요. 용지가 없는데 잼이 뜨면 센서를 가리는 이물을 의심하세요.",
       x: [
@@ -1276,7 +1282,10 @@ window.CANON_ERR = {
         "전사벨트·전사롤러 상태와 패치센서 청소(앞·중간·뒤 3개, 35/37시리즈는 앞·뒤 2개) — 화상 위치 틀어짐도 여기서 잡힌다.",
         "정착 불량(글씨 지워짐·번짐) — 필름 교체 시 구리스 세척 후 재도포, 세라믹 히터 베이스판 상처 확인, 필요하면 용지 종류별 온도조정(+15도).",
         "C58 빽깔림(바탕깔림) — 드럼 전면 핀 접점부 이탈 확인·조정(안 되면 드럼 NPG-83 교체) 또는 레이저 플랫 케이블(FK4-4466) 교체.",
-        "IRAC5840 4줄·이미지 확대 — 8시간 이상 미사용·고온다습·수면모드 복귀 후 첫 출력에서 생기면 DC-CON 펌웨어를 10.04 이후(최신 15.14)로 업그레이드."
+        "IRAC5840 4줄·이미지 확대 — 8시간 이상 미사용·고온다습·수면모드 복귀 후 첫 출력에서 생기면 DC-CON 펌웨어를 10.04 이후(최신 15.14)로 업그레이드.",
+        "94mm 간격 가로줄(하프톤) — [본체 내부 청소] 실행(약 130초), 부족하면 반복. Bk 하프톤 120mm 가로 백선은 용지 설정을 Heavy 2(129~150g/m²)로 변경.",
+        "폭 305mm(12인치) 이상 용지 앞뒤 가장자리 줄 — 현상기 Side End Seal 부착. ADF 연속 단면 스캔 화상 밀림은 스트림 리드 글래스 FL3-4769-000 교체.",
+        "컬러 겹침(색 어긋남) — 시스템 펌웨어 Ver.28.02 → Ver.32.10 업그레이드. 원고 크기가 크게 인식되면 원고대 유리 양면 청소(문서 크기 포토 센서 FK4-4384 상단 먼지)."
       ],
       w: "드럼·벨트를 갈아도 그대로면 레이저 경로 이물부터 보세요. 부품을 갈수록 원인을 놓치기 쉽습니다.",
       x: [
@@ -1311,7 +1320,9 @@ window.CANON_ERR = {
         "특정 문서만 설정과 다르게 출력되면(예: 1매를 눌렀는데 100매) 소프트웨어 인쇄 설정이 드라이버보다 우선된 것이다. 해당 프로그램의 인쇄 기본 설정에서 매수를 1매로 바꾸고 파일을 다시 저장한다.",
         "화질 조정: 복사 선명도([조정/유지보수] > [화질조정] > 풀컬러 인쇄 시 선명도 조정 > 레벨2 / [기타기능] > [원터치 조정] > 선명하게), 계조보정 실패 시 [풀보정 시 초기화] 후 풀보정 재실행, 녹색이 노랗게 보일 때 [농도] > [조정] > [컬러별 조정]에서 그린 조정.",
         "Inner Finisher-H1 설치: 설치 공간(좌 500mm·후 100mm)과 메인 전원 OFF 확인 → 포장·고정재 제거 → 본체 반전 가이드·인터페이스 커버·배지 트레이·센서 플래그 제거 → 피니셔 장착·커넥터 연결 → 레일 커버·스택 트레이·스테이플 카트리지 장착 → 전원 ON 후 버전 업데이트·급지/스테이플 동작 확인.",
-        "히터 스위치 위치: 복합기 후면 전원코드 연결부 하단(옵션카세트 연결케이블 옆)에 있고 커버가 장착돼 있으면 보이지 않는다. 57/58 시리즈는 드럼·카세트 히터가 기본 장착 — 화상불량 우려가 없으면 OFF."
+        "히터 스위치 위치: 복합기 후면 전원코드 연결부 하단(옵션카세트 연결케이블 옆)에 있고 커버가 장착돼 있으면 보이지 않는다. 57/58 시리즈는 드럼·카세트 히터가 기본 장착 — 화상불량 우려가 없으면 OFF.",
+        "북클릿 소량 접힘 위치 어긋남 — 롤러 가이드 FL1-5052-000 + 새들 스토퍼 FM1-R635-000 교체 후 새들 접힘·바느질 위치 조정. 이너피니셔 설치 후 스테이플 안 됨 — 배출구로 A4 약 20장을 밀어 넣어 리턴 벨트 가이드 빼냄.",
+        "조기 토너 교체 메시지 — 서비스 Lv2 COPIER > OPTION > USER > LVL2 > TRNBRXGR. Copy Card Reader-F1 미인식 — ACCESS MANAGEMENT SYSTEM OFF. PC 인쇄 안 됨(Forced Hold) — [기능 설정] > [인쇄] > [Forced Hold] OFF."
       ],
       w: "설정 화면은 기종·펌웨어에 따라 메뉴 이름이 조금 다를 수 있습니다. 작업 전 기기의 설정값(종이 종류별 정착 온도 등)을 메모해 두고 되돌릴 수 있게 하세요.",
       x: [
@@ -1329,7 +1340,10 @@ window.CANON_ERR = {
         "우도어 오픈알람 — DRUM DRIVER PCB의 J217·J222 소켓 확인 및 PCB 교체. 전면커버 오픈알람 — J206 소켓 확인 및 PCB 교체.",
         "0A0A 잼 — DRUM DRIVER PCB의 J204 소켓 확인 및 PCB 교체. PCB 소켓 번호는 주요 PCB 소켓 정보 사진 참고.",
         "드럼 인식불량(드럼 1,2,3,4를 세트해 주세요) — 인식 프로그램 충돌이 원인. 서비스 모드에서 DCON CLEAR 실행(전 커버 값 입력 및 보정 작업 필요).",
-        "후면 소음 — 구동 시 후면 하단 소음은 페토너 드라이브 불량. 페토너 드라이브(FM1-R560) 교체. ① 고압파워 서플라이 제거 ② 파워 서플라이 제거 ③ 페토너 드라이브 제거 순."
+        "후면 소음 — 구동 시 후면 하단 소음은 페토너 드라이브 불량. 페토너 드라이브(FM1-R560) 교체. ① 고압파워 서플라이 제거 ② 파워 서플라이 제거 ③ 페토너 드라이브 제거 순.",
+        "Insert the toner container 표시 — 토너 도어 안쪽 커넥터 4개가 반쯤 끼워짐 → 커넥터 4개를 끝까지 밀어 넣기. 전원 ON 상태에서 프로세스 키트 탈·장착해 Drum unit may be malfunctioning이 뜨면 FRONT DRIVER PCB FM1-M832 교체.",
+        "컬러 출력 전면 붉은 바탕·백선 — RISER PCB FM1-T847-000 교체. 전원 안 들어옴 — AC 드라이버 보드 바리스터 파괴 확인·교체. 비정품 드럼 메시지 — 펌웨어 Ver.45.08 이상 업그레이드.",
+        "정착기 이상 소음 — Film Assembly 플랜지 경사: 신형 FM1-N253-010 교체(정착 필름 FM1-N253 100V/N254 120V/N255 230V — 국내 220V 발주 시 전압 확인). 피니셔 배지 시 달그락 소음 — 시트 FL0-6988-000 부착. 프로세스 유닛 폐토너 누출 — 셔터 스프링 FU2-1194-000 재장착."
       ],
       w: "소켓은 커넥터가 끝까지 꽂혔는지, 핀이 휘거나 오염되지 않았는지 눈으로 먼저 확인하세요. 소켓이 정상인데 증상이 남을 때만 PCB를 교체합니다.",
       x: [
@@ -1382,6 +1396,7 @@ window.CANON_ERR = {
     "E025-0150": { n: "호퍼 모터 오류 — ATR 출력(Vsig_ind) 40 이하 연속 검출" },
     "E025-0151": { n: "호퍼 모터 오류 — ATR 출력 231 이상 연속 검출" },
     "E025-01C0": { n: "Y 토너병 내부 도어 열림 미검출" },
+    "E025-0410": { n: "Bk 토너 카트리지 불량(갈림 소음)", c: "새 정품 카트리지도 일부(10개 중 1개꼴) 호퍼 보급 중 갈림 소음", a: ["다른 새 토너 카트리지로 교체", "E025-0410 단독이면 카트리지를 충분히 흔들어 재장착"] },
     "E027-0100": { n: "Y 현상기 토너 공급 불량" },
     "E029-1000": { n: "패치 센서 오류 — B&W용 LED 광량 이상" },
     "E029-1001": { n: "패치 센서 오류 — 컬러용 LED 광량 이상" },
@@ -1416,7 +1431,7 @@ window.CANON_ERR = {
     "E202-0001": { n: "리더 스캔 시작 시 홈포지션 미검출" },
     "E202-0002": { n: "리더 스캔 완료 시 홈포지션 미검출" },
     "E202-0003~0004": { n: "리더 작업 시작·완료 시 위치 이상" },
-    "E202-0101~0102": { n: "DADF 스캔 시작·완료 시 홈포지션 미검출" },
+    "E202-0101~0102": { n: "DADF 스캔 시작·완료 시 홈포지션 미검출", c: "DADF 24T 클러치 기어가 접착력 부족으로 축에서 이탈(000x·004x 잼 동반)", a: ["E202-010x-04: GLASS CLUTCH ASS'Y FM1-V354-000 교체", "000x/004x 잼: PICK CLUTCH ASS'Y FM1-V357-000 교체(구 FC0-3787-000 24T 기어)", "E링 재사용 금지, 부싱 홈 방향을 시트메탈 홈에 맞춰 재조립"] },
     "E227-0001": { n: "전원 ON 시 리더 컨트롤러 24V 미검출" },
     "E227-0101": { n: "전원 ON 시 DADF Driver PCB 24V 미검출" },
     "E240-0002": { n: "메인 ↔ DC 컨트롤러 통신 오류" },
@@ -1425,9 +1440,9 @@ window.CANON_ERR = {
     "E248-0003": { n: "쓰기 완료 후 검사에서 오류" },
     "E260-0001": { n: "기동 시 3.3VA 전원 이상" },
     "E260-0002": { n: "CPU 기동 시 5V 전원 이상" },
-    "E280-0001~0002": { n: "리더 ↔ 스캐너 유닛 통신 미완료 · FFC 단선" },
+    "E280-0001~0002": { n: "리더 ↔ 스캐너 유닛 통신 미완료 · FFC 단선", c: "리더 FFC가 들떠 캐리지에 긁혀 손상(E280-0002·E302-0001 동반)", a: ["ADF를 열고 FFC 아래 상태 확인", "프릭션 시트 FL0-3218-010(구 -000) 또는 슬립 시트 FL1-4605-000을 리더 프레임 내벽에 부착", "원고대 유리 재장착 후 전원 ON이면 스캐너 유닛 자동 홈 복귀"] },
     "E280-0101~0102": { n: "리더 ↔ DADF 스캐너 유닛 통신 미완료 · FFC 단선" },
-    "E302-0001~0002": { n: "원고 앞면 백색·흑색 셰이딩 오류" },
+    "E302-0001~0002": { n: "원고 앞면 백색·흑색 셰이딩 오류", a: ["스캐너 유닛(신형) 교체 후 E302-0001이면 교체 전 본체 펌웨어를 업그레이드(R-CON ≥ Ver.44.01, C5800 MN-CONT ≥ Ver.17.07)", "평판 유리·스트림 리드 유리·백색 기준판·미러 청소 후 셰이딩 재실행"] },
     "E302-0101~0102": { n: "원고 뒷면 백색·흑색 셰이딩 오류" },
     "E400-0001~0002": { n: "리더 컨트롤러 ↔ DADF Driver PCB 통신 오류" },
     "E400-0003": { n: "리더 ↔ DADF 하네스 단선" },
@@ -1441,7 +1456,7 @@ window.CANON_ERR = {
     "E503-0031~0032": { n: "피니셔 ↔ 펀처 유닛 통신 오류" },
     "E503-0061~0062": { n: "Finisher Controller PCB 내부 IC 통신 오류" },
     "E505-0001": { n: "피니셔 기록값과 읽기값이 다름" },
-    "E514-0002": { n: "어시스트 HP 센서(PS7) ON 미검출" },
+    "E514-0002": { n: "어시스트 HP 센서(PS7) ON 미검출", c: "이너피니셔 어시스트 클로 위상 어긋남·정렬판 폭 조정 불량(E514-0002·1C14 잼)", a: ["SORTER > ADJUST > INF-ALG1(A4)/INF-ALG2(LTR)에 -50 입력 → 정렬판이 정렬 위치 +5.0mm에서 정지", "용지 1장을 넣어 앞뒤 정렬판 간격(gap) 측정 → 보정값 gap(mm)×10-50 입력(2.0→-30, 3.0→-20, 4.0→-10, 5.0→0)", "어시스트 클로가 어긋나면 어시스트 유닛 FM1-P015-010 교체", "1매 원고 10세트 출력으로 확인"] },
     "E514-8001": { n: "어시스트 모터가 HP 센서에서 벗어나지 못함" },
     "E514-8002": { n: "종이끝 어시스트 벨트 미검출" },
     "E516-0001~0002": { n: "종이 접기 패들 HP 센서 OFF·ON 미검출" },
@@ -1459,7 +1474,7 @@ window.CANON_ERR = {
     "E583-8001~8002": { n: "보조 가이드 HP 센서 OFF·ON 미검출" },
     "E590-0002": { n: "펀치 초기화 정지 후 HP 센서 미검출" },
     "E590-8001~8002": { n: "펀치 모터 0.2초 내 HP 센서 OFF·미검출" },
-    "E593-0001~0002": { n: "가로등록 모터 37mm 이동 시 센서 미검출" },
+    "E593-0001~0002": { n: "가로등록 모터 37mm 이동 시 센서 미검출", a: ["Inner Puncher 설치 후라면 펀처 뒤쪽 센서 커넥터 탈락 확인 → 재연결", "Punch Horizontal Registration HP 센서(S1)·모터(M1) 확인"] },
     "E593-8001~8002": { n: "펀치 시프트 9mm·37mm 이동 시 센서 미검출" },
     "E5F0-8001~8002": { n: "중철 종이끝 스토퍼 HP 센서 OFF·ON 미검출" },
     "E5F1-8003": { n: "중철 배지 모터 0.2초 이상 락" },
@@ -1468,7 +1483,7 @@ window.CANON_ERR = {
     "E5F6-8001~8003": { n: "중철 접이·종이 밀기 모터·클록 센서 미검출" },
     "E5F8-8001~8002": { n: "중철 전환 레버 모터 HP 센서 미검출" },
     "E5FA-8001~8002": { n: "중철 그리퍼 모터 HP 센서 미검출" },
-    "E602-0001": { n: "HDD Ready 실패·미포맷 (시스템 미기동)" },
+    "E602-0001": { n: "HDD Ready 실패·미포맷 (시스템 미기동)", a: ["250GB SATA HDD 장착(320GB 가능 의견) 후 SST로 포맷·펌웨어 설치", "재부팅 시 메인 컨트롤러 Flash PCB의 펌웨어가 HDD로 자동 기록", "비정품 HDD는 E602-5002로 걸릴 수 있어 정품 HDD 사용 권장"] },
     "E602-1201~1211": { n: "라이선스 관련 영역 — HD-CHECK만으로는 재발 잦음, 부품 교환까지 진행" },
     "E602-1301~1311": { n: "시스템 영역 — HD-CHECK만으로는 재발 잦음, 부품 교환까지 진행" },
     "E602-2000": { n: "기동 후 파일시스템 I/O 오류" },
@@ -1487,13 +1502,14 @@ window.CANON_ERR = {
     "E614-0006": { n: "Bootable 미발견" },
     "E615-0001": { n: "암호화 라이브러리 자가진단 오류" },
     "E674-0001~0002": { n: "팩스 보드 통신 오류(규정 획수)" },
-    "E674-0100": { n: "팩스 통신정보 쓰기 실패 — 전원 OFF/ON, 반복 시 팩스 올클리어" },
+    "E674-0100": { n: "팩스 통신정보 쓰기 실패 — FAX ALL CLEAR 직후 잡 취소 시 발생", c: "FAX ALL CLEAR 직후 남은 잡을 취소해 FAX 이력 데이터 불일치", a: ["서비스 모드 FAX > Clear > ALL 재실행", "잡 조작 없이 전원 OFF/ON"] },
     "E674-0300~0301": { n: "IP Fax 라이선스와 보드 구성 불일치" },
     "E677-0001~0003": { n: "프린트 서버 배기팬 이상" },
     "E677-0004~0010": { n: "프린트 서버 CPU 팬 이상" },
     "E677-0080": { n: "기동 시 마더보드 체크 오류" },
     "E713-0010": { n: "피니셔 통신 타임아웃" },
     "E713-0011": { n: "NACK 재전송 연속 검출" },
+    "E713-0030": { n: "북클릿 피니셔 연결 후 통신 오류", c: "피니셔 데이터 케이블 이상", a: ["케이블 분리 시 에러가 남지 않으면 케이블 점검·교체"] },
     "E719-0004": { n: "코인벤더 미지원 기종에 연결 — 분리" },
     "E719-0031": { n: "신형 카드리더 기동 통신 실패 — CLEAR > CARD 후 CLEAR > ERR" },
     "E719-0032": { n: "운용 중 카드리더 통신 실패" },
@@ -1528,11 +1544,13 @@ window.CANON_ERR = {
     "E806-0000~0001": { n: "배지팬 1·2 회전 오류" },
     "E806-0002": { n: "2차 전사 배기팬 회전 오류" },
     "E807-0000~0001": { n: "공정 카트리지 팬(후·전) 회전 오류" },
+    "E807-0003": { n: "UFP Auxiliary Collection Fan 회전 오류", c: "팬 회전 신호 미검출", a: ["UN54/J226 ↔ FM11/J2293 배선 확인", "UN3·UN41·UN54·팬 순으로 점검·교체"] },
     "E808-0000": { n: "정착 릴레이 ON 후 제로 크로스 신호 미검출", c: "정착 릴레이를 켰는데 제로 크로스 신호가 들어오지 않음", a: ["벽 콘센트 전압 확인 — 멀티탭이면 단독 콘센트로 바꿔 확인", "UN1/J173↔UN6/J505 하네스·커넥터 확인", "AC Driver PCB(UN6) → DC Controller PCB(UN1) 순으로 교환"] },
     "E840-0000": { n: "정착 셔터 홈포지션 오류" },
     "E880-0001~0003": { n: "컨트롤러 팬(FM11) 락 검출" },
     "E880-0005": { n: "HDD 쿨링팬 락" },
     "E881-0001": { n: "메인 컨트롤러 CPU 온도 이상" },
+    "E882-0001": { n: "메인 전원 스위치 오류(솔레노이드 미작동)", a: ["메인보드 퓨즈(FU1) 확인", "하네스 UN41/J3 ↔ SW16 확인", "메인 스위치 유닛 → 메인보드 순으로 교체"] },
     "E882-0002": { n: "메인 전원 스위치 오류 — 전원이 OFF 되지 않음" },
     "E996-0071": { n: "ADF 잼 로그 수집 요청" },
     "E996-0CA1~0CA7": { n: "프린터 연속 잼 로그 수집 요청" },
@@ -2258,54 +2276,104 @@ window.CANON_ERR = {
       '<p class="ec-foot">기기 상태 코드: ' + Object.keys(ERR.status || {}).map(function (k) { return k + '=' + ERR.status[k]; }).join(' · ') + '</p></details>';
   }
 
-  function errGuideHtml() {
-    var picks = ['E001', 'E020', 'E025', 'E100', 'E197', 'E202', 'E602', 'E744', 'E808', 'E881'];
-    return '<div class="ec-guide">코드(예: <b>E808</b> · <b>E808-0000</b>) 또는 증상을 넣어 보세요. <b>정착</b> · <b>팬</b> · <b>토너</b> · <b>HDD</b> · <b>우도어</b> · <b>빽깔림</b> 처럼 한글 단어로도 찾힙니다.<br>코드가 없는 증상은 위의 <b>공통 증상 그룹</b>(DOOR 문열림 · JAM 잠 · IQ 화상 · HV 고압 · SETUP 설치·설정 · PCB 보드·구동)에서 보세요.</div>' +
-      '<div class="ec-58note">iR-ADV C58 시리즈 전용 해결사례는 상단 <b>[iR-ADV 58 전용]</b> 탭이나 툴바 <b>[iR-ADV 58]</b> 버튼에서 따로 볼 수 있습니다.</div>' +
-      '<div class="ec-subs" style="margin-top:10px">' + picks.map(function (c) {
-        var e = (ERR && ERR.main) ? ERR.main[c] : null;
-        return e ? '<button class="ec-sub" type="button" data-err="' + c + '">' + c + ' ' + esc(e.n) + '</button>' : '';
-      }).join('') + '</div>' +
-      errAlertTableHtml();
-  }
-
-  /* 공통 증상 그룹 바로가기 (DOOR · JAM · IQ · HV · SETUP) */
-  var ERR_GRP_ORDER = ['DOOR', 'JAM', 'IQ', 'HV', 'SETUP', 'PCB'];
+  /* ── 해결사례 목록 정렬 (v1.9.2) ─────────────────────────
+     에러코드 오름차순(E001 … E996) → 공통 증상 그룹(DOOR·HV·IQ·JAM·PCB·SETUP) 순으로 통일한다. */
+  var ERR_GRP_DICT_ORDER = ['DOOR', 'HV', 'IQ', 'JAM', 'PCB', 'SETUP'];
   var ERR_GRP_SHORT = { DOOR: '문열림', JAM: '용지걸림', IQ: '화상품질', HV: '고압·누전', SETUP: '설치·설정', PCB: '보드·구동' };
+  function errChipKey(code) {
+    var k = errNorm(code);
+    return errIsCode(k) ? k.slice(0, 4) : k;
+  }
+  function errCodeSortKey(code) {
+    var k = errChipKey(code);
+    return [errIsCode(k) ? 0 : 1, k];
+  }
+  function errCmpCode(a, b) {
+    var ka = errCodeSortKey(a), kb = errCodeSortKey(b);
+    if (ka[0] !== kb[0]) return ka[0] - kb[0];
+    return ka[1] < kb[1] ? -1 : (ka[1] > kb[1] ? 1 : 0);
+  }
+  function errCaseCmp(a, b) {
+    var ka = errCodeSortKey(a && a.code), kb = errCodeSortKey(b && b.code);
+    if (ka[0] !== kb[0]) return ka[0] - kb[0];
+    if (ka[1] !== kb[1]) return ka[1] < kb[1] ? -1 : 1;
+    var ca = errNorm(a && a.code), cb = errNorm(b && b.code);
+    if (ca !== cb) return ca < cb ? -1 : 1;
+    return Number((b && b.id) || 0) - Number((a && a.id) || 0);
+  }
+  function errScopeCases() {
+    var list = state.errCases || [];
+    if (state.errScope === 'all') return list.slice();
+    return list.filter(function (c) { return !is58Case(c); });
+  }
+  function errChipCounts() {
+    var cases = errScopeCases(), counts = {};
+    cases.forEach(function (c) {
+      var k = errChipKey(c.code);
+      if (k) counts[k] = (counts[k] || 0) + 1;
+    });
+    return { cases: cases, counts: counts };
+  }
+  /* [에러 코드] 코드 칩 — 전체 + 사례가 있는 E코드(오름차순) + 공통 증상 그룹(DOOR·HV·IQ·JAM·PCB·SETUP). */
   function renderErrGroups() {
     var box = document.getElementById('errGroups');
     if (!box) return;
-    if (!ERR || !ERR.grp) { box.innerHTML = ''; return; }
-    box.innerHTML = ERR_GRP_ORDER.filter(function (k) { return !!ERR.grp[k]; }).map(function (k) {
-      return '<button class="ec-grp" type="button" data-err="' + k + '" aria-pressed="false" title="' +
-        esc(ERR.grp[k].n) + '">' + k + ' <span>' + esc(ERR_GRP_SHORT[k] || ERR.grp[k].n) + '</span></button>';
-    }).join('');
+    var info = errChipCounts();
+    var cur = errNorm(document.getElementById('errInput').value);
+    var keys = Object.keys(info.counts).filter(function (k) { return errIsCode(k); });
+    keys.sort(errCmpCode);
+    var grps = ERR_GRP_DICT_ORDER.filter(function (g) { return (ERR && ERR.grp && ERR.grp[g]) || info.counts[g]; });
+    var html = '<button class="ec-58chip" type="button" data-err="" aria-pressed="' + (cur === '' ? 'true' : 'false') + '">전체<span>' + info.cases.length + '</span></button>';
+    keys.concat(grps).forEach(function (k) {
+      var ttl = (ERR && ERR.grp && ERR.grp[k] && ERR.grp[k].n) || ((ERR && ERR.main && ERR.main[k] && ERR.main[k].n) || '');
+      html += '<button class="ec-58chip" type="button" data-err="' + esc(k) + '" aria-pressed="' + (cur === k ? 'true' : 'false') + '" title="' + esc(ttl) + '">' + esc(k) + '<span>' + (info.counts[k] || 0) + '</span></button>';
+    });
+    box.innerHTML = html;
   }
   function markErrGroups() {
     var box = document.getElementById('errGroups');
     if (!box) return;
     var cur = errNorm(document.getElementById('errInput').value);
     Array.prototype.forEach.call(box.querySelectorAll('[data-err]'), function (b) {
-      b.setAttribute('aria-pressed', b.dataset.err === cur ? 'true' : 'false');
+      b.setAttribute('aria-pressed', (b.dataset.err || '') === cur ? 'true' : 'false');
     });
   }
+  function errListSplit(note, code) {
+    var s = String(note || '');
+    var i = s.indexOf(' — ');
+    if (i > 0 && i <= 50) return [s.slice(0, i), s.slice(i + 3)];
+    var j = s.indexOf('. ');
+    if (j > 0 && j <= 44) return [s.slice(0, j + 1), s.slice(j + 2)];
+    var e = code ? errEntry(code) : null;
+    var nm = (e && ((e.entry && e.entry.n) || (e.main && e.main.n))) || '';
+    return [nm, s];
+  }
+  /* [에러 코드] 기본 화면 — 55·57 해결사례 전체를 에러코드 순서대로 펼친다. */
+  function errDictOverviewHtml() {
+    var cases = errScopeCases().sort(errCaseCmp);
+    var scopeLab = state.errScope === 'all' ? '전체(58 포함)' : '55·57';
+    var html = '<div class="ec-58count">' + scopeLab + ' 현장 해결사례 ' + cases.length + '건 · 에러코드 순</div>';
+    if (!cases.length) {
+      html += '<div class="ec-empty">해결사례가 아직 없습니다.</div>';
+    } else {
+      html += '<div class="ec-58grid">' + cases.map(err58Card).join('') + '</div>';
+    }
+    html += '<div class="ec-guide" style="margin-top:10px">위 코드 칩이나 코드(예: <b>E808</b>)·증상(정착·팬·토너·문열림)을 검색하면 <b>사전 설명과 조치</b>를 함께 보여 줍니다. 코드가 없는 증상은 <b>공통 증상 그룹</b>(DOOR·HV·IQ·JAM·PCB·SETUP)으로 모았습니다.<br>iR-ADV C58 시리즈 전용 해결사례는 상단 <b>[iR-ADV 58 전용]</b> 탭에서 따로 볼 수 있습니다.</div>' +
+      errAlertTableHtml();
+    return html;
+  }
 
-  /* ── iR-ADV 58 전용 보기 (v1.9.0) ─────────────────────────
-     58시리즈(model에 58) 해결사례만 모아 한눈에 펼치고, 코드 칩·증상 키워드로 거른다. */
-  var ERR58_ORDER = ['DOOR', 'JAM', 'IQ', 'PCB', 'SETUP', 'E009', 'E020', 'E021', 'E197', 'E350', 'E753'];
+  /* ── iR-ADV 58 전용 보기 (v1.9.0 · 정렬 v1.9.2) ───────────────
+     58시리즈(model에 58) 해결사례만 모아 한눈에 펼치고, 코드 칩·증상 키워드로 거른다.
+     목록과 코드 칩은 에러코드 오름차순(E코드 → 공통 그룹)으로 정렬한다. */
   function err58All() { return (state.errCases || []).filter(is58Case); }
   function err58Codes() {
     var seen = {}, out = [];
     err58All().forEach(function (c) {
-      var k = errNorm(c.code);
+      var k = errChipKey(c.code);
       if (k && !seen[k]) { seen[k] = 1; out.push(k); }
     });
-    out.sort(function (a, b) {
-      var ia = ERR58_ORDER.indexOf(a), ib = ERR58_ORDER.indexOf(b);
-      if (ia < 0) ia = 99; if (ib < 0) ib = 99;
-      return ia - ib || a.localeCompare(b);
-    });
-    return out;
+    return out.sort(errCmpCode);
   }
   function renderErr58Codes() {
     var bar = document.getElementById('err58Codes');
@@ -2315,19 +2383,16 @@ window.CANON_ERR = {
     var all = err58All();
     var html = '<button class="ec-58chip" type="button" data-58code="" aria-pressed="' + (state.err58Code === '' ? 'true' : 'false') + '">전체<span>' + all.length + '</span></button>';
     err58Codes().forEach(function (k) {
-      var n = all.filter(function (c) { return errNorm(c.code) === k; }).length;
+      var n = all.filter(function (c) { return errChipKey(c.code) === k; }).length;
       html += '<button class="ec-58chip" type="button" data-58code="' + esc(k) + '" aria-pressed="' + (state.err58Code === k ? 'true' : 'false') + '">' + esc(k) + '<span>' + n + '</span></button>';
     });
     bar.innerHTML = html;
   }
-  function err58Split(note) {
-    var s = String(note || '');
-    var i = s.indexOf(' — ');
-    if (i > 0 && i <= 50) return [s.slice(0, i), s.slice(i + 3)];
-    return [cutText(s, 34), s];
+  function err58Split(note, code) {
+    return errListSplit(note, code);
   }
   function err58Card(c) {
-    var t = err58Split(c.note);
+    var t = err58Split(c.note, c.code);
     var photos = casePhotos(c);
     return '<div class="ec-card ec-58card" data-case-id="' + esc(String(c.id || '')) + '">' +
       '<div class="ec-head"><span class="ec-code">' + esc(c.code || '') + '</span>' +
@@ -2353,7 +2418,7 @@ window.CANON_ERR = {
       var hay = (String(c.code || '') + ' ' + String(c.model || '') + ' ' + String(c.note || '')).toLowerCase();
       for (var i = 0; i < words.length; i++) { if (hay.indexOf(words[i]) < 0) return false; }
       return true;
-    }).sort(function (a, b) { return Number(b.id || 0) - Number(a.id || 0); });
+    }).sort(errCaseCmp);
     renderErr58Codes();
     var html = '<div class="ec-58count">iR-ADV 58 시리즈 현장 해결사례 ' + list.length + '건' +
       (code ? ' · ' + esc(code) : '') + (raw ? ' · 검색 “' + esc(raw) + '”' : '') + '</div>';
@@ -2394,7 +2459,7 @@ window.CANON_ERR = {
       if (scope) scope.hidden = true;
     } else {
       if (title) title.textContent = '캐논 에러 코드 사전';
-      if (hint) hint.innerHTML = '기기에 뜬 코드를 그대로 넣으면 <b>한글 원인</b>과 <b>현장 1차 점검 순서</b>가 나옵니다. 코드가 없는 증상은 아래 <b>공통 증상 그룹</b>에서 찾으세요. (C5560i·C5550i 기준)';
+      if (hint) hint.innerHTML = '기기에 뜬 코드를 그대로 넣으면 <b>한글 원인</b>과 <b>현장 1차 점검 순서</b>가 나옵니다. 아래에 55·57 <b>현장 해결사례 전체</b>가 <b>에러코드 순서대로</b> 펼쳐집니다. (C5560i·C5550i 기준)';
       if (input) input.placeholder = '예) E808 / DOOR / 문열림 / 정착 / 팬 / 토너';
       if (grp) grp.hidden = false;
       if (scope) scope.hidden = false;
@@ -2408,12 +2473,13 @@ window.CANON_ERR = {
     var q = document.getElementById('errInput').value.trim();
     if (state.errMode === '58') { runErr58View(); return; }
     renderErr58Codes();
+    renderErrGroups();
     markErrGroups();
     if (!ERR) {
       box.innerHTML = '<div class="ec-empty">에러 코드 사전을 불러오지 못했습니다.<br>페이지를 새로 고침해 주세요.</div>';
       return;
     }
-    if (!q) { box.innerHTML = errGuideHtml(); return; }
+    if (!q) { box.innerHTML = errDictOverviewHtml(); return; }
     var cards = errSearch(q);
     if (!cards.length) {
       box.innerHTML = '<div class="ec-empty"><b>' + esc(q) + '</b> — 사전에서 찾지 못했습니다.<br>' +
