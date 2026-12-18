@@ -1977,7 +1977,7 @@ window.CANON_ERR = {
     var list = c.photos;
     if (typeof list === 'string') { try { list = JSON.parse(list); } catch (e) { return []; } }
     if (!Array.isArray(list)) return [];
-    return list.filter(function (k) { return typeof k === 'string' && k.indexOf('error-cases/') === 0; }).slice(0, 3);
+    return list.filter(function (k) { return typeof k === 'string' && k.indexOf('error-cases/') === 0; }).slice(0, 5);
   }
   function casePhotoUrl(key) {
     return API_BASES[state.base] + '/api/error-cases/photo/' + String(key).split('/').map(encodeURIComponent).join('/');
@@ -2011,7 +2011,7 @@ window.CANON_ERR = {
       '<input type="text" data-case-model maxlength="60" placeholder="기종 (선택)" aria-label="기종">' +
       '<textarea data-case-note maxlength="300" placeholder="해결 내용 — 예: 콘센트 단독 연결로 해결" aria-label="해결 내용"></textarea>' +
       '<div class="ec-photo-pick"><button class="btn btn-ghost btn-sm" type="button" data-case-pick="' + code + '">📷 사진 추가</button>' +
-      '<span class="ec-photo-hint">최대 3장 · 긴 변 1000px로 자동 축소</span>' +
+      '<span class="ec-photo-hint">최대 5장 · 긴 변 1000px로 자동 축소</span>' +
       '<input type="file" accept="image/*" multiple data-case-file hidden aria-label="해결사례 사진 선택"></div>' +
       '<div class="ec-photo-thumbs" data-case-thumbs></div>' +
       '<div class="msg" data-case-msg></div>' +
