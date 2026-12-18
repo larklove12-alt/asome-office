@@ -312,6 +312,37 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
 .ec-more td{padding:4px 5px; border-bottom:1px solid #f1f5fa; font-weight:600; color:var(--body)}
 .ec-more td:first-child{font-variant-numeric:tabular-nums; font-weight:800; color:var(--ink-2); width:44px}
 
+/* ── iR-ADV 58 전용 보기 (v1.9.0) ───────────────────────── */
+.ec-tabs{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+.ec-tab{flex:1; min-width:120px; height:38px; border-radius:10px; border:1.5px solid var(--line-2); background:#fbfdff;
+  color:#54709b; font-size:.8rem; font-weight:900; letter-spacing:-.01em}
+.ec-tab .n{font-weight:700; font-size:.68rem; opacity:.8; margin-left:4px}
+.ec-tab:hover{border-color:var(--blue); color:var(--blue)}
+.ec-tab[aria-pressed="true"]{background:var(--blue); border-color:var(--blue); color:#fff}
+.ec-tab[aria-pressed="true"] .n{opacity:.9}
+.ec-58bar{display:flex; gap:5px; flex-wrap:wrap; margin-top:10px}
+.ec-58bar[hidden]{display:none !important}
+.ec-58chip{font-size:.7rem; font-weight:900; padding:4px 9px; border-radius:999px; border:1.5px solid #f0c9cc;
+  background:#fff7f7; color:#9d1a21; font-variant-numeric:tabular-nums}
+.ec-58chip span{font-weight:700; opacity:.75; margin-left:2px}
+.ec-58chip:hover{border-color:var(--red)}
+.ec-58chip[aria-pressed="true"]{background:var(--red); border-color:var(--red); color:#fff}
+.ec-58count{font-size:.72rem; font-weight:800; color:#8093a8; margin-top:2px}
+.ec-58grid{display:grid; grid-template-columns:1fr; gap:9px}
+.ec-58card .ec-head{gap:6px}
+.ec-58card .ec-title{font-size:.82rem; font-weight:900; color:var(--ink); line-height:1.35}
+.ec-58card .ec-body{margin-top:5px; font-size:.78rem; font-weight:600; color:#3f536b; line-height:1.55; overflow-wrap:anywhere}
+.ec-58card .ec-photos{gap:6px; margin-top:7px}
+.ec-58card .ec-photo{width:84px; height:84px}
+.ec-scope-bar{display:flex; align-items:center; gap:5px; margin-top:8px; flex-wrap:wrap}
+.ec-scope-bar[hidden]{display:none !important}
+.ec-scope-lab{font-size:.68rem; font-weight:800; color:#8093a8}
+.ec-scope{font-size:.68rem; font-weight:800; padding:3px 9px; border-radius:999px; border:1px solid var(--line-2);
+  background:#fbfdff; color:#63758c}
+.ec-scope[aria-pressed="true"]{background:var(--blue); border-color:var(--blue); color:#fff}
+.ec-58note{margin-top:6px; font-size:.72rem; font-weight:700; color:#63758c; line-height:1.5}
+.ec-58link{font-weight:900; color:var(--blue); text-decoration:underline; background:none; border:0; padding:0; font-size:inherit; cursor:pointer}
+
 /* ── 토너 투입 (+1) ───────────────────────────────────── */
 .inject{display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-width:112px}
 .inj{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
@@ -754,6 +785,10 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 8h7"/><path d="M8 12h7"/><path d="M8 16h4"/></svg>
             에러 코드
           </button>
+          <button class="btn btn-ghost btn-sm" type="button" id="err58Btn" title="iR-ADV C58 시리즈 전용 현장 해결사례 (E753·E009·E197·DOOR·JAM·IQ·PCB)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 9h8"/><path d="M8 12.5h8"/><path d="M8 16h5"/></svg>
+            iR-ADV 58
+          </button>
         </div>
         <div class="panel">
           <div class="tbl-wrap">
@@ -1048,12 +1083,22 @@ main{padding:clamp(26px,4vw,42px) 0 64px}
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
     <h3 id="errTitle">캐논 에러 코드 사전</h3>
-    <p class="hint">기기에 뜬 코드를 그대로 넣으면 <b>한글 원인</b>과 <b>현장 1차 점검 순서</b>가 나옵니다. 코드가 없는 증상은 아래 <b>공통 증상 그룹</b>에서 찾으세요. (C5560i·C5550i 기준)</p>
+    <p class="hint" id="errHint">기기에 뜬 코드를 그대로 넣으면 <b>한글 원인</b>과 <b>현장 1차 점검 순서</b>가 나옵니다. 코드가 없는 증상은 아래 <b>공통 증상 그룹</b>에서 찾으세요. (C5560i·C5550i 기준)</p>
+    <div class="ec-tabs" role="tablist" aria-label="에러 자료 보기 전환">
+      <button class="ec-tab" type="button" data-ec-tab="dict" aria-pressed="true">에러 코드 사전<span class="n">55·57</span></button>
+      <button class="ec-tab" type="button" data-ec-tab="58" aria-pressed="false">iR-ADV 58 전용<span class="n">C58 시리즈</span></button>
+    </div>
     <div class="ec-search">
       <input id="errInput" type="search" inputmode="search" autocomplete="off" placeholder="예) E808 / DOOR / 문열림 / 정착 / 팬 / 토너" aria-label="에러 코드 또는 증상 검색">
       <button class="btn btn-primary btn-sm" type="button" id="errGo">찾기</button>
     </div>
     <div class="ec-grp-bar" id="errGroups" aria-label="공통 증상 그룹"></div>
+    <div class="ec-58bar" id="err58Codes" aria-label="iR-ADV 58 코드 필터" hidden></div>
+    <div class="ec-scope-bar" id="errScopeBar">
+      <span class="ec-scope-lab">해결사례 기종</span>
+      <button class="ec-scope" type="button" data-ec-scope="557" aria-pressed="true">55·57 기본</button>
+      <button class="ec-scope" type="button" data-ec-scope="all" aria-pressed="false">전체(58 포함)</button>
+    </div>
     <div class="ec-list" id="errResults"></div>
   </div>
 </div>
@@ -1180,14 +1225,15 @@ window.CANON_ERR = {
       n: "문열림 · 도어 센서/스위치",
       s: "공통 증상 그룹",
       l: "전면 도어 · 우측 커버 · 정착기 커버 · 토너 커버",
-      c: "전면 도어·우측 커버·정착기 커버·토너 커버가 열린 것으로 인식되어 복사·인쇄가 멈춤. 대개는 커버가 끝까지 안 닫혔거나 도어 검지부(액추에이터 돌기)가 어긋난 경우이고, 그다음이 보드 계통(릴레이 보드·프론트 커버 PCB·디콘 보드) 불량이다.",
+      c: "전면 도어·우측 커버(우도어)·정착기 커버·토너 커버가 열린 것으로 인식되어 복사·인쇄가 멈춤. 대개는 커버가 끝까지 안 닫혔거나 도어 검지부(액추에이터 돌기)가 어긋난 경우이고, 그다음이 보드 계통(릴레이 보드·프론트 커버 PCB·디콘 보드) 불량이다. C58 시리즈는 우도어·전면커버를 닫아도 오픈 알람이 계속되면 DRUM DRIVER PCB의 소켓(우도어 J217·J222, 전면커버 J206) 접촉 불량·PCB 교체로 잡히는 사례가 있다.",
       a: [
         "① 커버를 모두 열었다 다시 닫기 — 폐토너통·드럼·현상기·토너병이 반쯤 걸려 있으면 커버가 끝까지 닫히지 않는다. 장착 상태부터 확인.",
         "② 도어 검지부(돌기·걸쇠) 파손·이탈·유격 확인 — 문짝이 들떠 센서를 덜 누르면 검지부에 얇은 판을 덧대어 누름량을 살린다(플라스틱 우측 도어는 도어를, 전면 도어는 철판을 밀어 주는 방식).",
         "③ 도어 스위치·커넥터는 육안과 동작 확인 정도만 — 스위치 자체 불량은 현장에서 거의 없다. 구형 스위치가 누를 때 순간 열림을 만들 수 있을 때만 신형으로 교환.",
         "④ 보드 계통(현장 1순위) — 릴레이 보드(Relay PCB)·프론트 커버 PCB·디콤 보드(DC Controller PCB)의 커넥터 접촉과 보드 이상을 확인하고 교환. 문열림이 안 풀리는 증상은 대부분 이 세 곳에서 잡힌다.",
         "⑤ 파워 서플라이(전원부) 확인 — ①②④가 모두 정상인데도 문열림이 계속되면 DC 파워(24V) 출력·커넥터 접점을 점검하고, 이상이 있으면 교체.",
-        "⑥ 커버를 조립한 뒤라면 배선 눌림·쇼트 확인 — 수동 급지대 도어 검지 스위치 배선이 커버에 눌려 쇼트된 사례가 있다. 피니셔 분해 후에는 안쪽 도어 배선 찌임 확인."
+        "⑥ 커버를 조립한 뒤라면 배선 눌림·쇼트 확인 — 수동 급지대 도어 검지 스위치 배선이 커버에 눌려 쇼트된 사례가 있다. 피니셔 분해 후에는 안쪽 도어 배선 찌임 확인.",
+        "⑦ C58 시리즈 오픈 알람 — DRUM DRIVER PCB 소켓(우도어 J217·J222, 전면커버 J206) 접촉 확인 후 PCB 교체(High 70/60/50ppm FM2-X966 · Low 40ppm FM2-X967). 우도어 90도 열기는 왼쪽 레버를 위로 걸고 오른쪽 우도어 레버를 올려 연다."
       ],
       w: "보드부터 갈지 말고 커버 장착과 검지부 눌림량을 먼저 보세요. 폐토너통이 반쯤 들어가 있으면 문열림이 계속 뜨고, 도어 스위치 교체로 잡히는 일은 드뭅니다.",
       x: [
@@ -1206,7 +1252,10 @@ window.CANON_ERR = {
         "정착기 배지 센서·가이드, 반송부 우측 커버 부싱·롤러 세척(0C10).",
         "레지스트(레지) 센서 이탈·눌림과 우측 도어 홈 위치 틀어짐 확인 → 센서가 상시 눌려 있으면 가이드 컷팅으로 조치.",
         "급지 경로 이물 — 전사벨트 이음새 테이프가 들떠 센서를 가리면 용지가 없는데도 잼이 반복된다.",
-        "카세트 락 잠김·리프트 센서 이탈 확인 — 카세트가 조금씩 앞으로 나오며 용지없음이 뜨는 증상."
+        "카세트 락 잠김·리프트 센서 이탈 확인 — 카세트가 조금씩 앞으로 나오며 용지없음이 뜨는 증상.",
+        "C58 0A0A 잼 — DRUM DRIVER PCB의 J204 소켓 접촉 확인 후 PCB 교체(High FM2-X966 · Low 40ppm FM2-X967).",
+        "옵션카세트(3·4단) 용지인식불량 — 전원 ON·잔여전류 상태에서 옵션카세트를 설치하면 소켓 퓨즈가 끊긴다. PAPER FEED DRIVER PCB ASSEMBLY 교체(IRAC5840 FM2-X969 · 5850/5860/5870 FM2-X968).",
+        "C58 양면 JAM 0109 — 반전부 플래퍼를 손으로 반복해 눌러 부드럽게 움직이게 하고, 그래도 같으면 반전부(FM1-T681-000) 교체."
       ],
       w: "잼 해제 후 같은 위치에서 반복되면 롤러보다 센서·부싱처럼 눈에 안 띄는 곳부터 보세요. 용지가 없는데 잼이 뜨면 센서를 가리는 이물을 의심하세요.",
       x: [
@@ -1225,7 +1274,9 @@ window.CANON_ERR = {
         "레이저 오염 판별 — 16번 차트 농도를 128에서 50으로 낮춰 출력하면 어느 색 레이저가 오염됐는지 보인다.",
         "드럼유니트 — 흑백 글씨가 칼라처럼 연하게 나오거나 전체가 흐리면 드럼 위치 교환 또는 드럼 교체로 농도가 살아나는 경우가 많다. 드럼 스크래치·나사 미조립도 확인.",
         "전사벨트·전사롤러 상태와 패치센서 청소(앞·중간·뒤 3개, 35/37시리즈는 앞·뒤 2개) — 화상 위치 틀어짐도 여기서 잡힌다.",
-        "정착 불량(글씨 지워짐·번짐) — 필름 교체 시 구리스 세척 후 재도포, 세라믹 히터 베이스판 상처 확인, 필요하면 용지 종류별 온도조정(+15도)."
+        "정착 불량(글씨 지워짐·번짐) — 필름 교체 시 구리스 세척 후 재도포, 세라믹 히터 베이스판 상처 확인, 필요하면 용지 종류별 온도조정(+15도).",
+        "C58 빽깔림(바탕깔림) — 드럼 전면 핀 접점부 이탈 확인·조정(안 되면 드럼 NPG-83 교체) 또는 레이저 플랫 케이블(FK4-4466) 교체.",
+        "IRAC5840 4줄·이미지 확대 — 8시간 이상 미사용·고온다습·수면모드 복귀 후 첫 출력에서 생기면 DC-CON 펌웨어를 10.04 이후(최신 15.14)로 업그레이드."
       ],
       w: "드럼·벨트를 갈아도 그대로면 레이저 경로 이물부터 보세요. 부품을 갈수록 원인을 놓치기 쉽습니다.",
       x: [
@@ -1259,12 +1310,31 @@ window.CANON_ERR = {
         "SEND(스캔 송신): PC에 scan 폴더를 만들어 '이 폴더를 공유' + 사용 권한 '모든 권한' → 복사기 조작부 [스캔하여 송신] → [원터치] → [등록/편집] → [파일]에서 이름·호스트(PC IP 또는 컴퓨터 이름)·폴더 경로(역슬래시 + PC이름 + scan)·PC 계정·암호를 등록한다.",
         "특정 문서만 설정과 다르게 출력되면(예: 1매를 눌렀는데 100매) 소프트웨어 인쇄 설정이 드라이버보다 우선된 것이다. 해당 프로그램의 인쇄 기본 설정에서 매수를 1매로 바꾸고 파일을 다시 저장한다.",
         "화질 조정: 복사 선명도([조정/유지보수] > [화질조정] > 풀컬러 인쇄 시 선명도 조정 > 레벨2 / [기타기능] > [원터치 조정] > 선명하게), 계조보정 실패 시 [풀보정 시 초기화] 후 풀보정 재실행, 녹색이 노랗게 보일 때 [농도] > [조정] > [컬러별 조정]에서 그린 조정.",
-        "Inner Finisher-H1 설치: 설치 공간(좌 500mm·후 100mm)과 메인 전원 OFF 확인 → 포장·고정재 제거 → 본체 반전 가이드·인터페이스 커버·배지 트레이·센서 플래그 제거 → 피니셔 장착·커넥터 연결 → 레일 커버·스택 트레이·스테이플 카트리지 장착 → 전원 ON 후 버전 업데이트·급지/스테이플 동작 확인."
+        "Inner Finisher-H1 설치: 설치 공간(좌 500mm·후 100mm)과 메인 전원 OFF 확인 → 포장·고정재 제거 → 본체 반전 가이드·인터페이스 커버·배지 트레이·센서 플래그 제거 → 피니셔 장착·커넥터 연결 → 레일 커버·스택 트레이·스테이플 카트리지 장착 → 전원 ON 후 버전 업데이트·급지/스테이플 동작 확인.",
+        "히터 스위치 위치: 복합기 후면 전원코드 연결부 하단(옵션카세트 연결케이블 옆)에 있고 커버가 장착돼 있으면 보이지 않는다. 57/58 시리즈는 드럼·카세트 히터가 기본 장착 — 화상불량 우려가 없으면 OFF."
       ],
       w: "설정 화면은 기종·펌웨어에 따라 메뉴 이름이 조금 다를 수 있습니다. 작업 전 기기의 설정값(종이 종류별 정착 온도 등)을 메모해 두고 되돌릴 수 있게 하세요.",
       x: [
         "SEND가 안 되면 PC와 복사기가 같은 네트워크인지, 폴더 권한이 '모든 권한'인지, 폴더 경로 맨 앞에 역슬래시를 넣었는지부터 확인하세요.",
         "특정 사용자만 출력 매수가 이상하면 기기 고장이 아니라 그 PC의 프로그램 저장 설정입니다."
+      ]
+    },
+    "PCB": {
+      n: "보드 · 소켓 · 인식 · 구동 (PCB)",
+      s: "공통 증상 그룹",
+      l: "드럼 드라이버 PCB · 메인보드 · 페토너 드라이브 · 피드 드라이버 PCB",
+      c: "보드 소켓 접촉 불량·인식 프로그램 충돌·구동부 이상으로 인식 불량·소음이 나는 증상. C58 시리즈는 정착기·드럼 인식 불량과 우도어·전면커버 오픈 알람, 0A0A 잼이 DRUM DRIVER PCB 소켓 접촉 문제로 잡히는 경우가 많고, 후면 소음은 페토너 드라이브 불량에서 나온다. 주요 PCB 소켓 번호 정리도 여기에 모은다.",
+      a: [
+        "정착기 인식불량 — DRUM DRIVER PCB의 J205 소켓 접촉 확인 및 PCB 교체(High 70/60/50ppm FM2-X966 · Low 40ppm FM2-X967).",
+        "우도어 오픈알람 — DRUM DRIVER PCB의 J217·J222 소켓 확인 및 PCB 교체. 전면커버 오픈알람 — J206 소켓 확인 및 PCB 교체.",
+        "0A0A 잼 — DRUM DRIVER PCB의 J204 소켓 확인 및 PCB 교체. PCB 소켓 번호는 주요 PCB 소켓 정보 사진 참고.",
+        "드럼 인식불량(드럼 1,2,3,4를 세트해 주세요) — 인식 프로그램 충돌이 원인. 서비스 모드에서 DCON CLEAR 실행(전 커버 값 입력 및 보정 작업 필요).",
+        "후면 소음 — 구동 시 후면 하단 소음은 페토너 드라이브 불량. 페토너 드라이브(FM1-R560) 교체. ① 고압파워 서플라이 제거 ② 파워 서플라이 제거 ③ 페토너 드라이브 제거 순."
+      ],
+      w: "소켓은 커넥터가 끝까지 꽂혔는지, 핀이 휘거나 오염되지 않았는지 눈으로 먼저 확인하세요. 소켓이 정상인데 증상이 남을 때만 PCB를 교체합니다.",
+      x: [
+        "C58에서 오픈 알람·인식 불량·0A0A 잼이 함께 들쭉날쭉하면 DRUM DRIVER PCB 소켓 접촉을 먼저 의심하세요.",
+        "메인보드 소켓(메인보드·FEED DRIVER PCB·DRUM DRIVER PCB 번호)은 주요 PCB 소켓 정보 사진으로 바로 확인할 수 있습니다."
       ]
     }
   },
@@ -1341,6 +1411,8 @@ window.CANON_ERR = {
     "E197-2002": { n: "DC 컨트롤러 ↔ Front Driver PCB 통신 오류" },
     "E197-2003": { n: "DC 컨트롤러 ↔ Main Controller PCB 통신 오류" },
     "E197-2004~2005": { n: "DC 컨트롤러 ↔ Feed/Drum Driver PCB 통신 오류" },
+    "E197-2004": { n: "DC 컨트롤러 ↔ Feed/Drum Driver PCB 통신 오류" },
+    "E197-2005": { n: "DC 컨트롤러 ↔ Feed/Drum Driver PCB 통신 오류", c: "C58 현장: 레이저·드럼 드라이버 PCB·메인보드를 바꿔도 계속되면 레이저 플랫 케이블(FK4-4466-000) 교체로 해결" },
     "E202-0001": { n: "리더 스캔 시작 시 홈포지션 미검출" },
     "E202-0002": { n: "리더 스캔 완료 시 홈포지션 미검출" },
     "E202-0003~0004": { n: "리더 작업 시작·완료 시 위치 이상" },
@@ -1439,7 +1511,17 @@ window.CANON_ERR = {
     "E748-2010": { n: "IPL 미발견·HDD 미인식" },
     "E748-2011~2012": { n: "OS 미발견·세이프 모드 OS 설치 불가 — SATA Flash PCB 교환" },
     "E749-0006": { n: "옵션 구성 변경 미검출 — 전원 OFF/ON" },
-    "E753-0001": { n: "시스템 SW 업데이트 실패" },
+    "E753-0001": { n: "시스템 SW 업데이트 실패", c: "C58 현장: SST/USB 서비스 모드에서 [1] Select Version → 버전 선택 → [4] Update (Overwrite all) → (OK) 0 입력으로 재업데이트(약 10분)" },
+    "E246-0001~0005": { n: "카운터 메모리 쓰기 오류", c: "카운터 메모리 PCB 교체" },
+    "E247-0001~0004": { n: "소프트웨어 카운터 값 충돌(메모리 PCB ↔ 플래시 PCB)", c: "1. 카운터 메모리 PCB 2. 시리얼 PCB" },
+    "E350-0000~0002": { n: "시리얼 PCB 읽기 오류 — 시리얼 PCB와 메인 컨트롤러 PCB 접촉 불량", c: "1. 시리얼 PCB 2. 메인보드" },
+    "E350-3000": { n: "시리얼 PCB 읽기 오류 — 시리얼 PCB와 메인 컨트롤러 PCB 접촉 불량", c: "1. 시리얼 PCB 2. 메인보드" },
+    "E350-0003": { n: "시리얼·플래시·메모리 PCB 간 충돌", c: "시리얼 PCB 교체 후 Service Mode > FUNCTION > CLEAR > E355-CLR (레벨3: 서비스모드 Lv1 → 설정/등록 > 1 > 9 > 3)" },
+    "E354-0001~0002": { n: "시리얼·플래시·메모리 PCB 간 충돌", c: "1. 플래시 PCB 2. 카운터 메모리 PCB 3. 시리얼 PCB" },
+    "E355-0001": { n: "시리얼·플래시·메모리 PCB 간 충돌", c: "카운터 메모리 PCB 교체 후 Service Mode > FUNCTION > CLEAR > E355-CLR" },
+    "E355-0002~0003": { n: "메모리 PCB 액세스 오류", c: "카운터 메모리 PCB" },
+    "E355-0004": { n: "모델·인쇄속도와 호환되지 않는 메인 컨트롤러 PCB 장착", c: "메인보드 부품번호 확인" },
+    "E748-9000": { n: "시리얼 PCB와 플래시 PCB 사이 시리얼 충돌", c: "플래시 PCB" },
     "E760-0001": { n: "메인 컨트롤러 내부 오류" },
     "E804-0000": { n: "전원부 냉각팬(FM3) 락 검출", c: "Power Supply Cooling Fan 회전 감시에서 락 검출" },
     "E805-0000~0001": { n: "정착 배기팬 1·2 회전 오류" },
@@ -1517,6 +1599,9 @@ window.CANON_ERR = {
     errCases: [],
     errLocal: false,
     errReady: null,      /* 해결사례 첫 로드(에러 모달을 처음 열 때) */
+    errMode: 'dict',     /* 'dict' 에러 코드 사전 | '58' iR-ADV 58 전용 */
+    errScope: '557',     /* 해결사례 기종 범위: '557' 55·57 기본 | 'all' 전체(58 포함) */
+    err58Code: '',       /* iR-ADV 58 전용 화면에서 고른 코드 */
     sup: null,
     supLocal: false,
     supNeedOnly: false,
@@ -1782,13 +1867,24 @@ window.CANON_ERR = {
     return state.errReady;
   }
   function errCaseFamily(code) { return errNorm(code).slice(0, 4); }
+  /* iR-ADV 58 전용 보기 — model에 58이 들어간 사례(58시리즈 · 55·57·58시리즈) */
+  function is58Case(c) { return /58/.test(String((c && c.model) || '')); }
   function errCasesFor(code) {
     var fam = errCaseFamily(code);
     if (!fam) return [];
     return (state.errCases || []).filter(function (c) {
-      return errCaseFamily(c.code) === fam;
+      if (errCaseFamily(c.code) !== fam) return false;
+      if (state.errScope !== 'all' && is58Case(c)) return false;
+      return true;
     }).sort(function (a, b) {
       return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+    });
+  }
+  function errCases58For(code) {
+    var fam = errCaseFamily(code);
+    if (!fam) return [];
+    return (state.errCases || []).filter(function (c) {
+      return is58Case(c) && errCaseFamily(c.code) === fam;
     });
   }
   function errTipsOf(item) {
@@ -1846,6 +1942,13 @@ window.CANON_ERR = {
         tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
     }
     cases.forEach(function (c) { html += errCaseRow(c); });
+    if (state.errScope !== 'all') {
+      var hidden58 = errCases58For(item.code).length;
+      if (hidden58) {
+        html += '<div class="ec-58note">iR-ADV 58 시리즈 사례 ' + hidden58 + '건은 ' +
+          '<button class="ec-58link" type="button" data-58open="' + code + '">[iR-ADV 58]</button> 전용 화면에서 볼 수 있습니다.</div>';
+      }
+    }
     html += '<div class="ec-case-form" data-case-form="' + code + '" hidden>' +
       '<input type="text" data-case-site maxlength="60" placeholder="거래처 (선택)" aria-label="거래처">' +
       '<input type="text" data-case-model maxlength="60" placeholder="기종 (선택)" aria-label="기종">' +
@@ -2151,7 +2254,8 @@ window.CANON_ERR = {
 
   function errGuideHtml() {
     var picks = ['E001', 'E020', 'E025', 'E100', 'E197', 'E202', 'E602', 'E744', 'E808', 'E881'];
-    return '<div class="ec-guide">코드(예: <b>E808</b> · <b>E808-0000</b>) 또는 증상을 넣어 보세요. <b>정착</b> · <b>팬</b> · <b>토너</b> · <b>HDD</b> 처럼 한글 단어로도 찾힙니다.<br>코드가 없는 증상은 위의 <b>공통 증상 그룹</b>(DOOR 문열림 · JAM 잠 · IQ 화상 · HV 고압)에서 보세요.</div>' +
+    return '<div class="ec-guide">코드(예: <b>E808</b> · <b>E808-0000</b>) 또는 증상을 넣어 보세요. <b>정착</b> · <b>팬</b> · <b>토너</b> · <b>HDD</b> · <b>우도어</b> · <b>빽깔림</b> 처럼 한글 단어로도 찾힙니다.<br>코드가 없는 증상은 위의 <b>공통 증상 그룹</b>(DOOR 문열림 · JAM 잠 · IQ 화상 · HV 고압 · SETUP 설치·설정 · PCB 보드·구동)에서 보세요.</div>' +
+      '<div class="ec-58note">iR-ADV C58 시리즈 전용 해결사례는 상단 <b>[iR-ADV 58 전용]</b> 탭이나 툴바 <b>[iR-ADV 58]</b> 버튼에서 따로 볼 수 있습니다.</div>' +
       '<div class="ec-subs" style="margin-top:10px">' + picks.map(function (c) {
         var e = (ERR && ERR.main) ? ERR.main[c] : null;
         return e ? '<button class="ec-sub" type="button" data-err="' + c + '">' + c + ' ' + esc(e.n) + '</button>' : '';
@@ -2160,8 +2264,8 @@ window.CANON_ERR = {
   }
 
   /* 공통 증상 그룹 바로가기 (DOOR · JAM · IQ · HV · SETUP) */
-  var ERR_GRP_ORDER = ['DOOR', 'JAM', 'IQ', 'HV', 'SETUP'];
-  var ERR_GRP_SHORT = { DOOR: '문열림', JAM: '용지걸림', IQ: '화상품질', HV: '고압·누전', SETUP: '설치·설정' };
+  var ERR_GRP_ORDER = ['DOOR', 'JAM', 'IQ', 'HV', 'SETUP', 'PCB'];
+  var ERR_GRP_SHORT = { DOOR: '문열림', JAM: '용지걸림', IQ: '화상품질', HV: '고압·누전', SETUP: '설치·설정', PCB: '보드·구동' };
   function renderErrGroups() {
     var box = document.getElementById('errGroups');
     if (!box) return;
@@ -2180,9 +2284,124 @@ window.CANON_ERR = {
     });
   }
 
+  /* ── iR-ADV 58 전용 보기 (v1.9.0) ─────────────────────────
+     58시리즈(model에 58) 해결사례만 모아 한눈에 펼치고, 코드 칩·증상 키워드로 거른다. */
+  var ERR58_ORDER = ['DOOR', 'JAM', 'IQ', 'PCB', 'SETUP', 'E009', 'E020', 'E021', 'E197', 'E350', 'E753'];
+  function err58All() { return (state.errCases || []).filter(is58Case); }
+  function err58Codes() {
+    var seen = {}, out = [];
+    err58All().forEach(function (c) {
+      var k = errNorm(c.code);
+      if (k && !seen[k]) { seen[k] = 1; out.push(k); }
+    });
+    out.sort(function (a, b) {
+      var ia = ERR58_ORDER.indexOf(a), ib = ERR58_ORDER.indexOf(b);
+      if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+      return ia - ib || a.localeCompare(b);
+    });
+    return out;
+  }
+  function renderErr58Codes() {
+    var bar = document.getElementById('err58Codes');
+    if (!bar) return;
+    if (state.errMode !== '58') { bar.hidden = true; bar.innerHTML = ''; return; }
+    bar.hidden = false;
+    var all = err58All();
+    var html = '<button class="ec-58chip" type="button" data-58code="" aria-pressed="' + (state.err58Code === '' ? 'true' : 'false') + '">전체<span>' + all.length + '</span></button>';
+    err58Codes().forEach(function (k) {
+      var n = all.filter(function (c) { return errNorm(c.code) === k; }).length;
+      html += '<button class="ec-58chip" type="button" data-58code="' + esc(k) + '" aria-pressed="' + (state.err58Code === k ? 'true' : 'false') + '">' + esc(k) + '<span>' + n + '</span></button>';
+    });
+    bar.innerHTML = html;
+  }
+  function err58Split(note) {
+    var s = String(note || '');
+    var i = s.indexOf(' — ');
+    if (i > 0 && i <= 50) return [s.slice(0, i), s.slice(i + 3)];
+    return [cutText(s, 34), s];
+  }
+  function err58Card(c) {
+    var t = err58Split(c.note);
+    var photos = casePhotos(c);
+    return '<div class="ec-card ec-58card" data-case-id="' + esc(String(c.id || '')) + '">' +
+      '<div class="ec-head"><span class="ec-code">' + esc(c.code || '') + '</span>' +
+      (c.model ? '<span class="ec-sec">' + esc(c.model) + '</span>' : '') +
+      '<span class="ec-title">' + esc(t[0]) + '</span></div>' +
+      '<div class="ec-body">' + esc(t[1]) + '</div>' +
+      (photos.length ? '<div class="ec-photos">' + photos.map(function (k) {
+        return '<img class="ec-photo" loading="lazy" decoding="async" src="' + esc(casePhotoUrl(k)) + '"' +
+          ' data-photo="' + esc(k) + '" alt="해결사례 사진" title="눌러서 크게 보기">';
+      }).join('') + '</div>' : '') +
+      '</div>';
+  }
+  function runErr58View() {
+    var box = document.getElementById('errResults');
+    if (!box) return;
+    var input = document.getElementById('errInput');
+    var raw = input ? input.value.trim() : '';
+    var words = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    var code = state.err58Code;
+    var list = err58All().filter(function (c) {
+      if (code && errCaseFamily(c.code) !== errCaseFamily(code)) return false;
+      if (!words.length) return true;
+      var hay = (String(c.code || '') + ' ' + String(c.model || '') + ' ' + String(c.note || '')).toLowerCase();
+      for (var i = 0; i < words.length; i++) { if (hay.indexOf(words[i]) < 0) return false; }
+      return true;
+    }).sort(function (a, b) { return Number(b.id || 0) - Number(a.id || 0); });
+    renderErr58Codes();
+    var html = '<div class="ec-58count">iR-ADV 58 시리즈 현장 해결사례 ' + list.length + '건' +
+      (code ? ' · ' + esc(code) : '') + (raw ? ' · 검색 “' + esc(raw) + '”' : '') + '</div>';
+    if (!list.length) {
+      html += '<div class="ec-empty"><b>' + esc(raw || code || '사례') + '</b> — 해당하는 58시리즈 사례가 없습니다.<br>' +
+        '다른 코드(예: E753·E009·E197·DOOR·JAM·IQ·PCB)나 증상 키워드(우도어·빽깔림·소음·히터)로 찾아보세요.</div>';
+    } else {
+      html += '<div class="ec-58grid">' + list.map(err58Card).join('') + '</div>';
+    }
+    html += '<div class="ec-foot">iR-ADV C58 시리즈(IRAC5840·5850·5860·5870) 현장 수리·조치 사례입니다. 사진을 누르면 크게 볼 수 있습니다.</div>';
+    box.innerHTML = html;
+  }
+
+  function markErrScope() {
+    var bar = document.getElementById('errScopeBar');
+    if (!bar) return;
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-ec-scope]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ec-scope') === state.errScope ? 'true' : 'false');
+    });
+  }
+  function setErrMode(mode, code) {
+    state.errMode = (mode === '58') ? '58' : 'dict';
+    state.err58Code = '';
+    if (state.errMode === '58' && code) {
+      var ck = errNorm(code);
+      if (/^(DOOR|JAM|IQ|HV|PCB|SETUP)$/.test(ck) || errIsCode(ck)) state.err58Code = ck;
+    }
+    var title = document.getElementById('errTitle'), hint = document.getElementById('errHint');
+    var input = document.getElementById('errInput'), grp = document.getElementById('errGroups'), scope = document.getElementById('errScopeBar');
+    Array.prototype.forEach.call(document.querySelectorAll('.ec-tab'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ec-tab') === state.errMode ? 'true' : 'false');
+    });
+    if (state.errMode === '58') {
+      if (title) title.textContent = 'iR-ADV 58 전용 해결사례';
+      if (hint) hint.innerHTML = 'iR-ADV C58 시리즈(<b>IRAC5840·5850·5860·5870</b>) 현장 수리·조치 사례만 모았습니다. 코드 칩을 누르거나 <b>우도어 · 빽깔림 · 소음 · 히터</b> 같은 증상 키워드로 바로 찾아보세요.';
+      if (input) input.placeholder = '예) E753 / E009 / E197 / 우도어 / 빽깔림 / 소음';
+      if (grp) grp.hidden = true;
+      if (scope) scope.hidden = true;
+    } else {
+      if (title) title.textContent = '캐논 에러 코드 사전';
+      if (hint) hint.innerHTML = '기기에 뜬 코드를 그대로 넣으면 <b>한글 원인</b>과 <b>현장 1차 점검 순서</b>가 나옵니다. 코드가 없는 증상은 아래 <b>공통 증상 그룹</b>에서 찾으세요. (C5560i·C5550i 기준)';
+      if (input) input.placeholder = '예) E808 / DOOR / 문열림 / 정착 / 팬 / 토너';
+      if (grp) grp.hidden = false;
+      if (scope) scope.hidden = false;
+    }
+    markErrScope();
+    renderErr58Codes();
+  }
+
   function runErrSearch() {
     var box = document.getElementById('errResults');
     var q = document.getElementById('errInput').value.trim();
+    if (state.errMode === '58') { runErr58View(); return; }
+    renderErr58Codes();
     markErrGroups();
     if (!ERR) {
       box.innerHTML = '<div class="ec-empty">에러 코드 사전을 불러오지 못했습니다.<br>페이지를 새로 고침해 주세요.</div>';
@@ -2200,11 +2419,12 @@ window.CANON_ERR = {
   }
 
   var errModalEl = document.getElementById('errModal');
-  function openErrModal(code) {
+  function openErrModal(code, mode) {
     if (!errModalEl) return;
     errModalEl.hidden = false;
+    setErrMode(mode || 'dict', code);
     var input = document.getElementById('errInput');
-    input.value = code || '';
+    input.value = (state.errMode === '58') ? '' : (code || '');
     runErrSearch();
     if (!state.errReady) {
       /* 첫 열기: 사례를 받아 온 뒤 한 번 더 그린다(사례 적는 중이면 건드리지 않는다) */
@@ -2311,6 +2531,9 @@ window.CANON_ERR = {
     state.errReady = null;
     state.errCases = [];
     state.errLocal = false;
+    state.errMode = 'dict';
+    state.errScope = '557';
+    state.err58Code = '';
     state.sup = null;
     state.supLocal = false;
     try { pwInput.value = ''; } catch (e) {}
@@ -3566,7 +3789,38 @@ window.CANON_ERR = {
     loadAll().then(function () { b.disabled = false; toast('최신 상태로 갱신했습니다.'); }, function () { b.disabled = false; });
   });
   document.getElementById('csvBtn').addEventListener('click', exportCsv);
-  document.getElementById('errBtn').addEventListener('click', function () { openErrModal(''); });
+  document.getElementById('errBtn').addEventListener('click', function () { openErrModal('', 'dict'); });
+  document.getElementById('err58Btn').addEventListener('click', function () { openErrModal('', '58'); });
+  document.querySelectorAll('.ec-tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setErrMode(b.getAttribute('data-ec-tab'));
+      var inp = document.getElementById('errInput');
+      if (inp) inp.value = '';
+      runErrSearch();
+      try { inp.focus(); } catch (e) {}
+    });
+  });
+  (function bindErrScope() {
+    var bar = document.getElementById('errScopeBar');
+    if (!bar) return;
+    bar.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-ec-scope]');
+      if (!b) return;
+      state.errScope = b.getAttribute('data-ec-scope') === 'all' ? 'all' : '557';
+      markErrScope();
+      runErrSearch();
+    });
+  })();
+  (function bindErr58Codes() {
+    var bar = document.getElementById('err58Codes');
+    if (!bar) return;
+    bar.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-58code]');
+      if (!b) return;
+      state.err58Code = errNorm(b.getAttribute('data-58code') || '');
+      runErr58View();
+    });
+  })();
   document.getElementById('errGo').addEventListener('click', runErrSearch);
   renderErrGroups();
   (function bindErrGroups() {
@@ -3586,6 +3840,13 @@ window.CANON_ERR = {
   document.getElementById('errResults').addEventListener('click', function (ev) {
     var photo = ev.target.closest('[data-photo]');
     if (photo) { openCaseLightbox(photo.dataset.photo); return; }
+    var open58 = ev.target.closest('[data-58open]');
+    if (open58) {
+      document.getElementById('errInput').value = '';
+      setErrMode('58', open58.getAttribute('data-58open'));
+      runErrSearch();
+      return;
+    }
     var photoDel = ev.target.closest('[data-photo-del]');
     if (photoDel) {
       removeFormPhoto(photoDel.closest('[data-case-form]'), photoDel.dataset.photoDel);
