@@ -392,7 +392,21 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 .card-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
 .card-actions .btn{height:44px; font-size:.87rem; border-radius:11px; padding:0 8px; gap:6px}
 .card-actions .btn svg{width:15px; height:15px}
-.grid-note{margin-top:22px; text-align:center; font-size:.82rem; color:var(--muted)}
+.grid-note{margin-top:18px; text-align:center; font-size:.82rem; color:var(--muted)}
+.grade-note{
+  display:flex; gap:14px; align-items:flex-start; margin-top:18px; padding:16px 20px;
+  background:linear-gradient(120deg,#f1f7ff 0%, #f8fbff 70%);
+  border:1px solid #dbe7f8; border-left:4px solid var(--blue); border-radius:14px;
+  text-align:left;
+}
+.grade-note .gi{
+  width:32px; height:32px; flex:none; display:grid; place-items:center; border-radius:9px;
+  background:#fff; border:1px solid #d3e2f8; color:var(--blue); margin-top:1px;
+}
+.grade-note .gi svg{width:17px; height:17px}
+.grade-note p{font-size:.88rem; line-height:1.7; color:#41536b}
+.grade-note b{font-weight:800; color:var(--ink); letter-spacing:-0.01em}
+.grade-note strong{color:var(--blue); font-weight:800}
 
 /* ── 품질(출고 전 점검) ───────────────────────────────────── */
 .quality{
@@ -657,6 +671,11 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
   .feature{padding:22px 20px}
   .stats .wrap{grid-template-columns:repeat(2,1fr)}
   .stat{padding:22px 14px}
+  .stat span{font-size:.79rem; line-height:1.5}
+  .grade-note{padding:14px 16px; gap:11px}
+  .grade-note p{font-size:.84rem; line-height:1.65}
+  .grade-note .gi{width:28px; height:28px; border-radius:8px}
+  .grade-note .gi svg{width:15px; height:15px}
   .grid{grid-template-columns:1fr; gap:16px}
   .thumb{height:286px}
   .thumb img{top:12px; left:12px; width:calc(100% - 24px); height:calc(100% - 22px)}
@@ -1313,7 +1332,7 @@ body.rate-lock{overflow:hidden}
 <section class="stats" aria-label="어썸오피스 주요 정보">
   <div class="wrap">
     <div class="stat"><b><em>50~60</em>매/분</b><span>A3 컬러 출력</span></div>
-    <div class="stat"><b>10만원부터</b><span>4기종 월 이용료</span></div>
+    <div class="stat"><b>월 10만원~</b><span>흑백 3,000매 · 컬러 300매 기본 포함</span></div>
     <div class="stat"><b><em>무상</em></b><span>토너·소모품 지원</span></div>
     <div class="stat"><b>전남·광주</b><span>전 지역 방문 설치·A/S</span></div>
   </div>
@@ -1511,6 +1530,11 @@ body.rate-lock{overflow:hidden}
       <div class="term"><span>계약 기간</span><b>36개월 기본</b><small>1년·2년 약정 선택 가능</small></div>
       <div class="term"><span>포함 항목</span><b>토너·소모품</b><small>정기 점검 · 유지보수 포함</small></div>
       <div class="term"><span>설치</span><b>일정에 맞춰 방문 설치</b><small>전남·광주 전 지역 방문 설치</small></div>
+    </div>
+
+    <div class="grade-note">
+      <span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg></span>
+      <p><b>월 4~5만 원대 저가형과는 체급이 다릅니다.</b> 시중 저가형은 분당 20매급 소형기·기본 1,000매 수준이지만, 어썸오피스 4기종은 <strong>분당 50~60매 대형 고속기</strong>에 <strong>흑백 3,000매·컬러 300매</strong>가 기본 포함입니다. 출력량이 있는 학원·병원·사무실이라면 장당 단가로 환산할 때 오히려 합리적입니다.</p>
     </div>
 
     <p class="grid-note">표시 금액은 부가세 별도 월 이용료 기준입니다. C5500 시리즈는 C5550i 월 100,000원 · C5560i 월 110,000원, DX C5700 시리즈는 DX C5750i 월 110,000원 · DX C5760i 월 120,000원이며 각각 흑백 3,000매·컬러 300매가 포함됩니다. 사용량과 계약 기간에 따라 조건이 달라질 수 있어 정확한 금액은 상담으로 안내드립니다.</p>
