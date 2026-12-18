@@ -602,7 +602,9 @@ main{padding:clamp(34px,5vw,58px) 0 64px}
         showAlert('error', '<b>파일 목록을 불러오지 못했습니다.</b> 잠시 후 다시 시도해 주세요. (' + esc(r.code) + ')', true);
         return;
       }
-      allFiles = r.files;
+      allFiles = (r.files || []).filter(function (f) {
+        return String((f && f.key) || '').indexOf('error-cases/') !== 0;
+      });
       render(token);
     }).catch(function () {
       if (my !== seq) return;
