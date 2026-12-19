@@ -203,6 +203,110 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 .alert-banner .ab-chip small{color:var(--red);font-weight:900;margin-left:1px}
 .stock-alert-line{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:4px;font-size:.72rem;font-weight:800;color:var(--red);white-space:nowrap}
 
+/* v1.9 — 업자 빠른 출고 */
+.q-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.95fr);gap:14px;align-items:start}
+.q-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.q-step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--blue-50);color:var(--blue);font-size:.72rem;font-weight:900;margin-right:7px;vertical-align:1px}
+.q-client-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q-client-row select{flex:1 1 220px;min-width:0}
+.q-client-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.q-client-chips:empty{display:none}
+.q-client-chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line-2);background:#fff;font-size:.8rem;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.q-client-chip:hover{border-color:#b8c9de;color:var(--blue)}
+.q-client-chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.q-client-chip small{font-weight:700;font-size:.68rem;opacity:.75}
+.q-client-info{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.q-client-info .q-note b{color:var(--ink);font-weight:900}
+.q-note{font-size:.78rem;color:var(--muted);font-weight:700;line-height:1.55}
+.q-filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.q-filter-row .input{flex:1 1 150px;min-width:0;max-width:240px}
+.q-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+.qcard{position:relative;display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:left;padding:11px 11px 10px;border:1px solid var(--line-2);border-radius:12px;background:#fff;min-height:98px;min-width:0;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.qcard:hover{border-color:#b8c9de;box-shadow:var(--shadow-s)}
+.qcard:active{transform:scale(.985)}
+.qcard.in{border-color:var(--blue);background:linear-gradient(180deg,#f5f8ff,#fff);box-shadow:0 0 0 1px var(--blue) inset}
+.qcard-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.68rem;font-weight:800}
+.qcard-kind{padding:1px 6px;border-radius:6px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.qcard-kind.k-기기{background:var(--blue-50);color:var(--blue)}
+.qcard-stock{color:var(--green);white-space:nowrap}
+.qcard-stock.out{color:var(--red)}
+.qcard-name{display:block;font-size:.84rem;font-weight:800;color:var(--ink);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.qcard-spec{display:block;font-size:.7rem;color:var(--muted);line-height:1.35;min-height:1em;overflow-wrap:anywhere}
+.qcard-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:4px;font-size:.76rem;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.qcard-price.recent{color:var(--blue)}
+.qcard-price.def{color:var(--muted);font-weight:700}
+.qcard-in{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:20px;padding:0 6px;border-radius:999px;background:var(--blue);color:#fff;font-size:.68rem;font-weight:900}
+.qc-head{display:grid;grid-template-columns:minmax(0,1fr) 96px 108px 72px 28px;gap:4px 6px;font-size:.7rem;font-weight:800;color:var(--muted);padding:0 2px 6px}
+.qc-row{display:grid;grid-template-columns:minmax(0,1fr) 96px 108px 72px 28px;gap:4px 6px;align-items:center;padding:9px 0;border-bottom:1px solid #eef3f9}
+.qc-row:last-child{border-bottom:0}
+.qc-main{min-width:0}
+.qc-name{font-size:.82rem;font-weight:800;color:var(--ink);line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.qc-spec{font-size:.7rem;color:var(--muted);font-weight:700;margin-left:4px}
+.qc-sub{font-size:.7rem;color:var(--muted);font-weight:700;margin-top:1px}
+.qc-qty{display:flex;align-items:center;gap:3px}
+.qc-step{width:26px;height:36px;flex:none;border:1px solid var(--line-2);border-radius:8px;background:var(--soft);font-weight:900;color:var(--ink-2);display:grid;place-items:center;line-height:1}
+.qc-step:hover{border-color:var(--blue);color:var(--blue)}
+.qc-qty input{width:34px;height:36px;padding:0;text-align:center;border:1px solid var(--line-2);border-radius:8px;font-weight:800;font-variant-numeric:tabular-nums;font-size:.85rem}
+.qc-price{display:flex;flex-direction:column;gap:2px;min-width:0}
+.qc-price input{height:36px;padding:0 6px;font-size:.8rem}
+.qc-price-hint{font-size:.66rem;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc-price-hint.recent{color:var(--blue)}
+.qc-amt{text-align:right;font-size:.82rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qc-del{width:28px;height:30px;border-radius:8px}
+.qc-empty{padding:22px 10px;text-align:center;color:var(--muted);font-size:.84rem;line-height:1.6;border:1px dashed var(--line-2);border-radius:12px}
+.q-sum{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.quick-opts .field:last-child{grid-column:span 1}
+.form-grid.quick-opts{grid-template-columns:repeat(4,1fr)}
+.q-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.q-actions .btn{height:44px}
+.q-actions .grow{flex:1}
+.q-mail-hint{font-size:.72rem;color:var(--muted);font-weight:700;margin-top:8px;line-height:1.55}
+.q-mail-hint b{color:var(--ink-2)}
+.q-done{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:11px 14px;border-radius:13px;background:var(--green-50);border:1px solid #cdecdd;color:#0b5e3b;font-size:.82rem;font-weight:700;margin-bottom:14px}
+.q-done b{font-weight:900}
+.q-done .close-x{width:28px;height:28px;font-size:1.1rem;color:#0b5e3b}
+.q-recent-item{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid #eef3f9}
+.q-recent-item:last-child{border-bottom:0}
+.q-recent-item .who{flex:1;min-width:0}
+.q-recent-item .who b{display:block;color:var(--ink);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-recent-item .who span{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-recent-item .amt{font-weight:800;font-size:.82rem;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-recent-item .btn{flex:none}
+.q-mbar{display:none}
+@media (max-width:980px){
+  .q-grid{grid-template-columns:1fr}
+  .q-mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--ink);color:#fff;box-shadow:var(--shadow-l);max-width:calc(100% - 20px)}
+  .q-mbar .qm-info{flex:1;min-width:0;font-size:.8rem;font-weight:800;line-height:1.3}
+  .q-mbar .qm-info small{display:block;font-size:.7rem;font-weight:700;opacity:.82}
+  .q-mbar .btn{height:38px;background:#fff;color:var(--ink);flex:none}
+}
+@media (max-width:860px){
+  .form-grid.quick-opts{grid-template-columns:1fr 1fr}
+  .form-grid.quick-opts .field:nth-child(4){grid-column:span 2}
+}
+@media (max-width:640px){
+  .form-grid.quick-opts{grid-template-columns:1fr 1fr}
+  .form-grid.quick-opts .field:nth-child(4){grid-column:span 2}
+  .q-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .qcard{padding:9px 9px 8px;min-height:92px}
+  .qcard-name{font-size:.8rem}
+  .q-client-chip{height:30px;padding:0 10px;font-size:.78rem}
+  .qc-head{display:none}
+  .qc-row{grid-template-columns:minmax(0,1fr) 96px 32px;grid-template-areas:"main qty del" "price price amt";gap:6px 6px;align-items:center}
+  .qc-main{grid-area:main}
+  .qc-qty{grid-area:qty;justify-content:flex-end}
+  .qc-del{grid-area:del}
+  .qc-price{grid-area:price;flex-direction:row;align-items:center;gap:6px}
+  .qc-price input{width:104px;flex:none;height:34px}
+  .qc-price-hint{min-width:0}
+  .qc-amt{grid-area:amt;text-align:right}
+  .qc-step{width:27px;height:34px}
+  .qc-qty input{width:36px;height:34px}
+  .q-actions .btn{flex:1 1 100%}
+  .q-actions .grow{display:none}
+  .q-sum{gap:8px 14px;font-size:.82rem}
+}
+
 /* ── 거래명세서 ── */
 #stmtLayer{position:fixed;inset:0;z-index:80;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
 .print-layer{position:fixed;inset:0;z-index:82;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
@@ -372,6 +476,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       <nav class="tabs" role="tablist" aria-label="메뉴">
         <button class="tab" role="tab" data-view="dashboard" aria-selected="true">📊 요약</button>
         <button class="tab" role="tab" data-view="sales" aria-selected="false">📤 출고·명세서</button>
+        <button class="tab" role="tab" data-view="quick" aria-selected="false">⚡ 업자 빠른 출고</button>
         <button class="tab" role="tab" data-view="billing" aria-selected="false">🧾 청구 마감</button>
         <button class="tab" role="tab" data-view="stock" aria-selected="false">📦 매입·재고</button>
         <button class="tab" role="tab" data-view="clients" aria-selected="false">🏢 거래처</button>
@@ -428,6 +533,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           <div class="sub">출고를 등록하면 품목 재고가 자동으로 줄고, 거래명세서를 바로 인쇄할 수 있습니다.</div>
         </div>
         <div class="head-actions">
+          <button class="btn btn-ghost btn-sm" data-goto="quick">⚡ 업자 빠른 출고</button>
           <button class="btn btn-primary btn-sm" id="newSale">+ 출고 등록</button>
         </div>
       </div>
@@ -441,6 +547,84 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         <input class="input" id="saleSearch" placeholder="거래처·품목 검색" style="max-width:240px">
       </div>
       <div class="card"><div class="table-wrap"><table class="tbl" id="salesTable"></table></div></div>
+    </section>
+
+    <!-- 업자 빠른 출고 -->
+    <section class="view" id="view-quick">
+      <div class="page-head">
+        <div>
+          <h2>⚡ 업자 빠른 출고</h2>
+          <div class="sub">거래처를 고르고 품목 카드를 누르면 그 업체의 최근 출고 단가가 자동으로 채워집니다. [출고 + 명세서] 한 번으로 저장·재고 차감·명세서까지 끝냅니다.</div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost btn-sm" data-goto="sales">📤 출고 내역 보기</button>
+        </div>
+      </div>
+      <div id="quickDone"></div>
+      <div class="q-grid">
+        <div class="q-col">
+          <div class="card">
+            <div class="card-head"><h3><span class="q-step">1</span>업자(거래처) 선택</h3><span class="hint" id="quickClientHint"></span></div>
+            <div class="card-pad">
+              <label class="sr-only" for="quickClient">업자(거래처)</label>
+              <div class="q-client-row">
+                <select class="input" id="quickClient"></select>
+              </div>
+              <div class="q-client-chips" id="quickClientChips"></div>
+              <div class="q-client-info" id="quickClientInfo"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3><span class="q-step">2</span>품목 빠르게 담기</h3><span class="hint" id="quickItemHint"></span></div>
+            <div class="card-pad">
+              <div class="q-filter-row">
+                <div class="seg" id="quickItemFilter">
+                  <button type="button" data-qf="all" aria-pressed="true">전체</button>
+                  <button type="button" data-qf="freq" aria-pressed="false">자주 출고</button>
+                  <button type="button" data-qf="기기" aria-pressed="false">기기</button>
+                  <button type="button" data-qf="소모품" aria-pressed="false">소모품·옵션</button>
+                </div>
+                <input class="input" id="quickItemSearch" placeholder="품목 검색 (기종·토너)" autocomplete="off">
+              </div>
+              <div class="q-cards" id="quickItems"></div>
+            </div>
+          </div>
+        </div>
+        <div class="q-col">
+          <div class="card" id="quickCartCard">
+            <div class="card-head"><h3><span class="q-step">3</span>출고 확인</h3><span class="hint" id="quickCartHint"></span></div>
+            <div class="card-pad">
+              <div id="quickCart"></div>
+              <div class="form-grid quick-opts" style="margin-top:12px">
+                <label class="field"><span>출고 날짜</span><input class="input" type="date" id="quickDate"></label>
+                <label class="field"><span>입금 상태</span><select class="input" id="quickPaid"><option value="0">미수</option><option value="1">완납</option></select></label>
+                <label class="field"><span>세금계산서</span><select class="input" id="quickTax"><option>미발행</option><option>발행완료</option></select></label>
+                <label class="field"><span>비고</span><input class="input" id="quickMemo" placeholder="예: 택배 발송 / 운임 별도" autocomplete="off"></label>
+              </div>
+              <div class="sum-row q-sum">
+                <span>공급가액 <b id="quickSupply">0원</b></span>
+                <span>부가세 <b id="quickVat">0원</b></span>
+                <span>합계 <b class="big" id="quickTotal">0원</b></span>
+              </div>
+              <div class="q-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="quickClear">비우기</button>
+                <div class="grow"></div>
+                <button type="button" class="btn btn-primary" id="quickDispatch">🚀 출고 + 명세서</button>
+                <button type="button" class="btn btn-dark" id="quickDispatchMail">📧 출고 + 명세서 + 메일</button>
+              </div>
+              <div class="q-mail-hint" id="quickMailHint"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>이 업체 최근 출고</h3><span class="hint">[그대로 담기]로 같은 품목·단가를 다시 담습니다</span></div>
+            <div class="mini-list" id="quickRecent"></div>
+          </div>
+        </div>
+      </div>
+      <div class="q-mbar" id="quickMbar" hidden>
+        <div class="qm-info"><span id="quickMbarItems">0품목</span><small id="quickMbarTotal">0원</small></div>
+        <button type="button" class="btn btn-sm" id="quickMbarGo">출고 확인 ↓</button>
+      </div>
     </section>
 
     <!-- 매입·재고 -->
@@ -1080,7 +1264,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     invoices: [], invoiceSummary: null, invoiceMonth: '', billFilter: 'all',
     asList: [], asStatuses: [], asFilter: 'all', asSearch: '',
     receivables: null, rentalFilter: 'all', report: null,
-    taxInvoices: [], bolta: { configured: false }, recentPrices: [],
+    taxInvoices: [], bolta: { configured: false }, recentPrices: [], frequentItems: [],
   };
 
   /* ---------- helpers ---------- */
@@ -1208,6 +1392,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     S.taxInvoices = st.tax_invoices || [];
     S.bolta = st.bolta || { configured: false };
     S.recentPrices = st.recent_prices || [];
+    S.frequentItems = st.frequent_items || [];
     S.today = st.today || today();
     S.dashMonth = (S.summary && S.summary.month) || today().slice(0, 7);
     if (!S.ledgerMonthTouched) S.ledgerMonth = (S.summary && S.summary.month) || today().slice(0, 7);
@@ -1556,6 +1741,471 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   }
 
   $('#saveSale').addEventListener('click', saveSale);
+
+  /* ---------- v1.9: 업자 빠른 출고 ---------- */
+  const Q = {
+    clientId: 0, filter: 'all', search: '', cart: [], lastSale: null, busy: false,
+  };
+
+  function quickClientStats() {
+    const map = {};
+    (S.sales || []).forEach((s) => {
+      if (s.sale_kind === '무상' || !s.client_id) return;
+      const id = Number(s.client_id);
+      const st = map[id] || (map[id] = { n: 0, total: 0, last: '', lastId: 0 });
+      st.n += 1; st.total += Number(s.total) || 0;
+      if (!st.last || String(s.date) >= st.last) { st.last = String(s.date); st.lastId = Number(s.id) || 0; }
+    });
+    return map;
+  }
+  function quickClientList() {
+    const stats = quickClientStats();
+    return (S.clients || []).filter((c) => c.active).map((c, i) => ({ c, i, st: stats[Number(c.id)] || null }))
+      .sort((a, b) => {
+        const an = a.st ? 1 : 0, bn = b.st ? 1 : 0;
+        if (an !== bn) return bn - an;
+        if (a.st && b.st) {
+          if (a.st.last !== b.st.last) return a.st.last < b.st.last ? 1 : -1;
+          if (a.st.n !== b.st.n) return b.st.n - a.st.n;
+        }
+        const ak = a.c.kind === '매출처' ? 0 : (a.c.kind === '매입처' ? 1 : 2);
+        const bk = b.c.kind === '매출처' ? 0 : (b.c.kind === '매입처' ? 1 : 2);
+        if (ak !== bk) return ak - bk;
+        return a.i - b.i;
+      }).map((x) => x.c);
+  }
+  function quickFreqMap() {
+    const map = {};
+    (S.frequentItems || []).forEach((f) => { if (f.item_id) map[Number(f.item_id)] = f; });
+    return map;
+  }
+  function quickPriceInfo(itemId) {
+    const it = itemById(itemId);
+    if (!it) return { price: 0, src: 'none' };
+    const recent = Q.clientId ? recentPriceFor(Q.clientId, it) : null;
+    if (recent && Number(recent.unit_price) > 0) {
+      return { price: Number(recent.unit_price), src: 'recent', date: recent.date || '' };
+    }
+    const def = Number(it.sale_price) || 0;
+    if (def > 0) return { price: def, src: 'def' };
+    return { price: 0, src: 'none' };
+  }
+  function quickUnitSuffix(it) {
+    const u = String((it && it.unit) || '').trim();
+    return (!u || u === 'EA') ? '' : u;
+  }
+  function quickCartQty(itemId) {
+    const r = Q.cart.find((x) => x.item_id === Number(itemId));
+    return r ? r.qty : 0;
+  }
+
+  function renderQuickClientSelect() {
+    const sel = $('#quickClient');
+    if (!sel) return;
+    const list = quickClientList();
+    const stats = quickClientStats();
+    sel.innerHTML = '<option value="">업자(거래처) 선택</option>' + list.map((c) => {
+      const st = stats[Number(c.id)];
+      return `<option value="${c.id}">${esc(c.name)}${c.bizno ? ' · ' + esc(c.bizno) : ''}${st ? ' · 최근 ' + esc(String(st.last).slice(5).replace('-', '.')) : ''}</option>`;
+    }).join('');
+    if (Q.clientId && !list.some((c) => Number(c.id) === Number(Q.clientId))) Q.clientId = 0;
+    sel.value = Q.clientId ? String(Q.clientId) : '';
+  }
+
+  function renderQuickClient() {
+    renderQuickClientSelect();
+    const stats = quickClientStats();
+    const list = quickClientList();
+    $('#quickClientChips').innerHTML = list.slice(0, 6).map((c) => {
+      const st = stats[Number(c.id)];
+      return `<button type="button" class="q-client-chip" data-qclient="${c.id}" aria-pressed="${Number(c.id) === Number(Q.clientId)}">${esc(c.name)}${st ? ` <small>${st.n}건</small>` : ''}</button>`;
+    }).join('');
+    const c = clientById(Q.clientId);
+    if (!c) {
+      $('#quickClientInfo').innerHTML = '<span class="q-note">거래처를 고르면 그 업체의 최근 출고 단가로 카드 금액이 바뀝니다. 이력이 없으면 품목의 기본 출고단가를 씁니다.</span>';
+      $('#quickClientHint').textContent = '';
+    } else {
+      const st = stats[Number(c.id)];
+      const email = String(c.email || '').trim();
+      $('#quickClientInfo').innerHTML = [
+        c.bizno ? `<span class="badge gray">사업자 ${esc(c.bizno)}</span>` : '',
+        email ? `<span class="badge blue">✉ ${esc(email)}</span>` : '<span class="badge amber">이메일 없음</span>',
+        st ? `<span class="q-note">최근 출고 <b>${st.n}건</b> · 마지막 ${esc(dashDate(st.last))} · 합계 ${won(st.total)}</span>`
+           : '<span class="q-note">이 업체 출고 이력이 아직 없습니다 — 품목 기본 출고단가를 씁니다.</span>',
+      ].join('');
+      $('#quickClientHint').textContent = st ? `최근 출고 ${st.n}건` : '첫 출고';
+    }
+    if (!c) {
+      $('#quickMailHint').textContent = '거래처를 선택하면 등록된 이메일로 거래명세서를 바로 보낼 수 있습니다.';
+    } else if (String(c.email || '').trim()) {
+      $('#quickMailHint').innerHTML = `📧 메일 보내는 곳: <b>${esc(c.email)}</b> · [출고 + 명세서 + 메일]을 누르면 저장과 함께 바로 발송합니다.`;
+    } else {
+      $('#quickMailHint').textContent = '이 거래처에는 등록된 이메일이 없습니다. [출고 + 명세서 + 메일]을 누르면 저장 후 받는 주소를 물어봅니다. 거래처 [수정]에서 이메일을 넣어 두면 다음부터 한 번에 발송됩니다.';
+    }
+  }
+
+  function quickVisibleItems() {
+    const freq = quickFreqMap();
+    const q = Q.search.trim().toLowerCase();
+    const kindRank = (i) => (i.kind === '기기' ? 0 : (i.kind === '소모품' ? 1 : 2));
+    return (S.items || []).filter((i) => i.active).map((it, idx) => ({ it, idx, f: freq[Number(it.id)] || null }))
+      .filter((x) => {
+        if (Q.filter === 'freq' && !x.f) return false;
+        if (Q.filter === '기기' && x.it.kind !== '기기') return false;
+        if (Q.filter === '소모품' && x.it.kind === '기기') return false;
+        if (q) {
+          const hay = `${x.it.name || ''} ${x.it.spec || ''} ${x.it.kind || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        const at = a.f ? a.f.times : 0, bt = b.f ? b.f.times : 0;
+        if (at !== bt) return bt - at;
+        if (kindRank(a.it) !== kindRank(b.it)) return kindRank(a.it) - kindRank(b.it);
+        return a.idx - b.idx;
+      })
+      .map((x) => ({ it: x.it, f: x.f }));
+  }
+
+  function renderQuickItems() {
+    const box = $('#quickItems');
+    if (!box) return;
+    const freq = quickFreqMap();
+    const active = (S.items || []).filter((i) => i.active);
+    const freqN = active.filter((i) => freq[Number(i.id)]).length;
+    $('#quickItemHint').textContent = `품목 ${active.length}종 · 자주 출고 ${freqN}종`;
+    const list = quickVisibleItems();
+    if (!list.length) {
+      box.innerHTML = `<div class="qc-empty" style="grid-column:1/-1">${active.length ? '조건에 맞는 품목이 없습니다. 검색어나 분류를 바꿔 보세요.' : '등록된 품목이 없습니다. [매입·재고]에서 품목을 먼저 등록해 주세요.'}</div>`;
+      return;
+    }
+    box.innerHTML = list.map(({ it, f }) => {
+      const inCart = quickCartQty(it.id);
+      const stock = Number(it.stock) || 0;
+      const u = quickUnitSuffix(it);
+      const pi = quickPriceInfo(it.id);
+      const priceTxt = pi.src === 'recent' ? `최근 ${num(pi.price)}원`
+        : (pi.src === 'def' ? `기본 ${num(pi.price)}원` : '단가 직접 입력');
+      const priceCls = pi.src === 'recent' ? 'recent' : 'def';
+      const sub = [it.spec || '', f && f.times ? `자주 출고 ${f.times}회` : ''].filter(Boolean).join(' · ');
+      return `<button type="button" class="qcard${inCart ? ' in' : ''}" data-quick-add="${it.id}" aria-label="${esc(it.name)} 담기">
+        <span class="qcard-top"><span class="qcard-kind k-${esc(it.kind || '기타')}">${esc(it.kind || '기타')}</span><span class="qcard-stock${stock <= 0 ? ' out' : ''}">재고 ${num(stock)}${esc(u)}</span></span>
+        <span class="qcard-name">${esc(it.name)}</span>
+        <span class="qcard-spec">${esc(sub) || '&nbsp;'}</span>
+        <span class="qcard-foot"><span class="qcard-price ${priceCls}">${priceTxt}</span>${inCart ? `<span class="qcard-in">담김 ×${inCart}</span>` : ''}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function renderQuickCart() {
+    const box = $('#quickCart');
+    if (!box) return;
+    if (!Q.cart.length) {
+      box.innerHTML = '<div class="qc-empty">아직 담은 품목이 없습니다.<br>품목 카드를 눌러 빠르게 담아 보세요.</div>';
+    } else {
+      box.innerHTML = '<div class="qc-head"><span>품목</span><span>수량</span><span>단가(공급가)</span><span style="text-align:right">공급가액</span><span></span></div>' +
+        Q.cart.map((r) => {
+          const it = itemById(r.item_id);
+          const stock = it ? Number(it.stock) || 0 : 0;
+          const u = quickUnitSuffix(it);
+          const pi = quickPriceInfo(r.item_id);
+          let hint;
+          if (r.auto) hint = pi.src === 'recent' ? `최근 ${num(pi.price)}원` : (pi.src === 'def' ? `기본 ${num(pi.price)}원` : '단가 입력');
+          else hint = (r.price === pi.price && pi.src !== 'none') ? (pi.src === 'recent' ? `최근 ${num(pi.price)}원` : '기본 단가') : '직접 수정';
+          const recentMark = r.auto && pi.src === 'recent' && pi.date ? ' · 최근 출고 ' + dashDate(pi.date) : '';
+          return `<div class="qc-row" data-qrow="${r.item_id}">
+            <div class="qc-main"><div class="qc-name">${esc(r.name)}${r.spec ? `<span class="qc-spec">${esc(r.spec)}</span>` : ''}</div><div class="qc-sub">재고 ${num(stock)}${esc(u)}${esc(recentMark)}</div></div>
+            <div class="qc-qty">
+              <button type="button" class="qc-step" data-qdec="${r.item_id}" aria-label="수량 줄이기">−</button>
+              <input class="qc-qty-in" data-qty="${r.item_id}" type="number" min="1" step="1" inputmode="numeric" value="${r.qty}">
+              <button type="button" class="qc-step" data-qinc="${r.item_id}" aria-label="수량 늘리기">+</button>
+            </div>
+            <div class="qc-price">
+              <input class="input num qc-price-in" data-price="${r.item_id}" type="number" min="0" step="1000" inputmode="numeric" value="${r.price}">
+              <span class="qc-price-hint${r.auto && pi.src === 'recent' ? ' recent' : ''}">${esc(hint)}</span>
+            </div>
+            <div class="qc-amt" data-qamt="${r.item_id}">${won(r.qty * r.price)}</div>
+            <button type="button" class="btn btn-ghost btn-icon qc-del" data-qdel="${r.item_id}" title="빼기" aria-label="빼기">×</button>
+          </div>`;
+        }).join('');
+    }
+    renderQuickTotals();
+  }
+
+  function quickTotals() {
+    let supply = 0;
+    Q.cart.forEach((r) => { supply += Math.max(0, Math.round(r.qty * r.price)); });
+    const vat = Math.round(supply * 0.1);
+    return { supply, vat, total: supply + vat };
+  }
+  function renderQuickTotals() {
+    const t = quickTotals();
+    if ($('#quickSupply')) $('#quickSupply').textContent = won(t.supply);
+    if ($('#quickVat')) $('#quickVat').textContent = won(t.vat);
+    if ($('#quickTotal')) $('#quickTotal').textContent = won(t.total);
+    const n = Q.cart.reduce((a, r) => a + r.qty, 0);
+    const kinds = Q.cart.length;
+    if ($('#quickCartHint')) $('#quickCartHint').textContent = kinds ? `${kinds}종 · ${n}개` : '담긴 품목 없음';
+    const bar = $('#quickMbar');
+    if (bar) {
+      const show = kinds > 0;
+      bar.hidden = !show;
+      if (show) {
+        $('#quickMbarItems').textContent = `${kinds}종 · ${n}개 담김`;
+        $('#quickMbarTotal').textContent = `합계 ${won(t.total)}`;
+      }
+    }
+  }
+
+  function renderQuickRecent() {
+    const box = $('#quickRecent');
+    if (!box) return;
+    if (!Q.clientId) {
+      box.innerHTML = '<div class="empty">거래처를 고르면 그 업체의 최근 출고가 여기에 보입니다.</div>';
+      return;
+    }
+    const rows = (S.sales || []).filter((s) => Number(s.client_id) === Number(Q.clientId) && s.sale_kind !== '무상').slice(0, 4);
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty">이 업체에 등록된 출고가 아직 없습니다.</div>';
+      return;
+    }
+    box.innerHTML = rows.map((s) => `
+      <div class="q-recent-item">
+        <div class="who"><b>${dashDate(s.date)} · ${esc(s.no)}</b><span>${esc(s.item_summary || '')}${s.line_count > 1 ? ' 외' : ''}</span></div>
+        <div class="amt">${num(s.total)}원</div>
+        <button type="button" class="btn btn-ghost btn-sm" data-quick-repeat="${s.id}">그대로 담기</button>
+      </div>`).join('');
+  }
+
+  function renderQuickDone() {
+    const box = $('#quickDone');
+    if (!box) return;
+    const d = Q.lastSale;
+    if (!d) { box.innerHTML = ''; return; }
+    const mailTxt = d.mailed ? `<span class="badge green">메일 발송됨 · ${esc(d.mailed)}</span>` : '';
+    box.innerHTML = `<div class="q-done" role="status">
+      <span>✅ 출고 <b>${esc(d.no)}</b> 저장 완료 · ${won(d.total)} · 재고 차감됨</span> ${mailTxt}
+      <span style="flex:1"></span>
+      <button type="button" class="btn btn-ghost btn-sm" data-qdone-stmt="${d.id}">명세서 보기</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-qdone-mail="${d.id}">메일 보내기</button>
+      <button type="button" class="close-x" data-qdone-x title="닫기" aria-label="닫기">×</button>
+    </div>`;
+  }
+
+  function renderQuick() {
+    if (!$('#view-quick')) return;
+    if (!$('#quickDate').value) $('#quickDate').value = S.today || today();
+    renderQuickClient();
+    renderQuickItems();
+    renderQuickCart();
+    renderQuickRecent();
+    renderQuickDone();
+  }
+
+  function quickSetClient(id) {
+    Q.clientId = Number(id) || 0;
+    Q.cart.forEach((r) => {
+      if (!r.auto) return;
+      r.price = quickPriceInfo(r.item_id).price;
+    });
+    renderQuick();
+  }
+
+  function quickAddItem(itemId) {
+    if (!Q.clientId) {
+      toast('먼저 1단계에서 업자(거래처)를 선택해 주세요.', true);
+      const sel = $('#quickClient'); if (sel) sel.focus();
+      return;
+    }
+    const it = itemById(itemId);
+    if (!it) return;
+    const existing = Q.cart.find((r) => r.item_id === it.id);
+    if (existing) existing.qty += 1;
+    else Q.cart.push({ item_id: it.id, name: it.name, spec: it.spec || '', qty: 1, price: quickPriceInfo(it.id).price, auto: true });
+    renderQuickItems();
+    renderQuickCart();
+  }
+
+  function quickSetQty(itemId, qty) {
+    const r = Q.cart.find((x) => x.item_id === Number(itemId));
+    if (!r) return;
+    r.qty = Math.max(1, Math.min(9999, Math.round(Number(qty) || 1)));
+    renderQuickCart();
+    renderQuickItems();
+  }
+
+  async function quickRepeatSale(saleId) {
+    try {
+      const data = await api('/sales/' + saleId);
+      const lines = (data.lines || []).filter((l) => l.item_id && itemById(l.item_id));
+      if (!lines.length) return toast('이 출고의 품목이 지금 등록 품목과 맞지 않아 담을 수 없습니다.', true);
+      Q.cart = [];
+      lines.forEach((l) => {
+        const it = itemById(l.item_id);
+        Q.cart.push({ item_id: it.id, name: it.name, spec: it.spec || '', qty: Math.max(1, Number(l.qty) || 1), price: Math.max(0, Number(l.unit_price) || 0), auto: false });
+      });
+      renderQuickItems(); renderQuickCart();
+      toast(`최근 출고(${data.sale.no})의 품목 ${lines.length}가지를 그대로 담았습니다.`);
+    } catch (e) { toast(e.message, true); }
+  }
+
+  function quickClearCart() {
+    if (!Q.cart.length) return;
+    Q.cart = [];
+    renderQuickItems(); renderQuickCart();
+    toast('담은 품목을 비웠습니다.');
+  }
+
+  function setQuickBusy(busy) {
+    Q.busy = !!busy;
+    const b1 = $('#quickDispatch'), b2 = $('#quickDispatchMail'), b3 = $('#quickClear');
+    if (b1) { b1.disabled = busy; b1.textContent = busy ? '저장 중…' : '🚀 출고 + 명세서'; }
+    if (b2) { b2.disabled = busy; b2.textContent = busy ? '처리 중…' : '📧 출고 + 명세서 + 메일'; }
+    if (b3) b3.disabled = busy;
+  }
+
+  async function quickDispatch(withMail) {
+    if (Q.busy) return;
+    if (!Q.clientId) return toast('1단계에서 업자(거래처)를 먼저 선택해 주세요.', true);
+    if (!Q.cart.length) return toast('2단계 품목 카드를 눌러 담아 주세요.', true);
+    if (Q.cart.some((r) => !(r.qty >= 1))) return toast('수량은 1 이상으로 넣어 주세요.', true);
+    const client = clientById(Q.clientId);
+    const lines = Q.cart.map((r) => ({ item_id: r.item_id, name: r.name, spec: r.spec, qty: r.qty, unit_price: Math.max(0, Math.round(r.price || 0)) }));
+    setQuickBusy(true);
+    try {
+      const res = await api('/sales', { method: 'POST', body: {
+        date: $('#quickDate').value || S.today || today(),
+        sale_kind: '유상',
+        client_id: Q.clientId,
+        paid: $('#quickPaid').value === '1',
+        tax_status: $('#quickTax').value,
+        memo: $('#quickMemo').value || '',
+        lines,
+      }});
+      Q.cart = [];
+      Q.lastSale = { id: res.id, no: res.no, total: res.total, clientId: Q.clientId, mailed: '' };
+      $('#quickMemo').value = '';
+      await reload();
+      await openStatement(res.id);
+      if (withMail) {
+        const email = String((client && client.email) || '').trim();
+        if (!email) {
+          toast('출고 ' + res.no + ' 저장 완료. 등록된 이메일이 없어 받는 주소를 입력받습니다.');
+          openMailModal();
+        } else {
+          try {
+            const m = await api('/sales/' + res.id + '/email', { method: 'POST', body: { to: email } });
+            Q.lastSale.mailed = m.to || email;
+            renderQuickDone();
+            toast('출고 ' + res.no + ' 저장 · 명세서를 ' + (m.to || email) + ' 로 보냈습니다.');
+          } catch (e) {
+            toast('출고 저장은 됐지만 메일 발송에 실패했습니다: ' + e.message, true);
+          }
+        }
+      } else {
+        toast('출고 ' + res.no + ' 저장 완료 · 재고가 차감됐습니다.');
+      }
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      setQuickBusy(false);
+    }
+  }
+
+  $('#quickClient').addEventListener('change', (e) => quickSetClient(e.target.value));
+  $('#quickClientChips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-qclient]');
+    if (b) quickSetClient(b.dataset.qclient);
+  });
+  $('#quickItemFilter').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-qf]');
+    if (!b) return;
+    Q.filter = b.dataset.qf;
+    $$('#quickItemFilter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderQuickItems();
+  });
+  $('#quickItemSearch').addEventListener('input', (e) => { Q.search = e.target.value; renderQuickItems(); });
+  $('#quickItems').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-quick-add]');
+    if (b) quickAddItem(Number(b.dataset.quickAdd));
+  });
+  $('#quickCart').addEventListener('click', (e) => {
+    const inc = e.target.closest('[data-qinc]');
+    const dec = e.target.closest('[data-qdec]');
+    const del = e.target.closest('[data-qdel]');
+    if (inc) {
+      const r = Q.cart.find((x) => x.item_id === Number(inc.dataset.qinc));
+      if (r) quickSetQty(r.item_id, r.qty + 1);
+      return;
+    }
+    if (dec) {
+      const r = Q.cart.find((x) => x.item_id === Number(dec.dataset.qdec));
+      if (r) {
+        if (r.qty <= 1) { Q.cart = Q.cart.filter((x) => x !== r); renderQuickItems(); renderQuickCart(); }
+        else quickSetQty(r.item_id, r.qty - 1);
+      }
+      return;
+    }
+    if (del) {
+      Q.cart = Q.cart.filter((x) => x.item_id !== Number(del.dataset.qdel));
+      renderQuickItems(); renderQuickCart();
+    }
+  });
+  $('#quickCart').addEventListener('input', (e) => {
+    const q = e.target.closest('[data-qty]');
+    const p = e.target.closest('[data-price]');
+    if (q) {
+      const r = Q.cart.find((x) => x.item_id === Number(q.dataset.qty));
+      if (!r) return;
+      const v = parseInt(q.value || '0', 10);
+      if (Number.isFinite(v) && v >= 1) r.qty = Math.min(9999, v);
+      const row = q.closest('.qc-row');
+      const amt = $('[data-qamt]', row); if (amt) amt.textContent = won(r.qty * r.price);
+      renderQuickTotals();
+    } else if (p) {
+      const r = Q.cart.find((x) => x.item_id === Number(p.dataset.price));
+      if (!r) return;
+      const v = parseInt(p.value || '0', 10);
+      r.price = Number.isFinite(v) && v >= 0 ? v : 0;
+      r.auto = false;
+      const row = p.closest('.qc-row');
+      const amt = $('[data-qamt]', row); if (amt) amt.textContent = won(r.qty * r.price);
+      const hint = $('.qc-price-hint', row); if (hint) { hint.textContent = '직접 입력'; hint.classList.remove('recent'); }
+      renderQuickTotals();
+    }
+  });
+  $('#quickCart').addEventListener('change', (e) => {
+    const q = e.target.closest('[data-qty]');
+    if (q) {
+      const r = Q.cart.find((x) => x.item_id === Number(q.dataset.qty));
+      if (r) q.value = String(r.qty);
+      renderQuickTotals();
+      renderQuickItems();
+    }
+  });
+  $('#quickRecent').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-quick-repeat]');
+    if (b) quickRepeatSale(Number(b.dataset.quickRepeat));
+  });
+  $('#quickDone').addEventListener('click', async (e) => {
+    const s = e.target.closest('[data-qdone-stmt]');
+    if (s) return openStatement(Number(s.dataset.qdoneStmt));
+    const m = e.target.closest('[data-qdone-mail]');
+    if (m) {
+      await openStatement(Number(m.dataset.qdoneMail));
+      openMailModal();
+      return;
+    }
+    if (e.target.closest('[data-qdone-x]')) { Q.lastSale = null; renderQuickDone(); }
+  });
+  $('#quickClear').addEventListener('click', quickClearCart);
+  $('#quickDispatch').addEventListener('click', () => quickDispatch(false));
+  $('#quickDispatchMail').addEventListener('click', () => quickDispatch(true));
+  $('#quickMbarGo').addEventListener('click', () => {
+    const el = $('#quickCartCard');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   function saleStatusBadge(s) {
     return `<button class="badge ${s.paid ? 'green' : 'red'}" data-toggle-paid="${s.id}" data-paid="${s.paid}" title="눌러서 입금 상태 바꾸기">${s.paid ? '완납' : '미수'}</button>`;
@@ -3934,6 +4584,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   function refreshAll() {
     renderDashboard();
     renderSales();
+    renderQuick();
     renderStock();
     renderClients();
     renderRentals();
