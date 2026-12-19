@@ -1262,9 +1262,51 @@ body.rate-lock{overflow:hidden}
   .case-meta{font-size:.7rem}
   .case-line{font-size:.78rem}
 }
+
+/* ── 글씨 크게 보기 (상단 접근성 바) ─────────────────────── */
+.a11y-bar{background:#f3f7fd; border-bottom:1px solid var(--line)}
+.a11y-bar .wrap{display:flex; justify-content:flex-end; align-items:center; padding-top:7px; padding-bottom:7px}
+.a11y-toggle{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  height:36px; padding:0 16px; border-radius:999px;
+  background:#fff; border:1px solid var(--line-2); color:var(--ink);
+  font-size:.84rem; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  box-shadow:var(--shadow-s);
+  transition:background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.a11y-toggle:hover{border-color:#b8c9de; color:var(--blue)}
+.a11y-toggle[aria-pressed="true"]{background:var(--blue); border-color:var(--blue); color:#fff; box-shadow:0 10px 20px -14px rgba(29,78,216,.95)}
+.a11y-toggle[aria-pressed="true"]:hover{background:var(--blue-dark); border-color:var(--blue-dark); color:#fff}
+@media (max-width:720px){
+  .a11y-bar .wrap{padding-top:6px; padding-bottom:6px}
+  .a11y-toggle{height:40px}
+}
+
+/* ── 큰글씨 모드: 글씨·행간을 한 단계 키운다 (16px → 18px) ── */
+html.text-lg{font-size:112.5%}
+html.text-lg body{font-size:1rem; line-height:1.7}
+/* 큰글씨에서도 헤더가 한 줄을 유지하도록 헤더 항목 폭만 줄인다 */
+html.text-lg .nav-pill a{padding:9px 8px; font-size:.86rem}
+html.text-lg .hdr-actions .hdr-btn{height:44px; padding:0 13px}
+html.text-lg .hdr-kakao{font-size:.84rem; padding:0 12px}
+html.text-lg .hdr-call{padding:0 14px}
+html.text-lg .hdr-call b{font-size:.88rem}
+@media (max-width:380px){
+  html.text-lg .hdr-actions{gap:6px}
+  html.text-lg .hdr-call{padding:0 10px}
+  html.text-lg .hdr-call b{font-size:.8rem}
+  html.text-lg .hdr-menu{width:40px; height:40px}
+}
+@media print{
+  .a11y-bar{display:none !important}
+}
 </style>
 </head>
 <body>
+<script>
+/* 큰글씨 모드: 저장된 설정을 첫 화면을 그리기 전에 적용해 깜빡임을 막는다 */
+(function(){try{if(localStorage.getItem('asome_text_large')==='1')document.documentElement.classList.add('text-lg');}catch(e){}})();
+</script>
 <a class="skip" href="#main">본문 바로가기</a>
 
 <!-- ── 헤더 (theink20 스타일) ───────────────────────────────── -->
@@ -1328,6 +1370,13 @@ body.rate-lock{overflow:hidden}
     </div>
   </div>
 </header>
+
+<!-- ── 글씨 크게 보기 (상단 접근성 바) ─────────────────────── -->
+<div class="a11y-bar">
+  <div class="wrap">
+    <button type="button" class="a11y-toggle" id="textSizeToggle" aria-pressed="false">가+ 글씨 크게 보기</button>
+  </div>
+</div>
 
 <main id="main">
 <span id="top"></span>
@@ -2258,7 +2307,7 @@ body.rate-lock{overflow:hidden}
 
       <details>
         <summary><span class="q">Q</span>기본 포함 매수는 어떻게 되나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <div class="a">4기종 모두 <strong>월 기본 흑백 3,000매 · 컬러 300매</strong>가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며, 사용량이 많으면 비즈니스 옵션으로 조정할 수 있습니다.</div>
+        <div class="a">4기종 모두 <strong>월 기본 흑백 3,000매 · 컬러 300매</strong>가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며, 사용량이 많으면 비즈니스 옵션으로 조정할 수 있습니다. 출력 매수는 <strong>A4 단면 1매 기준</strong>이며, 양면 인쇄나 A3 단면은 2매로 계산됩니다. (예: 월 흑백 3,500매 출력 시 초과 500매 × 10원 = 5,000원)</div>
       </details>
 
       <details>
@@ -3191,7 +3240,7 @@ body.rate-lock{overflow:hidden}
     {
       "@type": "Question",
       "name": "기본 포함 매수는 어떻게 되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "4기종 모두 월 기본 흑백 3,000매·컬러 300매가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며 사용량이 많으면 비즈니스 옵션으로 조정할 수 있습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "4기종 모두 월 기본 흑백 3,000매·컬러 300매가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며 사용량이 많으면 비즈니스 옵션으로 조정할 수 있습니다. 출력 매수는 A4 단면 1매 기준이며, 양면 인쇄나 A3 단면은 2매로 계산됩니다. (예: 월 흑백 3,500매 출력 시 초과 500매 × 10원 = 5,000원)" }
     },
     {
       "@type": "Question",
@@ -3578,6 +3627,35 @@ body.rate-lock{overflow:hidden}
       if (t.getAttribute('aria-controls') === hash) select(t, false);
     });
   }
+})();
+</script>
+
+<script>
+/* ── 글씨 크게 보기 토글 ─────────────────────────────────── */
+(function () {
+  'use strict';
+  var KEY = 'asome_text_large';
+  var root = document.documentElement;
+  var btn = document.getElementById('textSizeToggle');
+  if (!btn) return;
+  var LABEL_BIG = '가\u2212 기본 크기';
+  var LABEL_DEFAULT = '가+ 글씨 크게 보기';
+
+  function render(on) {
+    root.classList.toggle('text-lg', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? LABEL_BIG : LABEL_DEFAULT;
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  render(saved === '1');
+
+  btn.addEventListener('click', function () {
+    var on = !root.classList.contains('text-lg');
+    render(on);
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+  });
 })();
 </script>
 
