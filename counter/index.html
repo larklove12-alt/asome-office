@@ -4167,6 +4167,8 @@ window.CANON_ERR_39 = {"rev": "DX C3900 서비스 매뉴얼 + 현장 해결사�
       var b = ev.target.closest('[data-58code]');
       if (!b) return;
       state.err58Code = errNorm(b.getAttribute('data-58code') || '');
+      var inp58 = document.getElementById('errInput');
+      if (inp58) inp58.value = '';
       runErr58View();
     });
   })();
@@ -4177,6 +4179,8 @@ window.CANON_ERR_39 = {"rev": "DX C3900 서비스 매뉴얼 + 현장 해결사�
       var b = ev.target.closest('[data-35code]');
       if (!b) return;
       state.err35Code = errNorm(b.getAttribute('data-35code') || '');
+      var inp35 = document.getElementById('errInput');
+      if (inp35) inp35.value = '';
       runErr35View();
     });
   })();
