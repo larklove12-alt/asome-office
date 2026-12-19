@@ -109,6 +109,7 @@ input{font:inherit; color:inherit}
 .svc[data-state="error"] .st{color:var(--amber)}
 .svc[data-state="pending"]{background:var(--blue-50); border-color:#d6e2fb}
 .svc[data-state="pending"] .st{color:var(--blue)}
+.svc[data-svc="blog"]{grid-column:1 / -1}
 .gate-skip{
   margin-top:14px; font-size:.8rem; font-weight:700; color:var(--muted); text-decoration:underline;
   text-underline-offset:3px;
@@ -144,6 +145,7 @@ input{font:inherit; color:inherit}
   border:1px solid transparent; transition:background .15s ease,color .15s ease,border-color .15s ease;
 }
 .tab .ic{font-size:1rem; line-height:1}
+.tab .t-short{display:none}
 .tab:hover{color:var(--ink); background:var(--soft)}
 .tab[aria-selected="true"]{background:var(--blue-50); color:var(--blue); border-color:#dbe6fb}
 .acts{margin-left:auto; display:flex; align-items:center; gap:7px; flex:none}
@@ -182,14 +184,16 @@ input{font:inherit; color:inherit}
   .acts .btn-sm svg{width:14px; height:14px}
   .acts .lbl-wide{display:none}
   .tabs{
-    order:3; flex:1 0 100%; display:grid; grid-template-columns:repeat(4,1fr); gap:6px;
+    order:3; flex:1 0 100%; display:grid; grid-template-columns:repeat(5,1fr); gap:5px;
     margin:0 0 8px; padding:0;
   }
   .tab{
-    height:38px; padding:0 4px; border-radius:10px; gap:5px; font-size:.78rem;
+    height:38px; padding:0 2px; border-radius:10px; gap:4px; font-size:.74rem;
     justify-content:center; background:var(--soft); border-color:var(--line);
   }
-  .tab .ic{font-size:.95rem}
+  .tab .t-full{display:none}
+  .tab .t-short{display:inline}
+  .tab .ic{font-size:.9rem}
   .tab[aria-selected="true"]{background:var(--blue-50); border-color:#cfdffb}
   .toast{bottom:14px}
 }
@@ -211,7 +215,7 @@ input{font:inherit; color:inherit}
   <div style="max-width:640px;margin:40px auto;padding:20px;border:1px solid #e4ebf3;border-radius:14px;background:#fff;font-size:15px;line-height:1.7">
     <b>자바스크립트가 꺼져 있어 통합 포털을 열 수 없습니다.</b><br>
     아래 주소로 바로 들어가 주세요.<br>
-    · <a href="../counter/">카운터</a> · <a href="../erp/">ERP</a> · <a href="../files/">자료실</a> · <a href="../remote/">원격지원</a>
+    · <a href="../counter/">카운터</a> · <a href="../erp/">ERP</a> · <a href="../files/">자료실</a> · <a href="../remote/">원격지원</a> · <a href="../blog-tool/">블로그 도구</a>
   </div>
 </noscript>
 <!-- ① 통합 로그인 -->
@@ -221,7 +225,7 @@ input{font:inherit; color:inherit}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 12 5l6 14"/><path d="M8.6 14.6h6.8"/></svg>
     </div>
     <h1>어썸오피스 통합 포털</h1>
-    <p class="gate-sub">비밀번호를 한 번 넣으면 <b>카운터·ERP·자료실·원격지원</b>이 함께 열립니다.</p>
+    <p class="gate-sub">비밀번호를 한 번 넣으면 <b>카운터·ERP·자료실·원격지원</b>이 함께 열립니다.<br><b>✍️ 블로그 도구</b>는 로그인 없이 바로 열립니다.</p>
     <form class="gate-form" id="gateForm" autocomplete="off">
       <label class="sr-only" for="pw">통합 비밀번호</label>
       <input class="gate-input" id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호" required>
@@ -233,6 +237,7 @@ input{font:inherit; color:inherit}
       <div class="svc" data-svc="erp" data-state="idle"><span class="ic" aria-hidden="true">📋</span><span class="lb">ERP</span><span class="st">대기</span></div>
       <div class="svc" data-svc="files" data-state="idle"><span class="ic" aria-hidden="true">📁</span><span class="lb">자료실</span><span class="st">대기</span></div>
       <div class="svc" data-svc="remote" data-state="idle"><span class="ic" aria-hidden="true">🖥️</span><span class="lb">원격지원</span><span class="st">대기</span></div>
+      <div class="svc" data-svc="blog" data-state="ok"><span class="ic" aria-hidden="true">✍️</span><span class="lb">블로그 도구</span><span class="st">로그인 불필요</span></div>
     </div>
     <button class="gate-skip" id="gateSkip" type="button">비밀번호 없이 탭에서 따로 로그인하기</button>
     <p class="gate-foot">탭마다 비밀번호가 다르면, 그 탭 안에서 한 번 더 물어봅니다.<br>비밀번호 원문은 저장하지 않습니다(각 화면이 쓰던 열쇠 값만 남습니다).</p>
@@ -254,6 +259,7 @@ input{font:inherit; color:inherit}
         <a class="tab" role="tab" href="#erp" data-k="erp" aria-selected="false" aria-controls="fr-erp"><span class="ic" aria-hidden="true">📋</span><span>ERP</span></a>
         <a class="tab" role="tab" href="#files" data-k="files" aria-selected="false" aria-controls="fr-files"><span class="ic" aria-hidden="true">📁</span><span>자료실</span></a>
         <a class="tab" role="tab" href="#remote" data-k="remote" aria-selected="false" aria-controls="fr-remote"><span class="ic" aria-hidden="true">🖥️</span><span>원격지원</span></a>
+        <a class="tab" role="tab" href="#blog" data-k="blog" aria-selected="false" aria-controls="fr-blog" title="블로그 원고·사진 도구"><span class="ic" aria-hidden="true">✍️</span><span class="t-full">블로그 도구</span><span class="t-short">블로그</span></a>
       </nav>
       <div class="acts">
         <button class="btn btn-ghost btn-sm" id="loginBtn" type="button" title="통합 비밀번호 다시 넣기" aria-label="통합 로그인">
@@ -277,6 +283,7 @@ input{font:inherit; color:inherit}
     <iframe class="frame" id="fr-erp" role="tabpanel" title="ERP" data-src="../erp/"></iframe>
     <iframe class="frame" id="fr-files" role="tabpanel" title="자료실" data-src="../files/"></iframe>
     <iframe class="frame" id="fr-remote" role="tabpanel" title="원격지원" data-src="../remote/"></iframe>
+    <iframe class="frame" id="fr-blog" role="tabpanel" title="블로그 원고·사진 도구" data-src="../blog-tool/"></iframe>
   </main>
 </div>
 
@@ -309,8 +316,9 @@ input{font:inherit; color:inherit}
   var SALT = { counter: 'asome-counter-dash:', erp: 'asome-erp-dash:' };
 
   var ORDER = ['counter', 'erp', 'files', 'remote'];
-  var TITLE = { counter: '카운터', erp: 'ERP', files: '자료실', remote: '원격지원' };
-  var HREF = { counter: '../counter/', erp: '../erp/', files: '../files/', remote: '../remote/' };
+  var ALL = ORDER.concat(['blog']);
+  var TITLE = { counter: '카운터', erp: 'ERP', files: '자료실', remote: '원격지원', blog: '블로그 도구' };
+  var HREF = { counter: '../counter/', erp: '../erp/', files: '../files/', remote: '../remote/', blog: '../blog-tool/' };
   var STATE_TEXT = { idle: '대기', pending: '확인 중…', ok: '열림', already: '열림', wrong: '비밀번호 다름', error: '연결 실패', limited: '잠시 후' };
 
   var gate = document.getElementById('gate');
@@ -327,7 +335,8 @@ input{font:inherit; color:inherit}
     counter: document.getElementById('fr-counter'),
     erp: document.getElementById('fr-erp'),
     files: document.getElementById('fr-files'),
-    remote: document.getElementById('fr-remote')
+    remote: document.getElementById('fr-remote'),
+    blog: document.getElementById('fr-blog')
   };
   var loginBtn = document.getElementById('loginBtn');
   var lockBtn = document.getElementById('lockBtn');
@@ -493,19 +502,19 @@ input{font:inherit; color:inherit}
   }
 
   function activate(k, opts) {
-    if (ORDER.indexOf(k) < 0) k = ORDER[0];
+    if (ALL.indexOf(k) < 0) k = ORDER[0];
     if (active === k && !(opts && opts.force)) {
       ensureFrame(k);
       return;
     }
     active = k;
-    ORDER.forEach(function (key) {
+    ALL.forEach(function (key) {
       var fr = frames[key];
       if (!fr) return;
       fr.classList.toggle('on', key === k);
     });
     var tab = tabsEl.querySelector('[data-k="' + k + '"]');
-    ORDER.forEach(function (key) {
+    ALL.forEach(function (key) {
       var t = tabsEl.querySelector('[data-k="' + key + '"]');
       if (t) t.setAttribute('aria-selected', key === k ? 'true' : 'false');
     });
@@ -518,7 +527,7 @@ input{font:inherit; color:inherit}
 
   function keyFromHash() {
     var h = String(location.hash || '').replace(/^#\/?/, '').toLowerCase();
-    return ORDER.indexOf(h) > -1 ? h : null;
+    return ALL.indexOf(h) > -1 ? h : null;
   }
 
   /* ── 화면 전환 ────────────────────────────────────────── */
@@ -614,7 +623,7 @@ input{font:inherit; color:inherit}
       fails = 0;
       setMsg('네 화면 모두 열렸습니다.', 'ok');
       enterApp(true);
-      toast('카운터·ERP·자료실·원격지원 모두 열렸습니다.');
+      toast('카운터·ERP·자료실·원격지원이 열렸습니다. 블로그 도구는 탭에서 바로 쓸 수 있어요.');
       return;
     }
     if (okKeys.length > 0) {
@@ -680,11 +689,11 @@ input{font:inherit; color:inherit}
   });
   tabsEl.addEventListener('keydown', function (ev) {
     if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
-    var i = ORDER.indexOf(active);
-    var n = ev.key === 'ArrowRight' ? (i + 1) % ORDER.length : (i + ORDER.length - 1) % ORDER.length;
+    var i = ALL.indexOf(active);
+    var n = ev.key === 'ArrowRight' ? (i + 1) % ALL.length : (i + ALL.length - 1) % ALL.length;
     ev.preventDefault();
-    location.hash = ORDER[n];
-    var t = tabsEl.querySelector('[data-k="' + ORDER[n] + '"]');
+    location.hash = ALL[n];
+    var t = tabsEl.querySelector('[data-k="' + ALL[n] + '"]');
     if (t) t.focus();
   });
   window.addEventListener('hashchange', function () {
