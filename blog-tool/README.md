@@ -44,7 +44,7 @@
   새 패턴도 **추가만 하면** 도구의 패턴 선택 목록과 '오늘 추천 패턴'에 자동으로 들어갑니다.
 - 템플릿에서 쓸 수 있는 자리표시자:
   `{region}` `{district}` `{industry}` `{kw}` `{kw2}` `{model}` `{modelTitle}` `{modelShort}` `{modelFull}`
-  `{speed}` `{speedNum}` `{price}` `{priceNum}` `{priceShort}` `{altModelTitle}` `{altIndustry}` `{altPrice}` `{altSpeed}`
+  `{speed}` `{speedNum}` `{price}` `{priceNum}` `{priceShort}` `{altModelTitle}` `{altModelShort}` `{altIndustry}` `{altPrice}` `{altSpeed}`
   `{altOut1}` `{altOut2}` `{out1}`~`{out4}` `{peak}` `{space}` `{scene}` `{volume}` `{memoBlock}`
   사진 위치는 `[사진 1]`, `[사진 2]` … 처럼 쓰면 올린 사진 장수에 맞춰 자동으로 번호를 다시 매기고 남는 자리는 지웁니다.
 - `weightAllowed:false` — 이 패턴에서 무게(약 140kg)를 쓰지 않는다는 표시(자동 검사기가 경고).
@@ -63,12 +63,13 @@
 
 - `rotation` 배열(패턴 id 순서)에 새 id를 넣으면 '오늘 추천' 로테이션에도 반영됩니다.
 - `updatedAt` 을 오늘 날짜(`YYYY-MM-DD`)로 갱신하세요.
-- 추가 후 `python3 build_patterns.py` 를 실행하면 문법·금지어·토큰 자동 점검과 함께
-  `index.html` 내장 폴백도 같이 갱신됩니다. (스케줄이 `python3` 까지 못 돌리면 `patterns.json` 만 고쳐도 실서버는 즉시 반영됨)
+- 추가 후 `python3 build_patterns.py` 를 실행하면 `patterns.json` 은 그대로 두고(덮어쓰지 않음) 문법·금지어·토큰 자동 점검과
+  `index.html` 내장 폴백 갱신만 합니다. (스케줄이 `python3` 까지 못 돌리면 `patterns.json` 만 고쳐 push 해도 실서버는 즉시 반영됨)
 
 ## 손으로 다시 빌드할 때
 
 ```bash
 cd work/asome-office/blog-tool
-python3 build_patterns.py
+python3 build_patterns.py                  # patterns.json 점검 + index.html 내장 폴백 갱신 (patterns.json 은 유지)
+python3 build_patterns.py --from-templates # pattern_templates.py 원본에서 patterns.json 을 새로 만들 때만
 ```
