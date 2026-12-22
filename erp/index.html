@@ -342,6 +342,59 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   .br,.br-head{grid-template-columns:minmax(0,1fr) 74px 34px;gap:6px}
 }
 
+/* v1.11 — A/S 부품 전체 검색 · 품목별 입출고 이력(재고 원장) */
+.as-part-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.as-color-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.as-color-chip{height:42px;min-width:44px;padding:0 13px;border-radius:10px;border:1px solid var(--line-2);background:#fff;
+  font-weight:900;font-size:.86rem;color:var(--ink-2);letter-spacing:.02em;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.as-color-chip:hover{border-color:var(--blue);color:var(--blue)}
+.as-color-chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.as-search-wrap{position:relative;flex:1 1 240px;min-width:0}
+.as-search-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:8;background:#fff;border:1px solid var(--line-2);
+  border-radius:12px;box-shadow:var(--shadow-m);max-height:260px;overflow-y:auto}
+.as-search-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 12px;text-align:left;border-bottom:1px solid #eef3f9}
+.as-search-item:last-child{border-bottom:0}
+.as-search-item:hover,.as-search-item:focus{background:var(--blue-50)}
+.as-search-item .asi-main{min-width:0}
+.as-search-item .asi-name{display:block;font-size:.84rem;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.as-search-item .asi-sub{display:block;font-size:.72rem;color:var(--muted);font-weight:700}
+.as-search-item .asi-stock{flex:none;font-size:.74rem;font-weight:900;color:var(--green);white-space:nowrap}
+.as-search-item .asi-stock.out{color:var(--red)}
+.as-search-empty{padding:12px;font-size:.8rem;color:var(--muted);text-align:center}
+.as-picked{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.8rem;font-weight:800;color:var(--ink-2);
+  padding:8px 11px;border-radius:10px;background:var(--soft);border:1px solid var(--line);line-height:1.5}
+.as-picked b{color:var(--blue);overflow-wrap:anywhere}
+.as-picked .muted{color:var(--muted);font-weight:700}
+.as-picked:empty{display:none}
+.item-link{font:inherit;font-weight:800;color:var(--ink);text-align:left;border-bottom:1px dashed #b8c9de;padding:0;line-height:1.35}
+.item-link:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.item-link::after{content:" 이력";font-size:.66rem;font-weight:800;color:var(--blue);background:var(--blue-50);border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.ledger-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.ledger-sum .ls{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-width:0}
+.ledger-sum .ls .lab{font-size:.72rem;font-weight:800;color:var(--muted)}
+.ledger-sum .ls .val{font-size:1rem;font-weight:900;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.ledger-sum .ls .val small{font-size:.7rem;color:var(--muted);font-weight:700;margin-left:2px}
+.ledger-sum .ls.accent{background:linear-gradient(180deg,#f5f8ff,#fff);border-color:#dbe6fb}
+.ledger-sum .ls .val .muted{color:var(--muted)}
+.ledger-item-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.86rem;color:var(--ink-2);font-weight:800}
+.ledger-item-head .muted{color:var(--muted);font-weight:700;font-size:.76rem}
+.ledger-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:.7rem;font-weight:800;white-space:nowrap}
+.ledger-badge.in{background:var(--green-50);color:var(--green);border:1px solid #cdecdd}
+.ledger-badge.out{background:var(--red-50);color:var(--red);border:1px solid #f6cccf}
+.ledger-badge.open{background:#f2f5f9;color:var(--muted);border:1px solid #e4ebf3}
+.ledger-badge.as{background:var(--amber-50);color:var(--amber);border:1px solid #f6e2b8}
+.tbl .ledger-party b{display:block;color:var(--ink-2);font-weight:800;font-size:.82rem;overflow-wrap:anywhere}
+.tbl .ledger-party span{display:block;color:var(--muted);font-size:.72rem;font-weight:700;overflow-wrap:anywhere}
+.ledger-qty{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger-qty.in{color:var(--green)}
+.ledger-qty.out{color:var(--red)}
+@media (max-width:640px){
+  .ledger-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ledger-sum .ls:last-child{grid-column:span 2}
+  .as-search-wrap{flex-basis:100%}
+  .as-color-chip{min-width:42px;padding:0 11px}
+}
+
 /* ── 거래명세서 ── */
 #stmtLayer{position:fixed;inset:0;z-index:80;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
 .print-layer{position:fixed;inset:0;z-index:82;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
@@ -669,7 +722,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       <div class="page-head">
         <div>
           <h2>매입 · 재고</h2>
-          <div class="sub">매입을 등록하면 재고가 늘고, 최근 매입단가가 품목에 반영됩니다.</div>
+          <div class="sub">매입을 등록하면 재고가 늘고, 최근 매입단가가 품목에 반영됩니다. <b>품목명을 누르면 입출고 이력(재고 원장)이 열립니다.</b></div>
         </div>
         <div class="head-actions">
           <button class="btn btn-ghost btn-sm" id="newItem">+ 품목 추가</button>
@@ -994,6 +1047,20 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   </div>
 </div>
 
+<!-- v1.11 품목별 입출고 이력(재고 원장) -->
+<div class="modal" id="itemLedgerModal" hidden>
+  <div class="sheet wide">
+    <div class="sheet-head"><h2 id="itemLedgerTitle">품목 입출고 이력</h2><button class="close-x" data-close="itemLedgerModal">×</button></div>
+    <div class="sheet-body">
+      <div class="ledger-sum" id="itemLedgerSummary"></div>
+      <div id="itemLedgerBody"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-ghost" data-close="itemLedgerModal">닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- 품목 모달 -->
 <div class="modal" id="itemModal" hidden>
   <div class="sheet">
@@ -1224,11 +1291,23 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       </div>
       <div class="card" style="margin-top:14px;box-shadow:none">
         <div class="card-head"><h3>부품 차감 (선택)</h3><span class="hint">고르면 <b>완료 전이라도</b> 바로 재고에서 빠지고 기기 원가에 쌓임</span></div>
-        <div class="card-pad" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
-          <label class="field" style="min-width:110px"><span>색</span><select class="input" id="asPartColor"><option value="">선택 안 함</option><option>K</option><option>C</option><option>M</option><option>Y</option></select></label>
-          <label class="field" style="min-width:90px"><span>수량</span><input class="input num" type="number" min="1" max="20" value="1" id="asPartQty"></label>
-          <button class="btn btn-ghost btn-sm" id="asPartIssue">부품 차감</button>
-          <div id="asPartInfo" class="hint" style="flex:1;margin:0"></div>
+        <div class="card-pad" style="display:flex;flex-direction:column;gap:10px">
+          <div class="as-part-row">
+            <div class="as-color-chips" id="asPartColors" role="group" aria-label="토너 색 빠른 선택">
+              <button type="button" class="as-color-chip" data-as-color="K" aria-pressed="false" title="검정 토너">K</button>
+              <button type="button" class="as-color-chip" data-as-color="C" aria-pressed="false" title="시안 토너">C</button>
+              <button type="button" class="as-color-chip" data-as-color="M" aria-pressed="false" title="마젠타 토너">M</button>
+              <button type="button" class="as-color-chip" data-as-color="Y" aria-pressed="false" title="옐로 토너">Y</button>
+            </div>
+            <div class="as-search-wrap">
+              <input class="input" id="asPartSearch" placeholder="부품 검색 — 드럼 · 급지롤러 · 폐토너통 · 정착기…" autocomplete="off" aria-label="부품 검색" role="combobox" aria-expanded="false" aria-controls="asPartList">
+              <div class="as-search-list" id="asPartList" role="listbox" hidden></div>
+            </div>
+            <label class="field" style="min-width:86px;flex:none"><span>수량</span><input class="input num" type="number" min="1" max="20" value="1" id="asPartQty"></label>
+            <button class="btn btn-primary btn-sm" id="asPartIssue" style="height:42px">부품 차감</button>
+          </div>
+          <div class="as-picked" id="asPartPicked"></div>
+          <div id="asPartInfo" class="hint" style="margin:0"></div>
         </div>
       </div>
     </div>
@@ -2736,7 +2815,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           const short = alert ? safety - Number(i.stock) : 0;
           return `
           <tr style="${i.active ? '' : 'opacity:.5'}${alert ? ';background:#fffafa' : ''}">
-            <td class="name">${esc(i.name)}${i.kind === '기기' ? ' <span class="badge blue" style="height:20px;font-size:.68rem">기기</span>' : ''}</td>
+            <td class="name"><button type="button" class="item-link" data-ledger="${i.id}" title="입출고 이력(재고 원장) 보기">${esc(i.name)}</button>${i.kind === '기기' ? ' <span class="badge blue" style="height:20px;font-size:.68rem">기기</span>' : ''}</td>
             <td class="muted">${esc(i.kind)}</td>
             <td class="muted">${esc(i.spec || '-')}</td>
             <td class="r"><b class="${i.stock <= 0 ? 'neg' : ''}">${num(i.stock)}${unit}</b>${alert ? `<div class="stock-alert-line"><span class="badge red" style="height:20px;font-size:.68rem">발주 필요</span>부족 ${num(short)}${unit}</div>` : ''}</td>
@@ -2766,6 +2845,79 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
             <td class="c"><button class="btn btn-danger btn-sm" data-del-purchase="${x.id}">삭제</button></td>
           </tr>`).join('')}</tbody>`;
     }
+  }
+
+  /* ---------- v1.11: 품목별 입출고 이력(재고 원장) ---------- */
+  function ledgerBadgeClass(e) {
+    if (e.source === 'opening') return 'open';
+    if (e.source === 'purchase') return 'in';
+    if (e.source === 'toner') return /A\/S/.test(String(e.kind || '')) ? 'as' : 'out';
+    return 'out';
+  }
+
+  async function openItemLedger(id) {
+    const item = itemById(id);
+    $('#itemLedgerTitle').textContent = '📋 ' + (item ? item.name : '품목') + ' — 입출고 이력';
+    $('#itemLedgerSummary').innerHTML = '';
+    $('#itemLedgerBody').innerHTML = '<div class="empty">불러오는 중…</div>';
+    openModal('itemLedgerModal');
+    try {
+      const data = await api('/items/' + id + '/ledger');
+      renderItemLedger(data);
+    } catch (e) {
+      $('#itemLedgerBody').innerHTML = '<div class="hx-note err">' + esc(e.message) + '</div>';
+    }
+  }
+
+  function renderItemLedger(data) {
+    if (!data) return;
+    const it = data.item || {};
+    const s = data.summary || {};
+    const unit = it.unit === 'EA' ? '개' : (it.unit || '개');
+    $('#itemLedgerTitle').textContent = '📋 ' + (it.name || '품목') + ' — 입출고 이력';
+    $('#itemLedgerSummary').innerHTML = [
+      `<div class="ls accent"><div class="lab">현재고</div><div class="val">${num(s.stock)}<small>${esc(unit)}</small></div></div>`,
+      `<div class="ls"><div class="lab">기초재고</div><div class="val">${num(s.opening_stock)}<small>${esc(unit)}</small></div></div>`,
+      `<div class="ls"><div class="lab">안전재고</div><div class="val">${Number(s.safety_stock) > 0 ? num(s.safety_stock) + '<small>' + esc(unit) + '</small>' : '<span class="muted">—</span>'}</div></div>`,
+      `<div class="ls"><div class="lab">최근 매입단가</div><div class="val">${num(s.last_purchase_price)}<small>원</small></div></div>`,
+      `<div class="ls"><div class="lab">기본 출고단가</div><div class="val">${num(s.sale_price)}<small>원</small></div></div>`,
+    ].join('');
+
+    const events = data.events || [];
+    const head = `<div class="ledger-item-head">
+        <span>${esc(it.name || '')}${it.spec ? ' <span class="muted">(' + esc(it.spec) + ')</span>' : ''}</span>
+        <span class="badge gray">${esc(it.kind || '')}</span>
+        <span class="muted">입고 +${num(s.total_in)}${esc(unit)} · 출고 −${num(s.total_out)}${esc(unit)} · ${num(events.length)}건</span>
+      </div>`;
+    if (!events.length) {
+      $('#itemLedgerBody').innerHTML = head + '<div class="empty">아직 입출고 이력이 없습니다.<br>[+ 매입 입고]나 출고를 등록하면 여기에 날짜순으로 쌓입니다.</div>';
+      return;
+    }
+    const rows = events.map((e, idx) => {
+      const cls = ledgerBadgeClass(e);
+      const qtyCls = e.qty >= 0 ? 'in' : 'out';
+      const sign = e.qty > 0 ? '+' : (e.qty < 0 ? '−' : '');
+      const sub = [e.ref, e.memo && e.memo !== e.ref ? e.memo : ''].filter(Boolean).join(' · ');
+      const price = e.source === 'opening'
+        ? '<span class="muted">—</span>'
+        : (e.kind === '무상 출고'
+          ? `<span class="muted">무상</span><div class="muted">원가 ${num(e.unit_price)}원</div>`
+          : `${num(e.unit_price)}원${e.amount ? `<div class="muted">${num(e.amount)}원</div>` : ''}`);
+      const when = String(e.at || '');
+      const time = when.length > 10 ? ' <span class="muted">' + esc(when.slice(11, 16)) + '</span>' : '';
+      const last = idx === events.length - 1;
+      return `<tr${last ? ' style="background:#f7fbff"' : ''}>
+        <td class="nowrap">${dashDate(e.date)}${time}</td>
+        <td><span class="ledger-badge ${cls}">${esc(e.kind)}</span></td>
+        <td class="ledger-party"><b>${esc(e.party || '-')}</b>${sub ? '<span>' + esc(sub) + '</span>' : ''}</td>
+        <td class="r"><span class="ledger-qty ${qtyCls}">${sign}${num(Math.abs(e.qty))}</span></td>
+        <td class="r">${price}</td>
+        <td class="r"><b class="num">${num(e.balance)}</b></td>
+      </tr>`;
+    }).join('');
+    $('#itemLedgerBody').innerHTML = head + `<div class="table-wrap"><table class="tbl" id="itemLedgerTable">
+      <thead><tr><th>날짜</th><th>구분</th><th>상대 (거래처 · 임대기기 · 매입처)</th><th class="r">수량</th><th class="r">단가 · 금액</th><th class="r">누적 잔고</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
   }
 
   /* ---------- 품목 ---------- */
@@ -3955,6 +4107,85 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         </tr>`).join('')}</tbody>`;
   }
 
+  /* ---------- v1.11: A/S 부품 선택 — 토너 4색 빠른 버튼 + 전체 활성 품목 검색 ---------- */
+  let asPartSel = null; // {type:'color', color:'K'} | {type:'item', id:12}
+
+  function asPartCandidates(q) {
+    const word = String(q || '').trim().toLowerCase();
+    const list = (S.items || []).filter((i) => i.active && i.kind !== '기기');
+    if (!word) return list.slice(0, 40);
+    const words = word.split(/\s+/).filter(Boolean);
+    return list.filter((i) => {
+      const hay = [i.name, i.spec, i.kind].join(' ').toLowerCase();
+      return words.every((w) => hay.indexOf(w) >= 0);
+    }).slice(0, 40);
+  }
+
+  function renderAsPartList() {
+    const box = $('#asPartList');
+    if (!box) return;
+    const q = $('#asPartSearch').value;
+    const list = asPartCandidates(q);
+    if (!list.length) {
+      box.innerHTML = '<div class="as-search-empty">' + (String(q).trim() ? '검색 결과가 없습니다. 다른 이름·규격으로 찾아 보세요.' : '차감할 수 있는 부품 품목이 없습니다. [매입·재고]에서 품목을 먼저 추가해 주세요.') + '</div>';
+    } else {
+      box.innerHTML = list.map((i) => {
+        const unit = i.unit === 'EA' ? '개' : (i.unit || '개');
+        const stock = Number(i.stock) || 0;
+        const sub = [i.spec, i.kind, won(i.purchase_price)].filter(Boolean).join(' · ');
+        return `<button type="button" class="as-search-item" role="option" data-as-part-item="${i.id}">
+          <span class="asi-main"><span class="asi-name">${esc(i.name)}</span><span class="asi-sub">${esc(sub)}</span></span>
+          <span class="asi-stock${stock <= 0 ? ' out' : ''}">재고 ${num(stock)}${esc(unit)}</span>
+        </button>`;
+      }).join('');
+    }
+    box.hidden = false;
+    const inp = $('#asPartSearch');
+    if (inp) inp.setAttribute('aria-expanded', 'true');
+  }
+
+  function hideAsPartList() {
+    const box = $('#asPartList');
+    if (box) box.hidden = true;
+    const inp = $('#asPartSearch');
+    if (inp) inp.setAttribute('aria-expanded', 'false');
+  }
+
+  function setAsPartColor(color) {
+    asPartSel = color ? { type: 'color', color } : null;
+    $$('#asPartColors [data-as-color]').forEach((b) => b.setAttribute('aria-pressed', String(!!color && b.dataset.asColor === color)));
+    if (color) { $('#asPartSearch').value = ''; hideAsPartList(); }
+    renderAsPartPicked();
+  }
+
+  function setAsPartItem(id) {
+    const it = itemById(id);
+    if (!it) return;
+    asPartSel = { type: 'item', id: it.id };
+    $$('#asPartColors [data-as-color]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    $('#asPartSearch').value = it.name + (it.spec ? ' (' + it.spec + ')' : '');
+    hideAsPartList();
+    renderAsPartPicked();
+  }
+
+  function renderAsPartPicked() {
+    const el = $('#asPartPicked');
+    if (!el) return;
+    if (!asPartSel) { el.innerHTML = ''; return; }
+    const qty = Math.min(20, Math.max(1, Number($('#asPartQty').value || 1)));
+    if (asPartSel.type === 'color') {
+      const mapped = S.tonerMap && S.tonerMap[asPartSel.color] ? itemById(S.tonerMap[asPartSel.color]) : null;
+      el.innerHTML = `<span class="badge blue">토너 ${esc(asPartSel.color)}</span> <b>${esc(mapped ? mapped.name : '기본 토너 품목 자동 매칭')}</b> <span class="muted">${qty}개 차감 예정</span>`;
+      return;
+    }
+    const it = itemById(asPartSel.id);
+    if (!it) { asPartSel = null; el.innerHTML = ''; return; }
+    const unit = it.unit === 'EA' ? '개' : (it.unit || '개');
+    const stock = Number(it.stock) || 0;
+    el.innerHTML = `<span class="badge blue">품목</span> <b>${esc(it.name)}${it.spec ? ' (' + esc(it.spec) + ')' : ''}</b>
+      <span class="muted">재고 ${num(stock)}${esc(unit)} · 단가 ${won(it.purchase_price)} · ${qty}개 = ${won((Number(it.purchase_price) || 0) * qty)}</span>`;
+  }
+
   function fillAsSelects(row) {
     const rSel = $('#asRental');
     rSel.innerHTML = '<option value="">(임대기기 없음)</option>' + (S.rentals || []).filter((r) => r.active).map((r) =>
@@ -3979,11 +4210,15 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     $('#asFault').value = row ? (row.fault_type || '') : '';
     $('#asSymptom').value = row ? (row.symptom || '') : '';
     $('#asHandling').value = row ? (row.handling || '') : '';
-    $('#asPartColor').value = '';
+    asPartSel = null;
+    $('#asPartSearch').value = '';
+    hideAsPartList();
     $('#asPartQty').value = '1';
+    $$('#asPartColors [data-as-color]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    renderAsPartPicked();
     $('#asPartInfo').innerHTML = row && row.part_qty
       ? '이미 차감한 부품: <b>' + esc(row.part_color) + ' ' + row.part_qty + '개</b> · ' + num(row.part_amount) + '원'
-      : '부품을 넣으면 완료 전이라도 재고에서 바로 빠집니다.';
+      : '부품을 검색해 고르거나 K/C/M/Y 색을 눌러 주세요. 완료 전이라도 재고에서 바로 빠집니다.';
     $('#asDelete').hidden = !row;
     $('#asPartIssue').disabled = !row;
     $('#asPartIssue').title = row ? '' : '접수를 저장한 뒤 부품을 차감할 수 있습니다';
@@ -4023,14 +4258,15 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   async function issueAsPart() {
     const id = Number($('#asId').value);
     if (!id) return toast('먼저 A/S를 저장해 주세요.', true);
-    const color = $('#asPartColor').value;
-    if (!color) return toast('부품 색(K/C/M/Y)을 골라 주세요.', true);
-    const qty = Math.max(1, Number($('#asPartQty').value || 1));
+    if (!asPartSel) return toast('부품을 검색해 고르거나 K/C/M/Y 색을 눌러 주세요.', true);
+    const qty = Math.min(20, Math.max(1, Number($('#asPartQty').value || 1)));
     const btn = $('#asPartIssue');
     btn.disabled = true;
     try {
-      const res = await api('/as/' + id + '/part', { method: 'POST', body: { color, qty } });
-      toast(color + ' ' + qty + '개 차감 · 재고 ' + (res.stock === null ? '-' : res.stock) + '개 · ' + won(res.amount));
+      const body = asPartSel.type === 'color' ? { color: asPartSel.color, qty } : { item_id: asPartSel.id, qty };
+      const res = await api('/as/' + id + '/part', { method: 'POST', body });
+      const label = res.label || (res.item && res.item.name) || body.color || '부품';
+      toast(label + ' ' + qty + '개 차감 · 재고 ' + (res.stock === null ? '-' : res.stock) + '개 · ' + won(res.amount));
       await reload();
       const row = (S.asList || []).find((r) => r.id === id);
       if (row) openAs(row);
@@ -4783,6 +5019,9 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     const editItem = e.target.closest('[data-edit-item]');
     if (editItem) return openItem(itemById(editItem.dataset.editItem));
 
+    const ledgerBtn = e.target.closest('[data-ledger]');
+    if (ledgerBtn) return openItemLedger(Number(ledgerBtn.dataset.ledger));
+
     const billView = e.target.closest('[data-bill]');
     if (billView) return openBill(Number(billView.dataset.bill));
 
@@ -4881,6 +5120,42 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   $('#newAs').addEventListener('click', () => openAs(null));
   $('#asSave').addEventListener('click', saveAs);
   $('#asPartIssue').addEventListener('click', issueAsPart);
+
+  /* v1.11 — A/S 부품 검색·색 빠른 선택 */
+  $('#asPartColors').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-as-color]');
+    if (!b) return;
+    const c = b.dataset.asColor;
+    if (asPartSel && asPartSel.type === 'color' && asPartSel.color === c) setAsPartColor(null);
+    else setAsPartColor(c);
+  });
+  $('#asPartSearch').addEventListener('focus', () => renderAsPartList());
+  $('#asPartSearch').addEventListener('input', () => {
+    if (asPartSel && asPartSel.type === 'item') {
+      const it = itemById(asPartSel.id);
+      const full = it ? it.name + (it.spec ? ' (' + it.spec + ')' : '') : '';
+      if ($('#asPartSearch').value !== full) { asPartSel = null; renderAsPartPicked(); }
+    }
+    renderAsPartList();
+  });
+  $('#asPartSearch').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const first = $('#asPartList .as-search-item');
+      if (first) setAsPartItem(Number(first.dataset.asPartItem));
+    } else if (e.key === 'Escape' && !$('#asPartList').hidden) {
+      e.stopPropagation();
+      hideAsPartList();
+    }
+  });
+  $('#asPartList').addEventListener('mousedown', (e) => {
+    const b = e.target.closest('[data-as-part-item]');
+    if (!b) return;
+    e.preventDefault();
+    setAsPartItem(Number(b.dataset.asPartItem));
+  });
+  $('#asPartSearch').addEventListener('blur', () => setTimeout(hideAsPartList, 120));
+  $('#asPartQty').addEventListener('input', renderAsPartPicked);
   $('#asRental').addEventListener('change', () => {
     const opt = $('#asRental').selectedOptions[0];
     if (opt && opt.dataset.client) $('#asClient').value = opt.dataset.client;
