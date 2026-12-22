@@ -441,6 +441,27 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 .term b{display:block; margin-top:6px; font-size:.94rem; color:var(--ink); font-weight:800; letter-spacing:-0.03em}
 .term small{display:block; margin-top:3px; font-size:.77rem; color:var(--muted)}
 
+/* ── 포함 / 별도 한눈 정리 ─────────────────────────────── */
+.bill-split{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+.bill-col{background:#f7fafd; border:1px solid var(--line); border-radius:14px; padding:16px 18px 18px}
+.bill-col--in{background:linear-gradient(120deg,#f1f7ff 0%, #f8fbff 70%); border-color:#dbe7f8; border-left:4px solid var(--blue)}
+.bill-col--out{background:#fffaf4; border-color:#f3e3d0; border-left:4px solid #d97706}
+.bill-col h3{display:flex; align-items:center; gap:8px; font-size:.98rem; letter-spacing:-0.03em; margin-bottom:12px}
+.bill-col h3 .ic{width:24px; height:24px; border-radius:8px; display:grid; place-items:center; flex:none; background:#fff; border:1px solid #d3e2f8; color:var(--blue)}
+.bill-col--out h3 .ic{border-color:#f0d8bb; color:#b45309}
+.bill-col h3 .ic svg{width:14px; height:14px}
+.bill-list{display:grid; gap:8px}
+.bill-list li{display:flex; gap:9px; align-items:flex-start; font-size:.86rem; line-height:1.55; color:var(--body)}
+.bill-list li .mk{flex:none; width:18px; height:18px; margin-top:2px; border-radius:50%; display:grid; place-items:center; font-size:.66rem; font-weight:800}
+.bill-col--in .mk{background:var(--blue-50); color:var(--blue); border:1px solid #cfe0fd}
+.bill-col--out .mk{background:#fff1df; color:#b45309; border:1px solid #f3d8b5}
+.bill-list li b{color:var(--ink); font-weight:800}
+.bill-list li small{display:block; margin-top:1px; font-size:.78rem; color:var(--muted); line-height:1.5}
+.bill-note{margin-top:12px; padding-top:10px; border-top:1px dashed #e0e8f2; font-size:.76rem; color:var(--muted); line-height:1.55}
+@media (max-width:640px){
+  .bill-split{grid-template-columns:1fr}
+}
+
 /* ── 진행 절차 ──────────────────────────────────────────── */
 .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
 .step{
@@ -732,6 +753,8 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
 
 /* ── 기종 비교 ───────────────────────────────────────────── */
 .spec-wrap{max-width:900px; margin:0 auto; border:1px solid var(--line); border-radius:18px; overflow-x:auto; background:#fff; box-shadow:var(--shadow-s)}
+.spec-hint{display:none; max-width:900px; margin:0 auto 10px; text-align:right; font-size:.8rem; font-weight:800; color:var(--blue-dark)}
+.spec-hint span{display:inline-flex; align-items:center; gap:6px; background:var(--blue-50); border:1px solid #dbe6ff; border-radius:999px; padding:6px 13px}
 .spec-table{width:100%; min-width:640px; border-collapse:collapse; font-size:.92rem}
 .spec-table caption{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 .spec-table thead th{background:#f4f8fe; color:var(--ink); font-weight:800; font-size:.86rem; letter-spacing:-0.02em; padding:15px 16px; text-align:center; border-bottom:1px solid var(--line)}
@@ -753,9 +776,27 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
   .area-grid{grid-template-columns:1fr 1fr}
   .spec-choose{grid-template-columns:1fr}
 }
+/* 모바일: 첫 열(구분)을 왼쪽에 고정하고 좌우 스크롤 안내 */
+@media (max-width:740px){
+  .spec-hint{display:block}
+  .spec-table{border-collapse:separate; border-spacing:0}
+  .spec-table thead th:first-child,
+  .spec-table tbody th{position:sticky; left:0; z-index:2; box-shadow:1px 0 0 var(--line)}
+  .spec-table thead th:first-child{background:#f4f8fe}
+  .spec-table tbody th{background:#fbfdff}
+}
+/* 큰글씨 모드에서는 표 폭이 넓어져 741~799px에서도 가로 스크롤이 생긴다 */
+@media (min-width:741px) and (max-width:799px){
+  html.text-lg .spec-hint{display:block}
+  html.text-lg .spec-table{border-collapse:separate; border-spacing:0}
+  html.text-lg .spec-table thead th:first-child,
+  html.text-lg .spec-table tbody th{position:sticky; left:0; z-index:2; box-shadow:1px 0 0 var(--line)}
+  html.text-lg .spec-table thead th:first-child{background:#f4f8fe}
+  html.text-lg .spec-table tbody th{background:#fbfdff}
+}
 @media (max-width:560px){
   .spec-table{font-size:.82rem}
-  .spec-table tbody th{width:37%}
+  .spec-table tbody th{width:34%}
   .spec-table thead th,.spec-table tbody th,.spec-table tbody td{padding:11px 9px}
   .spec-note{font-size:.76rem}
   .spec-table thead th{font-size:.78rem}
@@ -1664,6 +1705,28 @@ html.text-lg .hdr-call b{font-size:.88rem}
       <div class="term"><span>설치</span><b>일정에 맞춰 방문 설치</b><small>전남·광주 전 지역 방문 설치</small></div>
     </div>
 
+    <div class="bill-split" role="group" aria-label="월 임대료 포함·별도 항목 정리">
+      <div class="bill-col bill-col--in">
+        <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>월 임대료에 포함되는 것</h3>
+        <ul class="bill-list">
+          <li><span class="mk" aria-hidden="true">✓</span><div><b>기본 카운터</b> 흑백 3,000매 · 컬러 300매<small>4기종 공통 월 기본 포함</small></div></li>
+          <li><span class="mk" aria-hidden="true">✓</span><div><b>토너·소모품</b> · 정기 점검</div></li>
+          <li><span class="mk" aria-hidden="true">✓</span><div><b>원격 모니터링 · 원격 지원</b></div></li>
+          <li><span class="mk" aria-hidden="true">✓</span><div><b>전남·광주 방문 설치 · 방문 A/S</b></div></li>
+          <li><span class="mk" aria-hidden="true">✓</span><div><b>네트워크 · 출력 설정</b></div></li>
+        </ul>
+      </div>
+      <div class="bill-col bill-col--out">
+        <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v6M12 16.5h.01"/></svg></span>따로 나가는 것</h3>
+        <ul class="bill-list">
+          <li><span class="mk" aria-hidden="true">₩</span><div><b>보증금</b> 캐논 A3 모델 20만 원 기준<small>계약 조건에 따라 달라질 수 있어 상담 시 안내드립니다</small></div></li>
+          <li><span class="mk" aria-hidden="true">₩</span><div><b>초과 출력</b> 흑백 10원 · 컬러 100원<small>A4 단면 1매 기준 · 양면·A3는 2매로 계산</small></div></li>
+          <li><span class="mk" aria-hidden="true">₩</span><div><b>약정·요금제별 월 이용료 차이</b><small>1년·2년 약정 또는 상위 요금제를 선택하면 월 이용료가 달라집니다</small></div></li>
+        </ul>
+        <p class="bill-note">표시 금액은 모두 부가세 별도 기준입니다.</p>
+      </div>
+    </div>
+
     <div class="grade-note">
       <span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg></span>
       <p><b>월 4~5만 원대 저가형과는 체급이 다릅니다.</b> 시중 저가형은 분당 20매급 소형기·기본 1,000매 수준이지만, 어썸오피스 4기종은 <strong>분당 50~60매 대형 고속기</strong>에 <strong>흑백 3,000매·컬러 300매</strong>가 기본 포함입니다. 출력량이 있는 학원·병원·사무실이라면 장당 단가로 환산할 때 오히려 합리적입니다.</p>
@@ -1682,6 +1745,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
       <p>4기종 모두 <span class="hl">A3 컬러</span>입니다. C5500 시리즈는 원고 급지 150매·양면 스캔 분당 160매, DX C5700 시리즈는 원고 급지 200매·양면 스캔 분당 270매입니다. 같은 시리즈 안에서는 출력 속도만 다르고 스캔·급지 성능은 같습니다.</p>
     </div>
 
+    <p class="spec-hint"><span>← 좌우로 밀어 4기종을 비교해 보세요</span></p>
     <div class="spec-wrap">
       <table class="spec-table">
         <caption>캐논 iR ADV C5550i·C5560i·DX C5750i·DX C5760i 사양 비교</caption>
@@ -2308,6 +2372,11 @@ html.text-lg .hdr-call b{font-size:.88rem}
       <details>
         <summary><span class="q">Q</span>기본 포함 매수는 어떻게 되나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">4기종 모두 <strong>월 기본 흑백 3,000매 · 컬러 300매</strong>가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며, 사용량이 많으면 비즈니스 옵션으로 조정할 수 있습니다. 출력 매수는 <strong>A4 단면 1매 기준</strong>이며, 양면 인쇄나 A3 단면은 2매로 계산됩니다. (예: 월 흑백 3,500매 출력 시 초과 500매 × 10원 = 5,000원)</div>
+      </details>
+
+      <details>
+        <summary><span class="q">Q</span>월 임대료 외에 따로 나가는 비용이 있나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <div class="a">월 이용료 외에 따로 나가는 비용은 <strong>보증금</strong>과 <strong>기본 포함 매수를 넘는 초과 출력</strong>입니다. 보증금은 캐논 A3 모델 20만 원 기준이며 계약 조건에 따라 달라질 수 있어 상담 시 안내드립니다. 초과 출력은 흑백 장당 10원·컬러 장당 100원(A4 단면 1매 기준, 양면·A3는 2매)입니다. 약정 기간과 요금제에 따라 월 이용료가 달라지며, 표시 금액은 모두 부가세 별도 기준입니다.</div>
       </details>
 
       <details>
@@ -3241,6 +3310,11 @@ html.text-lg .hdr-call b{font-size:.88rem}
       "@type": "Question",
       "name": "기본 포함 매수는 어떻게 되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "4기종 모두 월 기본 흑백 3,000매·컬러 300매가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며 사용량이 많으면 비즈니스 옵션으로 조정할 수 있습니다. 출력 매수는 A4 단면 1매 기준이며, 양면 인쇄나 A3 단면은 2매로 계산됩니다. (예: 월 흑백 3,500매 출력 시 초과 500매 × 10원 = 5,000원)" }
+    },
+    {
+      "@type": "Question",
+      "name": "월 임대료 외에 따로 나가는 비용이 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "월 이용료 외에 따로 나가는 비용은 보증금과 기본 포함 매수를 넘는 초과 출력입니다. 보증금은 캐논 A3 모델 20만 원 기준이며 계약 조건에 따라 달라질 수 있어 상담 시 안내드립니다. 초과 출력은 흑백 장당 10원·컬러 장당 100원(A4 단면 1매 기준, 양면·A3는 2매)입니다. 약정 기간과 요금제에 따라 월 이용료가 달라지며, 표시 금액은 모두 부가세 별도 기준입니다." }
     },
     {
       "@type": "Question",
