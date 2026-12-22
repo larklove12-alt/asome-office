@@ -38,10 +38,20 @@ FORBIDDEN_RX = [
 
 ALLOWED_TOKENS = {
     "{region}", "{district}", "{industry}", "{kw}", "{kw2}",
-    "{model}", "{modelTitle}", "{modelShort}", "{modelFull}", "{speed}", "{speedNum}", "{price}", "{priceNum}", "{priceShort}",
-    "{altModelTitle}", "{altModelShort}", "{altIndustry}", "{altPrice}", "{altSpeed}", "{altOut1}", "{altOut2}",
+    "{model}", "{modelTitle}", "{modelShort}", "{modelFull}", "{speed}", "{speedNum}",
+    "{altModelTitle}", "{altModelShort}", "{altIndustry}", "{altSpeed}", "{altOut1}", "{altOut2}",
     "{out1}", "{out2}", "{out3}", "{out4}", "{peak}", "{space}", "{scene}", "{volume}", "{memoBlock}",
 }
+
+# 2026-12-22 지수님 규칙("이제 블로그 쓸 때는 금액은 빼고 적어보자"):
+# 원고·제목에 월 임대료(10만/11만/12만 원)·초과 단가(10원/100원)·총액 같은 금액 숫자를 쓰지 않는다.
+# 요금은 "요금은 상담 시 안내"로 유도하고, 기본 제공량(흑백 3,000매·컬러 300매)·속도·체급으로 적는다.
+BANNED_MONEY_TOKENS = {"{price}", "{priceNum}", "{priceShort}", "{altPrice}"}
+MONEY_RX = [
+    ("금액(만 원)", r"\d[\d,]*\s*만(?:\s*\d[\d,]*\s*천)?\s*원"),
+    ("금액(원)", r"\d[\d,]*\s*(?:천|백)\s*원|\d[\d,]*\s*원"),
+    ("금액(월 N만)", r"월\s*\d[\d,]*\s*만"),
+]
 
 
 def validate(data):
@@ -72,12 +82,19 @@ def validate(data):
             for label, rx in FORBIDDEN_RX:
                 if re.search(rx, tpl):
                     problems.append(f"{pid} 본문에 금지어 '{label}'")
+            for label, rx in MONEY_RX:
+                m = re.search(rx, tpl)
+                if m:
+                    problems.append(f"{pid} 본문에 금액 표기 '{m.group(0)}' ({label}, 2026-12-22 규칙)")
+                    break
             if p.get("weightAllowed") is False and "140kg" in tpl:
                 problems.append(f"{pid} 는 무게 금지인데 140kg 포함")
             if tpl.count("140kg") > 1:
                 problems.append(f"{pid} 무게 2회 이상")
             for m in re.findall(r"\{[a-zA-Z0-9_]+\}", tpl):
-                if m not in ALLOWED_TOKENS:
+                if m in BANNED_MONEY_TOKENS:
+                    problems.append(f"{pid} 금액 토큰 {m} 사용 금지(2026-12-22 규칙)")
+                elif m not in ALLOWED_TOKENS:
                     problems.append(f"{pid} 알 수 없는 토큰 {m}")
             for para in re.split(r"\n\s*\n", tpl):
                 if para.lstrip().startswith("|"):
@@ -97,11 +114,18 @@ def validate(data):
             problems.append(f"{tid} variants 가 비어 있습니다")
         for v in variants:
             for m in re.findall(r"\{[a-zA-Z0-9_]+\}", v):
-                if m not in ALLOWED_TOKENS:
+                if m in BANNED_MONEY_TOKENS:
+                    problems.append(f"{tid} 제목에 금액 토큰 {m} 사용 금지(2026-12-22 규칙): {v}")
+                elif m not in ALLOWED_TOKENS:
                     problems.append(f"{tid} 알 수 없는 토큰 {m}")
             for label, rx in FORBIDDEN_RX:
                 if re.search(rx, v):
                     problems.append(f"{tid} 제목에 금지어 '{label}': {v}")
+            for label, rx in MONEY_RX:
+                m = re.search(rx, v)
+                if m:
+                    problems.append(f"{tid} 제목에 금액 표기 '{m.group(0)}' ({label}, 2026-12-22 규칙): {v}")
+                    break
     return problems
 
 
