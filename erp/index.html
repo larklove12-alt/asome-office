@@ -395,6 +395,146 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   .as-color-chip{min-width:42px;padding:0 11px}
 }
 
+/* v1.12 — ① 매입·재고 2단(목록 + 우측 상세 패널, 모바일 하단 고정 바) */
+.stk-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.stk-filter .stk-search{position:relative;flex:1 1 220px;min-width:0;max-width:420px}
+.stk-filter .stk-search .input{padding-left:34px}
+.stk-filter .stk-search::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.7;pointer-events:none}
+.stk-filter select.input{width:auto;flex:0 0 auto;min-width:124px}
+.stk-filter .chk{background:#fff}
+.stk-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start;margin-bottom:14px}
+.stk-list-card{overflow:hidden}
+.stk-list-head{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:.74rem;font-weight:800;color:var(--muted);flex-wrap:wrap}
+.stk-list-head .stk-sorts{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+.stk-list-head .stk-sorts .lab{font-size:.7rem;font-weight:800;color:var(--muted);margin-right:2px}
+.stk-sort{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 9px;border-radius:8px;font-size:.73rem;font-weight:800;color:var(--muted);border:1px solid transparent;white-space:nowrap}
+.stk-sort:hover{color:var(--blue);background:#fff;border-color:var(--line-2)}
+.stk-sort[data-on="1"]{color:var(--blue);background:#fff;border-color:#c9d8ee}
+.stk-list{display:flex;flex-direction:column;max-height:calc(100vh - 300px);min-height:280px;overflow-y:auto}
+.stk-group{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;padding:7px 14px;background:#f0f5fc;border-bottom:1px solid var(--line);font-size:.73rem;font-weight:900;color:var(--ink-2)}
+.stk-group span:last-child{color:var(--muted);font-weight:800}
+.stk-row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-bottom:1px solid #eef3f9;text-align:left;background:#fff;transition:background .12s ease}
+.stk-row:last-child{border-bottom:0}
+.stk-row:hover{background:#fafcff}
+.stk-row[aria-selected="true"]{background:var(--blue-50);box-shadow:inset 3px 0 0 var(--blue)}
+.stk-row.inactive{opacity:.5}
+.stk-row-main{flex:1;min-width:0}
+.stk-row-name{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:.9rem;font-weight:800;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.stk-row-sub{font-size:.73rem;font-weight:700;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.stk-row-num{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.stk-num{font-size:1.14rem;font-weight:900;color:var(--blue);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.stk-num small{font-size:.72rem;font-weight:800;margin-left:1px}
+.stk-num.zero{color:var(--red)}
+.stk-flag{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;background:var(--red);color:#fff;font-size:.64rem;font-weight:800;white-space:nowrap}
+.stk-empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:.86rem;line-height:1.6}
+.stk-detail{position:sticky;top:76px;overflow:hidden}
+.stk-detail-body{padding:16px 18px}
+.stk-mob-head{display:none}
+.stk-d-top{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.stk-d-name{font-size:1.04rem;font-weight:900;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.stk-d-sub{font-size:.75rem;color:var(--muted);font-weight:700;margin-top:3px;overflow-wrap:anywhere}
+.stk-d-stock{flex:none;text-align:right}
+.stk-d-stock .big{font-size:1.7rem;font-weight:900;color:var(--blue);letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stk-d-stock .big.zero{color:var(--red)}
+.stk-d-stock .big small{font-size:.8rem;font-weight:800;margin-left:1px}
+.stk-d-stock .lab{font-size:.68rem;font-weight:800;color:var(--muted)}
+.stk-sum4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.stk-sum4 .cell{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:9px 11px;min-width:0}
+.stk-sum4 .lab{font-size:.7rem;font-weight:800;color:var(--muted)}
+.stk-sum4 .val{font-size:.94rem;font-weight:900;color:var(--ink);margin-top:1px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stk-sum4 .val small{font-size:.68rem;font-weight:700;color:var(--muted);margin-left:2px}
+.stk-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;font-size:.8rem;font-weight:900;color:var(--ink-2)}
+.stk-sec-head .link-btn{font-size:.74rem;font-weight:800;color:var(--blue);white-space:nowrap}
+.stk-sec-head .link-btn:hover{text-decoration:underline}
+.stk-sec-head .muted{font-size:.72rem;font-weight:700;color:var(--muted)}
+.stk-tl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stk-tl-row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:8px 11px;border-bottom:1px solid #eef3f9;font-size:.78rem}
+.stk-tl-row:last-child{border-bottom:0}
+.stk-tl-date{color:var(--muted);font-weight:700;font-size:.7rem;white-space:nowrap}
+.stk-tl-main{min-width:0}
+.stk-tl-main b{display:block;font-weight:800;color:var(--ink-2);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk-tl-main span{display:block;font-size:.69rem;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk-tl-qty{text-align:right;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.82rem}
+.stk-tl-qty.pos{color:var(--green)}
+.stk-tl-qty.neg{color:var(--red)}
+.stk-tl-qty small{display:block;font-size:.67rem;font-weight:700;color:var(--muted)}
+.stk-d-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.stk-d-actions .btn{flex:1 1 auto}
+.stk-mbar{display:none}
+@media (max-width:860px){
+  .stk-grid{grid-template-columns:1fr}
+  .stk-list{max-height:none;min-height:0}
+  .stk-detail{display:none}
+  .stk-grid.m-open .stk-list-card{display:none}
+  .stk-grid.m-open .stk-detail{display:block;position:fixed;inset:0;z-index:55;border-radius:0;border:0;overflow-y:auto;background:#fff;padding-bottom:92px}
+  .stk-grid.m-open .stk-mob-head{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:9px 12px;margin:-16px -18px 14px}
+  .stk-mob-back{display:inline-flex;align-items:center;gap:3px;height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);background:#fff;font-size:.8rem;font-weight:800;color:var(--ink-2);flex:none}
+  .stk-mob-title{flex:1;min-width:0;font-size:.9rem;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stk-mbar.show{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:56;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--ink);color:#fff;box-shadow:var(--shadow-l);max-width:calc(100% - 20px)}
+  .stk-mbar .sm-info{flex:1;min-width:0;font-size:.82rem;font-weight:800;line-height:1.3;text-align:left;color:#fff}
+  .stk-mbar .sm-info small{display:block;font-size:.69rem;font-weight:700;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stk-mbar .btn{height:38px;background:#fff;color:var(--ink);flex:none}
+}
+
+/* v1.12 — ② 출고·명세서 Booqable Orders 목록 패턴 */
+#salesTable{min-width:860px}
+.sale-head-actions{align-items:center}
+.sale-search-wrap{position:relative;flex:1 1 260px;min-width:200px}
+.sale-search-wrap .input{padding-left:34px;width:100%;min-width:200px;height:36px}
+.sale-search-wrap::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.7;pointer-events:none}
+.utabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.utabs::-webkit-scrollbar{display:none}
+.utabs button{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 2px;font-size:.86rem;font-weight:800;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.utabs button:hover{color:var(--ink)}
+.utabs button[aria-pressed="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+.utabs .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#eef2f7;color:var(--muted);font-size:.69rem;font-weight:900;font-variant-numeric:tabular-nums}
+.utabs button[aria-pressed="true"] .cnt{background:var(--blue-50);color:var(--blue)}
+.bulkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:.8rem;font-weight:700;color:var(--muted);min-height:36px}
+.bulk-all{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--ink-2);cursor:pointer;padding:4px 2px}
+.bulk-all input{width:16px;height:16px;accent-color:var(--blue)}
+.bulk-count{color:var(--ink-2);font-weight:800}
+.bulk-sep{color:var(--line-2)}
+.bulk-link{font-weight:800;color:var(--blue);padding:2px 0;white-space:nowrap}
+.bulk-link:hover{text-decoration:underline}
+.bulk-link:disabled{color:var(--muted);cursor:default;text-decoration:none}
+.bulkbar .grow{flex:1}
+.bulkbar .btn:disabled{opacity:.55;background:var(--soft);color:var(--muted);border-color:var(--line);cursor:not-allowed;box-shadow:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:58px;padding:0 12px;border-radius:999px;border:0;color:#fff;font-size:.73rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:filter .15s ease}
+.pill:hover{filter:brightness(.93)}
+.pill.green{background:#16a34a}
+.pill.red{background:#dc2626}
+.pill.blue{background:#2563eb}
+.pill.gray{background:#94a3b8}
+.pill.amber{background:#ea8a1a}
+.avt{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:.72rem;font-weight:900;flex:none;line-height:1}
+.cli-cell{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.cli-cell .cli-nm{white-space:nowrap}
+.tbl th.sort-th{padding:0;background:var(--soft)}
+.sort-btn{display:inline-flex;align-items:center;gap:4px;width:100%;padding:10px 12px;font-size:.73rem;font-weight:800;color:var(--muted);letter-spacing:.02em;white-space:nowrap;text-align:left}
+.tbl th.r .sort-btn{justify-content:flex-end}
+.sort-btn:hover{color:var(--blue)}
+.sort-btn .sarr{font-size:.69rem;opacity:.55}
+.sort-btn[data-on="1"]{color:var(--blue)}
+.sort-btn[data-on="1"] .sarr{opacity:1}
+.row-chk{width:16px;height:16px;accent-color:var(--blue);cursor:pointer;vertical-align:middle}
+#salesTable tr[data-sel="1"] td{background:#f3f7ff}
+.sale-acts{display:inline-flex;gap:4px;justify-content:center;align-items:center}
+.rowmenu{position:fixed;z-index:78;min-width:190px;background:#fff;border:1px solid var(--line-2);border-radius:12px;box-shadow:var(--shadow-m);padding:5px;display:flex;flex-direction:column;gap:1px}
+.rowmenu[hidden]{display:none}
+.rowmenu button,.rowmenu .btn{display:flex;align-items:center;justify-content:flex-start;gap:7px;width:100%;height:36px;padding:0 10px;border-radius:8px;border:0;background:none;box-shadow:none;font-size:.8rem;font-weight:800;color:var(--ink-2);text-align:left;white-space:nowrap}
+.rowmenu button:hover,.rowmenu .btn:hover{background:var(--blue-50);color:var(--blue)}
+.rowmenu button:disabled,.rowmenu .btn:disabled{opacity:.5;cursor:not-allowed}
+.rowmenu button.danger,.rowmenu .btn-danger{color:var(--red)}
+.rowmenu button.danger:hover,.rowmenu .btn-danger:hover{background:var(--red-50);color:var(--red)}
+.rowmenu .sep{height:1px;background:var(--line);margin:4px 2px}
+.rowmenu .rm-lab{font-size:.67rem;font-weight:800;color:var(--muted);padding:4px 10px 2px}
+.stmt-sheet + .stmt-sheet{margin-top:14px}
+@media (max-width:640px){
+  .sale-search-wrap{flex-basis:100%;min-width:0}
+  .utabs{gap:16px}
+  .stk-detail-body{padding:14px}
+}
+
 /* ── 거래명세서 ── */
 #stmtLayer{position:fixed;inset:0;z-index:80;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
 .print-layer{position:fixed;inset:0;z-index:82;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
@@ -494,7 +634,9 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   body.print-callcard > *{display:none !important}
   body.print-callcard #callCardLayer{display:block !important;position:static;background:#fff;padding:0;overflow:visible}
   .stmt-actions,.no-print{display:none !important}
-  .stmt-sheet{width:auto;max-width:none;margin:0;box-shadow:none;padding:0}
+  .stmt-sheet{width:auto;max-width:none;margin:0;box-shadow:none;padding:0;page-break-after:always}
+  .stmt-sheet + .stmt-sheet{margin-top:0}
+  .stmt-sheet:last-child{page-break-after:auto}
   .stmt-items tr{page-break-inside:avoid}
   .callcard-grid{page-break-after:always}
   .callcard-grid:last-child{page-break-after:auto}
@@ -620,20 +762,25 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           <h2>출고 · 거래명세서</h2>
           <div class="sub">출고를 등록하면 품목 재고가 자동으로 줄고, 거래명세서를 바로 인쇄할 수 있습니다.</div>
         </div>
-        <div class="head-actions">
+        <div class="head-actions sale-head-actions">
+          <div class="sale-search-wrap"><input class="input" id="saleSearch" placeholder="거래처·품목·번호 검색" autocomplete="off" aria-label="출고 검색"></div>
           <button class="btn btn-ghost btn-sm" data-goto="quick">⚡ 업자 빠른 출고</button>
           <button class="btn btn-ghost btn-sm" data-bundle-manage>📦 세트 관리</button>
           <button class="btn btn-primary btn-sm" id="newSale">+ 출고 등록</button>
         </div>
       </div>
-      <div class="toolbar">
-        <div class="seg" id="saleFilter">
-          <button data-f="all" aria-pressed="true">전체</button>
-          <button data-f="unpaid" aria-pressed="false">미수</button>
-          <button data-f="tax" aria-pressed="false">세금계산서 미발행</button>
-        </div>
+      <div class="utabs" id="saleFilter" role="tablist" aria-label="출고 필터">
+        <button type="button" role="tab" data-f="all" aria-pressed="true">전체 <span class="cnt" id="saleCntAll">0</span></button>
+        <button type="button" role="tab" data-f="unpaid" aria-pressed="false">미수 <span class="cnt" id="saleCntUnpaid">0</span></button>
+        <button type="button" role="tab" data-f="tax" aria-pressed="false">세금계산서 미발행 <span class="cnt" id="saleCntTax">0</span></button>
+      </div>
+      <div class="bulkbar" id="saleBulkBar">
+        <label class="bulk-all"><input type="checkbox" id="saleSelAll"> 전체선택</label>
+        <span class="bulk-count" id="saleSelCount">0건 선택됨</span>
+        <span class="bulk-sep">｜</span>
+        <button type="button" class="bulk-link" id="saleSelAllBtn">전체 0건 선택</button>
         <div class="grow"></div>
-        <input class="input" id="saleSearch" placeholder="거래처·품목 검색" style="max-width:240px">
+        <button type="button" class="btn btn-ghost btn-sm" id="saleBulkBtn" aria-haspopup="menu" aria-expanded="false" disabled>동작 ▾</button>
       </div>
       <div class="card"><div class="table-wrap"><table class="tbl" id="salesTable"></table></div></div>
     </section>
@@ -722,7 +869,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       <div class="page-head">
         <div>
           <h2>매입 · 재고</h2>
-          <div class="sub">매입을 등록하면 재고가 늘고, 최근 매입단가가 품목에 반영됩니다. <b>품목명을 누르면 입출고 이력(재고 원장)이 열립니다.</b></div>
+          <div class="sub">매입을 등록하면 재고가 늘고, 최근 매입단가가 품목에 반영됩니다. <b>품목을 누르면 오른쪽 패널에서 재고·최근 입출고를 바로 봅니다.</b></div>
         </div>
         <div class="head-actions">
           <button class="btn btn-ghost btn-sm" id="newItem">+ 품목 추가</button>
@@ -730,9 +877,40 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         </div>
       </div>
       <div id="stockAlerts"></div>
-      <div class="card" style="margin-bottom:14px">
-        <div class="card-head"><h3>품목 · 재고</h3><span class="hint" id="stockHint"></span></div>
-        <div class="table-wrap"><table class="tbl" id="itemsTable"></table></div>
+      <div class="stk-filter">
+        <select class="input" id="stkKind" aria-label="품목 구분 필터">
+          <option value="all">모든 품목</option>
+          <option value="기기">기기</option>
+          <option value="소모품">소모품</option>
+          <option value="기타">기타</option>
+        </select>
+        <div class="stk-search"><input class="input" id="stkSearch" placeholder="이름·규격 검색" autocomplete="off" aria-label="품목 검색"></div>
+        <label class="chk"><input type="checkbox" id="stkOnly"> 재고 있는 품목만</label>
+        <select class="input" id="stkGroup" aria-label="묶어보기">
+          <option value="none">묶어보기: 없음</option>
+          <option value="kind">묶어보기: 구분</option>
+        </select>
+      </div>
+      <div class="stk-grid" id="stkGrid">
+        <div class="card stk-list-card" id="stkListCard">
+          <div class="stk-list-head">
+            <span class="hint" id="stockHint"></span>
+            <div class="stk-sorts" id="stkSorts">
+              <span class="lab">⇅ 정렬</span>
+              <button type="button" class="stk-sort" data-stk-sort="name">품목명</button>
+              <button type="button" class="stk-sort" data-stk-sort="stock">재고</button>
+              <button type="button" class="stk-sort" data-stk-sort="purchase">매입단가</button>
+            </div>
+          </div>
+          <div class="stk-list" id="stkList"></div>
+        </div>
+        <div class="card stk-detail" id="stkDetail">
+          <div class="stk-detail-body" id="stkDetailBody"></div>
+        </div>
+      </div>
+      <div class="stk-mbar" id="stkMbar">
+        <button type="button" class="sm-info" data-stk-top><span id="stkMbarStock">현재고 0개 ›</span><small id="stkMbarName"></small></button>
+        <button type="button" class="btn btn-sm" data-stk-purchase>매입 입고</button>
       </div>
       <div class="card">
         <div class="card-head"><h3>최근 매입</h3><span class="hint">잘못 넣은 매입은 삭제하면 재고가 원래대로 돌아갑니다.</span></div>
@@ -1181,8 +1359,12 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     <button class="btn btn-ghost btn-sm" id="emailStmt">📧 메일 발송</button>
     <button class="btn btn-ghost btn-sm" id="closeStmt">닫기</button>
   </div>
-  <div class="stmt-sheet" id="stmtSheet"></div>
+  <div id="stmtSheets"></div>
 </div>
+
+<!-- v1.12 출고 줄 ⋯ 메뉴 · 일괄 동작 메뉴 -->
+<div class="rowmenu" id="rowMenu" role="menu" hidden></div>
+<div class="rowmenu" id="bulkMenu" role="menu" hidden></div>
 
 <!-- 거래명세서 메일 발송 -->
 <div class="modal" id="stmtMailModal" hidden style="z-index:95">
@@ -1406,7 +1588,9 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     items: [], clients: [], sales: [], purchases: [],
     rentals: [], rentalTotals: null, counterInfo: { ok: true, sites: [], devices: [] }, counterSync: null, tonerMap: {},
     summary: null, today: '', dashMonth: '',
-    saleFilter: 'all', saleSearch: '', clientFilter: 'all',
+    saleFilter: 'all', saleSearch: '', saleSel: new Set(), salesSort: { key: 'date', dir: 'desc' }, clientFilter: 'all',
+    stockSel: 0, stockKind: 'all', stockSearch: '', stockOnlyIn: false, stockGroup: 'none',
+    stockSort: { key: 'name', dir: 'asc' },
     ledgerMonth: '', ledgerFilter: 'all', ledgerMonthTouched: false,
     invoices: [], invoiceSummary: null, invoiceMonth: '', billFilter: 'all',
     asList: [], asStatuses: [], asFilter: 'all', asSearch: '',
@@ -1545,6 +1729,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     S.dashMonth = (S.summary && S.summary.month) || today().slice(0, 7);
     if (!S.ledgerMonthTouched) S.ledgerMonth = (S.summary && S.summary.month) || today().slice(0, 7);
     $('#monthChip').textContent = S.dashMonth.replace('-', '.');
+    stkLedger.id = 0; stkLedger.data = null; stkLedger.err = '';
   }
 
   async function reload() {
@@ -1754,6 +1939,21 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     $('#saleTotal').textContent = won(supply + vat);
     $('#saleCostWrap').hidden = !free;
     $('#saleCost').textContent = won(cost);
+    const sb = $('#saveSale');
+    if (sb && !sb.disabled) sb.textContent = saleSaveLabel();
+  }
+
+  /* v1.12 — 저장 버튼에 처리 건수 표시 (Booqable "Return 3/3 items") */
+  function saleSaveLabel() {
+    let nItems = 0, nQty = 0;
+    $$('#saleLines .lr').forEach((row) => {
+      const sel = $('.row-item', row);
+      if (!sel || !sel.value) return;
+      const q = Math.max(0, parseInt($('.row-qty', row).value || '0', 10) || 0);
+      if (q <= 0) return;
+      nItems += 1; nQty += q;
+    });
+    return nItems ? `출고 저장 (${nItems}품목 · ${nQty}개)` : '출고 저장';
   }
 
   function toggleSaleKind() {
@@ -1827,7 +2027,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       `<option value="${c.id}">${esc(c.name)}${c.bizno ? ' · ' + esc(c.bizno) : ''}</option>`).join('');
   }
 
-  function openSale() {
+  function openSale(preItemId) {
     fillSaleClients();
     renderSaleBundles();
     $('#saleDate').value = S.today || today();
@@ -1837,6 +2037,13 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     $('#saleTax').value = '미발행';
     $('#saleMemo').value = '';
     $('#saleLines').innerHTML = saleRowHtml();
+    if (typeof preItemId === 'number' && itemById(preItemId)) {
+      // v1.12 — 재고 상세 패널 [출고 등록]으로 열면 그 품목을 첫 줄에 미리 골라 둔다
+      const row = $('#saleLines .lr');
+      $('.row-item', row).value = String(preItemId);
+      autoFillRowPrice(row);
+      updateSaleRowHint(row);
+    }
     toggleSaleKind();
     openModal('saleModal');
     setTimeout(() => $('#saleClient').focus(), 80);
@@ -1885,7 +2092,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     } catch (e) {
       toast(e.message, true);
     } finally {
-      btn.disabled = false; btn.textContent = '출고 저장';
+      btn.disabled = false; btn.textContent = saleSaveLabel();
     }
   }
 
@@ -2631,17 +2838,27 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   $('#bundleSave').addEventListener('click', saveBundle);
   $('#bundleDelete').addEventListener('click', () => { const id = Number($('#bundleId').value || 0); if (id) deleteBundle(id); });
 
+  /* v1.12 — 거래처 색 원형 이니셜 아바타 (이름 해시로 6색 고정) */
+  const AV_COLORS = ['#2563eb', '#0d9488', '#7c3aed', '#db2777', '#ea580c', '#0891b2'];
+  function avatarHtml(name) {
+    const n = String(name == null ? '' : name).trim() || '?';
+    let h = 0;
+    for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0;
+    const ch = Array.from(n)[0] || '?';
+    return `<span class="avt" style="background:${AV_COLORS[h % AV_COLORS.length]}" aria-hidden="true">${esc(ch)}</span>`;
+  }
+
   function saleStatusBadge(s) {
-    return `<button class="badge ${s.paid ? 'green' : 'red'}" data-toggle-paid="${s.id}" data-paid="${s.paid}" title="눌러서 입금 상태 바꾸기">${s.paid ? '완납' : '미수'}</button>`;
+    return `<button type="button" class="pill ${s.paid ? 'green' : 'red'}" data-toggle-paid="${s.id}" data-paid="${s.paid}" title="눌러서 입금 상태 바꾸기">${s.paid ? '완납' : '미수'}</button>`;
   }
   function taxBadge(s) {
     const done = s.tax_status === '발행완료';
-    return `<button class="badge ${done ? 'blue' : 'gray'}" data-toggle-tax="${s.id}" data-tax="${esc(s.tax_status)}" title="눌러서 세금계산서 상태 바꾸기">${esc(s.tax_status)}</button>`;
+    return `<button type="button" class="pill ${done ? 'blue' : 'gray'}" data-toggle-tax="${s.id}" data-tax="${esc(s.tax_status)}" title="눌러서 세금계산서 상태 바꾸기">${esc(s.tax_status)}</button>`;
   }
 
   function filteredSales() {
     const q = S.saleSearch.trim().toLowerCase();
-    return S.sales.filter((s) => {
+    const rows = S.sales.filter((s) => {
       if (S.saleFilter === 'unpaid' && s.paid) return false;
       if (S.saleFilter === 'tax' && s.tax_status === '발행완료') return false;
       if (q) {
@@ -2650,34 +2867,161 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       }
       return true;
     });
+    const sort = S.salesSort || { key: 'date', dir: 'desc' };
+    const mul = sort.dir === 'asc' ? 1 : -1;
+    return rows.slice().sort((a, b) => {
+      let d = 0;
+      if (sort.key === 'client') d = String(a.client_name || '').localeCompare(String(b.client_name || ''), 'ko') || (Number(a.id) - Number(b.id));
+      else if (sort.key === 'total') d = (Number(a.total) || 0) - (Number(b.total) || 0) || (Number(a.id) - Number(b.id));
+      else d = String(a.date || '').localeCompare(String(b.date || '')) || (Number(a.id) || 0) - (Number(b.id) || 0);
+      return d * mul;
+    });
+  }
+
+  function pruneSaleSel() {
+    if (!(S.saleSel instanceof Set)) S.saleSel = new Set();
+    const ids = new Set((S.sales || []).map((s) => Number(s.id)));
+    [...S.saleSel].forEach((id) => { if (!ids.has(Number(id))) S.saleSel.delete(id); });
+  }
+
+  function saleSelIds() {
+    pruneSaleSel();
+    return (S.sales || []).filter((s) => S.saleSel.has(Number(s.id))).map((s) => Number(s.id));
+  }
+
+  let rowMenuFor = null;
+  function closeRowMenu() {
+    const m = $('#rowMenu');
+    if (m && !m.hidden) m.hidden = true;
+    if (rowMenuFor) {
+      const b = document.querySelector(`[data-sale-menu="${rowMenuFor}"]`);
+      if (b) b.setAttribute('aria-expanded', 'false');
+      rowMenuFor = null;
+    }
+    const bm = $('#bulkMenu');
+    if (bm && !bm.hidden) { bm.hidden = true; const bb = $('#saleBulkBtn'); if (bb) bb.setAttribute('aria-expanded', 'false'); }
+  }
+  function placeMenu(menu, anchor) {
+    menu.hidden = false;
+    const r = anchor.getBoundingClientRect();
+    const mw = menu.offsetWidth, mh = menu.offsetHeight;
+    const left = Math.min(window.innerWidth - mw - 8, Math.max(8, r.right - mw));
+    let top = r.bottom + 6;
+    if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 6);
+    menu.style.left = left + 'px';
+    menu.style.top = top + 'px';
+  }
+  function openSaleRowMenu(btn) {
+    const id = Number(btn.dataset.saleMenu);
+    const s = S.sales.find((x) => Number(x.id) === id);
+    if (!s) return;
+    closeRowMenu();
+    rowMenuFor = id;
+    const m = $('#rowMenu');
+    m.innerHTML = [
+      `<div class="rm-lab">${esc(s.no)} · ${esc(s.client_name)}</div>`,
+      `<button type="button" data-mail-sale="${id}">📧 명세서 메일 발송</button>`,
+      boltaActions('sale', id),
+      `<div class="sep"></div>`,
+      `<button type="button" class="danger" data-del-sale="${id}">🗑 출고 삭제</button>`,
+    ].join('');
+    placeMenu(m, btn);
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  function openSaleBulkMenu(btn) {
+    if (!saleSelIds().length) return;
+    closeRowMenu();
+    const m = $('#bulkMenu');
+    m.innerHTML = [
+      `<div class="rm-lab">선택한 ${num(S.saleSel.size)}건에 적용</div>`,
+      `<button type="button" data-bulk="print">🖨 명세서 일괄 인쇄</button>`,
+      `<button type="button" data-bulk="mail">📧 메일 일괄 발송</button>`,
+      `<div class="sep"></div>`,
+      `<button type="button" data-bulk="paid">✓ 완납으로 표시</button>`,
+      `<button type="button" data-bulk="unpaid">↺ 미수로 되돌리기</button>`,
+      `<button type="button" data-bulk="taxdone">🧾 세금계산서 발행완료</button>`,
+      `<button type="button" data-bulk="taxnone">세금계산서 미발행으로</button>`,
+      `<div class="sep"></div>`,
+      `<button type="button" class="danger" data-bulk="del">🗑 선택 삭제</button>`,
+    ].join('');
+    placeMenu(m, btn);
+    btn.setAttribute('aria-expanded', 'true');
+  }
+
+  function updateSaleBulkBar(rows) {
+    const list = rows || filteredSales();
+    const selN = S.saleSel ? S.saleSel.size : 0;
+    $('#saleSelCount').textContent = `${num(selN)}건 선택됨`;
+    const allBtn = $('#saleSelAllBtn');
+    allBtn.textContent = `전체 ${num(list.length)}건 선택`;
+    const inList = list.filter((s) => S.saleSel.has(Number(s.id))).length;
+    const every = list.length > 0 && inList === list.length;
+    allBtn.disabled = !list.length || every;
+    const all = $('#saleSelAll');
+    all.checked = every;
+    all.indeterminate = inList > 0 && inList < list.length;
+    all.disabled = !list.length;
+    const top = $('#saleChkAllTop');
+    if (top) { top.checked = every; top.indeterminate = inList > 0 && inList < list.length; top.disabled = !list.length; }
+    const bulkBtn = $('#saleBulkBtn');
+    bulkBtn.disabled = selN === 0;
+    if (selN === 0) closeRowMenu();
   }
 
   function renderSales() {
+    pruneSaleSel();
+    const all = S.sales || [];
+    $('#saleCntAll').textContent = num(all.length);
+    $('#saleCntUnpaid').textContent = num(all.filter((s) => !s.paid).length);
+    $('#saleCntTax').textContent = num(all.filter((s) => s.tax_status !== '발행완료').length);
+
     const rows = filteredSales();
+    const sort = S.salesSort || { key: 'date', dir: 'desc' };
+    const sortTh = (key, label, right) => {
+      const on = sort.key === key;
+      const arrow = on ? (sort.dir === 'asc' ? '▲' : '▼') : '⇅';
+      return `<th class="${right ? 'r ' : ''}sort-th"><button type="button" class="sort-btn" data-sort="${key}" data-on="${on ? '1' : '0'}">${label} <span class="sarr">${arrow}</span></button></th>`;
+    };
+
     const table = $('#salesTable');
     if (!rows.length) {
-      table.innerHTML = '<tbody><tr><td class="empty">출고 내역이 없습니다. [+ 출고 등록]으로 첫 건을 넣어 보세요.</td></tr></tbody>';
+      const msg = all.length
+        ? '조건에 맞는 출고가 없습니다. 검색어나 탭을 바꿔 보세요.'
+        : '출고 내역이 없습니다. [+ 출고 등록]으로 첫 건을 넣어 보세요.';
+      table.innerHTML = `<thead><tr><th class="c" style="width:34px"><input type="checkbox" class="row-chk" id="saleChkAllTop" disabled aria-label="표 전체 선택"></th>${sortTh('date', '날짜')}<th>번호</th>${sortTh('client', '거래처')}<th>품목</th>${sortTh('total', '합계금액', true)}<th class="c">입금</th><th class="c">세금계산서</th><th class="c">관리</th></tr></thead><tbody><tr><td class="empty" colspan="9">${msg}</td></tr></tbody>`;
+      updateSaleBulkBar(rows);
       return;
     }
     table.innerHTML = `<thead><tr>
-        <th>날짜</th><th>번호</th><th>거래처</th><th>품목</th><th class="r">합계금액</th>
+        <th class="c" style="width:34px"><input type="checkbox" class="row-chk" id="saleChkAllTop" aria-label="표 전체 선택"></th>
+        ${sortTh('date', '날짜')}
+        <th>번호</th>
+        ${sortTh('client', '거래처')}
+        <th>품목</th>
+        ${sortTh('total', '합계금액', true)}
         <th class="c">입금</th><th class="c">세금계산서</th><th class="c">관리</th>
-      </tr></thead><tbody>${rows.map((s) => `
-        <tr>
+      </tr></thead><tbody>${rows.map((s) => {
+        const sel = S.saleSel.has(Number(s.id));
+        return `
+        <tr data-sel="${sel ? '1' : '0'}">
+          <td class="c"><input type="checkbox" class="row-chk" data-sale-chk="${s.id}" ${sel ? 'checked' : ''} aria-label="${esc(s.client_name)} ${esc(s.no)} 선택"></td>
           <td class="nowrap">${dashDate(s.date)}</td>
           <td class="muted nowrap">${esc(s.no)}</td>
-          <td class="name">${esc(s.client_name)}</td>
-          <td class="muted">${s.sale_kind === '무상' ? '<span class="badge amber" style="height:20px;font-size:.68rem">무상</span> ' : ''}${esc(s.item_summary || '')}${s.line_count > 1 ? ' 외' : ''}</td>
+          <td class="name"><span class="cli-cell">${avatarHtml(s.client_name)}<span class="cli-nm">${esc(s.client_name)}</span></span></td>
+          <td class="muted">${s.sale_kind === '무상' ? '<span class="pill amber" style="height:20px;min-width:0;padding:0 8px;font-size:.66rem;cursor:default">무상</span> ' : ''}${esc(s.item_summary || '')}${s.line_count > 1 ? ' 외' : ''}</td>
           <td class="r">${num(s.total)}원</td>
           <td class="c">${saleStatusBadge(s)}</td>
           <td class="c">${taxBadge(s)}${boltaStatusBadge(taxBySource()['sale:' + s.id])}</td>
           <td class="c nowrap">
-            <button class="btn btn-ghost btn-sm" data-stmt="${s.id}">명세서</button>
-            <button class="btn btn-ghost btn-sm" data-dup-sale="${s.id}" title="이 출고의 거래처·품목·수량·단가·비고를 오늘 날짜로 복사">복제</button>
-            ${boltaActions('sale', s.id)}
-            <button class="btn btn-danger btn-sm" data-del-sale="${s.id}">삭제</button>
+            <span class="sale-acts">
+              <button class="btn btn-ghost btn-sm" data-stmt="${s.id}">명세서</button>
+              <button class="btn btn-ghost btn-sm" data-dup-sale="${s.id}" title="이 출고의 거래처·품목·수량·단가·비고를 오늘 날짜로 복사">복제</button>
+              <button class="btn btn-ghost btn-sm btn-icon" data-sale-menu="${s.id}" aria-haspopup="menu" aria-expanded="false" title="볼타·메일·삭제" aria-label="더 보기">⋯</button>
+            </span>
           </td>
-        </tr>`).join('')}</tbody>`;
+        </tr>`;
+      }).join('')}</tbody>`;
+    updateSaleBulkBar(rows);
   }
 
   $('#saleFilter').addEventListener('click', (e) => {
@@ -2688,6 +3032,123 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     renderSales();
   });
   $('#saleSearch').addEventListener('input', (e) => { S.saleSearch = e.target.value; renderSales(); });
+
+  /* v1.12 — 일괄 선택 · 정렬 헤더 · 줄 ⋯ 메뉴 */
+  $('#saleSelAll').addEventListener('change', (e) => {
+    const rows = filteredSales();
+    if (e.target.checked) rows.forEach((s) => S.saleSel.add(Number(s.id)));
+    else rows.forEach((s) => S.saleSel.delete(Number(s.id)));
+    renderSales();
+  });
+  $('#saleSelAllBtn').addEventListener('click', () => {
+    filteredSales().forEach((s) => S.saleSel.add(Number(s.id)));
+    renderSales();
+  });
+  $('#saleBulkBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const m = $('#bulkMenu');
+    if (!m.hidden) { closeRowMenu(); return; }
+    openSaleBulkMenu(e.currentTarget);
+  });
+  $('#salesTable').addEventListener('change', (e) => {
+    const chk = e.target.closest('[data-sale-chk]');
+    if (chk) {
+      const id = Number(chk.dataset.saleChk);
+      if (chk.checked) S.saleSel.add(id); else S.saleSel.delete(id);
+      const tr = chk.closest('tr');
+      if (tr) tr.dataset.sel = chk.checked ? '1' : '0';
+      updateSaleBulkBar(filteredSales());
+      return;
+    }
+    if (e.target.id === 'saleChkAllTop') {
+      const rows = filteredSales();
+      if (e.target.checked) rows.forEach((s) => S.saleSel.add(Number(s.id)));
+      else rows.forEach((s) => S.saleSel.delete(Number(s.id)));
+      renderSales();
+    }
+  });
+  $('#salesTable').addEventListener('click', (e) => {
+    const sortBtn = e.target.closest('[data-sort]');
+    if (sortBtn) {
+      const key = sortBtn.dataset.sort;
+      const cur = S.salesSort || { key: 'date', dir: 'desc' };
+      if (cur.key === key) cur.dir = cur.dir === 'asc' ? 'desc' : 'asc';
+      else { cur.key = key; cur.dir = key === 'client' ? 'asc' : 'desc'; }
+      S.salesSort = cur;
+      renderSales();
+      return;
+    }
+    const menuBtn = e.target.closest('[data-sale-menu]');
+    if (menuBtn) {
+      e.stopPropagation();
+      if (rowMenuFor === Number(menuBtn.dataset.saleMenu)) { closeRowMenu(); return; }
+      openSaleRowMenu(menuBtn);
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#rowMenu') || e.target.closest('#bulkMenu') || e.target.closest('#saleBulkBtn') || e.target.closest('[data-sale-menu]')) return;
+    closeRowMenu();
+  });
+  window.addEventListener('scroll', () => { if (rowMenuFor || !$('#bulkMenu').hidden) closeRowMenu(); }, true);
+  window.addEventListener('resize', () => closeRowMenu());
+
+  async function runSaleBulk(kind) {
+    const ids = saleSelIds();
+    if (!ids.length) return;
+    if (kind === 'print') return printStatements(ids);
+    if (kind === 'mail') return mailStatements(ids);
+    if (kind === 'del') {
+      if (!confirm(`선택한 출고 ${ids.length}건을 삭제할까요?\n품목 재고가 원래대로 돌아갑니다.`)) return;
+      let ok = 0, fail = 0;
+      for (const id of ids) { try { await api('/sales/' + id, { method: 'DELETE' }); ok++; } catch (e) { fail++; } }
+      ids.forEach((id) => S.saleSel.delete(id));
+      await reload();
+      toast(fail ? `출고 ${ok}건 삭제 · ${fail}건 실패` : `출고 ${ok}건을 삭제했습니다. 재고가 복원되었습니다.`, !!fail);
+      return;
+    }
+    const patch = kind === 'paid' ? { paid: true }
+      : kind === 'unpaid' ? { paid: false }
+      : kind === 'taxdone' ? { tax_status: '발행완료' } : { tax_status: '미발행' };
+    let ok = 0, fail = 0;
+    for (const id of ids) { try { await api('/sales/' + id, { method: 'PATCH', body: patch }); ok++; } catch (e) { fail++; } }
+    await reload();
+    const label = { paid: '완납', unpaid: '미수', taxdone: '세금계산서 발행완료', taxnone: '세금계산서 미발행' }[kind];
+    toast(fail ? `${ok}건을 ${label}(으)로 바꿨습니다 · ${fail}건 실패` : `${ok}건을 ${label}(으)로 바꿨습니다.`, !!fail);
+  }
+
+  async function mailStatements(ids) {
+    const targets = [], skipped = [];
+    ids.forEach((id) => {
+      const s = S.sales.find((x) => Number(x.id) === Number(id));
+      if (!s) return;
+      const c = (S.clients || []).find((x) => Number(x.id) === Number(s.client_id));
+      const email = String((c && c.email) || '').trim();
+      if (email) targets.push({ id, name: s.client_name, no: s.no, email });
+      else skipped.push(s);
+    });
+    if (!targets.length) return toast('선택한 출고의 거래처에 등록된 이메일이 없습니다. [거래처]에서 이메일을 먼저 넣어 주세요.', true);
+    const ok = confirm(`${targets.length}건의 거래명세서를 거래처 이메일로 보냅니다.`
+      + (skipped.length ? `\n이메일이 없는 ${skipped.length}건(${skipped.map((s) => s.client_name).join(', ')})은 건너뜁니다.` : '')
+      + '\n계속할까요?');
+    if (!ok) return;
+    let sent = 0, fail = 0;
+    for (const t of targets) {
+      try { await api('/sales/' + t.id + '/email', { method: 'POST', body: { to: t.email } }); sent++; } catch (e) { fail++; }
+    }
+    toast(fail ? `메일 ${sent}건 발송 · ${fail}건 실패` : `거래명세서 ${sent}건을 메일로 보냈습니다.`, !!fail);
+  }
+
+  async function printStatements(ids) {
+    toast('거래명세서 ' + ids.length + '건을 불러오는 중…');
+    const list = [];
+    for (const id of ids) {
+      try { list.push(await api('/sales/' + id)); } catch (e) { /* 건너뜀 */ }
+    }
+    if (!list.length) return toast('명세서를 불러오지 못했습니다.', true);
+    stmtData = list.length === 1 ? list[0] : null;
+    showStatements(list);
+    openStmtLayer();
+  }
 
   /* ---------- 매입·재고 ---------- */
   function purRowHtml() {
@@ -2744,11 +3205,18 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     recalcPurchase();
   });
 
-  function openPurchase() {
+  function openPurchase(preItemId) {
     $('#purDate').value = S.today || today();
     $('#purVendor').value = '';
     $('#purMemo').value = '';
     $('#purLines').innerHTML = purRowHtml();
+    if (typeof preItemId === 'number' && itemById(preItemId)) {
+      // v1.12 — 재고 상세 패널 [매입 입고]로 열면 그 품목을 첫 줄에 미리 골라 둔다
+      const row = $('#purLines .lr');
+      $('.row-item', row).value = String(preItemId);
+      const price = Number(itemById(preItemId).purchase_price) || 0;
+      if (price > 0) $('.row-price', row).value = price;
+    }
     $('#vendorList').innerHTML = S.clients.filter((c) => c.active).map((c) => `<option value="${esc(c.name)}">`).join('');
     recalcPurchase();
     openModal('purchaseModal');
@@ -2793,41 +3261,217 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   }
   $('#savePurchase').addEventListener('click', savePurchase);
 
+  /* ---------- v1.12: 매입·재고 2단 — 목록 + 우측 상세 패널 ---------- */
+  let stkLedger = { id: 0, data: null, err: '', seq: 0 };
+  let stkLedgerSeq = 0;
+  const STK_KIND_ORDER = ['소모품', '기기', '기타'];
+
+  function stockUnit(it) {
+    const u = String((it && it.unit) || '').trim();
+    return (!u || u === 'EA') ? '개' : u;
+  }
+  function stockKindOf(it) {
+    return STK_KIND_ORDER.includes(it && it.kind) ? it.kind : '기타';
+  }
+  function stockVisibleItems() {
+    const q = String(S.stockSearch || '').trim().toLowerCase();
+    let list = (S.items || []).slice();
+    if (S.stockKind !== 'all') list = list.filter((i) => stockKindOf(i) === S.stockKind);
+    if (S.stockOnlyIn) list = list.filter((i) => Number(i.stock) > 0);
+    if (q) list = list.filter((i) => (String(i.name || '') + ' ' + String(i.spec || '')).toLowerCase().includes(q));
+    const sort = S.stockSort || { key: 'name', dir: 'asc' };
+    const mul = sort.dir === 'asc' ? 1 : -1;
+    return list.sort((a, b) => {
+      let d = 0;
+      if (sort.key === 'stock') d = (Number(a.stock) || 0) - (Number(b.stock) || 0);
+      else if (sort.key === 'purchase') d = (Number(a.last_purchase_price) || 0) - (Number(b.last_purchase_price) || 0);
+      else d = String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+      if (d === 0) d = String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+      return d * mul;
+    });
+  }
+
+  function syncStkMbar() {
+    const bar = $('#stkMbar'), grid = $('#stkGrid');
+    if (!bar || !grid) return;
+    const it = itemById(S.stockSel);
+    const on = !!it && grid.classList.contains('m-open') && window.matchMedia('(max-width: 860px)').matches;
+    bar.classList.toggle('show', on);
+    if (it) {
+      const st = $('#stkMbarStock'), nm = $('#stkMbarName');
+      if (st) st.textContent = `현재고 ${num(it.stock)}${stockUnit(it)} ›`;
+      if (nm) nm.textContent = it.name;
+      const pb = bar.querySelector('[data-stk-purchase]');
+      if (pb) pb.dataset.stkPurchase = String(it.id);
+    }
+  }
+  function selectStockItem(id, fromTap) {
+    S.stockSel = Number(id) || 0;
+    $$('#stkList .stk-row').forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.stkItem) === Number(S.stockSel))));
+    if (fromTap && window.matchMedia('(max-width: 860px)').matches) {
+      $('#stkGrid').classList.add('m-open');
+      const panel = $('#stkDetail'); if (panel) panel.scrollTop = 0;
+    }
+    syncStkMbar();
+    if (Number(stkLedger.id) !== Number(S.stockSel)) loadStkLedger(S.stockSel);
+    else renderStkDetail();
+  }
+  function closeStkDetail() {
+    const g = $('#stkGrid'); if (g) g.classList.remove('m-open');
+    syncStkMbar();
+  }
+
+  async function loadStkLedger(id) {
+    const seq = ++stkLedgerSeq;
+    stkLedger = { id: Number(id), data: null, err: '', seq };
+    if (Number(S.stockSel) === Number(id)) renderStkDetail();
+    try {
+      const data = await api('/items/' + id + '/ledger');
+      if (stkLedgerSeq !== seq || Number(S.stockSel) !== Number(id)) return;
+      stkLedger = { id: Number(id), data, err: '', seq };
+      renderStkDetail();
+    } catch (e) {
+      if (stkLedgerSeq !== seq || Number(S.stockSel) !== Number(id)) return;
+      stkLedger = { id: Number(id), data: null, err: e.message || '불러오지 못했습니다.', seq };
+      renderStkDetail();
+    }
+  }
+
+  function renderStkDetail() {
+    const el = $('#stkDetailBody');
+    if (!el) return;
+    const it = itemById(S.stockSel);
+    if (!it) {
+      el.innerHTML = '<div class="stk-empty">품목을 선택하면 재고와 최근 입출고가 여기에 표시됩니다.</div>';
+      return;
+    }
+    const unit = stockUnit(it);
+    const same = Number(stkLedger.id) === Number(it.id);
+    const led = same ? stkLedger.data : null;
+    const err = same ? stkLedger.err : '';
+    const loading = same && !led && !err;
+    const s = led ? (led.summary || {}) : {};
+    const stock = Number(it.stock) || 0;
+    const zero = stock <= 0;
+    const safety = Math.max(0, Number(it.safety_stock) || 0);
+    const alert = !!it.active && safety > 0 && stock <= safety;
+    const short = alert ? safety - stock : 0;
+    const opening = s.opening_stock != null ? Number(s.opening_stock) : (Number(it.opening_stock) || 0);
+    const lastPur = s.last_purchase_price != null ? Number(s.last_purchase_price) : (Number(it.last_purchase_price) || 0);
+    const salePrice = s.sale_price != null ? Number(s.sale_price) : (Number(it.sale_price) || 0);
+    const events = led ? (led.events || []) : [];
+    let tlHtml;
+    if (loading) tlHtml = '<div class="stk-empty" style="padding:20px 12px">이력을 불러오는 중…</div>';
+    else if (err) tlHtml = `<div class="hx-note err" style="margin:0">${esc(err)}</div>`;
+    else if (!events.length) tlHtml = '<div class="stk-empty" style="padding:20px 12px">아직 입출고 이력이 없습니다.<br>[매입 입고]나 [출고 등록]을 하면 여기에 쌓입니다.</div>';
+    else {
+      tlHtml = `<div class="stk-tl">${events.slice(-8).reverse().map((e) => {
+        const q = Number(e.qty) || 0;
+        const qtyCls = q >= 0 ? 'pos' : 'neg';
+        const sign = q > 0 ? '+' : (q < 0 ? '−' : '');
+        const sub = [e.party || '', e.ref || ''].filter(Boolean).join(' · ');
+        return `<div class="stk-tl-row">
+          <span class="stk-tl-date">${dashDate(e.date).slice(5)}</span>
+          <span class="stk-tl-main"><b>${esc(e.kind || '')}</b><span>${esc(sub || '-')}</span></span>
+          <span class="stk-tl-qty ${qtyCls}">${sign}${num(Math.abs(q))}<small>잔고 ${num(e.balance)}</small></span>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    el.innerHTML = `
+      <div class="stk-mob-head">
+        <button type="button" class="stk-mob-back" data-stk-back>‹ 목록</button>
+        <span class="stk-mob-title">${esc(it.name)}</span>
+      </div>
+      <div class="stk-d-top">
+        <div style="min-width:0">
+          <div class="stk-d-name">${esc(it.name)}</div>
+          <div class="stk-d-sub">${esc([it.kind || '', it.spec || ''].filter(Boolean).join(' · ') || '규격 없음')}${it.active ? '' : ' · 숨김'}</div>
+          ${alert ? `<div style="margin-top:6px"><span class="stk-flag">발주 필요 · 부족 ${num(short)}${esc(unit)}</span></div>` : ''}
+        </div>
+        <div class="stk-d-stock">
+          <div class="lab">현재고</div>
+          <div class="big${zero ? ' zero' : ''}">${num(stock)}<small>${esc(unit)}</small></div>
+        </div>
+      </div>
+      <div class="stk-sum4">
+        <div class="cell"><div class="lab">기초재고</div><div class="val">${num(opening)}<small>${esc(unit)}</small></div></div>
+        <div class="cell"><div class="lab">안전재고</div><div class="val">${safety > 0 ? num(safety) + '<small>' + esc(unit) + '</small>' : '<small style="margin:0">미설정</small>'}</div></div>
+        <div class="cell"><div class="lab">최근 매입단가</div><div class="val">${num(lastPur)}<small>원</small></div></div>
+        <div class="cell"><div class="lab">기본 출고단가</div><div class="val">${num(salePrice)}<small>원</small></div></div>
+      </div>
+      <div class="stk-sec-head">
+        <span>최근 입출고 ${events.length ? `<span class="muted">최근 ${Math.min(8, events.length)}건 · 전체 ${num(events.length)}건</span>` : ''}</span>
+        <button type="button" class="link-btn" data-ledger="${it.id}">전체 원장 보기 ›</button>
+      </div>
+      ${tlHtml}
+      <div class="stk-d-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-stk-purchase="${it.id}">＋ 매입 입고</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-stk-sale="${it.id}">출고 등록</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-edit-item="${it.id}">수정</button>
+      </div>`;
+  }
+
   function renderStock() {
-    const items = S.items;
+    const items = S.items || [];
     const active = items.filter((i) => i.active);
     const shortage = active.filter((i) => i.kind === '소모품' && i.stock <= 0).length;
     const alerts = safetyAlerts();
     $('#stockAlerts').innerHTML = alertBannerHtml(alerts, '안전재고 이하로 떨어졌습니다. [+ 매입 입고]로 채워 주세요.');
     $('#stockHint').textContent = `품목 ${active.length}종 · 소모품 재고 0 이하 ${shortage}종 · 발주 필요 ${alerts.length}종`;
+    $('#stkKind').value = S.stockKind;
+    const qEl = $('#stkSearch');
+    if (qEl && document.activeElement !== qEl) qEl.value = S.stockSearch;
+    $('#stkOnly').checked = !!S.stockOnlyIn;
+    $('#stkGroup').value = S.stockGroup;
+    $$('#stkSorts [data-stk-sort]').forEach((b) => {
+      const on = S.stockSort.key === b.dataset.stkSort;
+      b.setAttribute('data-on', on ? '1' : '0');
+      const base = { name: '품목명', stock: '재고', purchase: '매입단가' }[b.dataset.stkSort];
+      b.textContent = on ? `${base} ${S.stockSort.dir === 'asc' ? '▲' : '▼'}` : base;
+    });
 
-    const t = $('#itemsTable');
+    const list = stockVisibleItems();
+    const listEl = $('#stkList');
     if (!items.length) {
-      t.innerHTML = '<tbody><tr><td class="empty">품목이 없습니다. [+ 품목 추가]로 등록하세요.</td></tr></tbody>';
+      listEl.innerHTML = '<div class="stk-empty">품목이 없습니다. [+ 품목 추가]로 등록하세요.</div>';
+      S.stockSel = 0;
+    } else if (!list.length) {
+      listEl.innerHTML = '<div class="stk-empty">조건에 맞는 품목이 없습니다.<br>검색어나 필터를 바꿔 보세요.</div>';
+      S.stockSel = 0;
     } else {
-      t.innerHTML = `<thead><tr>
-          <th>품목</th><th>구분</th><th>규격</th><th class="r">현재 재고</th><th class="r">안전재고</th>
-          <th class="r">최근 매입단가</th><th class="r">기본 출고단가</th><th class="c">관리</th>
-        </tr></thead><tbody>${items.map((i) => {
-          const unit = esc(i.unit === 'EA' ? '' : (i.unit || ''));
-          const safety = Math.max(0, Number(i.safety_stock) || 0);
-          const alert = !!i.active && safety > 0 && Number(i.stock) <= safety;
-          const short = alert ? safety - Number(i.stock) : 0;
-          return `
-          <tr style="${i.active ? '' : 'opacity:.5'}${alert ? ';background:#fffafa' : ''}">
-            <td class="name"><button type="button" class="item-link" data-ledger="${i.id}" title="입출고 이력(재고 원장) 보기">${esc(i.name)}</button>${i.kind === '기기' ? ' <span class="badge blue" style="height:20px;font-size:.68rem">기기</span>' : ''}</td>
-            <td class="muted">${esc(i.kind)}</td>
-            <td class="muted">${esc(i.spec || '-')}</td>
-            <td class="r"><b class="${i.stock <= 0 ? 'neg' : ''}">${num(i.stock)}${unit}</b>${alert ? `<div class="stock-alert-line"><span class="badge red" style="height:20px;font-size:.68rem">발주 필요</span>부족 ${num(short)}${unit}</div>` : ''}</td>
-            <td class="r">${safety > 0 ? num(safety) + unit : '<span class="muted">-</span>'}</td>
-            <td class="r">${num(i.last_purchase_price)}원</td>
-            <td class="r">${num(i.sale_price)}원</td>
-            <td class="c nowrap">
-              <button class="btn btn-ghost btn-sm" data-edit-item="${i.id}">수정</button>
-            </td>
-          </tr>`;
-        }).join('')}</tbody>`;
+      if (!list.some((i) => Number(i.id) === Number(S.stockSel))) S.stockSel = Number(list[0].id);
+      const rowHtml = (i) => {
+        const unit = stockUnit(i);
+        const safety = Math.max(0, Number(i.safety_stock) || 0);
+        const alert = !!i.active && safety > 0 && Number(i.stock) <= safety;
+        const zero = Number(i.stock) <= 0;
+        const sel = Number(i.id) === Number(S.stockSel);
+        const sub = [i.kind || '', i.spec || '', safety > 0 ? `안전재고 ${num(safety)}${unit}` : ''].filter(Boolean).join(' · ');
+        return `<button type="button" class="stk-row${i.active ? '' : ' inactive'}" data-stk-item="${i.id}" aria-selected="${sel}">
+          <span class="stk-row-main">
+            <span class="stk-row-name">${esc(i.name)}${i.kind === '기기' ? ' <span class="badge blue" style="height:20px;font-size:.66rem">기기</span>' : ''}${i.active ? '' : ' <span class="badge gray" style="height:20px;font-size:.66rem">숨김</span>'}</span>
+            <span class="stk-row-sub">${esc(sub)}</span>
+          </span>
+          <span class="stk-row-num">
+            <span class="stk-num${zero ? ' zero' : ''}">${num(i.stock)}<small>${esc(unit)}</small></span>
+            ${(zero || alert) ? '<span class="stk-flag">발주 필요</span>' : ''}
+          </span>
+        </button>`;
+      };
+      if (S.stockGroup === 'kind') {
+        const groups = STK_KIND_ORDER.map((k) => [k, list.filter((i) => stockKindOf(i) === k)]).filter(([, g]) => g.length);
+        listEl.innerHTML = groups.map(([k, g]) => {
+          const sum = g.reduce((a, i) => a + (Number(i.stock) || 0), 0);
+          return `<div class="stk-group"><span>${esc(k)} ${g.length}종</span><span>재고 합계 ${num(sum)}</span></div>` + g.map(rowHtml).join('');
+        }).join('');
+      } else {
+        listEl.innerHTML = list.map(rowHtml).join('');
+      }
     }
+    renderStkDetail();
+    syncStkMbar();
+    if (S.stockSel && Number(stkLedger.id) !== Number(S.stockSel)) loadStkLedger(S.stockSel);
 
     const p = $('#purchasesTable');
     if (!S.purchases.length) {
@@ -2846,6 +3490,36 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
           </tr>`).join('')}</tbody>`;
     }
   }
+
+  /* v1.12 — 매입·재고 필터 · 정렬 · 목록 선택 */
+  $('#stkKind').addEventListener('change', (e) => { S.stockKind = e.target.value; renderStock(); });
+  $('#stkSearch').addEventListener('input', (e) => { S.stockSearch = e.target.value; renderStock(); });
+  $('#stkOnly').addEventListener('change', (e) => { S.stockOnlyIn = e.target.checked; renderStock(); });
+  $('#stkGroup').addEventListener('change', (e) => { S.stockGroup = e.target.value; renderStock(); });
+  $('#stkSorts').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-stk-sort]');
+    if (!b) return;
+    const key = b.dataset.stkSort;
+    const cur = S.stockSort || { key: 'name', dir: 'asc' };
+    if (cur.key === key) cur.dir = cur.dir === 'asc' ? 'desc' : 'asc';
+    else { cur.key = key; cur.dir = key === 'name' ? 'asc' : 'desc'; }
+    S.stockSort = cur;
+    renderStock();
+  });
+  $('#stkList').addEventListener('click', (e) => {
+    const row = e.target.closest('[data-stk-item]');
+    if (!row) return;
+    selectStockItem(Number(row.dataset.stkItem), true);
+  });
+  $('#stkDetailBody').addEventListener('click', (e) => {
+    if (e.target.closest('[data-stk-back]')) closeStkDetail();
+  });
+  $('#stkMbar').addEventListener('click', (e) => {
+    if (e.target.closest('[data-stk-top]')) {
+      const panel = $('#stkDetail');
+      if (panel) panel.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
 
   /* ---------- v1.11: 품목별 입출고 이력(재고 원장) ---------- */
   function ledgerBadgeClass(e) {
@@ -4795,10 +5469,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     return parts.join('') + '원';
   }
 
-  async function openStatement(id) {
-    let data;
-    try { data = await api('/sales/' + id); } catch (e) { return toast(e.message, true); }
-    stmtData = data;
+  function statementHtml(data) {
     const { sale, lines, client } = data;
     const sup = data.supplier || {};
     const rows = lines.slice();
@@ -4807,7 +5478,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
     const bizRow = (label, a, b) => `<tr><th class="lb">${label}</th><td>${esc(a || '')}</td><td>${esc(b || '')}</td></tr>`;
 
-    $('#stmtSheet').innerHTML = `
+    return `
       <div class="stmt-meta">
         <span>일련번호 : ${esc(sale.no)}</span>
         <span>작성일 : ${dashDate(sale.date)}</span>
@@ -4854,9 +5525,24 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         <span>${esc(sup.name || '')} 대표 ${esc(sup.ceo || '')}</span>
         <span class="stamp">(직인)<span>어썸오피스</span></span>
       </div>`;
+  }
+
+  function showStatements(list) {
+    $('#stmtSheets').innerHTML = list.map((d) => `<div class="stmt-sheet">${statementHtml(d)}</div>`).join('');
+    $('#emailStmt').hidden = list.length > 1;
+  }
+  function openStmtLayer() {
     $('#stmtLayer').hidden = false;
     document.body.classList.add('print-stmt');
     document.body.style.overflow = 'hidden';
+  }
+  async function openStatement(id) {
+    let data;
+    try { data = await api('/sales/' + id); } catch (e) { toast(e.message, true); return false; }
+    stmtData = data;
+    showStatements([data]);
+    openStmtLayer();
+    return true;
   }
 
   $('#closeStmt').addEventListener('click', closeStatement);
@@ -4955,11 +5641,29 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
   /* ---------- 공통 동작 ---------- */
   document.addEventListener('click', async (e) => {
+    if (e.target.closest('#rowMenu') || e.target.closest('#bulkMenu')) closeRowMenu();
     const stmt = e.target.closest('[data-stmt]');
     if (stmt) return openStatement(Number(stmt.dataset.stmt));
 
     const dupSale = e.target.closest('[data-dup-sale]');
     if (dupSale) return duplicateSale(Number(dupSale.dataset.dupSale));
+
+    const mailSale = e.target.closest('[data-mail-sale]');
+    if (mailSale) {
+      const id = Number(mailSale.dataset.mailSale);
+      const ok = await openStatement(id);
+      if (ok && stmtData) openMailModal();
+      return;
+    }
+
+    const bulkAct = e.target.closest('[data-bulk]');
+    if (bulkAct) { const kind = bulkAct.dataset.bulk; closeRowMenu(); return runSaleBulk(kind); }
+
+    const stkPurchase = e.target.closest('[data-stk-purchase]');
+    if (stkPurchase) return openPurchase(Number(stkPurchase.dataset.stkPurchase) || undefined);
+
+    const stkSale = e.target.closest('[data-stk-sale]');
+    if (stkSale) return openSale(Number(stkSale.dataset.stkSale));
 
     const bundleManage = e.target.closest('[data-bundle-manage]');
     if (bundleManage) return openBundles();
