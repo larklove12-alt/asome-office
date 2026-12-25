@@ -312,6 +312,42 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 .stat b em{font-style:normal; color:var(--blue)}
 .stat span{display:block; margin-top:5px; font-size:.83rem; font-weight:700; color:var(--muted)}
 
+/* ── 바로가기 스트립 ───────────────────────────────────────── */
+.quick-strip-wrap{background:#fff; padding:18px 0 20px}
+.quick-strip{
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+  background:#fff; border:1px solid var(--line-2); border-radius:16px;
+  box-shadow:var(--shadow-s); overflow:hidden;
+}
+.quick-strip li{position:relative; min-width:0}
+.quick-strip li + li::before{content:""; position:absolute; left:0; top:26%; bottom:26%; width:1px; background:var(--line)}
+.quick-strip a{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  height:62px; padding:0 8px;
+  font-size:.93rem; font-weight:800; color:var(--ink); letter-spacing:-.025em; line-height:1.2;
+  white-space:nowrap; transition:background .16s ease, color .16s ease;
+}
+.quick-strip a:hover{background:#f2f6fc}
+.quick-strip a svg{width:18px; height:18px; flex:none; color:var(--blue)}
+.quick-strip .qs-cta::before{display:none}
+.quick-strip .qs-cta a{background:var(--blue); color:#fff}
+.quick-strip .qs-cta a svg{color:#fff}
+.quick-strip .qs-cta a:hover{background:var(--blue-dark)}
+@media (max-width:860px){
+  .quick-strip-wrap{padding:14px 0 16px}
+  .quick-strip{grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border-radius:14px}
+  .quick-strip li{background:#fff}
+  .quick-strip li + li::before{display:none}
+  .quick-strip a{
+    flex-direction:column; gap:5px; height:100%; min-height:66px; padding:9px 3px;
+    font-size:.82rem; line-height:1.25; white-space:normal; text-align:center; word-break:keep-all;
+  }
+  .quick-strip a svg{width:20px; height:20px}
+  .quick-strip .qs-cta a{background:var(--blue)}
+  html.text-lg .quick-strip a{font-size:.76rem; letter-spacing:-.04em; padding:8px 2px}
+  html.text-lg .quick-strip a svg{width:18px; height:18px}
+}
+
 /* ── 강점 ───────────────────────────────────────────────── */
 .features{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
 .feature{
@@ -1488,6 +1524,20 @@ html.text-lg .hdr-call b{font-size:.88rem}
     <div class="stat"><b>전남·광주</b><span>전 지역 방문 설치·A/S</span></div>
   </div>
 </section>
+
+<!-- ── 바로가기 스트립 ─────────────────────────────────── -->
+<nav class="quick-strip-wrap" aria-label="빠른 이동">
+  <div class="wrap">
+    <ul class="quick-strip">
+      <li><a href="#finder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>30초 기종 찾기</span></a></li>
+      <li><a href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v5"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><rect x="6.5" y="14" width="11" height="7" rx="1.2"/></svg><span>임대 기종 4종</span></a></li>
+      <li><a href="#spec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="7" height="16" rx="1.6"/><rect x="13.5" y="4" width="7" height="16" rx="1.6"/><path d="M6 8.5h2M16 8.5h2M6 12h2M16 12h2"/></svg><span>사양 비교</span></a></li>
+      <li><a href="#cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></svg><span>설치 현장</span></a></li>
+      <li><a href="#area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>지역별 안내</span></a></li>
+      <li class="qs-cta"><a href="#quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.6 8.4c-1.3 0-2.6-.3-3.7-.9l-4.2.6 1.2-3.9a8.4 8.4 0 0 1-2.6-6.1A8.4 8.4 0 0 1 11.4 3 8.4 8.4 0 0 1 21 11.5Z"/><path d="M8.5 12h7"/></svg><span>무료 견적 문의</span></a></li>
+    </ul>
+  </div>
+</nav>
 
 <!-- ── 30초 맞춤 기종 찾기 ───────────────────────────────── -->
 <section class="sec sec-soft" id="finder" aria-labelledby="finder-title">
