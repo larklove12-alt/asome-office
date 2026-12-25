@@ -535,6 +535,146 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   .stk-detail-body{padding:14px}
 }
 
+/* v1.13 — ① 요약(MPS Monitor식 상태 카드 3장 · 오늘 할 일 · 색 타일 2장) */
+.dash-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-areas:"status status" "tasks tiles";gap:12px;margin-bottom:14px;align-items:stretch}
+.dash-status{grid-area:status;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-width:0}
+.dash-tasks{grid-area:tasks;min-width:0}
+.dash-tiles{grid-area:tiles;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.dash-tasks-body{padding:12px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px 13px;box-shadow:var(--shadow-s);min-width:0}
+.sc-top{display:flex;gap:12px;align-items:flex-start}
+.sc-tile{flex:none;width:56px;height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;box-shadow:0 10px 18px -12px rgba(30,100,160,.65)}
+.sc-tile svg{width:24px;height:24px;display:block}
+.sc-tile small{font-size:.55rem;font-weight:800;letter-spacing:-.01em;line-height:1.1;opacity:.95;white-space:nowrap}
+.sc-main{flex:1;min-width:0}
+.sc-big{font-size:1.28rem;font-weight:900;color:var(--ink);letter-spacing:-.04em;line-height:1.25}
+.sc-big b{font-size:1.42rem;font-weight:900}
+.sc-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.sc-pill{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;background:var(--blue-50);color:var(--blue);border:1px solid #dbe6fb;font-size:.69rem;font-weight:800;white-space:nowrap}
+.sc-sub{font-size:.71rem;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.4}
+.sc-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #eef3f9}
+.sc-legend{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sc-leg{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.sc-leg b{color:var(--ink-2);font-weight:900;font-variant-numeric:tabular-nums}
+.sc-dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.donut{flex:none;position:relative;width:44px;height:44px;border-radius:50%;background:#eef2f7}
+.donut::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+.task-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:11px;margin-bottom:6px;text-align:left;background:var(--amber-50);border:1px solid #f6e2b8;transition:filter .12s ease}
+.task-row:last-child{margin-bottom:0}
+.task-row:hover{filter:brightness(.975)}
+.task-row.red{background:var(--red-50);border-color:#f6cccf}
+.task-row.done{background:var(--green-50);border-color:#cdecdd;cursor:default}
+.task-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f59e0b;color:#fff;font-size:.82rem;font-weight:900;line-height:1}
+.task-ic svg{width:15px;height:15px;display:block}
+.task-row.red .task-ic{background:#ef4444}
+.task-row.done .task-ic{background:var(--green)}
+.task-txt{flex:1;min-width:0;font-size:.83rem;font-weight:800;color:var(--ink-2);line-height:1.35;overflow-wrap:anywhere}
+.task-row.red .task-txt{color:#9d1620}
+.task-row.done .task-txt{color:#0b5e3b}
+.task-count{flex:none;min-width:30px;height:24px;padding:0 8px;border-radius:7px;background:#f59e0b;color:#fff;font-size:.77rem;font-weight:900;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.task-row.red .task-count{background:#dc2626}
+.vol-tile{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:16px;color:#fff;box-shadow:var(--shadow-s);min-width:0;min-height:128px}
+.vol-tile.purple{background:linear-gradient(135deg,#5445b5,#7b6be0)}
+.vol-tile.orange{background:linear-gradient(135deg,#e4751b,#f59e0b)}
+.vt-tile{flex:none;width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.vt-tile svg{width:22px;height:22px;display:block}
+.vt-tile small{font-size:.54rem;font-weight:800;line-height:1.15;letter-spacing:-.02em;padding:0 3px}
+.vt-main{flex:1;min-width:0}
+.vt-line{font-size:.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-line b{font-size:1.1rem;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.vt-sub{font-size:.69rem;font-weight:700;opacity:.88;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:980px){
+  .dash-grid{grid-template-columns:1fr;grid-template-areas:"status" "tasks" "tiles"}
+}
+@media (max-width:640px){
+  .dash-grid{grid-template-areas:"tasks" "status" "tiles";gap:10px}
+  .dash-status{grid-template-columns:1fr;gap:8px}
+  .dash-tiles{grid-template-columns:1fr;gap:8px}
+  .stat-card{padding:13px 14px 12px}
+}
+
+/* v1.13 — ② 임대기기(Rentman식 상태 점 · 행 틴트 · 회수율 바 · 상세 모달) */
+#rentalsTable{min-width:780px}
+.utabs .cnt.red{background:var(--red-50);color:var(--red)}
+.utabs button[aria-pressed="true"] .cnt.red{background:#dc2626;color:#fff}
+.rent-tools{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:-2px 0 10px}
+.rent-name{display:block;font-weight:800;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.rent-sub{font-size:.72rem;color:var(--muted);font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.rent-status{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.rent-status .st-dot{width:8px;height:8px;border-radius:50%;flex:none;background:currentColor}
+.rent-status.ok{color:var(--green)}
+.rent-status.warn{color:var(--amber)}
+.rent-status.over{color:var(--red)}
+.rent-status.setup{color:#7b8a9e}
+#rentalsTable tbody tr.row-warn{background:var(--amber-50)}
+#rentalsTable tbody tr.row-over{background:var(--red-50)}
+#rentalsTable tbody tr.row-setup{background:#f6f9fd}
+#rentalsTable tbody tr.row-warn:hover{background:#fff3da}
+#rentalsTable tbody tr.row-over:hover{background:#fbe3e5}
+#rentalsTable tbody tr.row-setup:hover{background:#eef4fb}
+.rec-top{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;white-space:nowrap}
+.rec-top b{font-size:.88rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.rec-net{font-size:.69rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted)}
+.rec-net.pos{color:var(--green)}
+.rec-net.neg{color:var(--red)}
+.rec-bar{height:6px;border-radius:999px;background:#eef2f7;overflow:hidden;margin-top:4px;min-width:64px}
+.rec-bar i{display:block;height:100%;border-radius:999px;background:#f59e0b}
+.rec-bar i.mid{background:var(--blue)}
+.rec-bar i.hi{background:#16a34a}
+.rental-mlist{display:none}
+.rent-card{display:block;width:100%;text-align:left;padding:12px 13px;border-bottom:1px solid #eef3f9;background:#fff}
+.rent-card:last-child{border-bottom:0}
+.rent-card.row-warn{background:var(--amber-50)}
+.rent-card.row-over{background:var(--red-50)}
+.rent-card.row-setup{background:#f6f9fd}
+.rc-top{display:flex;align-items:center;gap:7px;min-width:0}
+.rc-name{flex:1;min-width:0;font-size:.9rem;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-rec{flex:none;font-size:.76rem;font-weight:900;color:var(--ink-2);white-space:nowrap}
+.rc-sub{font-size:.73rem;font-weight:700;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.rent-card .rec-bar{margin-top:7px}
+.rd-sheet-title{min-width:0}
+.rd-sheet-title h2{font-size:1.08rem;line-height:1.3}
+.rd-sheet-sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:3px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.rd-badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:7px;font-size:.7rem;font-weight:800;white-space:nowrap}
+.rd-badge.on{background:var(--blue-50);color:var(--blue);border:1px solid #dbe6fb}
+.rd-badge.off{background:#f2f5f9;color:var(--muted);border:1px solid #e4ebf3}
+.rd-sec-label{font-size:.68rem;font-weight:900;color:var(--muted);letter-spacing:.08em;margin:16px 0 7px}
+.rd-sec-label:first-child{margin-top:0}
+.rd-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;border:1px solid var(--line);border-radius:12px;padding:4px 14px;background:#fff}
+.rd-kv .kv{padding:9px 0;border-bottom:1px solid #eef3f9;min-width:0}
+.rd-kv .kv:nth-last-child(-n+2){border-bottom:0}
+.rd-kv .k{display:block;font-size:.69rem;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.rd-kv .v{display:block;font-size:.86rem;font-weight:800;color:var(--ink-2);margin-top:1px;overflow-wrap:anywhere}
+.rd-kv .v small{display:block;font-size:.7rem;font-weight:700;color:var(--muted);margin-top:1px}
+.rd-kv .v.pos{color:var(--green)}
+.rd-kv .v.neg{color:var(--red)}
+.rd-prog-card{border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-top:14px;background:#fff}
+.rd-prog-title{font-size:.86rem;font-weight:900;color:var(--ink);padding:10px 0 2px}
+.rd-prow{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #eef3f9}
+.rd-prow:last-child{border-bottom:0}
+.rd-pic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:900}
+.rd-pic svg{width:16px;height:16px;display:block}
+.rd-pic.teal{background:#14b8a6}
+.rd-pic.blue{background:#3b82f6}
+.rd-pic.pink{background:#ec4899}
+.rd-pic.yellow{background:#eab308}
+.rd-pmain{flex:1;min-width:0}
+.rd-plab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:800;color:var(--ink-2)}
+.rd-plab b{font-size:.86rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.rd-plab b.pos{color:var(--green)}
+.rd-plab b.neg{color:var(--red)}
+.rd-psub{font-size:.7rem;font-weight:700;color:var(--muted);margin-top:1px}
+.rd-pbar{height:6px;border-radius:999px;background:#eef2f7;overflow:hidden;margin-top:5px}
+.rd-pbar i{display:block;height:100%;border-radius:999px;background:#14b8a6}
+@media (max-width:640px){
+  .rental-table-wrap{display:none}
+  .rental-mlist{display:flex;flex-direction:column}
+  #rentalKpis{grid-template-columns:1fr 1fr !important;gap:8px}
+  .rd-kv{grid-template-columns:1fr;padding:2px 12px}
+  .rd-kv .kv:nth-last-child(-n+2){border-bottom:1px solid #eef3f9}
+  .rd-kv .kv:last-child{border-bottom:0}
+}
+
 /* ── 거래명세서 ── */
 #stmtLayer{position:fixed;inset:0;z-index:80;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
 .print-layer{position:fixed;inset:0;z-index:82;background:rgba(11,23,39,.5);overflow-y:auto;padding:20px 12px}
@@ -738,7 +878,14 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         </div>
       </div>
       <div id="dashAlerts"></div>
-      <div class="kpis" id="kpis"></div>
+      <div class="dash-grid">
+        <div class="dash-status" id="dashStatus"></div>
+        <div class="card dash-tasks" id="dashTasksCard">
+          <div class="card-head"><h3>오늘 할 일</h3><span class="hint">Tasks</span></div>
+          <div class="dash-tasks-body" id="dashTasks"></div>
+        </div>
+        <div class="dash-tiles" id="dashTiles"></div>
+      </div>
       <div class="grid-2">
         <div class="card">
           <div class="card-head"><h3>최근 출고</h3><button class="btn btn-ghost btn-sm" data-goto="sales">전체 보기</button></div>
@@ -951,17 +1098,20 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       </div>
       <div id="rentalCounterNote"></div>
       <div class="kpis" id="rentalKpis" style="grid-template-columns:repeat(5,1fr)"></div>
-      <div class="toolbar">
-        <div class="seg" id="rentalFilter">
-          <button data-f="all" aria-pressed="true">전체</button>
-          <button data-f="expiring" aria-pressed="false">3개월 내 만료</button>
-          <button data-f="expired" aria-pressed="false">기간 지난 계약</button>
-        </div>
-        <div class="grow"></div>
+      <div class="utabs" id="rentalFilter" role="tablist" aria-label="임대기기 필터">
+        <button type="button" role="tab" data-f="all" aria-pressed="true">전체 <span class="cnt" id="rentCntAll">0</span></button>
+        <button type="button" role="tab" data-f="expiring" aria-pressed="false">3개월 내 만료 <span class="cnt red" id="rentCntExpiring">0</span></button>
+        <button type="button" role="tab" data-f="expired" aria-pressed="false">기간 지남 <span class="cnt red" id="rentCntExpired">0</span></button>
+        <button type="button" role="tab" data-f="unlinked" aria-pressed="false">카운터 미연결 <span class="cnt" id="rentCntUnlinked">0</span></button>
+      </div>
+      <div class="rent-tools">
         <button class="btn btn-ghost btn-sm" id="callCardBtn">🏷 콜카드 QR 인쇄</button>
         <button class="btn btn-ghost btn-sm" id="penaltyBtn">💰 해지 위약금</button>
       </div>
-      <div class="card"><div class="table-wrap"><table class="tbl" id="rentalsTable"></table></div></div>
+      <div class="card">
+        <div class="table-wrap rental-table-wrap"><table class="tbl" id="rentalsTable"></table></div>
+        <div class="rental-mlist" id="rentalsMobile"></div>
+      </div>
       <p style="margin:12px 2px 0;font-size:.78rem;color:var(--muted);line-height:1.7">
         총 수익 = 월 기본 임대료 × (설치월~이번 달) + 카운터 초과요금(누적) &nbsp;·&nbsp;
         총 원가 = 초기 기계 매입가 + 누적 토너·드럼·부품 매입원가<br>
@@ -1344,7 +1494,13 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 <!-- 임대기기 손익 내역 -->
 <div class="modal" id="rentalDetailModal" hidden>
   <div class="sheet wide">
-    <div class="sheet-head"><h2 id="rentalDetailTitle">기기 손익 내역</h2><button class="close-x" data-close="rentalDetailModal">×</button></div>
+    <div class="sheet-head">
+      <div class="rd-sheet-title">
+        <h2 id="rentalDetailTitle">기기 손익 내역</h2>
+        <div class="rd-sheet-sub" id="rentalDetailSub"></div>
+      </div>
+      <button class="close-x" data-close="rentalDetailModal">×</button>
+    </div>
     <div class="sheet-body" id="rentalDetailBody"></div>
     <div class="sheet-foot">
       <button class="btn btn-ghost" data-close="rentalDetailModal">닫기</button>
@@ -1365,6 +1521,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 <!-- v1.12 출고 줄 ⋯ 메뉴 · 일괄 동작 메뉴 -->
 <div class="rowmenu" id="rowMenu" role="menu" hidden></div>
 <div class="rowmenu" id="bulkMenu" role="menu" hidden></div>
+<div class="rowmenu" id="rentalMenu" role="menu" hidden></div>
 
 <!-- 거래명세서 메일 발송 -->
 <div class="modal" id="stmtMailModal" hidden style="z-index:95">
@@ -1783,27 +1940,172 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   $$('.tab').forEach((t) => t.addEventListener('click', () => goto(t.dataset.view)));
   $$('[data-goto]').forEach((b) => b.addEventListener('click', () => goto(b.dataset.goto)));
 
-  /* ---------- 요약 ---------- */
+  function setSegFilter(sel, f) {
+    $$(sel + ' button[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
+  }
+  /* v1.13 — 요약 '오늘 할 일' 줄 → 해당 탭·필터로 이동 */
+  function dashGo(kind) {
+    if (kind === 'unpaid') { S.saleFilter = 'unpaid'; setSegFilter('#saleFilter', 'unpaid'); renderSales(); goto('sales'); }
+    else if (kind === 'as') goto('as');
+    else if (kind === 'expiring') { S.rentalFilter = 'expiring'; setSegFilter('#rentalFilter', 'expiring'); renderRentals(); goto('rentals'); }
+    else if (kind === 'stock') goto('stock');
+    else if (kind === 'billing') { S.billFilter = 'draft'; setSegFilter('#billFilter', 'draft'); renderBilling(); goto('billing'); }
+  }
+  $('#dashTasks').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-dash-go]');
+    if (b) dashGo(b.dataset.dashGo);
+  });
+
+  /* ---------- 요약 (v1.13 — MPS Monitor식 상태 카드 · 오늘 할 일 · 색 타일) ---------- */
+  const DASH_IC = {
+    printer: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v4H7z"/><circle cx="16.4" cy="11.6" r=".9" fill="#fff" stroke="none"/></svg>',
+    signal: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5.5 14.5a9.5 9.5 0 0 1 13 0"/><path d="M8.6 17.4a5.2 5.2 0 0 1 6.8 0"/><circle cx="12" cy="19.6" r="1.3" fill="#fff" stroke="none"/></svg>',
+    box: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 16h6"/></svg>',
+    won: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l3.2 12L12 8l4.8 10L20 6M5.5 11.5h13M5.5 15h13"/></svg>',
+    wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5L15 12l-3-3z"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-6"/></svg>',
+    receipt: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8"/><path d="M15 7h5v5"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  };
+  /* CSS conic-gradient 도넛 링 (라이브러리 0). parts 순서 = 12시 방향부터 시계 방향 */
+  function donutBg(parts, total) {
+    if (!total || total <= 0) return 'background:#eef2f7';
+    let acc = 0;
+    const segs = [];
+    parts.forEach((p) => {
+      const n = Math.max(0, Number(p.n) || 0);
+      if (!n) return;
+      const from = Math.min(100, (acc / total) * 100);
+      acc += n;
+      const to = Math.min(100, (acc / total) * 100);
+      if (to > from) segs.push(`${p.c} ${from}% ${to}%`);
+    });
+    if (acc < total) segs.push(`#eef2f7 ${(acc / total) * 100}% 100%`);
+    return segs.length ? `background:conic-gradient(${segs.join(',')})` : 'background:#eef2f7';
+  }
+  function dashStatusCard(o) {
+    return `<div class="stat-card">
+      <div class="sc-top">
+        <div class="sc-tile" style="background:${o.tile}"><span>${o.icon}</span><small>${o.kicker}</small></div>
+        <div class="sc-main">
+          <div class="sc-big">${o.big}</div>
+          <div class="sc-pills"><span class="sc-pill">${o.pill}</span></div>
+          ${o.sub ? `<div class="sc-sub">${o.sub}</div>` : ''}
+        </div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-legend">${o.legs.map((l) => `<div class="sc-leg"><i class="sc-dot" style="background:${l.c}"></i><span>${l.t}</span><b>${num(l.n)}</b></div>`).join('')}</div>
+        <div class="donut" style="${o.donut}" role="img" aria-label="${o.donutLabel || ''}"></div>
+      </div>
+    </div>`;
+  }
+
   function renderDashboard() {
-    const sum = S.summary || { sales: {}, purchases: {}, unpaid: {}, stock_consumables: {} };
+    const sum = S.summary || { sales: {}, purchases: {}, unpaid: {}, stock_consumables: {}, safety_alerts: [] };
     const saleTotal = sum.sales.total || 0;
     const purTotal = sum.purchases.total || 0;
     const margin = saleTotal - purTotal;
-    const shortage = (sum.stock_consumables && sum.stock_consumables.shortage) || 0;
     const alerts = safetyAlerts();
     $('#dashAlerts').innerHTML = alertBannerHtml(alerts, '안전재고 이하로 떨어졌습니다. 매입 입고를 챙겨 주세요.');
 
     $('#dashSub').textContent = S.dashMonth.replace('-', '년 ') + '월 매출·매입과 미수금';
 
-    $('#kpis').innerHTML = [
-      `<div class="kpi accent"><div class="lab">이번 달 매출</div><div class="val">${won(saleTotal)}</div><div class="foot">${sum.sales.n || 0}건 · 부가세 포함</div></div>`,
-      `<div class="kpi"><div class="lab">이번 달 매입</div><div class="val">${won(purTotal)}</div><div class="foot">${sum.purchases.n || 0}건 · 부가세 포함</div></div>`,
-      `<div class="kpi ${margin >= 0 ? 'good' : 'warn'}"><div class="lab">매출 − 매입</div><div class="val">${won(margin)}</div><div class="foot">이번 달 차액</div></div>`,
-      `<div class="kpi ${(sum.unpaid.total || 0) > 0 ? 'warn' : ''}"><div class="lab">총 미수금</div><div class="val">${won(sum.unpaid.total)}</div><div class="foot">${sum.unpaid.n || 0}건 미수</div></div>`,
-      `<div class="kpi ${shortage > 0 ? 'warn' : 'good'}"><div class="lab">재고 0 이하 (소모품)</div><div class="val">${shortage}<small>개 품목</small></div><div class="foot">소모품 ${(sum.stock_consumables && sum.stock_consumables.total) || 0}종 중</div></div>`,
-      `<div class="kpi ${alerts.length ? 'warn' : 'good'}"><div class="lab">발주 필요</div><div class="val">${alerts.length}<small>종</small></div><div class="foot">안전재고 이하</div></div>`,
-      `<div class="kpi ${(S.rentals || []).filter((r) => r.active && r.expiring).length ? 'warn' : 'good'}"><div class="lab">3개월 내 만료</div><div class="val">${(S.rentals || []).filter((r) => r.active && r.expiring).length}<small>대</small></div><div class="foot">${(S.rentals || []).filter((r) => r.active && r.expired).length}대는 기간 지남</div></div>`,
+    /* ① 상태 카드 3장 — 임대기기 · 카운터 수집 · 재고 */
+    const rentals = S.rentals || [];
+    const act = rentals.filter((r) => r.active);
+    const rExpired = act.filter((r) => r.expired);
+    const rExpiring = act.filter((r) => r.expiring);
+    const rNormal = Math.max(0, act.length - rExpired.length - rExpiring.length);
+    const rLinked = act.filter((r) => r.counter_matched).length;
+    const rDonut = donutBg([{ c: 'var(--red)', n: rExpired.length }, { c: '#f59e0b', n: rExpiring.length }, { c: 'var(--green)', n: rNormal }], act.length);
+
+    const devs = (S.counterInfo && Array.isArray(S.counterInfo.devices)) ? S.counterInfo.devices : [];
+    let c24 = 0, c3d = 0, cover = 0, feeSum = 0, useMono = 0, useColor = 0;
+    devs.forEach((d) => {
+      feeSum += Number(d.fee) || 0;
+      useMono += Number(d.use_mono) || 0;
+      useColor += Number(d.use_color) || 0;
+      const t = d.last_at ? Date.parse(d.last_at) : NaN;
+      const ageH = isNaN(t) ? Infinity : (Date.now() - t) / 3600000;
+      if (ageH <= 24) c24 += 1; else if (ageH <= 72) c3d += 1; else cover += 1;
+    });
+    const cDonut = donutBg([{ c: 'var(--red)', n: cover }, { c: '#f59e0b', n: c3d }, { c: 'var(--green)', n: c24 }], devs.length);
+    const counterErr = !!(S.counterInfo && S.counterInfo.ok === false);
+
+    const cons = (S.items || []).filter((i) => i.active && i.kind === '소모품');
+    const alertIds = new Set(alerts.map((a) => Number(a.id)));
+    const cNeed = cons.filter((i) => alertIds.has(Number(i.id))).length;
+    const cZero = cons.filter((i) => Number(i.stock) <= 0).length;
+    const cOk = cons.filter((i) => !alertIds.has(Number(i.id)) && Number(i.stock) > 0).length;
+    const sDonut = donutBg([{ c: 'var(--red)', n: cNeed }, { c: '#f59e0b', n: Math.max(0, cons.length - cNeed - cOk) }, { c: 'var(--green)', n: cOk }], cons.length);
+
+    const skyTile = 'linear-gradient(150deg,#57b0ea,#3a92cf)';
+    $('#dashStatus').innerHTML = [
+      dashStatusCard({
+        tile: skyTile, icon: DASH_IC.printer, kicker: '임대기기',
+        big: `<b>${num(act.length)}</b>대 임대 중`, pill: `카운터 연결 ${num(rLinked)}대`,
+        sub: `등록 ${num(rentals.length)}대 · 계약 만료 ${num(rExpiring.length + rExpired.length)}대`,
+        legs: [{ c: 'var(--green)', t: '정상', n: rNormal }, { c: '#f59e0b', t: '만료 임박', n: rExpiring.length }, { c: 'var(--red)', t: '기간 지남', n: rExpired.length }],
+        donut: rDonut, donutLabel: '임대 상태 비율',
+      }),
+      dashStatusCard({
+        tile: skyTile, icon: DASH_IC.signal, kicker: '카운터',
+        big: `<b>${num(c24)}</b>대 수집 정상`, pill: `이번 달 초과요금 ${won(feeSum)}`,
+        sub: counterErr ? '카운터 연결 실패 — 초과요금을 읽지 못했습니다' : `카운터 기기 ${num(devs.length)}대`,
+        legs: [{ c: 'var(--green)', t: '최근 24시간', n: c24 }, { c: '#f59e0b', t: '3일 이내', n: c3d }, { c: 'var(--red)', t: '그 이상', n: cover }],
+        donut: cDonut, donutLabel: '수집 상태 비율',
+      }),
+      dashStatusCard({
+        tile: skyTile, icon: DASH_IC.box, kicker: '재고',
+        big: `<b>${num(cons.length)}</b>종 소모품`, pill: `발주 필요 ${num(cNeed)}종`,
+        sub: `재고 0 이하 ${num(cZero)}종`,
+        legs: [{ c: 'var(--red)', t: '발주 필요', n: cNeed }, { c: '#f59e0b', t: '재고 0 이하', n: cZero }, { c: 'var(--green)', t: '정상', n: cOk }],
+        donut: sDonut, donutLabel: '재고 상태 비율',
+      }),
     ].join('');
+
+    /* ② 오늘 할 일(Tasks) — 0건이면 초록 한 줄로 접기 */
+    const unpaidN = Number(sum.unpaid && sum.unpaid.n) || 0;
+    const unpaidTotal = Number(sum.unpaid && sum.unpaid.total) || 0;
+    const todayStr = S.today || today();
+    const overdueAs = (S.asList || []).filter((r) => r.status !== '완료' && r.visit_date && String(r.visit_date).slice(0, 10) < todayStr).length;
+    const draftN = (S.invoices || []).filter((x) => x.status !== '확정').length;
+    const tasks = [];
+    if (unpaidN > 0) tasks.push({ tone: 'red', ic: DASH_IC.won, txt: `미수금 ${num(unpaidN)}건 · ${won(unpaidTotal)}`, n: unpaidN, go: 'unpaid' });
+    if (overdueAs > 0) tasks.push({ tone: 'red', ic: DASH_IC.wrench, txt: `방문일 지난 A/S ${num(overdueAs)}건`, n: overdueAs, go: 'as' });
+    if (rExpiring.length > 0) tasks.push({ tone: 'amber', ic: DASH_IC.clock, txt: `3개월 내 만료 ${num(rExpiring.length)}대`, n: rExpiring.length, go: 'expiring' });
+    if (alerts.length > 0) tasks.push({ tone: 'amber', ic: DASH_IC.box, txt: `발주 필요 ${num(alerts.length)}종`, n: alerts.length, go: 'stock' });
+    if (draftN > 0) tasks.push({ tone: 'amber', ic: DASH_IC.receipt, txt: `초안 청구서 ${num(draftN)}건`, n: draftN, go: 'billing' });
+    $('#dashTasks').innerHTML = tasks.length
+      ? tasks.map((t) => `<button type="button" class="task-row ${t.tone}" data-dash-go="${t.go}">
+          <span class="task-ic">${t.ic}</span>
+          <span class="task-txt">${esc(t.txt)}</span>
+          <span class="task-count">${num(t.n)}</span>
+        </button>`).join('')
+      : `<div class="task-row done"><span class="task-ic">${DASH_IC.check}</span><span class="task-txt">오늘 처리할 일이 없습니다. 👍</span></div>`;
+
+    /* ③ 색 타일 2장 — 이번 달 매수(보라) · 이번 달 매출·매입(주황) */
+    const sign = margin >= 0 ? '+' : '−';
+    $('#dashTiles').innerHTML = `
+      <div class="vol-tile purple">
+        <div class="vt-tile">${DASH_IC.doc}<small>이번 달<br>매수</small></div>
+        <div class="vt-main">
+          <div class="vt-line">흑백 <b>${num(useMono)}</b>매</div>
+          <div class="vt-line">컬러 <b>${num(useColor)}</b>매</div>
+          <div class="vt-sub">카운터 기기 ${num(devs.length)}대 합계</div>
+        </div>
+      </div>
+      <div class="vol-tile orange">
+        <div class="vt-tile">${DASH_IC.won}<small>이번 달<br>매출·매입</small></div>
+        <div class="vt-main">
+          <div class="vt-line">매출 <b>${won(saleTotal)}</b></div>
+          <div class="vt-line">매입 <b>${won(purTotal)}</b></div>
+          <div class="vt-sub">차액 ${sign}${won(Math.abs(margin))} · 출고 ${num(sum.sales.n || 0)}건</div>
+        </div>
+      </div>`;
 
     const recentSales = S.sales.slice(0, 5);
     $('#recentSales').innerHTML = recentSales.length ? recentSales.map((s) => `
@@ -2911,6 +3213,34 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     menu.style.left = left + 'px';
     menu.style.top = top + 'px';
   }
+  /* v1.13 — 임대기기 줄 ⋯ 메뉴 (내역·수정·위약금) */
+  let rentalMenuFor = null;
+  function closeRentalMenu() {
+    const m = $('#rentalMenu');
+    if (m && !m.hidden) m.hidden = true;
+    if (rentalMenuFor) {
+      const b = document.querySelector(`[data-rental-menu="${rentalMenuFor}"]`);
+      if (b) b.setAttribute('aria-expanded', 'false');
+      rentalMenuFor = null;
+    }
+  }
+  function openRentalMenu(btn) {
+    const id = Number(btn.dataset.rentalMenu);
+    const r = rentalById(id);
+    if (!r) return;
+    closeRowMenu();
+    closeRentalMenu();
+    rentalMenuFor = id;
+    const m = $('#rentalMenu');
+    m.innerHTML = [
+      `<div class="rm-lab">${esc(r.name)}${r.admin_no ? ' · ' + esc(r.admin_no) : ''}</div>`,
+      `<button type="button" data-rental-detail="${id}">📋 손익 내역</button>`,
+      `<button type="button" data-edit-rental="${id}">✏️ 기기 수정</button>`,
+      `<button type="button" data-penalty="${id}">💰 해지 위약금</button>`,
+    ].join('');
+    placeMenu(m, btn);
+    btn.setAttribute('aria-expanded', 'true');
+  }
   function openSaleRowMenu(btn) {
     const id = Number(btn.dataset.saleMenu);
     const s = S.sales.find((x) => Number(x.id) === id);
@@ -3091,6 +3421,20 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   });
   window.addEventListener('scroll', () => { if (rowMenuFor || !$('#bulkMenu').hidden) closeRowMenu(); }, true);
   window.addEventListener('resize', () => closeRowMenu());
+  /* v1.13 — 임대기기 ⋯ 메뉴 열기/닫기 */
+  $('#rentalsTable').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rental-menu]');
+    if (!b) return;
+    e.stopPropagation();
+    if (rentalMenuFor === Number(b.dataset.rentalMenu)) { closeRentalMenu(); return; }
+    openRentalMenu(b);
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#rentalMenu') || e.target.closest('[data-rental-menu]')) return;
+    closeRentalMenu();
+  });
+  window.addEventListener('scroll', () => { if (rentalMenuFor) closeRentalMenu(); }, true);
+  window.addEventListener('resize', () => closeRentalMenu());
 
   async function runSaleBulk(kind) {
     const ids = saleSelIds();
@@ -3757,14 +4101,42 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     renderClients();
   });
 
-  /* ---------- 임대기기 ---------- */
+  /* ---------- 임대기기 (v1.13 — Rentman식 상태 점·행 틴트·회수율 바·상세 모달) ---------- */
+  function rentalStatus(r) {
+    if (r.expired) return { cls: 'over', row: 'row-over', label: `${Math.abs(Number(r.days_left) || 0)}일 지남` };
+    if (r.expiring) return { cls: 'warn', row: 'row-warn', label: Number(r.days_left) === 0 ? '오늘 만료' : `${Number(r.days_left)}일 남음` };
+    if (!r.counter_matched || !(Number(r.machine_cost) > 0) || !(Number(r.monthly_rent) > 0)) return { cls: 'setup', row: 'row-setup', label: '설정 필요' };
+    return { cls: 'ok', row: '', label: '정상' };
+  }
+  function rentShortWon(v) {
+    const n = Number(v) || 0;
+    const a = Math.abs(n);
+    const sign = n >= 0 ? '+' : '−';
+    if (a >= 100000000) return sign + (Math.round(a / 1000000) / 100).toLocaleString('ko-KR') + '억';
+    if (a >= 10000) return sign + Math.round(a / 10000).toLocaleString('ko-KR') + '만';
+    return sign + num(a) + '원';
+  }
+  function recCellHtml(rec, net) {
+    const has = !(rec === null || rec === undefined || isNaN(Number(rec)));
+    const v = has ? Math.max(0, Math.min(100, Number(rec))) : 0;
+    const tone = !has ? '' : (Number(rec) >= 100 ? 'hi' : (Number(rec) >= 50 ? 'mid' : ''));
+    return `<div class="rec-top"><b>${has ? num(rec) + '%' : '-'}</b><span class="rec-net ${Number(net) >= 0 ? 'pos' : 'neg'}">${rentShortWon(net)}</span></div>
+      <div class="rec-bar"><i class="${tone}" style="width:${v}%"></i></div>`;
+  }
   function renderRentals() {
     const all = S.rentals || [];
-    const expiring = all.filter((r) => r.active && r.expiring);
-    const expired = all.filter((r) => r.active && r.expired);
+    const act = all.filter((r) => r.active);
+    const expiring = act.filter((r) => r.expiring);
+    const expired = act.filter((r) => r.expired);
+    const unlinked = act.filter((r) => !r.counter_matched);
+    $('#rentCntAll').textContent = num(all.length);
+    $('#rentCntExpiring').textContent = num(expiring.length);
+    $('#rentCntExpired').textContent = num(expired.length);
+    $('#rentCntUnlinked').textContent = num(unlinked.length);
     const list = all.filter((r) => S.rentalFilter === 'all'
-      || (S.rentalFilter === 'expiring' && r.expiring)
-      || (S.rentalFilter === 'expired' && r.expired));
+      || (S.rentalFilter === 'expiring' && r.active && r.expiring)
+      || (S.rentalFilter === 'expired' && r.active && r.expired)
+      || (S.rentalFilter === 'unlinked' && r.active && !r.counter_matched));
     const t = S.rentalTotals || { income: 0, rent_income: 0, counter_fee: 0, expense: 0, machine: 0, consumable: 0, net: 0, n: 0, months: 0 };
     const recover = t.machine > 0 ? Math.round((t.income / t.machine) * 1000) / 10 : null;
     $('#rentalKpis').innerHTML = [
@@ -3782,37 +4154,49 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         ? `<div class="hx-note warn" style="margin-bottom:12px">카운터 초과요금을 읽지 못했습니다 — ${esc(S.counterInfo.error || '연결 실패')}. 지금은 임대료만으로 계산했습니다.</div>`
         : '')
       + (autoNew.length
-        ? `<div class="hx-note" style="margin-bottom:12px">카운터에서 자동 등록된 기기 <b>${autoNew.length}대</b>가 아직 매입가·월 임대료가 비어 있습니다. 기기 줄의 [수정]을 눌러 넣으면 손익이 계산됩니다.</div>`
+        ? `<div class="hx-note" style="margin-bottom:12px">카운터에서 자동 등록된 기기 <b>${autoNew.length}대</b>가 아직 매입가·월 임대료가 비어 있습니다. 기기 줄의 [⋯] → [기기 수정]을 눌러 넣으면 손익이 계산됩니다.</div>`
         : '');
 
     const tbl = $('#rentalsTable');
+    const ml = $('#rentalsMobile');
     if (!list.length) {
-      tbl.innerHTML = '<tbody><tr><td class="empty">등록된 임대기기가 없습니다. [+ 임대기기 등록]으로 나가 있는 기기를 넣어 보세요.<br><span style="font-size:.8rem">설치일과 초기 매입가만 넣으면 지금까지의 회수율이 바로 나옵니다.</span></td></tr></tbody>';
+      const msg = all.length
+        ? '조건에 맞는 임대기기가 없습니다. 탭을 바꿔 보세요.'
+        : '등록된 임대기기가 없습니다. [+ 임대기기 등록]으로 나가 있는 기기를 넣어 보세요.<br><span style="font-size:.8rem">설치일과 초기 매입가만 넣으면 지금까지의 회수율이 바로 나옵니다.</span>';
+      tbl.innerHTML = `<tbody><tr><td class="empty">${msg}</td></tr></tbody>`;
+      ml.innerHTML = `<div class="empty">${msg}</div>`;
       return;
     }
     tbl.innerHTML = `<thead><tr>
-        <th>관리명 / 관리번호</th><th>거래처</th><th>카운터</th><th>설치</th><th class="r">월 임대료</th>
-        <th>계약기간</th><th class="r">총 수익</th><th class="r">총 원가</th><th class="r">누적 순이익</th><th class="r">회수율</th><th class="c">관리</th>
-      </tr></thead><tbody>${list.map((r) => `
-        <tr style="${r.active ? '' : 'opacity:.5'}">
-          <td class="name">${esc(r.name)}${r.admin_no ? ' <span class="badge gray" style="height:20px;font-size:.68rem">' + esc(r.admin_no) + '</span>' : ''}${r.source === 'counter' ? ' <span class="badge gray" style="height:20px;font-size:.68rem" title="카운터 대시보드에서 자동 등록됨">카운터</span>' : ''}${r.model || r.serial ? `<div class="muted">${esc(r.model || '')}${r.serial ? (r.model ? ' · ' : '') + esc(r.serial) : ''}</div>` : ''}</td>
+        <th>관리명</th><th>거래처</th><th>상태</th><th class="r">월 임대료</th><th>회수율</th><th class="c">관리</th>
+      </tr></thead><tbody>${list.map((r) => {
+        const st = rentalStatus(r);
+        const sub = [r.model || '', r.admin_no ? '관리 ' + r.admin_no : ''].filter(Boolean).join(' · ');
+        return `
+        <tr class="${st.row}"${r.active ? '' : ' style="opacity:.5"'}>
+          <td><span class="rent-name">${esc(r.name)}</span>${sub ? `<div class="rent-sub">${esc(sub)}</div>` : ''}</td>
           <td class="muted">${esc(r.client_label || '-')}</td>
-          <td>${r.site ? `<span class="badge ${r.counter_matched ? 'blue' : 'gray'}" title="${r.counter_matched ? '카운터와 연결됨' : '카운터에서 이 사이트명을 찾지 못함'}">${esc(r.site)}</span>` : '<span class="muted">-</span>'}</td>
-          <td class="nowrap">${r.install_date ? dashDate(r.install_date) : '-'}<div class="muted">${r.months ? r.months + '개월' : ''}</div></td>
-          <td class="r">${num(r.monthly_rent)}원</td>
-          <td class="nowrap">${r.contract_end_calc
-            ? dashDate(r.contract_end_calc) + '<div class="' + (r.expired ? 'neg' : (r.expiring ? '' : 'muted')) + '" style="font-size:.76rem;font-weight:800">' + (r.expired ? '만료 ' + Math.abs(r.days_left) + '일 지남' : (r.days_left === 0 ? '오늘 만료' : r.days_left + '일 남음')) + '</div>'
-            : '<span class="muted">기간 없음</span>'}</td>
-          <td class="r">${num(r.income)}원<div class="muted">${r.counter_fee ? '초과 ' + num(r.counter_fee) + '원' : ''}</div></td>
-          <td class="r">${num(r.expense)}원<div class="muted">기계 ${num(r.machine_cost)} · 소모품 ${num((r.toner_cost || 0) + (r.free_cost || 0))}</div></td>
-          <td class="r ${r.net >= 0 ? 'pos' : 'neg'}"><b>${r.net >= 0 ? '+' : '−'}${num(Math.abs(r.net))}원</b></td>
-          <td class="r">${r.recovery === null ? '-' : num(r.recovery) + '%'}</td>
-          <td class="c nowrap">
-            <button class="btn btn-ghost btn-sm" data-rental-detail="${r.id}">내역</button>
-            <button class="btn btn-ghost btn-sm" data-edit-rental="${r.id}">수정</button>
-            <button class="btn btn-ghost btn-sm" data-penalty="${r.id}" title="해지 위약금 계산">위약금</button>
-          </td>
-        </tr>`).join('')}</tbody>`;
+          <td><span class="rent-status ${st.cls}"><i class="st-dot"></i>${st.label}</span></td>
+          <td class="r nowrap">${num(r.monthly_rent)}원</td>
+          <td class="rec-td">${recCellHtml(r.recovery, r.net)}</td>
+          <td class="c nowrap"><button class="btn btn-ghost btn-sm btn-icon" data-rental-menu="${r.id}" aria-haspopup="menu" aria-expanded="false" title="내역·수정·위약금" aria-label="더 보기">⋯</button></td>
+        </tr>`;
+      }).join('')}</tbody>`;
+
+    ml.innerHTML = list.map((r) => {
+      const st = rentalStatus(r);
+      const endTxt = r.contract_end_calc
+        ? `계약 ${dashDate(r.contract_end_calc)} (${r.expired ? Math.abs(Number(r.days_left) || 0) + '일 지남' : (Number(r.days_left) === 0 ? '오늘 만료' : Number(r.days_left) + '일 남음')})`
+        : '기간 없음';
+      const has = !(r.recovery === null || r.recovery === undefined || isNaN(Number(r.recovery)));
+      const v = has ? Math.max(0, Math.min(100, Number(r.recovery))) : 0;
+      const tone = !has ? '' : (Number(r.recovery) >= 100 ? 'hi' : (Number(r.recovery) >= 50 ? 'mid' : ''));
+      return `<button type="button" class="rent-card ${st.row}" data-rental-detail="${r.id}">
+        <div class="rc-top"><span class="rent-status ${st.cls}"><i class="st-dot"></i>${st.label}</span><b class="rc-name">${esc(r.name)}</b><span class="rc-rec">${has ? '회수율 ' + num(r.recovery) + '%' : '회수율 -'}</span></div>
+        <div class="rc-sub">${esc(r.client_label || '-')} · ${endTxt}</div>
+        <div class="rec-bar"><i class="${tone}" style="width:${v}%"></i></div>
+      </button>`;
+    }).join('');
   }
 
   function fillRentalSelects(r) {
@@ -3928,7 +4312,11 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   async function openRentalDetail(id) {
     const r = rentalById(id);
     if (!r) return;
-    $('#rentalDetailTitle').textContent = r.name + ' · 손익 내역';
+    $('#rentalDetailTitle').textContent = r.name;
+    const subBits = [];
+    if (r.admin_no) subBits.push('관리번호: ' + esc(r.admin_no));
+    if (r.model) subBits.push(esc(r.model));
+    $('#rentalDetailSub').innerHTML = `${subBits.length ? subBits.join(' · ') + ' · ' : ''}<span class="rd-badge ${r.counter_matched ? 'on' : 'off'}">${r.counter_matched ? '▤ 카운터' : '□ 미연결'}</span>`;
     $('#rentalDetailBody').innerHTML = '<div class="empty">불러오는 중…</div>';
     openModal('rentalDetailModal');
     let d;
@@ -3949,18 +4337,67 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       ? frees.map((x) => `<tr><td class="nowrap">${dashDate(x.date)}</td><td class="muted nowrap">${esc(x.no)}</td><td>${esc(x.item_summary || '')}</td><td class="r">${num(x.cost)}원</td></tr>`).join('')
       : '<tr><td colspan="4" class="muted">무상 투입 출고 기록이 없습니다.</td></tr>';
 
+    const consCost = (Number(r.toner_cost) || 0) + (Number(r.free_cost) || 0);
+    const rec = r.recovery;
+    const recHas = !(rec === null || rec === undefined || isNaN(Number(rec)));
+    const recW = recHas ? Math.max(0, Math.min(100, Number(rec))) : 0;
+    const daysTxt = r.contract_end_calc
+      ? (r.expired ? Math.abs(Number(r.days_left) || 0) + '일 지남' : (Number(r.days_left) === 0 ? '오늘 만료' : Number(r.days_left) + '일 남음'))
+      : '';
+    const kv = (k, v, note, cls) => `<div class="kv"><span class="k">${k}</span><span class="v ${cls || ''}">${v}${note ? `<small>${note}</small>` : ''}</span></div>`;
+    const rdIcon = (kind) => ({ teal: DASH_IC.chart, blue: DASH_IC.won, pink: DASH_IC.receipt, yellow: DASH_IC.up }[kind] || '');
+
     $('#rentalDetailBody').innerHTML = `
-      <div class="kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px">
-        <div class="kpi accent"><div class="lab">총수입</div><div class="val">${won(r.income)}</div><div class="foot">임대료 ${num(r.rent_income)} + 초과 ${num(r.counter_fee)}</div></div>
-        <div class="kpi"><div class="lab">총지출</div><div class="val">${won(r.expense)}</div><div class="foot">기계 ${num(r.machine_cost)} + 소모품 ${num(r.toner_cost + r.free_cost)}</div></div>
-        <div class="kpi ${r.net >= 0 ? 'good' : 'warn'}"><div class="lab">순이익</div><div class="val">${r.net >= 0 ? '+' : '−'}${won(Math.abs(r.net))}</div><div class="foot">설치 ${r.months}개월</div></div>
-        <div class="kpi"><div class="lab">기계값 회수율</div><div class="val">${r.recovery === null ? '-' : num(r.recovery) + '<small>%</small>'}</div><div class="foot">수입 ÷ ${num(r.machine_cost)}원</div></div>
+      <div class="rd-sec-label">기기 · 계약</div>
+      <div class="rd-kv">
+        ${kv('거래처', esc(r.client_label || '거래처 없음'))}
+        ${kv('기종', esc(r.model || '-'))}
+        ${kv('관리번호 · 시리얼', `${esc(r.admin_no || '-')} · ${esc(r.serial || '-')}`)}
+        ${kv('설치일', r.install_date ? dashDate(r.install_date) : '-', r.months ? `설치 ${num(r.months)}개월` : '')}
+        ${kv('계약기간', r.contract_end_calc ? `${r.contract_start ? dashDate(r.contract_start) + ' ~ ' : ''}${dashDate(r.contract_end_calc)}` : '기간 없음', daysTxt)}
+        ${kv('월 임대료', `${num(r.monthly_rent)}원`)}
+        ${kv('기본 포함', `흑백 ${num(r.inc_mono)}매 · 컬러 ${num(r.inc_color)}매`)}
+        ${kv('초과 단가', `흑백 ${num(r.rate_mono)}원 · 컬러 ${num(r.rate_color)}원`)}
       </div>
-      <div class="hx-note" style="margin-bottom:14px">
-        ${esc(r.name)} · ${esc(r.client_label || '거래처 없음')} · 카운터 ${esc(r.site || '-')}${r.site && !r.counter_matched ? ' (카운터에서 이 이름을 찾지 못했습니다)' : ''}
-        ${r.install_date ? ' · 설치 ' + dashDate(r.install_date) : ''} · 월 ${num(r.monthly_rent)}원
+      <div class="rd-sec-label">손익</div>
+      <div class="rd-kv">
+        ${kv('총 수익', won(r.income), `임대료 ${num(r.rent_income)}원 + 카운터 초과 ${num(r.counter_fee)}원`)}
+        ${kv('총 원가', won(r.expense), `기계 ${num(r.machine_cost)}원 + 소모품 ${num(consCost)}원`)}
+        ${kv('설치 개월', `${num(r.months)}개월`, `임대료 누적 ${won(r.rent_income)}`)}
+        ${kv('누적 순이익', `${r.net >= 0 ? '+' : '−'}${won(Math.abs(r.net))}`, '총 수익 − 총 원가', r.net >= 0 ? 'pos' : 'neg')}
       </div>
-      <div class="grid-2">
+      <div class="rd-prog-card">
+        <div class="rd-prog-title">회수 현황</div>
+        <div class="rd-prow">
+          <span class="rd-pic teal">${rdIcon('teal')}</span>
+          <div class="rd-pmain">
+            <div class="rd-plab"><span>기계값 회수율</span><b>${recHas ? num(rec) + '%' : '-'}</b></div>
+            <div class="rd-pbar"><i style="width:${recW}%"></i></div>
+          </div>
+        </div>
+        <div class="rd-prow">
+          <span class="rd-pic blue">${rdIcon('blue')}</span>
+          <div class="rd-pmain">
+            <div class="rd-plab"><span>임대 수익 · 초과</span><b>${won(r.income)}</b></div>
+            <div class="rd-psub">임대료 ${num(r.rent_income)}원 · 카운터 초과 ${num(r.counter_fee)}원</div>
+          </div>
+        </div>
+        <div class="rd-prow">
+          <span class="rd-pic pink">${rdIcon('pink')}</span>
+          <div class="rd-pmain">
+            <div class="rd-plab"><span>토너·부품 원가</span><b>${won(consCost)}</b></div>
+            <div class="rd-psub">토너 투입 ${num(r.toner_cost)}원 · 무상 투입 ${num(r.free_cost)}원</div>
+          </div>
+        </div>
+        <div class="rd-prow">
+          <span class="rd-pic yellow">${rdIcon('yellow')}</span>
+          <div class="rd-pmain">
+            <div class="rd-plab"><span>누적 순이익</span><b class="${r.net >= 0 ? 'pos' : 'neg'}">${r.net >= 0 ? '+' : '−'}${won(Math.abs(r.net))}</b></div>
+            <div class="rd-psub">기계값 ${num(r.machine_cost)}원 회수 기준</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:14px">
         <div class="card"><div class="card-head"><h3>카운터 초과요금 (월별)</h3><span class="hint">${r.counter_matched ? '카운터와 연결됨' : '매칭 없음'}</span></div>
           <div class="table-wrap"><table class="tbl"><thead><tr><th>월</th><th class="r">초과요금</th></tr></thead><tbody>${monthRows}</tbody></table></div></div>
         <div class="card"><div class="card-head"><h3>카운터 토너 투입</h3><span class="hint">${issues.length}건 · 누적 ${num(r.toner_qty)}개</span></div>
@@ -5642,6 +6079,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   /* ---------- 공통 동작 ---------- */
   document.addEventListener('click', async (e) => {
     if (e.target.closest('#rowMenu') || e.target.closest('#bulkMenu')) closeRowMenu();
+    if (e.target.closest('#rentalMenu')) closeRentalMenu();
     const stmt = e.target.closest('[data-stmt]');
     if (stmt) return openStatement(Number(stmt.dataset.stmt));
 
