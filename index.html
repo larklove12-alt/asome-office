@@ -1232,20 +1232,20 @@ body.rate-lock{overflow:hidden}
 .fcond{display:flex; flex-wrap:wrap; gap:5px; margin-top:10px}
 .fcond[hidden]{display:none}
 .fcond span{font-size:.7rem; font-weight:800; color:var(--ink-2); background:#f2f7fd; border:1px solid #e2ebf7; border-radius:999px; padding:3px 9px; letter-spacing:-.01em}
-.fempty{padding:22px 4px 16px; text-align:center; display:grid; gap:8px; justify-items:center}
-.fempty[hidden]{display:none}
-#finderBody[hidden]{display:none}
+.fcond span.is-default{color:var(--muted); font-weight:700; background:#fff; border:1px dashed #a9bfe3}
 .fstep[data-step="budget"] .fopts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fempty .ico{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--blue-50); color:var(--blue); border:1px solid #dbe6ff}
-.fempty .ico svg{width:22px; height:22px}
-.fempty b{font-size:.97rem; color:var(--ink); letter-spacing:-.02em}
-.fempty p{font-size:.83rem; color:var(--muted); line-height:1.6}
-.fprog{display:inline-flex; align-items:center; gap:5px; margin-top:2px; font-size:.74rem; font-weight:800; color:var(--blue); background:var(--blue-50); border:1px solid #dbe6ff; border-radius:999px; padding:4px 11px}
+.fpreview{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; margin-top:12px; padding:10px 12px; border:1px dashed #b9cdea; border-radius:13px; background:#f4f8ff}
+.fpreview[hidden]{display:none}
+.fpreview-txt{flex:1 1 190px; font-size:.78rem; color:var(--ink-2); line-height:1.55; letter-spacing:-.01em}
+.fpreview-txt b{color:var(--blue); font-weight:800}
+.fprog{display:inline-flex; align-items:center; gap:5px; flex:none; font-size:.74rem; font-weight:800; color:var(--blue); background:var(--blue-50); border:1px solid #dbe6ff; border-radius:999px; padding:4px 11px}
 .fcards{display:grid; gap:10px; margin-top:12px}
+.fpreview + .fcards{margin-top:10px}
 .fcard{border:1px solid var(--line); border-radius:15px; padding:14px; background:#fbfdff; display:grid; gap:6px; animation:pop .28s ease}
 .fcard.is-top{background:#fff; border-color:#c8d8f7; box-shadow:0 18px 36px -30px rgba(29,78,216,.6)}
 .fcard .ftag{justify-self:start; display:inline-flex; align-items:center; gap:4px; font-size:.69rem; font-weight:800; color:var(--blue); background:var(--blue-50); border:1px solid #dbe6ff; border-radius:999px; padding:3px 9px}
 .fcard .ftag svg{width:11px; height:11px; flex:none}
+.fcard .ftag.is-preview{color:#4a5f80; background:#f1f5fb; border-color:#d7e1ef}
 .fcard h4{font-size:1rem; letter-spacing:-.03em}
 .fcard-sub{font-size:.77rem; color:var(--muted); letter-spacing:-.01em}
 .fprice{display:flex; align-items:baseline; gap:6px; margin-top:2px}
@@ -1260,9 +1260,11 @@ body.rate-lock{overflow:hidden}
 .factions{display:grid; gap:8px; margin-top:12px}
 .factions .btn{height:47px; font-size:.92rem; border-radius:12px}
 .factions .btn svg{width:17px; height:17px}
+.factions .btn[hidden]{display:none}
 
 /* 결과 카드 바로 아래 · 연락처 1칸 미니 접수 */
 .fquick{margin-top:14px; padding:14px; border:1px solid #c9daf7; border-radius:15px; background:linear-gradient(160deg,#f4f9ff 0%,#eaf2ff 100%)}
+.fquick[hidden]{display:none}
 .fquick-form[hidden]{display:none}
 .fquick-head{display:grid; gap:3px; margin-bottom:10px}
 .fquick-head b{display:flex; align-items:center; gap:6px; font-size:.92rem; color:var(--ink); letter-spacing:-.02em}
@@ -1604,19 +1606,16 @@ html.text-lg .hdr-call b{font-size:.88rem}
         </div>
         <p class="fcond" id="finderCond" hidden></p>
 
-        <div class="fempty" id="finderEmpty">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h8"/><path d="m15 18.5 2 2 4-4.5"/></svg></span>
-          <b>세 가지를 고르면 바로 알려 드려요</b>
-          <p>사용 인원 · 월 출력량 · 예산을 고르면<br>4기종 중 맞는 기종과 예상 월 요금을 골라 드립니다.</p>
-          <span class="fprog" id="finderProg">0 / 3 선택</span>
-        </div>
-
-        <div id="finderBody" hidden aria-live="polite">
+        <div id="finderBody" aria-live="polite">
+          <div class="fpreview" id="finderPreview">
+            <p class="fpreview-txt">아직 다 고르지 않으셨어요. 남은 항목은 기본 조건으로 먼저 보여 드립니다. <b>고를수록 더 정확해집니다.</b></p>
+            <span class="fprog" id="finderProg">0 / 3 선택</span>
+          </div>
           <div class="fcards" id="finderCards"></div>
           <p class="fnote" id="finderNote"></p>
 
           <!-- 결과 카드 바로 아래 · 연락처 1칸 미니 접수 -->
-          <div class="fquick" id="finderQuick">
+          <div class="fquick" id="finderQuick" hidden>
             <form class="fquick-form" id="finderQuickForm" novalidate>
               <div class="fquick-head">
                 <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h11A1.5 1.5 0 0 1 18 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4V5.5Z"/></svg>이 조건으로 바로 상담 신청</b>
@@ -1642,7 +1641,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
           </div>
 
           <div class="factions">
-            <button type="button" class="btn btn-ghost" id="finderQuote">
+            <button type="button" class="btn btn-ghost" id="finderQuote" hidden>
               이 조건으로 견적 문의
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h11A1.5 1.5 0 0 1 18 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4V5.5Z"/></svg>
             </button>
@@ -3422,12 +3421,15 @@ html.text-lg .hdr-call b{font-size:.88rem}
   };
 
   var cards = document.getElementById('finderCards');
-  var body = document.getElementById('finderBody');
-  var empty = document.getElementById('finderEmpty');
+  var previewEl = document.getElementById('finderPreview');
   var prog = document.getElementById('finderProg');
   var resetBtn = document.getElementById('finderReset');
   var note = document.getElementById('finderNote');
   var condBox = document.getElementById('finderCond');
+  var quoteBtn = document.getElementById('finderQuote');
+
+  /* 답하지 않은 문항은 이 기본 조건으로 채워 미리 추천을 보여 준다 */
+  var PREVIEW = { size: 'mid', vol: 'basic', budget: 'value' };
 
   /* 결과 카드 바로 아래 · 연락처 1칸 미니 접수 */
   var quick = document.getElementById('finderQuick');
@@ -3449,12 +3451,21 @@ html.text-lg .hdr-call b{font-size:.88rem}
 
   function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
+  function effective() {
+    return {
+      size: state.size || PREVIEW.size,
+      vol: state.vol || PREVIEW.vol,
+      budget: state.budget || PREVIEW.budget
+    };
+  }
+
   function conditionBlock() {
+    var a = effective();
     return [
       '[30초 맞춤 추천]',
-      '· 사용 인원: ' + LABEL.size[state.size],
-      '· 월 예상 출력: ' + LABEL.vol[state.vol],
-      '· 예산·선호: ' + LABEL.budget[state.budget],
+      '· 사용 인원: ' + LABEL.size[a.size],
+      '· 월 예상 출력: ' + LABEL.vol[a.vol],
+      '· 예산·선호: ' + LABEL.budget[a.budget],
       '· 추천 기종: ' + picked.map(function (p) { return p.m.name + ' (월 ' + won(p.m.base) + '원)'; }).join(' / ')
     ].join('\n');
   }
@@ -3593,53 +3604,61 @@ html.text-lg .hdr-call b{font-size:.88rem}
 
   function render() {
     var n = (state.size ? 1 : 0) + (state.vol ? 1 : 0) + (state.budget ? 1 : 0);
+    var full = n === 3;
+    var a = effective();
     resetBtn.hidden = n === 0;
 
-    if (n < 3) {
-      body.hidden = true;
-      empty.hidden = false;
-      condBox.hidden = true;
-      prog.textContent = n === 0 ? '0 / 3 선택' : n + ' / 3 선택 · ' + (3 - n) + '개 남았어요';
-      return;
-    }
+    /* 3 / 3 전에는 답하지 않은 문항을 기본 조건으로 채운 미리보기 */
+    previewEl.hidden = full;
+    prog.textContent = n + ' / 3 선택';
+    quick.hidden = !full;
+    quoteBtn.hidden = !full;
 
-    picked = recommend(state);
+    picked = recommend(a);
     cards.innerHTML = '';
 
-    picked.forEach(function (p, i) {
+    var shown = full ? picked : picked.slice(0, 1);
+    shown.forEach(function (p, i) {
       var m = p.m;
       var card = document.createElement('article');
       card.className = 'fcard' + (i === 0 ? ' is-top' : '');
-      var star = i === 0
-        ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9L12 2.6Z"/></svg>'
-        : '';
+      var tag;
+      if (full) {
+        var star = i === 0
+          ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9L12 2.6Z"/></svg>'
+          : '';
+        tag = '<span class="ftag">' + star + (i === 0 ? '가장 잘 맞아요' : '함께 비교해 보세요') + '</span>';
+      } else {
+        tag = '<span class="ftag is-preview">기본 조건 미리 추천</span>';
+      }
       card.innerHTML =
-        '<span class="ftag">' + star + (i === 0 ? '가장 잘 맞아요' : '함께 비교해 보세요') + '</span>' +
+        tag +
         '<h4>' + m.name + '</h4>' +
         '<p class="fcard-sub">' + m.sub + '</p>' +
         '<p class="fprice"><b>월 ' + won(m.base) + '원</b><span>부가세 별도</span></p>' +
         '<p class="finc">흑백 3,000매 · 컬러 300매 포함</p>' +
-        '<p class="fwhy">' + reasonFor(m, state) + '</p>' +
+        '<p class="fwhy">' + reasonFor(m, a) + '</p>' +
         '<a class="flink" href="' + m.anchor + '">요금제·약정별 상세 요금<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>';
       cards.appendChild(card);
     });
 
     note.textContent = '표시한 금액은 3년 약정·기본 요금제 기준 월 이용료입니다. 기본 포함분을 넘는 출력은 흑백 장당 10원·컬러 장당 100원이고, 출력이 많은 달이 이어지면 인기 요금제(흑백 5,000매·컬러 500매, 월 2만 원 추가)로 조정해 드립니다.';
 
-    empty.hidden = true;
-    body.hidden = false;
-    prog.textContent = '3 / 3 선택 완료';
-
     condBox.innerHTML = '';
-    [LABEL.size[state.size], LABEL.vol[state.vol].split('(')[0], LABEL.budget[state.budget].split('(')[0]].forEach(function (t) {
+    [
+      [LABEL.size[a.size].split('(')[0], !!state.size],
+      [LABEL.vol[a.vol].split('(')[0], !!state.vol],
+      [LABEL.budget[a.budget].split('(')[0], !!state.budget]
+    ].forEach(function (t) {
       var chip = document.createElement('span');
-      chip.textContent = t;
+      chip.textContent = t[0];
+      if (!t[1]) { chip.className = 'is-default'; chip.title = '기본 조건값'; }
       condBox.appendChild(chip);
     });
     condBox.hidden = false;
 
-    /* 처음 결과가 나올 때 — 좁은 화면에서는 결과 카드를 화면으로 당겨 준다 */
-    if (!complete) {
+    /* 3 / 3을 다 골라 결과가 확정될 때 — 좁은 화면에서는 결과 카드를 화면으로 당겨 준다 */
+    if (full && !complete) {
       complete = true;
       if (window.matchMedia('(max-width:980px)').matches) {
         window.setTimeout(function () {
@@ -3677,7 +3696,6 @@ html.text-lg .hdr-call b{font-size:.88rem}
   });
 
   /* 추천 결과 → 견적 폼 자동 입력 */
-  var quoteBtn = document.getElementById('finderQuote');
   quoteBtn.addEventListener('click', function () {
     if (!picked.length) return;
 
