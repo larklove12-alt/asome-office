@@ -304,13 +304,33 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
 .fc-2{bottom:16%; right:-2%; animation-delay:-2.1s}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
-/* ── 수치 바 ─────────────────────────────────────────────── */
-.stats{background:#fff; border-bottom:1px solid var(--line)}
-.stats .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; padding:0; background:var(--line)}
-.stat{background:#fff; padding:26px 20px; text-align:center}
-.stat b{display:block; font-size:clamp(1.28rem,2.4vw,1.6rem); color:var(--ink); letter-spacing:-0.03em}
-.stat b em{font-style:normal; color:var(--blue)}
-.stat span{display:block; margin-top:5px; font-size:.83rem; font-weight:700; color:var(--muted)}
+/* ── 한 문단 요약 카드 (11회차 ②) ──────────────────────── */
+.summary{background:#fff; padding:26px 0 2px}
+.summary-card{background:#fff; border:1px solid var(--line); border-radius:24px; padding:clamp(20px,3vw,36px); box-shadow:var(--shadow-s)}
+.summary-main{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(20px,3vw,36px); align-items:center}
+.summary-label{font-size:.74rem; font-weight:800; letter-spacing:.14em; color:var(--blue); margin-bottom:10px}
+.summary-copy h2{font-size:clamp(1.3rem,2.3vw,1.78rem); line-height:1.32; letter-spacing:-.04em}
+.summary-answer{margin-top:12px; font-size:.95rem; color:var(--body); line-height:1.75}
+.summary-figure{margin:0; width:100%; max-width:520px; justify-self:end}
+.summary-figure img{width:100%; aspect-ratio:4/3; height:auto; object-fit:cover; object-position:50% 18%; border-radius:16px; background:#eef3fa}
+.summary-figure figcaption{margin-top:8px; font-size:.78rem; font-weight:700; color:#8798ad; line-height:1.5}
+.summary-tiles{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:22px 0 0}
+.summary-tile{background:#f7fafd; border:1px solid var(--line); border-radius:12px; padding:11px 14px}
+.summary-tile dt{font-size:.72rem; font-weight:700; color:var(--muted); line-height:1.4}
+.summary-tile dd{margin:2px 0 0; font-size:1.04rem; font-weight:800; color:var(--blue); letter-spacing:-.03em; line-height:1.35}
+@media (max-width:1060px){
+  .summary-main{grid-template-columns:1fr; gap:18px}
+  .summary-figure{justify-self:start}
+  .summary-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .summary{padding:18px 0 0}
+  .summary-card{padding:20px 18px; border-radius:20px}
+  .summary-copy h2{font-size:1.3rem}
+  .summary-figure{max-width:none}
+  .summary-tile{padding:10px 12px}
+  .summary-tile dd{font-size:1rem}
+}
 
 /* ── 바로가기 스트립 ───────────────────────────────────────── */
 .quick-strip-wrap{background:#fff; padding:18px 0 20px}
@@ -773,9 +793,6 @@ dialog::backdrop{background:rgba(11,23,39,.45); backdrop-filter:blur(2px)}
   .hdr-call b{font-size:.92rem}
   .features{grid-template-columns:1fr}
   .feature{padding:22px 20px}
-  .stats .wrap{grid-template-columns:repeat(2,1fr)}
-  .stat{padding:22px 14px}
-  .stat span{font-size:.79rem; line-height:1.5}
   .grade-note{padding:14px 16px; gap:11px}
   .grade-note p{font-size:.84rem; line-height:1.65}
   .grade-note .gi{width:28px; height:28px; border-radius:8px}
@@ -1384,6 +1401,30 @@ html.text-lg .hdr-call b{font-size:.88rem}
 @media print{
   .a11y-bar{display:none !important}
 }
+
+/* ── 11회차 ①: 모바일 기종 카드 가로형 (사진 좌 118px · 정보 우) ── */
+@media (max-width:720px){
+  .grid{gap:12px}
+  .card{display:grid; grid-template-columns:118px minmax(0,1fr); align-items:stretch; border-radius:16px}
+  .thumb{height:auto; aspect-ratio:auto; align-self:stretch; min-height:118px; border-bottom:0; border-right:1px solid #eef3f9; background:#fff}
+  .thumb img{top:8px; left:8px; width:calc(100% - 16px); height:calc(100% - 16px)}
+  .badge{font-size:.62rem; padding:3px 6px; border-radius:6px; top:6px; gap:3px}
+  .badge svg{width:10px; height:10px}
+  .badge-best{left:6px}
+  .badge-type{right:6px}
+  .card-body{padding:12px 14px 13px; gap:6px}
+  .spec-badge{font-size:.64rem; letter-spacing:.06em}
+  .p-name{font-size:1.02rem; line-height:1.25}
+  .p-desc{display:none}
+  .price{margin-top:0; padding-top:2px; gap:5px}
+  .price b{font-size:1.28rem}
+  .price span{font-size:.7rem}
+  .p-note{font-size:.72rem; line-height:1.4}
+  .card-actions{margin-top:4px}
+  .grid .card-actions .btn{height:42px; font-size:.86rem; border-radius:10px; padding:0 8px}
+  .grid .rate-open{min-height:30px; padding:4px 0; font-size:.78rem; justify-content:flex-start; align-self:flex-start; margin-top:0}
+  html.text-lg .card{grid-template-columns:104px minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -1517,13 +1558,31 @@ html.text-lg .hdr-call b{font-size:.88rem}
   </div>
 </section>
 
-<!-- ── 수치 ─────────────────────────────────────────────── -->
-<section class="stats" aria-label="어썸오피스 주요 정보">
+<!-- ── 한 문단 요약 (11회차 ②) ────────────────────────────── -->
+<section class="summary" aria-labelledby="summary-title">
   <div class="wrap">
-    <div class="stat"><b><em>50~60</em>매/분</b><span>A3 컬러 출력</span></div>
-    <div class="stat"><b>월 10만원~</b><span>흑백 3,000매 · 컬러 300매 기본 포함</span></div>
-    <div class="stat"><b><em>무상</em></b><span>토너·소모품 지원</span></div>
-    <div class="stat"><b>전남·광주</b><span>전 지역 방문 설치·A/S</span></div>
+    <div class="summary-card">
+      <div class="summary-main">
+        <div class="summary-copy">
+          <p class="summary-label">한 문단 요약</p>
+          <h2 id="summary-title">전남·광주 복사기 임대, 월 얼마이고 무엇이 포함되나요?</h2>
+          <p class="summary-answer">전남·광주에서 캐논 iR ADV A3 컬러 복합기 4기종을 월 이용료로 임대합니다. 4기종 모두 분당 50~60매 고속 출력에 흑백 3,000매·컬러 300매가 기본 포함되고, 토너·소모품 지원과 정기 점검, 방문 설치·A/S까지 한 곳에서 책임집니다. 월 이용료는 10만 원부터 12만 원까지이며(부가세 별도), 정확한 금액은 상담 <span class="nowrap">062-573-0192</span>로 안내드립니다.</p>
+        </div>
+        <figure class="summary-figure">
+          <picture>
+            <source type="image/webp" srcset="assets/cases/case-sangmu-office.webp">
+            <img src="assets/cases/case-sangmu-office.jpg" alt="광주 서구 상무지구 노무법인 사무실에 설치한 캐논 iR ADV C5560i A3 컬러 복합기" width="900" height="1125" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>서구 상무지구 · 노무법인 사무실 (실제 설치 현장)</figcaption>
+        </figure>
+      </div>
+      <dl class="summary-tiles">
+        <div class="summary-tile"><dt>A3 컬러 출력</dt><dd>50~60매/분</dd></div>
+        <div class="summary-tile"><dt>흑백 3,000매 · 컬러 300매 기본 포함</dt><dd>월 10만원~</dd></div>
+        <div class="summary-tile"><dt>토너·소모품 지원</dt><dd>무상</dd></div>
+        <div class="summary-tile"><dt>전 지역 방문 설치·A/S</dt><dd>전남·광주</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
