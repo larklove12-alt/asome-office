@@ -91,6 +91,74 @@ input,select,textarea{font:inherit; color:inherit}
 .month-chip{font-size:.78rem;font-weight:800;color:var(--muted);background:var(--soft);border:1px solid var(--line);
   border-radius:999px;padding:5px 11px;white-space:nowrap}
 
+/* ── v1.14 공통 셸 — PC 좌측 사이드바 · 모바일 하단 5탭 + 더보기 시트 ── */
+#app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+#app.side-collapsed{grid-template-columns:64px minmax(0,1fr)}
+.pane{min-width:0}
+.side{align-self:start;position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;
+  background:#fff;border-right:1px solid var(--line);z-index:35;overflow:hidden}
+.side-brand{padding:15px 14px 10px;flex:none}
+.side-brand .mark{width:30px;height:30px}
+.side-brand .mark svg{width:17px;height:17px}
+.sb-txt{min-width:0}
+.sb-txt b{display:block;font-size:.98rem;line-height:1.2;letter-spacing:-0.03em}
+.side .tabs{display:flex;flex-direction:column;gap:2px;flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 10px 10px;scrollbar-width:thin}
+.nav-grp{display:flex;align-items:center;gap:8px;padding:14px 10px 5px;font-size:.66rem;font-weight:900;letter-spacing:.06em;color:var(--muted);line-height:1.3;white-space:nowrap}
+.nav-grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.side .tab{position:relative;width:100%;height:38px;justify-content:flex-start;gap:9px;padding:0 10px;border-radius:10px;font-size:.86rem;flex:none}
+.side .tab .ic{width:20px;text-align:center;font-size:1.02rem;line-height:1;flex:none}
+.side .tab .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side .tab[aria-selected="true"]{background:var(--blue-50);color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+.side-sep{height:1px;background:var(--line);margin:10px 4px 8px;flex:none}
+.bdg{min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;font-size:.66rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0}
+.bdg.red{background:var(--red-50);color:var(--red);box-shadow:inset 0 0 0 1px #f6cccf}
+.bdg.amber{background:var(--amber-50);color:var(--amber);box-shadow:inset 0 0 0 1px #f6e2b8}
+.side .tab .bdg{margin-left:auto;flex:none}
+.side-foot{flex:none;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.side-toggle{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 10px;border-radius:10px;font-size:.8rem;font-weight:800;color:var(--muted)}
+.side-toggle:hover{background:var(--soft);color:var(--ink)}
+.side-toggle .st-ic{display:inline-grid;place-items:center;width:18px;font-size:1.05rem;line-height:1;font-weight:900}
+/* 접힌 64px 아이콘 레일 */
+.side.collapsed .sb-txt,.side.collapsed .lb,.side.collapsed .st-lb{display:none}
+.side.collapsed .side-brand{justify-content:center;padding:14px 0 10px}
+.side.collapsed .tabs{padding:4px 8px 10px;align-items:center}
+.side.collapsed .tab{width:44px;height:40px;justify-content:center;padding:0;gap:0}
+.side.collapsed .tab .bdg{position:absolute;top:2px;right:2px;min-width:0;width:9px;height:9px;padding:0;font-size:0;overflow:hidden;box-shadow:none}
+.side.collapsed .nav-grp{font-size:0;letter-spacing:0;padding:9px 2px 4px;gap:0;width:100%}
+.side.collapsed .side-toggle{justify-content:center;padding:0}
+.side.collapsed .side-foot{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+/* 상단 헤더는 오른쪽 영역에 — PC에선 브랜드를 사이드바에 두므로 숨김 */
+.topbar .brand{display:none}
+.topbar-in{height:56px}
+.topbar-right{margin-left:auto}
+
+/* 모바일 하단 탭바 */
+.mtabs{display:none}
+.mtab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:48px;min-width:0;font-weight:800;color:var(--muted)}
+.mtab .mt-ic{display:grid;place-items:center;width:40px;height:26px;border-radius:10px;font-size:1.05rem;line-height:1}
+.mtab .mt-lb{font-size:.66rem;font-weight:800;line-height:1.1;white-space:nowrap;letter-spacing:-0.02em}
+.mtab[aria-selected="true"],.mtab.more-on{color:var(--blue)}
+.mtab[aria-selected="true"] .mt-ic,.mtab.more-on .mt-ic{background:var(--blue-50)}
+.mtab .bdg{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;font-size:.62rem}
+.mtab:active .mt-ic{transform:scale(.94)}
+
+/* 더보기 바텀 시트 */
+.modal.mmodal{align-items:flex-end;padding:0;background:rgba(11,23,39,.5)}
+.msheet{width:min(560px,100%);margin:0 auto;background:#fff;border-radius:22px 22px 0 0;box-shadow:var(--shadow-l);
+  padding:8px 16px calc(18px + env(safe-area-inset-bottom));max-height:78vh;overflow-y:auto;animation:sheetUp .18s ease}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.ms-grip{width:36px;height:4px;border-radius:999px;background:#c9d2de;margin:2px auto 8px}
+.ms-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 8px}
+.ms-head h2{font-size:1.02rem}
+.ms-label{font-size:.68rem;font-weight:900;letter-spacing:.06em;color:var(--muted);margin:10px 2px 8px}
+.ms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+.ms-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0;border-radius:14px;min-width:0}
+.ms-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.35rem;background:#f1f4f9;transition:transform .12s ease}
+.ms-ic.blue{background:#eaf1ff}.ms-ic.green{background:#e8f7ee}.ms-ic.amber{background:#fff4e0}.ms-ic.red{background:#fdecee}.ms-ic.sky{background:#eaf4fb}
+.ms-tile:active .ms-ic{transform:scale(.95)}
+.ms-lb{font-size:.74rem;font-weight:800;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ms-tile .bdg{position:absolute;top:-3px;left:calc(50% + 12px)}
+
 /* ── 레이아웃 ── */
 main{max-width:var(--max);margin:0 auto;padding:22px 18px 80px}
 .view{display:none}
@@ -792,12 +860,31 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   .form-grid{grid-template-columns:1fr 1fr}
   .span-4{grid-column:span 2}
 }
+@media (min-width:641px) and (max-width:980px){
+  #app{grid-template-columns:64px minmax(0,1fr)}
+  .side .sb-txt,.side .lb,.side .st-lb{display:none}
+  .side .side-brand{justify-content:center;padding:14px 0 10px}
+  .side .tabs{padding:4px 8px 10px;align-items:center}
+  .side .tab{width:44px;height:40px;justify-content:center;padding:0;gap:0}
+  .side .tab .bdg{position:absolute;top:2px;right:2px;min-width:0;width:9px;height:9px;padding:0;font-size:0;overflow:hidden;box-shadow:none}
+  .side .nav-grp{font-size:0;letter-spacing:0;padding:9px 2px 4px;gap:0;width:100%}
+  .side .side-foot{display:none}
+}
 @media (max-width:640px){
   body{font-size:14.5px}
-  .topbar-in{height:auto;padding:10px 12px;flex-wrap:wrap;gap:8px}
+  #app{display:block}
+  .side{display:none}
+  .topbar-in{height:54px;padding:0 12px;flex-wrap:nowrap;gap:8px}
+  .topbar .brand{display:flex;min-width:0}
   .brand small{display:none}
-  .tabs{order:3;width:100%;flex-basis:100%}
-  main{padding:14px 12px 90px}
+  main{padding:14px 12px calc(84px + env(safe-area-inset-bottom))}
+  .mtabs{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:50;grid-template-columns:repeat(5,minmax(0,1fr));
+    background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 24px -20px rgba(11,23,39,.3)}
+  .q-mbar{bottom:calc(66px + env(safe-area-inset-bottom))}
+  .stk-mbar.show{bottom:calc(66px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+  .stk-grid.m-open .stk-detail{padding-bottom:150px}
   .kpis{grid-template-columns:1fr 1fr;gap:8px}
   .kpi{padding:12px}
   .kpi .val{font-size:1.08rem}
@@ -837,25 +924,39 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
 <!-- 본문 -->
 <div id="app" hidden>
+  <aside class="side" id="side" aria-label="주 메뉴">
+    <div class="side-brand brand">
+      <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M19 47 32 17l13 30" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.5 38h15" stroke="white" stroke-width="4.5" stroke-linecap="round"/></svg></span>
+      <span class="sb-txt"><b>어썸오피스</b><small>ERP · 사내용</small></span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="메뉴">
+      <button class="tab" role="tab" data-view="dashboard" aria-selected="true" title="요약"><span class="ic">📊</span><span class="lb">요약</span></button>
+      <div class="nav-grp" aria-hidden="true">출고 · 청구</div>
+      <button class="tab" role="tab" data-view="sales" aria-selected="false" title="출고·명세서"><span class="ic">📤</span><span class="lb">출고·명세서</span><span class="bdg red" data-bdg="unpaid" hidden></span></button>
+      <button class="tab" role="tab" data-view="quick" aria-selected="false" title="업자 빠른 출고"><span class="ic">⚡</span><span class="lb">업자 빠른 출고</span></button>
+      <button class="tab" role="tab" data-view="billing" aria-selected="false" title="청구 마감"><span class="ic">🧾</span><span class="lb">청구 마감</span><span class="bdg amber" data-bdg="draft" hidden></span></button>
+      <div class="nav-grp" aria-hidden="true">기기 · 재고</div>
+      <button class="tab" role="tab" data-view="stock" aria-selected="false" title="매입·재고"><span class="ic">📦</span><span class="lb">매입·재고</span><span class="bdg amber" data-bdg="stock" hidden></span></button>
+      <button class="tab" role="tab" data-view="rentals" aria-selected="false" title="임대기기"><span class="ic">🖨️</span><span class="lb">임대기기</span><span class="bdg amber" data-bdg="expiring" hidden></span></button>
+      <button class="tab" role="tab" data-view="as" aria-selected="false" title="A/S"><span class="ic">🔧</span><span class="lb">A/S</span><span class="bdg red" data-bdg="as" hidden></span></button>
+      <div class="nav-grp" aria-hidden="true">거래 · 정산</div>
+      <button class="tab" role="tab" data-view="clients" aria-selected="false" title="거래처"><span class="ic">🏢</span><span class="lb">거래처</span></button>
+      <button class="tab" role="tab" data-view="ledger" aria-selected="false" title="장부"><span class="ic">📒</span><span class="lb">장부</span></button>
+      <button class="tab" role="tab" data-view="reports" aria-selected="false" title="보고서"><span class="ic">📈</span><span class="lb">보고서</span></button>
+      <div class="side-sep" aria-hidden="true"></div>
+      <button class="tab" role="tab" data-view="settings" aria-selected="false" title="설정"><span class="ic">⚙️</span><span class="lb">설정</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="side-toggle" id="sideToggle" type="button" aria-label="사이드바 접기" aria-expanded="true" title="사이드바 접기"><span class="st-ic">‹</span><span class="st-lb">접기</span></button>
+    </div>
+  </aside>
+  <div class="pane">
   <header class="topbar">
     <div class="topbar-in">
-      <div class="brand">
+      <div class="brand top-brand">
         <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M19 47 32 17l13 30" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.5 38h15" stroke="white" stroke-width="4.5" stroke-linecap="round"/></svg></span>
         <span>어썸오피스 <small>ERP · 사내용</small></span>
       </div>
-      <nav class="tabs" role="tablist" aria-label="메뉴">
-        <button class="tab" role="tab" data-view="dashboard" aria-selected="true">📊 요약</button>
-        <button class="tab" role="tab" data-view="sales" aria-selected="false">📤 출고·명세서</button>
-        <button class="tab" role="tab" data-view="quick" aria-selected="false">⚡ 업자 빠른 출고</button>
-        <button class="tab" role="tab" data-view="billing" aria-selected="false">🧾 청구 마감</button>
-        <button class="tab" role="tab" data-view="stock" aria-selected="false">📦 매입·재고</button>
-        <button class="tab" role="tab" data-view="clients" aria-selected="false">🏢 거래처</button>
-        <button class="tab" role="tab" data-view="rentals" aria-selected="false">🖨️ 임대기기</button>
-        <button class="tab" role="tab" data-view="as" aria-selected="false">🔧 A/S</button>
-        <button class="tab" role="tab" data-view="ledger" aria-selected="false">📒 장부</button>
-        <button class="tab" role="tab" data-view="reports" aria-selected="false">📈 보고서</button>
-        <button class="tab" role="tab" data-view="settings" aria-selected="false">⚙️ 설정</button>
-      </nav>
       <div class="topbar-right">
         <span class="month-chip" id="monthChip">2026-12</span>
         <button class="btn btn-ghost btn-sm" id="refreshBtn" title="새로고침">↻</button>
@@ -1274,6 +1375,39 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       </div>
     </section>
   </main>
+  </div><!-- /.pane -->
+
+  <nav class="mtabs" aria-label="빠른 메뉴">
+    <button class="mtab" type="button" data-view="dashboard" aria-selected="true"><span class="mt-ic">📊</span><span class="mt-lb">요약</span></button>
+    <button class="mtab" type="button" data-view="sales" aria-selected="false"><span class="mt-ic">📤</span><span class="mt-lb">출고·명세서</span><span class="bdg red" data-bdg="unpaid" hidden></span></button>
+    <button class="mtab" type="button" data-view="as" aria-selected="false"><span class="mt-ic">🔧</span><span class="mt-lb">A/S</span><span class="bdg red" data-bdg="as" hidden></span></button>
+    <button class="mtab" type="button" data-view="rentals" aria-selected="false"><span class="mt-ic">🖨️</span><span class="mt-lb">임대기기</span><span class="bdg amber" data-bdg="expiring" hidden></span></button>
+    <button class="mtab" type="button" id="moreBtn" aria-haspopup="dialog" aria-controls="moreSheet"><span class="mt-ic">⋯</span><span class="mt-lb">더보기</span></button>
+  </nav>
+</div>
+
+<!-- 더보기 시트 (모바일 하단 탭바 ⋯) -->
+<div class="modal mmodal" id="moreSheet" hidden>
+  <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="moreTitle">
+    <div class="ms-grip" aria-hidden="true"></div>
+    <div class="ms-head"><h2 id="moreTitle">전체 메뉴</h2><button class="close-x" data-close="moreSheet" type="button" aria-label="닫기">✕</button></div>
+    <div class="ms-label">빠른 실행</div>
+    <div class="ms-grid">
+      <button type="button" class="ms-tile" data-more-act="quick"><span class="ms-ic blue">⚡</span><span class="ms-lb">업자 빠른 출고</span></button>
+      <button type="button" class="ms-tile" data-more-act="sale"><span class="ms-ic green">＋</span><span class="ms-lb">출고 등록</span></button>
+      <button type="button" class="ms-tile" data-more-act="purchase"><span class="ms-ic amber">＋</span><span class="ms-lb">매입 입고</span></button>
+      <button type="button" class="ms-tile" data-more-act="as"><span class="ms-ic red">＋</span><span class="ms-lb">A/S 접수</span></button>
+    </div>
+    <div class="ms-label">메뉴</div>
+    <div class="ms-grid">
+      <button type="button" class="ms-tile" data-more-go="billing"><span class="ms-ic sky">🧾</span><span class="ms-lb">청구 마감</span><span class="bdg amber" data-bdg="draft" hidden></span></button>
+      <button type="button" class="ms-tile" data-more-go="stock"><span class="ms-ic sky">📦</span><span class="ms-lb">매입·재고</span><span class="bdg amber" data-bdg="stock" hidden></span></button>
+      <button type="button" class="ms-tile" data-more-go="clients"><span class="ms-ic sky">🏢</span><span class="ms-lb">거래처</span></button>
+      <button type="button" class="ms-tile" data-more-go="ledger"><span class="ms-ic sky">📒</span><span class="ms-lb">장부</span></button>
+      <button type="button" class="ms-tile" data-more-go="reports"><span class="ms-ic sky">📈</span><span class="ms-lb">보고서</span></button>
+      <button type="button" class="ms-tile" data-more-go="settings"><span class="ms-ic sky">⚙️</span><span class="ms-lb">설정</span></button>
+    </div>
+  </div>
 </div>
 
 <!-- 출고 등록 모달 -->
@@ -1933,12 +2067,57 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
   /* ---------- 화면 전환 ---------- */
   function goto(view) {
-    $$('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.view === view)));
+    $$('.tab, .mtab[data-view]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.view === view)));
+    const mb = $('#moreBtn');
+    if (mb) mb.classList.toggle('more-on', !$$('.mtab[data-view]').some((t) => t.dataset.view === view));
     $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  $$('.tab').forEach((t) => t.addEventListener('click', () => goto(t.dataset.view)));
+  $$('.tab, .mtab[data-view]').forEach((t) => t.addEventListener('click', () => goto(t.dataset.view)));
   $$('[data-goto]').forEach((b) => b.addEventListener('click', () => goto(b.dataset.goto)));
+
+  /* ---------- v1.14 공통 셸 — 사이드바 접기 · 더보기 시트 · 배지 ---------- */
+  const SIDE_KEY = 'erp.side';
+  function applySide(collapsed) {
+    $('#app').classList.toggle('side-collapsed', collapsed);
+    $('#side').classList.toggle('collapsed', collapsed);
+    const b = $('#sideToggle');
+    if (!b) return;
+    b.querySelector('.st-ic').textContent = collapsed ? '\u203a' : '\u2039';
+    b.querySelector('.st-lb').textContent = collapsed ? '펼치기' : '접기';
+    b.title = collapsed ? '사이드바 펼치기' : '사이드바 접기';
+    b.setAttribute('aria-label', b.title);
+    b.setAttribute('aria-expanded', String(!collapsed));
+  }
+  let sideCollapsed = localStorage.getItem(SIDE_KEY) === 'collapsed';
+  applySide(sideCollapsed);
+  $('#sideToggle').addEventListener('click', () => {
+    sideCollapsed = !sideCollapsed;
+    localStorage.setItem(SIDE_KEY, sideCollapsed ? 'collapsed' : 'open');
+    applySide(sideCollapsed);
+  });
+  $('#moreBtn').addEventListener('click', () => openModal('moreSheet'));
+  $('#moreSheet').addEventListener('click', (e) => {
+    const act = e.target.closest('[data-more-act]');
+    if (act) {
+      const k = act.dataset.moreAct;
+      closeModal('moreSheet');
+      if (k === 'quick') goto('quick');
+      else if (k === 'sale') $('#newSale').click();
+      else if (k === 'purchase') $('#newPurchase').click();
+      else if (k === 'as') $('#newAs').click();
+      return;
+    }
+    const go = e.target.closest('[data-more-go]');
+    if (go) { closeModal('moreSheet'); goto(go.dataset.moreGo); }
+  });
+  function renderNavBadges(c) {
+    $$('[data-bdg]').forEach((el) => {
+      const n = Math.max(0, Math.floor(Number(c && c[el.dataset.bdg]) || 0));
+      el.textContent = n > 99 ? '99+' : String(n);
+      el.hidden = n <= 0;
+    });
+  }
 
   function setSegFilter(sel, f) {
     $$(sel + ' button[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
@@ -2073,6 +2252,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     const todayStr = S.today || today();
     const overdueAs = (S.asList || []).filter((r) => r.status !== '완료' && r.visit_date && String(r.visit_date).slice(0, 10) < todayStr).length;
     const draftN = (S.invoices || []).filter((x) => x.status !== '확정').length;
+    renderNavBadges({ unpaid: unpaidN, as: overdueAs, expiring: rExpiring.length, stock: alerts.length, draft: draftN });
     const tasks = [];
     if (unpaidN > 0) tasks.push({ tone: 'red', ic: DASH_IC.won, txt: `미수금 ${num(unpaidN)}건 · ${won(unpaidTotal)}`, n: unpaidN, go: 'unpaid' });
     if (overdueAs > 0) tasks.push({ tone: 'red', ic: DASH_IC.wrench, txt: `방문일 지난 A/S ${num(overdueAs)}건`, n: overdueAs, go: 'as' });
