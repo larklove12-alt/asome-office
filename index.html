@@ -1427,6 +1427,43 @@ html.text-lg .hdr-call b{font-size:.88rem}
   .grid .rate-open{min-height:30px; padding:4px 0; font-size:.78rem; justify-content:flex-start; align-self:flex-start; margin-top:0}
   html.text-lg .card{grid-template-columns:104px minmax(0,1fr)}
 }
+
+/* ── 13회차 ①: 모바일 #cases = 위카피 REVIEW식 정사각 표지 카드 ── */
+.case-q,.case-cap{display:none}
+@media (max-width:860px){
+  .cases{gap:12px}
+  .case{border-radius:14px; position:relative}
+  .case-photo{aspect-ratio:1 / 1}
+  .case-photo::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(180deg, rgba(8,18,38,.9) 0%, rgba(8,18,38,.5) 36%, rgba(8,18,38,0) 58%, rgba(8,18,38,.82) 100%)}
+  .case-tag{display:none}
+  .case-q{display:block; position:absolute; z-index:2; left:11px; right:11px; top:10px; color:#fff; font-size:.84rem; font-weight:800; line-height:1.3; letter-spacing:-.02em}
+  .case-cap{display:flex; flex-direction:column; gap:1px; position:absolute; z-index:2; left:11px; right:11px; bottom:8px}
+  .case-cap b{color:#fff; font-size:.64rem; font-weight:800; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .case-cap span{color:#b9c9e6; font-size:.6rem; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .case-body{display:block; padding:0; gap:0}
+  .case-body .case-meta,.case-body h3,.case-body .case-line{display:none}
+  .case-link{display:block; height:0; margin:0; font-size:0; line-height:0}
+  .case-link::after{content:""; position:absolute; inset:0; z-index:3}
+  .case-link:focus-visible::after{outline:3px solid var(--blue); outline-offset:2px; border-radius:14px}
+  html.text-lg .case-cap span{display:none}
+}
+
+/* ── 13회차 ②: #faq = 오에스식 카테고리 라벨 + 1px 구분선 플랫 아코디언 + 데스크톱 2열 ── */
+@media (max-width:860px){
+  .faq{max-width:none}
+  .faq details{background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; margin:0; box-shadow:none}
+  .faq details[open]{background:#fff; border:1px solid #cfdcf0; border-radius:12px; margin:8px 0; box-shadow:none}
+  .faq summary{padding:15px 4px; gap:10px; font-size:.92rem; line-height:1.45}
+  .faq details[open] summary{padding:15px 14px}
+  .faq summary .q{font-size:.64rem; padding:2px 6px; border-radius:5px; letter-spacing:0}
+  .faq summary .ic{width:22px; height:22px; border:0}
+  .faq .a{padding:0 14px 16px 14px; font-size:.87rem; line-height:1.66}
+}
+@media (min-width:861px){
+  .faq{max-width:none; columns:2; column-gap:20px}
+  .faq details{break-inside:avoid; margin:0 0 10px}
+}
 </style>
 </head>
 <body>
@@ -1935,12 +1972,14 @@ html.text-lg .hdr-call b{font-size:.88rem}
             <source type="image/webp" srcset="assets/cases/case-sangmu-office.webp">
             <img src="assets/cases/case-sangmu-office.jpg" alt="광주 서구 상무지구 노무법인 사무실에 설치한 캐논 iR ADV C5560i A3 컬러 복합기" width="900" height="1125" loading="lazy" decoding="async">
           </picture>
+          <p class="case-q">서류가 몰려도 바로 나오게, 4단 용지함은 A4 위주로</p>
+          <div class="case-cap"><b>서구 상무지구 · 노무법인 사무실</b><span>캐논 iR ADV C5560i</span></div>
         </div>
         <div class="case-body">
           <p class="case-meta">서구 상무지구 · 노무법인 사무실</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">서류가 쌓이는 책장 옆자리에 두고, 4단 용지함을 A4 위주로 세팅해 서류 출력이 몰려도 바로 나오게 했습니다.</p>
-          <a class="case-link" href="https://blog.naver.com/awesome-office/224510810889" target="_blank" rel="noopener">설치기 글 보기</a>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224510810889" target="_blank" rel="noopener" aria-label="서구 상무지구 노무법인 사무실 설치기 글 보기 (새 창)">설치기 글 보기</a>
         </div>
       </article>
       <article class="case">
@@ -1950,12 +1989,14 @@ html.text-lg .hdr-call b{font-size:.88rem}
             <source type="image/webp" srcset="assets/cases/case-damyang-hospital.webp">
             <img src="assets/cases/case-damyang-hospital.jpg" alt="담양군 병원 원무실에 설치한 캐논 iR ADV C5560i A3 컬러 복합기 측면" width="900" height="1125" loading="lazy" decoding="async">
           </picture>
+          <p class="case-q">창구 뒤 벽면, 점검할 때 앞면 커버가 바로 열리게</p>
+          <div class="case-cap"><b>담양군 · 병원 원무실</b><span>캐논 iR ADV C5560i</span></div>
         </div>
         <div class="case-body">
           <p class="case-meta">담양군 · 병원 원무실</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">창구 뒤 벽면 자리에 벽과 간격을 띄워 두고, 점검할 때 앞면 커버를 바로 열 수 있게 정리했습니다.</p>
-          <a class="case-link" href="https://blog.naver.com/awesome-office/224514144372" target="_blank" rel="noopener">설치기 글 보기</a>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224514144372" target="_blank" rel="noopener" aria-label="담양군 병원 원무실 설치기 글 보기 (새 창)">설치기 글 보기</a>
         </div>
       </article>
       <article class="case">
@@ -1965,12 +2006,14 @@ html.text-lg .hdr-call b{font-size:.88rem}
             <source type="image/webp" srcset="assets/cases/case-dongcheon-school.webp">
             <img src="assets/cases/case-dongcheon-school.jpg" alt="광주 북구 동천동 직업전문학교 현관 유리문과 설치 동선" width="900" height="1125" loading="lazy" decoding="async">
           </picture>
+          <p class="case-q">유리문 폭과 경사로를 먼저 잰 이유</p>
+          <div class="case-cap"><b>북구 동천동 · 직업전문학교</b><span>캐논 iR ADV C5560i</span></div>
         </div>
         <div class="case-body">
           <p class="case-meta">북구 동천동 · 직업전문학교</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">유리문 폭과 경사로를 먼저 재고, 무거운 기기를 옮길 동선을 교무 공간까지 확인했습니다.</p>
-          <a class="case-link" href="https://blog.naver.com/awesome-office/224500874261" target="_blank" rel="noopener">설치기 글 보기</a>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224500874261" target="_blank" rel="noopener" aria-label="북구 동천동 직업전문학교 설치기 글 보기 (새 창)">설치기 글 보기</a>
         </div>
       </article>
       <article class="case">
@@ -1980,12 +2023,14 @@ html.text-lg .hdr-call b{font-size:.88rem}
             <source type="image/webp" srcset="assets/cases/case-bongseon-academy.webp">
             <img src="assets/cases/case-bongseon-academy.jpg" alt="광주 남구 봉선동 영어학원에 설치한 캐논 iR ADV C5560i A3 컬러 복합기" width="900" height="1125" loading="lazy" decoding="async">
           </picture>
+          <p class="case-q">수업 자료 챙기러 가는 길에 바로 뽑게</p>
+          <div class="case-cap"><b>남구 봉선동 · 영어학원</b><span>캐논 iR ADV C5560i</span></div>
         </div>
         <div class="case-body">
           <p class="case-meta">남구 봉선동 · 영어학원</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">강의실 앞 통로에 붙여 두어, 수업 자료를 챙기러 가는 길에 바로 뽑을 수 있게 자리를 잡았습니다.</p>
-          <a class="case-link" href="https://blog.naver.com/awesome-office/224504769224" target="_blank" rel="noopener">설치기 글 보기</a>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224504769224" target="_blank" rel="noopener" aria-label="남구 봉선동 영어학원 설치기 글 보기 (새 창)">설치기 글 보기</a>
         </div>
       </article>
       <article class="case">
@@ -1995,12 +2040,14 @@ html.text-lg .hdr-call b{font-size:.88rem}
             <source type="image/webp" srcset="assets/cases/case-geumho-academy.webp">
             <img src="assets/cases/case-geumho-academy.jpg" alt="광주 서구 금호동 수학학원 복도에 설치한 캐논 iR ADV C5550i A3 컬러 복합기" width="900" height="1125" loading="lazy" decoding="async">
           </picture>
+          <p class="case-q">복도 통로는 비켜 두고 유리창 벽면에</p>
+          <div class="case-cap"><b>서구 금호동 · 수학학원</b><span>캐논 iR ADV C5550i</span></div>
         </div>
         <div class="case-body">
           <p class="case-meta">서구 금호동 · 수학학원</p>
           <h3>캐논 iR ADV C5550i</h3>
           <p class="case-line">교실 문 바로 옆 유리창 벽면에 자리를 잡아, 학생들이 지나다니는 복도 통로는 비켜 두었습니다.</p>
-          <a class="case-link" href="https://blog.naver.com/awesome-office/224515837002" target="_blank" rel="noopener">설치기 글 보기</a>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224515837002" target="_blank" rel="noopener" aria-label="서구 금호동 수학학원 설치기 글 보기 (새 창)">설치기 글 보기</a>
         </div>
       </article>
       <article class="case">
@@ -2010,12 +2057,14 @@ html.text-lg .hdr-call b{font-size:.88rem}
             <source type="image/webp" srcset="assets/cases/case-bongseon-trays.webp">
             <img src="assets/cases/case-bongseon-trays.jpg" alt="캐논 iR ADV C5560i 4단 용지함을 모두 열어 A4·A3·B4를 나누어 세팅한 모습" width="900" height="1125" loading="lazy" decoding="async">
           </picture>
+          <p class="case-q">시험지와 교재, 4단 용지함을 크기별로</p>
+          <div class="case-cap"><b>남구 봉선동 · 영어학원</b><span>캐논 iR ADV C5560i</span></div>
         </div>
         <div class="case-body">
           <p class="case-meta">남구 봉선동 · 영어학원</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">1단·4단은 A4, 2단은 A3, 3단은 B4로 나누어 시험지와 교재를 크기별로 바로 뽑게 세팅했습니다.</p>
-          <a class="case-link" href="https://blog.naver.com/awesome-office/224504769224" target="_blank" rel="noopener">설치기 글 보기</a>
+          <a class="case-link" href="https://blog.naver.com/awesome-office/224504769224" target="_blank" rel="noopener" aria-label="남구 봉선동 영어학원 설치기 글 보기 (새 창)">설치기 글 보기</a>
         </div>
       </article>
 
@@ -2463,47 +2512,47 @@ html.text-lg .hdr-call b{font-size:.88rem}
 
     <div class="faq">
       <details open>
-        <summary><span class="q">Q</span>계약 기간은 얼마나 되나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <summary><span class="q">계약</span>계약 기간은 얼마나 되나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">기본은 <strong>3년(36개월) 약정</strong>이며, 1년·2년 약정도 가능합니다. 약정 기간이 짧을수록 월 이용료가 조금 높아지며, 사무실 사정에 맞춰 조정해 드립니다.</div>
       </details>
 
       <details>
-        <summary><span class="q">Q</span>토너와 소모품도 포함인가요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <summary><span class="q">포함</span>토너와 소모품도 포함인가요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">네. 월 이용료에 <strong>토너와 소모품, 정기 점검</strong>이 포함되어 있습니다. 추가 비용 없이 사용하실 수 있고, 기본 포함 매수를 넘는 출력분만 장당 요금이 붙습니다.</div>
       </details>
 
       <details>
-        <summary><span class="q">Q</span>기본 포함 매수는 어떻게 되나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <summary><span class="q">요금</span>기본 포함 매수는 어떻게 되나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">4기종 모두 <strong>월 기본 흑백 3,000매 · 컬러 300매</strong>가 포함됩니다. 초과분은 흑백 장당 10원, 컬러 장당 100원이며, 사용량이 많으면 비즈니스 옵션으로 조정할 수 있습니다. 출력 매수는 <strong>A4 단면 1매 기준</strong>이며, 양면 인쇄나 A3 단면은 2매로 계산됩니다. (예: 월 흑백 3,500매 출력 시 초과 500매 × 10원 = 5,000원)</div>
       </details>
 
       <details>
-        <summary><span class="q">Q</span>월 임대료 외에 따로 나가는 비용이 있나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <summary><span class="q">요금</span>월 임대료 외에 따로 나가는 비용이 있나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">월 이용료 외에 따로 나가는 비용은 <strong>보증금</strong>과 <strong>기본 포함 매수를 넘는 초과 출력</strong>입니다. 보증금은 캐논 A3 모델 20만 원 기준이며 계약 조건에 따라 달라질 수 있어 상담 시 안내드립니다. 초과 출력은 흑백 장당 10원·컬러 장당 100원(A4 단면 1매 기준, 양면·A3는 2매)입니다. 약정 기간과 요금제에 따라 월 이용료가 달라지며, 표시 금액은 모두 부가세 별도 기준입니다.</div>
       </details>
 
       <details>
-        <summary><span class="q">Q</span>C5560i와 DX C5760i는 무엇이 다른가요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <summary><span class="q">기종</span>C5560i와 DX C5760i는 무엇이 다른가요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">C5560i와 DX C5760i는 둘 다 A3 컬러 <strong>분당 60매</strong>로 출력 속도와 첫 장 출력 시간이 같습니다. 차이는 원고 급지와 스캔 속도입니다. C5560i는 ADF 150매·양면 스캔 분당 160매, DX C5760i는 ADF 200매·양면 스캔 분당 270매입니다. 복사·출력이 중심이면 어느 쪽도 충분하고, 서류를 대량으로 스캔해 보관하는 곳이면 DX C5760i를 권합니다. 출력량이 적은 사무실이라면 같은 방식으로 50매급 C5550i·DX C5750i까지 함께 비교해 고르시면 됩니다.</div>
       </details>
 
       <details>
-        <summary><span class="q">Q</span>고장 나면 AS는 얼마나 빨리 오나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <summary><span class="q">A/S</span>고장 나면 AS는 얼마나 빨리 오나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">원격으로 먼저 상태를 확인하고, 필요하면 <strong>전남·광주권에서 방문 점검</strong>합니다. 원격 점검만으로 해결되는 경우도 많고, 방문 일정은 거리와 시간대에 따라 조정됩니다.</div>
       </details>
 
       <details>
-        <summary><span class="q">Q</span>설치까지 얼마나 걸리나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <summary><span class="q">설치</span>설치까지 얼마나 걸리나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">재고와 일정을 확인한 뒤 방문 설치하며, <strong>상담 당일 설치</strong>도 가능한 경우가 많습니다. 네트워크와 출력 설정까지 마치고 사용 방법을 안내해 드립니다.</div>
       </details>
 
       <details>
-        <summary><span class="q">Q</span>보증금이 있나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <summary><span class="q">계약</span>보증금이 있나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">기종별로 보증금이 있습니다(캐논 A3 모델 20만 원 기준). 계약 조건에 따라 달라질 수 있어 정확한 금액은 상담 시 안내드립니다.</div>
       </details>
 
       <details>
-        <summary><span class="q">Q</span>임대 기기는 어떤 상태로 설치되나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <summary><span class="q">출고</span>임대 기기는 어떤 상태로 설치되나요?<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="a">기기를 그대로 넘기지 않습니다. <strong>출고 전 전문 엔지니어가 출력·스캔·급지 상태를 하나씩 점검하고 충분히 테스트한 뒤</strong> 설치합니다. 설치 후에는 모든 기종에 동일하게 토너·소모품 무상 지원과 정기 점검, 원격 지원·전남·광주권 방문 AS가 제공됩니다.</div>
       </details>
     </div>
