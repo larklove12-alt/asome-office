@@ -49,6 +49,89 @@
 })();
 </script>
 
+<!-- 파워링크 부정클릭 감지 로거 (2026-12-31)
+     · 네이버 파워링크 유입 파라미터(n_media·n_ad·n_keyword·n_rank·n_campaign_type·n_query)가 URL에 있을 때만
+       navigator.sendBeacon으로 비동기 기록을 보냅니다. 일반 방문에는 호출·지연 0.
+     · 위 네이버 전환 추적(wcslog.js · asomeNvConversion)은 건드리지 않고, 파워링크 유입 세션의
+       전화(tel)·카톡(kakao)·견적(lead) 전환만 같은 기록에 덧붙입니다.
+     · 어떤 실패도 밖으로 내지 않습니다(try/catch, 콘솔 에러 0). -->
+<script type="text/javascript">
+(function () {
+  'use strict';
+  try {
+    var EP = 'https://erp.asome.co.kr/api/click/track';
+    var PLKEYS = ['n_media', 'n_ad', 'n_keyword', 'n_rank', 'n_campaign_type', 'n_query'];
+    var store = null;
+    try { store = window.sessionStorage; } catch (e) { store = null; }
+    function cut(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
+    function getSid() {
+      var sid = '';
+      try { sid = (store && store.getItem('asome_pl_sid')) || ''; } catch (e) { sid = ''; }
+      if (!sid) {
+        sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        try { if (store) store.setItem('asome_pl_sid', sid); } catch (e) {}
+      }
+      return sid;
+    }
+    function send(ev, pl) {
+      try {
+        if (!navigator || typeof navigator.sendBeacon !== 'function') return;
+        var body = JSON.stringify({
+          e: ev, sid: getSid(),
+          kw: cut(pl.kw, 120), q: cut(pl.q, 120), media: cut(pl.media, 60),
+          rank: cut(pl.rank, 12), ad: cut(pl.ad, 40), ct: cut(pl.ct, 20),
+          dev: /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ? 'M' : 'P',
+          scr: cut(window.screen ? (window.screen.width + 'x' + window.screen.height) : '', 24),
+          path: cut(location.pathname + location.hash, 160)
+        });
+        navigator.sendBeacon(EP, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
+      } catch (e) {}
+    }
+    function readPL() {
+      try {
+        var raw = store && store.getItem('asome_pl');
+        if (!raw) return null;
+        var pl = JSON.parse(raw);
+        if (!pl || !pl.ts || Date.now() - pl.ts > 24 * 3600 * 1000) return null;
+        return pl;
+      } catch (e) { return null; }
+    }
+    var sp = new URLSearchParams(location.search || '');
+    var hasPL = false;
+    for (var i = 0; i < PLKEYS.length; i++) { if (sp.get(PLKEYS[i])) { hasPL = true; break; } }
+    if (hasPL) {
+      var pl = {
+        ts: Date.now(),
+        kw: sp.get('n_keyword') || '',
+        q: sp.get('n_query') || '',
+        media: sp.get('n_media') || '',
+        rank: sp.get('n_rank') || '',
+        ad: sp.get('n_ad') || '',
+        ct: sp.get('n_campaign_type') || ''
+      };
+      try { if (store) store.setItem('asome_pl', JSON.stringify(pl)); } catch (e) {}
+      send('visit', pl);
+      setTimeout(function () { send('stay_10s', pl); }, 10000);
+    }
+    /* 기존 네이버 전환 함수는 그대로 호출하고, 파워링크 유입 세션이면 같은 전환을 함께 기록 */
+    if (typeof window.asomeNvConversion === 'function') {
+      var orig = window.asomeNvConversion;
+      window.asomeNvConversion = function (type) {
+        var ret;
+        try { ret = orig.apply(this, arguments); } catch (e) {}
+        try {
+          if (type === 'custom001' || type === 'custom002' || type === 'lead') {
+            var cur = readPL();
+            if (cur) send(type === 'custom001' ? 'tel' : (type === 'custom002' ? 'kakao' : 'lead'), cur);
+          }
+        } catch (e) {}
+        return ret;
+      };
+    }
+  } catch (e) {}
+})();
+</script>
+
 <!-- Open Graph / SNS 공유 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="어썸오피스">
