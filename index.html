@@ -1464,6 +1464,68 @@ html.text-lg .hdr-call b{font-size:.88rem}
   .faq{max-width:none; columns:2; column-gap:20px}
   .faq details{break-inside:avoid; margin:0 0 10px}
 }
+
+/* ── 14회차 ①: 모바일 #finder = 위즈솔루션 home-estimator식 '한 장 카드' 컴팩트 계산기 ── */
+@media (max-width:860px){
+  .finder{gap:14px}
+  .finder-steps{background:#fff; border:1px solid var(--line); border-radius:18px; padding:3px 15px; box-shadow:var(--shadow-s); gap:0}
+  .fstep{background:transparent; border:0; border-bottom:1px dashed var(--line-2); border-radius:0; box-shadow:none; padding:13px 0}
+  .fstep:last-child{border-bottom:0}
+  .fstep.is-done{box-shadow:none}
+  .fstep-head{gap:9px; align-items:center}
+  .fstep-n{width:23px; height:23px; border-radius:7px; font-size:.74rem}
+  .fstep-head h3{font-size:.95rem}
+  .fstep-head p{display:none}
+  .finder .fstep .fopts{grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:9px}
+  .fopt{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; padding:8px 8px; border-radius:10px; min-height:46px}
+  .fopt b{font-size:.8rem}
+  .fopt small{font-size:.64rem; line-height:1.35; overflow-wrap:anywhere}
+  .fstep[data-step="budget"] .fopts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.text-lg .fopt b{font-size:.78rem}
+  html.text-lg .fopt small{font-size:.6rem}
+}
+
+/* ── 14회차 ②: 모바일 #quote 연락처 카드 = 잉크원식 '전화·카톡 큰 버튼 2개 + 정보 3줄' ── */
+@media (max-width:860px){
+  .contact-card{padding:20px 18px}
+  .contact-card h3{font-size:1.06rem; margin-bottom:3px}
+  .contact-card > p{font-size:.82rem; margin-bottom:14px}
+  .c-sub-hours{display:none}
+  .c-list{gap:0}
+  .c-item{border-top:0; padding:0}
+  /* 1·2번: 전화·카톡 큰 버튼 */
+  .c-item:nth-child(1), .c-item:nth-child(2){position:relative; display:flex; align-items:center; gap:11px; min-height:58px; border-radius:13px; padding:12px 14px; margin-bottom:8px}
+  .c-item:nth-child(1) .ico, .c-item:nth-child(2) .ico{width:34px; height:34px; border-radius:10px; border:0}
+  .c-item:nth-child(1) .ico svg, .c-item:nth-child(2) .ico svg{width:18px; height:18px}
+  .c-item:nth-child(1) > div, .c-item:nth-child(2) > div{flex:1; min-width:0}
+  .c-item:nth-child(1){background:var(--blue); color:#fff; box-shadow:0 14px 26px -20px rgba(29,78,216,.95)}
+  .c-item:nth-child(1) .ico{background:rgba(255,255,255,.18); color:#fff}
+  .c-item:nth-child(1) dt{display:none}
+  .c-item:nth-child(1) dd{display:grid; justify-items:start; margin:0}
+  .c-item:nth-child(1) dd .tel{font-size:1.16rem; font-weight:800; letter-spacing:-.02em; color:#fff}
+  .c-item:nth-child(1) dd .tel::after{content:""; position:absolute; inset:0; border-radius:13px}
+  .c-item:nth-child(1) dd .tel:hover{color:#fff}
+  .c-item:nth-child(1) .status{margin-top:7px; padding:0; border:0; background:transparent; color:#cfe0ff; font-size:.66rem; font-weight:700; gap:4px}
+  .c-item:nth-child(1) .status .dot{background:#7ef0a4}
+  .c-item:nth-child(2){background:#fee500; color:#3c1e1e}
+  .c-item:nth-child(2) .ico{background:rgba(60,30,30,.08); color:#3c1e1e}
+  .c-item:nth-child(2) dt{font-size:.66rem; font-weight:700; color:#5a3414; letter-spacing:0; margin:0; opacity:.85}
+  .c-item:nth-child(2) dd{margin:0; line-height:1.3}
+  .c-item:nth-child(2) dd a{font-size:.9rem; font-weight:800; letter-spacing:-.02em; color:#3c1e1e}
+  .c-item:nth-child(2) dd a:hover{color:#3c1e1e}
+  .c-item:nth-child(2) dd a::before{content:""; position:absolute; inset:0; border-radius:13px}
+  .c-item:nth-child(2) dd a::after{content:" \2192"}
+  .c-item:nth-child(2) dd small{display:none}
+  /* 3~5번: 이메일·상담 시간·주소 라벨+값 3줄 */
+  .c-item:nth-child(n+3){display:flex; align-items:flex-start; padding:9px 2px; border-top:0; border-bottom:1px solid var(--line-2)}
+  .c-item:nth-child(3){border-top:1px solid var(--line); margin-top:6px}
+  .c-item:nth-child(5){border-bottom:0}
+  .c-item:nth-child(n+3) .ico{display:none}
+  .c-item:nth-child(n+3) > div{flex:1; min-width:0; display:flex; align-items:flex-start; gap:9px}
+  .c-item:nth-child(n+3) dt{flex:none; width:52px; margin:0; padding-top:2px; font-size:.68rem; font-weight:800; color:var(--muted); letter-spacing:0}
+  .c-item:nth-child(n+3) dd{flex:1; min-width:0; font-size:.8rem; font-weight:500; line-height:1.5; color:var(--ink-2)}
+  .c-item:nth-child(n+3) dd small{display:inline; margin-top:0; font-size:.74rem; font-weight:500; color:inherit}
+}
 </style>
 </head>
 <body>
@@ -2337,7 +2399,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
       <!-- 연락처 -->
       <div class="contact-card">
         <h3>전화 상담이 가장 빠릅니다</h3>
-        <p>가격 비교만 하셔도 괜찮습니다. 편하게 전화 주세요.<br>평일 09:00 ~ 18:00 · 점심 12:00 ~ 13:00</p>
+        <p>가격 비교만 하셔도 괜찮습니다. 편하게 전화 주세요.<span class="c-sub-hours"><br>평일 09:00 ~ 18:00 · 점심 12:00 ~ 13:00</span></p>
 
         <dl class="c-list">
           <div class="c-item">
@@ -2372,7 +2434,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg></span>
             <div>
               <dt>상담 시간</dt>
-              <dd>평일 09:00 ~ 18:00<small>점심 12:00 ~ 13:00 · 주말·공휴일 휴무</small></dd>
+              <dd>평일 09:00 ~ 18:00 <small>점심 12:00 ~ 13:00 · 주말·공휴일 휴무</small></dd>
             </div>
           </div>
 
