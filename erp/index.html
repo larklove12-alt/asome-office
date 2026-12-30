@@ -95,38 +95,39 @@ input,select,textarea{font:inherit; color:inherit}
 #app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
 #app.side-collapsed{grid-template-columns:64px minmax(0,1fr)}
 .pane{min-width:0}
-.side{align-self:start;position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;
+/* v1.15 — 사이드바 선택자를 #side로 좀혀 명세서 표(<th class="side">)와 클래스가 겹치지 않게 한다 */
+#side{align-self:start;position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;
   background:#fff;border-right:1px solid var(--line);z-index:35;overflow:hidden}
 .side-brand{padding:15px 14px 10px;flex:none}
 .side-brand .mark{width:30px;height:30px}
 .side-brand .mark svg{width:17px;height:17px}
 .sb-txt{min-width:0}
 .sb-txt b{display:block;font-size:.98rem;line-height:1.2;letter-spacing:-0.03em}
-.side .tabs{display:flex;flex-direction:column;gap:2px;flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 10px 10px;scrollbar-width:thin}
+#side .tabs{display:flex;flex-direction:column;gap:2px;flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 10px 10px;scrollbar-width:thin}
 .nav-grp{display:flex;align-items:center;gap:8px;padding:14px 10px 5px;font-size:.66rem;font-weight:900;letter-spacing:.06em;color:var(--muted);line-height:1.3;white-space:nowrap}
 .nav-grp::after{content:"";flex:1;height:1px;background:var(--line)}
-.side .tab{position:relative;width:100%;height:38px;justify-content:flex-start;gap:9px;padding:0 10px;border-radius:10px;font-size:.86rem;flex:none}
-.side .tab .ic{width:20px;text-align:center;font-size:1.02rem;line-height:1;flex:none}
-.side .tab .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.side .tab[aria-selected="true"]{background:var(--blue-50);color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+#side .tab{position:relative;width:100%;height:38px;justify-content:flex-start;gap:9px;padding:0 10px;border-radius:10px;font-size:.86rem;flex:none}
+#side .tab .ic{width:20px;text-align:center;font-size:1.02rem;line-height:1;flex:none}
+#side .tab .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side .tab[aria-selected="true"]{background:var(--blue-50);color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
 .side-sep{height:1px;background:var(--line);margin:10px 4px 8px;flex:none}
 .bdg{min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;font-size:.66rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0}
 .bdg.red{background:var(--red-50);color:var(--red);box-shadow:inset 0 0 0 1px #f6cccf}
 .bdg.amber{background:var(--amber-50);color:var(--amber);box-shadow:inset 0 0 0 1px #f6e2b8}
-.side .tab .bdg{margin-left:auto;flex:none}
+#side .tab .bdg{margin-left:auto;flex:none}
 .side-foot{flex:none;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
 .side-toggle{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 10px;border-radius:10px;font-size:.8rem;font-weight:800;color:var(--muted)}
 .side-toggle:hover{background:var(--soft);color:var(--ink)}
 .side-toggle .st-ic{display:inline-grid;place-items:center;width:18px;font-size:1.05rem;line-height:1;font-weight:900}
 /* 접힌 64px 아이콘 레일 */
-.side.collapsed .sb-txt,.side.collapsed .lb,.side.collapsed .st-lb{display:none}
-.side.collapsed .side-brand{justify-content:center;padding:14px 0 10px}
-.side.collapsed .tabs{padding:4px 8px 10px;align-items:center}
-.side.collapsed .tab{width:44px;height:40px;justify-content:center;padding:0;gap:0}
-.side.collapsed .tab .bdg{position:absolute;top:2px;right:2px;min-width:0;width:9px;height:9px;padding:0;font-size:0;overflow:hidden;box-shadow:none}
-.side.collapsed .nav-grp{font-size:0;letter-spacing:0;padding:9px 2px 4px;gap:0;width:100%}
-.side.collapsed .side-toggle{justify-content:center;padding:0}
-.side.collapsed .side-foot{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#side.collapsed .sb-txt,#side.collapsed .lb,#side.collapsed .st-lb{display:none}
+#side.collapsed .side-brand{justify-content:center;padding:14px 0 10px}
+#side.collapsed .tabs{padding:4px 8px 10px;align-items:center}
+#side.collapsed .tab{width:44px;height:40px;justify-content:center;padding:0;gap:0}
+#side.collapsed .tab .bdg{position:absolute;top:2px;right:2px;min-width:0;width:9px;height:9px;padding:0;font-size:0;overflow:hidden;box-shadow:none}
+#side.collapsed .nav-grp{font-size:0;letter-spacing:0;padding:9px 2px 4px;gap:0;width:100%}
+#side.collapsed .side-toggle{justify-content:center;padding:0}
+#side.collapsed .side-foot{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 /* 상단 헤더는 오른쪽 영역에 — PC에선 브랜드를 사이드바에 두므로 숨김 */
 .topbar .brand{display:none}
 .topbar-in{height:56px}
@@ -260,6 +261,54 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 .lr .row-hint .hint-apply{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;
   background:var(--blue-50);color:var(--blue);border:1px solid #dbe6fb;font-size:.7rem;font-weight:800}
 .lr .row-hint:hover .hint-apply{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* v1.15 — 출고 등록 모달: 카드형 메타 3장 + 우측 실시간 거래명세서 미리보기 (Invoice Ninja식) */
+#saleModal .sheet.sale-sheet{width:min(1280px,96vw)}
+#saleModal .sheet-body{padding:16px 18px 18px}
+#saleModal .sale-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);gap:18px;align-items:start}
+#saleModal .sale-edit{min-width:0}
+#saleModal .sale-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#saleModal .sale-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#saleModal .sale-card.client{grid-column:1 / -1}
+#saleModal .sc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
+#saleModal .sc-title{font-size:.73rem;font-weight:900;letter-spacing:.02em;color:var(--muted)}
+#saleModal .sale-status-chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:7px;font-size:.7rem;font-weight:900;background:var(--red-50);color:var(--red);white-space:nowrap}
+#saleModal .sale-status-chip.paid{background:var(--green-50);color:var(--green)}
+#saleModal .sale-status-chip.free{background:var(--amber-50);color:var(--amber)}
+#saleModal .sale-client-sum{font-size:.78rem;font-weight:700;color:var(--muted);line-height:1.45;min-height:20px;display:flex;flex-wrap:wrap;gap:2px 12px}
+#saleModal .sale-client-sum .sum-muted{color:#9aa9bb;font-weight:700}
+#saleModal .sale-f2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#saleModal .sale-f2 .field{gap:4px;min-width:0}
+#saleModal .sale-no-box{display:flex;align-items:center;justify-content:space-between;gap:6px;height:42px;padding:0 11px;border:1px dashed var(--line-2);border-radius:10px;background:var(--soft);min-width:0}
+#saleModal .sale-no-box b{font-size:.82rem;font-weight:800;color:var(--ink-2);white-space:nowrap}
+#saleModal .sale-no-box small{font-size:.68rem;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#saleModal .sale-card .bundle-bar{margin:0;padding:8px 10px;gap:6px}
+#saleModal .sale-card .bundle-chip{min-height:30px;padding:4px 9px;font-size:.75rem}
+#saleModal .sale-lines{margin-top:12px}
+#saleModal .sale-lines .lr-head{grid-template-columns:16px minmax(0,1fr) 70px 100px 96px 34px;gap:7px}
+#saleModal .sale-lines .lr{grid-template-columns:16px minmax(0,1fr) 70px 100px 96px 34px;gap:7px}
+#saleModal .lr .row-handle{display:grid;place-items:center;color:#b3c1d2;font-size:.8rem;letter-spacing:-2px;line-height:1;cursor:default;user-select:none}
+#saleModal .lr .row-itemcell{display:flex;align-items:center;gap:7px;min-width:0}
+#saleModal .lr .row-itemcell .row-item{flex:1 1 auto;min-width:0}
+#saleModal .lr .row-spec{flex:none;max-width:92px;font-size:.76rem;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#saleModal .sale-pv{position:sticky;top:10px;align-self:start;display:flex;flex-direction:column;min-width:0;max-height:calc(100vh - 132px);border:1px solid #d3dce7;border-radius:14px;overflow:hidden;background:#dfe4ea}
+#saleModal .sale-pv-bar{display:flex;align-items:center;gap:8px;flex:none;height:38px;padding:0 12px;background:#101827;color:#e7edf6;font-size:.76rem;font-weight:800;letter-spacing:-.01em}
+#saleModal .sale-pv-bar .pv-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex:none}
+#saleModal .sale-pv-bar .pv-tag{margin-left:auto;font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.12);color:#cbd5e1}
+#saleModal .sale-pv-bar .pv-zoom{font-size:.66rem;font-weight:800;color:#93a3b8;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+#saleModal .sale-pv-desk{flex:1 1 auto;min-height:0;padding:14px;overflow-y:auto;background:#dfe4ea;background-image:radial-gradient(rgba(11,23,39,.07) 1px,transparent 1px);background-size:14px 14px}
+#saleModal .sale-pv-stage{position:relative;width:100%}
+#saleModal .sale-pv-stage.free{display:flex;justify-content:center}
+#saleModal .sale-pv-paper{position:absolute;left:0;top:0;width:794px;max-width:none;margin:0;padding:40px 36px;transform-origin:top left;background:#fff;border-radius:2px;box-shadow:0 10px 26px -8px rgba(11,23,39,.35),0 0 0 1px rgba(11,23,39,.06);color:#111;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-size:12px;line-height:1.5;pointer-events:none}
+#saleModal .sale-pv-stage.free .sale-pv-paper{position:static;width:100%;transform:none !important;padding:0;box-shadow:0 8px 22px -12px rgba(11,23,39,.3);border-radius:12px;pointer-events:auto}
+#saleModal .pv-free{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 20px;background:#fff;border-radius:12px}
+#saleModal .pv-free-ic{width:52px;height:52px;border-radius:16px;background:var(--amber-50);border:1px solid #f6e2b8;display:grid;place-items:center;font-size:1.4rem}
+#saleModal .pv-free b{font-size:.98rem;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+#saleModal .pv-free p{font-size:.8rem;line-height:1.6;color:var(--body);max-width:300px}
+#saleModal .pv-free p b{color:var(--amber);font-weight:900;font-size:.8rem}
+#saleModal .pv-free-kv{display:flex;flex-direction:column;gap:4px;width:100%;max-width:300px;margin-top:4px;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:.78rem;font-weight:700;color:var(--muted)}
+#saleModal .pv-free-kv span{display:flex;justify-content:space-between;gap:10px;min-width:0}
+#saleModal .pv-free-kv b{font-size:.8rem;color:var(--ink-2);font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#saleModal .pv-free small{font-size:.7rem;font-weight:700;color:#9aa9bb;line-height:1.5}
 .alert-banner{margin-bottom:14px;padding:12px 14px;border-radius:13px;background:var(--red-50);border:1px solid #f6cccf;color:#8f1620}
 .alert-banner .ab-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem;font-weight:800}
 .alert-banner .ab-head b{font-size:.95rem;font-weight:900}
@@ -797,6 +846,38 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   font-size:11px;font-weight:800;line-height:1.15;text-align:center;transform:rotate(-6deg);opacity:.85}
 .stamp span{display:block;font-size:9px;font-weight:700}
 
+/* v1.15 — 거래명세서 화면: 상태 헤더 + 세로 3단계 카드 (Wave Invoice식, 단건만 · 인쇄 시 숨김) */
+#stmtWave{width:100%;max-width:210mm;margin:0 auto 14px}
+#stmtWave .sw-title{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px}
+#stmtWave .sw-title .sw-doc{font-size:.78rem;font-weight:900;color:var(--muted)}
+#stmtWave .sw-title b{font-size:1.02rem;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+#stmtWave .sw-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:12px 16px}
+#stmtWave .sw-who{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}
+#stmtWave .sw-pill{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;font-size:.73rem;font-weight:900;color:#fff;flex:none}
+#stmtWave .sw-pill.green{background:#16a34a}
+#stmtWave .sw-pill.red{background:#dc2626}
+#stmtWave .sw-client{min-width:0;line-height:1.25}
+#stmtWave .sw-client small{display:block;font-size:.68rem;font-weight:800;color:var(--muted)}
+#stmtWave .sw-client b{display:block;font-size:1.06rem;font-weight:900;color:var(--ink);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stmtWave .sw-due{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;flex:none}
+#stmtWave .sw-due small{font-size:.68rem;font-weight:800;color:var(--muted)}
+#stmtWave .sw-due b{font-size:1.2rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#stmtWave .sw-due span{font-size:.7rem;font-weight:700;color:var(--muted)}
+#stmtWave .sw-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#stmtWave .sw-tax{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:8px;font-size:.7rem;font-weight:800;background:var(--soft);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+#stmtWave .sw-tax.done{background:var(--blue-50);border-color:#dbe6fb;color:var(--blue)}
+#stmtWave .sw-slot{display:inline-flex}
+#stmtWave .sw-cards{position:relative;display:flex;flex-direction:column;gap:12px;margin-top:12px}
+#stmtWave .sw-card{position:relative;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dfe6ee;border-radius:12px;padding:13px 16px}
+#stmtWave .sw-card + .sw-card::before{content:'';position:absolute;left:33px;top:-13px;width:2px;height:13px;background:#d7dfe8}
+#stmtWave .sw-ic{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-size:.92rem;flex:none;background:#fff}
+#stmtWave .sw-body{flex:1;min-width:0}
+#stmtWave .sw-h{display:block;font-size:.95rem;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+#stmtWave .sw-meta{font-size:.82rem;font-weight:700;color:var(--ink-2);margin-top:2px}
+#stmtWave .sw-meta b{font-weight:900}
+#stmtWave .sw-sub{font-size:.76rem;font-weight:700;color:var(--muted);margin-top:2px}
+#stmtWave .sw-act{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;flex:none;max-width:56%}
+
 /* ── 잡다 ── */
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .toolbar .grow{flex:1}
@@ -855,6 +936,11 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   .kpis{grid-template-columns:repeat(3,1fr)}
   .grid-3{grid-template-columns:1fr 1fr}
 }
+@media (max-width:900px){
+  #saleModal .sale-grid{grid-template-columns:1fr}
+  #saleModal .sale-pv{display:none}
+  #saleModal .sheet.sale-sheet{width:min(760px,100%)}
+}
 @media (max-width:860px){
   .grid-2,.grid-3{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr 1fr}
@@ -862,18 +948,18 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 }
 @media (min-width:641px) and (max-width:980px){
   #app{grid-template-columns:64px minmax(0,1fr)}
-  .side .sb-txt,.side .lb,.side .st-lb{display:none}
-  .side .side-brand{justify-content:center;padding:14px 0 10px}
-  .side .tabs{padding:4px 8px 10px;align-items:center}
-  .side .tab{width:44px;height:40px;justify-content:center;padding:0;gap:0}
-  .side .tab .bdg{position:absolute;top:2px;right:2px;min-width:0;width:9px;height:9px;padding:0;font-size:0;overflow:hidden;box-shadow:none}
-  .side .nav-grp{font-size:0;letter-spacing:0;padding:9px 2px 4px;gap:0;width:100%}
-  .side .side-foot{display:none}
+  #side .sb-txt,#side .lb,#side .st-lb{display:none}
+  #side .side-brand{justify-content:center;padding:14px 0 10px}
+  #side .tabs{padding:4px 8px 10px;align-items:center}
+  #side .tab{width:44px;height:40px;justify-content:center;padding:0;gap:0}
+  #side .tab .bdg{position:absolute;top:2px;right:2px;min-width:0;width:9px;height:9px;padding:0;font-size:0;overflow:hidden;box-shadow:none}
+  #side .nav-grp{font-size:0;letter-spacing:0;padding:9px 2px 4px;gap:0;width:100%}
+  #side .side-foot{display:none}
 }
 @media (max-width:640px){
   body{font-size:14.5px}
   #app{display:block}
-  .side{display:none}
+  #side{display:none}
   .topbar-in{height:54px;padding:0 12px;flex-wrap:nowrap;gap:8px}
   .topbar .brand{display:flex;min-width:0}
   .brand small{display:none}
@@ -902,6 +988,21 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   .stmt-sheet{padding:8mm 6mm;font-size:11px}
   .stmt-title{font-size:20px;letter-spacing:9px}
   .tbl th,.tbl td{padding:8px 9px}
+  /* v1.15 — 출고 등록 모달 1단 세로 배치 · 미리보기 숨김은 ≤900 규칙 */
+  #saleModal .sale-cards{grid-template-columns:1fr}
+  #saleModal .sale-card.client{grid-column:auto}
+  #saleModal .sale-lines .lr-head{display:none}
+  #saleModal .sale-lines .lr{grid-template-columns:minmax(0,1fr) 54px 80px 34px;grid-auto-rows:auto}
+  #saleModal .sale-lines .lr .row-handle{display:none}
+  #saleModal .sale-lines .lr .amt{display:none}
+  #stmtLayer{padding-top:56px;background:rgba(11,23,39,.62)}
+  #stmtWave .sw-strip{gap:10px;padding:11px 12px}
+  #stmtWave .sw-who{flex:1 1 100%}
+  #stmtWave .sw-due{align-items:flex-start}
+  #stmtWave .sw-badges{justify-content:flex-start}
+  #stmtWave .sw-card{flex-wrap:wrap;align-items:flex-start;padding:12px 13px}
+  #stmtWave .sw-act{max-width:none;width:100%;justify-content:flex-start;padding-left:48px}
+  #stmtWave .sw-card + .sw-card::before{left:30px}
 }
 </style>
 </head>
@@ -1410,41 +1511,70 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   </div>
 </div>
 
-<!-- 출고 등록 모달 -->
+<!-- 출고 등록 모달 (v1.15 — 카드형 메타 3장 + 우측 실시간 거래명세서 미리보기 · Invoice Ninja식) -->
 <div class="modal" id="saleModal" hidden>
-  <div class="sheet wide">
+  <div class="sheet wide sale-sheet">
     <div class="sheet-head"><h2>출고 등록</h2><button class="close-x" data-close="saleModal">×</button></div>
     <div class="sheet-body">
-      <div class="form-grid">
-        <label class="field"><span>날짜</span><input class="input" type="date" id="saleDate"></label>
-        <label class="field"><span>출고 구분</span><select class="input" id="saleKind">
-          <option value="유상">일반 출고(유상)</option>
-          <option value="무상">임대 소모품 투입(무상)</option>
-        </select></label>
-        <label class="field span-2"><span>거래처</span><select class="input" id="saleClient"></select></label>
-        <label class="field span-2" id="saleRentalWrap" hidden><span>임대기기 (무상 투입 대상)</span><select class="input" id="saleRental"></select></label>
-        <label class="field" id="salePaidWrap"><span>입금 상태</span><select class="input" id="salePaid"><option value="0">미수</option><option value="1">완납</option></select></label>
-        <label class="field" id="saleTaxWrap"><span>세금계산서</span><select class="input" id="saleTax"><option>미발행</option><option>발행완료</option></select></label>
-        <label class="field span-4"><span>비고</span><input class="input" id="saleMemo" placeholder="예: 설치 포함 / 운임 별도"></label>
-      </div>
-      <div class="bundle-bar" id="saleBundleBar">
-        <span class="bundle-lab">📦 세트 불러오기</span>
-        <div class="bundle-chips" id="saleBundleChips"></div>
-        <button type="button" class="btn btn-ghost btn-sm" data-bundle-manage>세트 관리</button>
-      </div>
-      <div style="margin-top:16px">
-        <div class="lr-head"><span>품목</span><span>수량</span><span>단가(공급가)</span><span style="text-align:right">공급가액</span><span></span></div>
-        <div class="line-rows" id="saleLines"></div>
-        <button class="btn btn-ghost btn-sm" id="addLine" style="margin-top:8px">+ 품목 행 추가</button>
-      </div>
-      <div class="hx-note" id="saleFreeNote" hidden style="margin-top:12px;background:var(--amber-50);border-color:#f6e2b8;color:#7a4a00">
-        임대 소모품 무상 투입입니다. 거래처 청구는 <b>0원</b>이고, 품목 재고만 줄며 <b>매입원가</b>가 그 임대기기의 지출로 쌓입니다.
-      </div>
-      <div class="sum-row">
-        <span>공급가액 <b id="saleSupply">0원</b></span>
-        <span>부가세 <b id="saleVat">0원</b></span>
-        <span>합계 <b class="big" id="saleTotal">0원</b></span>
-        <span id="saleCostWrap" hidden>매입원가(지출) <b id="saleCost">0원</b></span>
+      <div class="sale-grid">
+        <div class="sale-edit">
+          <div class="sale-cards">
+            <div class="sale-card client">
+              <div class="sc-head"><span class="sc-title">거래처</span><span class="sale-status-chip" id="saleStatusChip">미수</span></div>
+              <label class="field"><span class="sr-only">거래처</span><select class="input" id="saleClient"></select></label>
+              <div class="sale-client-sum" id="saleClientSummary"></div>
+            </div>
+            <div class="sale-card">
+              <div class="sc-head"><span class="sc-title">일자</span></div>
+              <div class="sale-f2">
+                <label class="field"><span>출고일</span><input class="input" type="date" id="saleDate"></label>
+                <label class="field"><span>출고 구분</span><select class="input" id="saleKind">
+                  <option value="유상">일반 출고(유상)</option>
+                  <option value="무상">임대 소모품 투입(무상)</option>
+                </select></label>
+              </div>
+              <label class="field" id="saleRentalWrap" hidden><span>임대기기 (무상 투입 대상)</span><select class="input" id="saleRental"></select></label>
+              <div class="sale-f2">
+                <label class="field" id="salePaidWrap"><span>입금 상태</span><select class="input" id="salePaid"><option value="0">미수</option><option value="1">완납</option></select></label>
+                <label class="field" id="saleTaxWrap"><span>세금계산서</span><select class="input" id="saleTax"><option>미발행</option><option>발행완료</option></select></label>
+              </div>
+            </div>
+            <div class="sale-card">
+              <div class="sc-head"><span class="sc-title">번호 · 기타</span></div>
+              <div class="sale-f2">
+                <div class="field"><span>출고번호</span><div class="sale-no-box"><b>저장 후 자동</b><small id="saleNoHint"></small></div></div>
+                <label class="field"><span>비고</span><input class="input" id="saleMemo" placeholder="예: 설치 포함 / 운임 별도"></label>
+              </div>
+              <div class="bundle-bar" id="saleBundleBar">
+                <span class="bundle-lab">📦 세트 불러오기</span>
+                <div class="bundle-chips" id="saleBundleChips"></div>
+                <button type="button" class="btn btn-ghost btn-sm" data-bundle-manage>세트 관리</button>
+              </div>
+            </div>
+          </div>
+          <div class="sale-lines">
+            <div class="lr-head"><span></span><span>품목</span><span>수량</span><span>단가(공급가)</span><span style="text-align:right">공급가액</span><span></span></div>
+            <div class="line-rows" id="saleLines"></div>
+            <button class="btn btn-ghost btn-sm" id="addLine" style="margin-top:8px">+ 품목 행 추가</button>
+          </div>
+          <div class="hx-note" id="saleFreeNote" hidden style="margin-top:12px;background:var(--amber-50);border-color:#f6e2b8;color:#7a4a00">
+            임대 소모품 무상 투입입니다. 거래처 청구는 <b>0원</b>이고, 품목 재고만 줄며 <b>매입원가</b>가 그 임대기기의 지출로 쌓입니다.
+          </div>
+          <div class="sum-row">
+            <span>공급가액 <b id="saleSupply">0원</b></span>
+            <span>부가세 <b id="saleVat">0원</b></span>
+            <span>합계 <b class="big" id="saleTotal">0원</b></span>
+            <span id="saleCostWrap" hidden>매입원가(지출) <b id="saleCost">0원</b></span>
+          </div>
+        </div>
+        <aside class="sale-pv" id="salePv" aria-label="거래명세서 미리보기">
+          <div class="sale-pv-bar"><span class="pv-dot" aria-hidden="true"></span><span>거래명세서 미리보기</span><span class="pv-tag">A4</span><span class="pv-zoom" id="salePvZoom"></span></div>
+          <div class="sale-pv-desk" id="salePvDesk">
+            <div class="sale-pv-stage" id="salePvStage">
+              <div class="stmt-sheet sale-pv-paper" id="salePvPaper"></div>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
     <div class="sheet-foot">
@@ -1644,7 +1774,8 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
 
 <!-- 거래명세서 -->
 <div id="stmtLayer" hidden>
-  <div class="stmt-actions no-print">
+  <div id="stmtWave" class="no-print" hidden></div>
+  <div class="stmt-actions no-print" id="stmtActions">
     <button class="btn btn-primary btn-sm" id="printStmt">🖨 인쇄 / PDF 저장</button>
     <button class="btn btn-ghost btn-sm" id="emailStmt">📧 메일 발송</button>
     <button class="btn btn-ghost btn-sm" id="closeStmt">닫기</button>
@@ -2318,7 +2449,11 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     const options = S.items.filter((i) => i.active).map((i) =>
       `<option value="${i.id}" data-price="${i.sale_price || 0}">${i.kind === '기기' ? '🖨 ' : ''}${esc(i.name)}${i.spec ? ' · ' + esc(i.spec) : ''} (재고 ${i.stock})</option>`).join('');
     return `<div class="lr">
-      <select class="input row-item"><option value="">품목 선택</option>${options}</select>
+      <span class="row-handle" aria-hidden="true">⋮⋮</span>
+      <div class="row-itemcell">
+        <select class="input row-item"><option value="">품목 선택</option>${options}</select>
+        <span class="row-spec" hidden></span>
+      </div>
       <input class="input num row-qty" type="number" min="1" step="1" value="1">
       <input class="input num row-price" type="number" min="0" step="1" value="0">
       <span class="amt row-supply">0원</span>
@@ -2400,6 +2535,8 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       const qty = Math.max(0, parseInt($('.row-qty', row).value || '0', 10) || 0);
       const sel = $('.row-item', row);
       const it = sel && sel.value ? itemById(sel.value) : null;
+      const specEl = $('.row-spec', row);
+      if (specEl) { const sp = it ? (it.spec || '') : ''; specEl.textContent = sp; specEl.hidden = !sp; }
       if (free) {
         const rowCost = it ? qty * (Number(it.purchase_price) || 0) : 0;
         cost += rowCost;
@@ -2423,6 +2560,153 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     $('#saleCost').textContent = won(cost);
     const sb = $('#saveSale');
     if (sb && !sb.disabled) sb.textContent = saleSaveLabel();
+    renderSalePreview();
+  }
+
+  /* v1.15 — 출고 등록 모달: 실시간 거래명세서 미리보기 (Invoice Ninja식) */
+  function saleNextNoPreview(date) {
+    const prefix = 'S-' + String(date || today()).replace(/-/g, '') + '-';
+    let max = 0;
+    (S.sales || []).forEach((s) => {
+      const no = String(s.no || '');
+      if (!no.startsWith(prefix)) return;
+      const tail = parseInt(no.slice(prefix.length).split('-').pop(), 10);
+      if (Number.isFinite(tail) && tail > max) max = tail;
+    });
+    return prefix + String(max + 1).padStart(3, '0');
+  }
+
+  /* 지금 폼에 입력된 값으로 임시 거래명세서 데이터를 만든다 (저장하지 않음 · 읽기 전용) */
+  function draftSaleData() {
+    const free = $('#saleKind').value === '무상';
+    const date = $('#saleDate').value || S.today || today();
+    const clientId = Number($('#saleClient').value || 0);
+    const client = clientId ? (clientById(clientId) || null) : null;
+    const lines = [];
+    $$('#saleLines .lr').forEach((row) => {
+      const sel = $('.row-item', row);
+      const it = sel && sel.value ? itemById(sel.value) : null;
+      if (!it) return;
+      const qty = Math.max(0, parseInt($('.row-qty', row).value || '0', 10) || 0);
+      const unitPrice = free ? 0 : Math.max(0, parseInt($('.row-price', row).value || '0', 10) || 0);
+      const supply = Math.round(qty * unitPrice);
+      const vat = Math.round(supply * 0.1);
+      lines.push({ item_id: it.id, name: it.name, spec: it.spec || '', qty, unit_price: unitPrice, supply, vat, total: supply + vat });
+    });
+    const supply = lines.reduce((a, l) => a + l.supply, 0);
+    const vat = lines.reduce((a, l) => a + l.vat, 0);
+    let clientName = client ? client.name : '거래처 미선택';
+    if (free) {
+      const rsel = $('#saleRental');
+      const opt = rsel && rsel.selectedOptions ? rsel.selectedOptions[0] : null;
+      const rcid = opt ? Number(opt.dataset.client || 0) : 0;
+      const rc = rcid ? clientById(rcid) : null;
+      if (rc) clientName = rc.name;
+    }
+    const paid = free ? true : $('#salePaid').value === '1';
+    return {
+      sale: {
+        no: saleNextNoPreview(date), date,
+        client_name: clientName,
+        supply, vat, total: supply + vat,
+        paid: paid ? 1 : 0,
+        tax_status: $('#saleTax').value || '미발행',
+        memo: ($('#saleMemo').value || '').trim(),
+        sale_kind: free ? '무상' : '유상',
+      },
+      lines,
+      client,
+      supplier: S.settings.supplier || {},
+    };
+  }
+
+  function updateSaleMetaUi() {
+    const free = $('#saleKind').value === '무상';
+    const paid = $('#salePaid').value === '1';
+    const chip = $('#saleStatusChip');
+    if (chip) {
+      chip.className = 'sale-status-chip' + (free ? ' free' : (paid ? ' paid' : ''));
+      chip.textContent = free ? '무상 투입' : (paid ? '완납' : '미수');
+    }
+    const sum = $('#saleClientSummary');
+    if (sum) {
+      let c = null;
+      if (free) {
+        const rsel = $('#saleRental');
+        const opt = rsel && rsel.selectedOptions ? rsel.selectedOptions[0] : null;
+        const cid = opt ? Number(opt.dataset.client || 0) : 0;
+        if (cid) c = clientById(cid) || null;
+      } else {
+        const cid = Number($('#saleClient').value || 0);
+        if (cid) c = clientById(cid) || null;
+      }
+      if (c) {
+        const bits = [];
+        if (c.bizno) bits.push('사업자번호 ' + esc(c.bizno));
+        if (c.ceo) bits.push('대표 ' + esc(c.ceo));
+        if (c.email) bits.push(esc(c.email));
+        sum.innerHTML = bits.length
+          ? bits.map((b) => `<span>${b}</span>`).join('')
+          : '<span class="sum-muted">사업자번호·대표자·이메일 정보가 없습니다.</span>';
+      } else {
+        sum.innerHTML = free
+          ? '<span class="sum-muted">임대기기를 고르면 그 기기의 거래처가 공급받는자로 들어갑니다.</span>'
+          : '<span class="sum-muted">거래처를 고르면 사업자번호·대표자·이메일이 여기에 표시됩니다.</span>';
+      }
+    }
+    const noHint = $('#saleNoHint');
+    if (noHint) noHint.textContent = '예: ' + saleNextNoPreview($('#saleDate').value || today());
+  }
+
+  /* 미리보기 종이를 오른쪽 영역 폭에 맞춰 축소(transform scale)하고, 스테이지 높이를 보정한다 */
+  function fitSalePreview() {
+    const desk = $('#salePvDesk'), stage = $('#salePvStage'), paper = $('#salePvPaper');
+    if (!desk || !stage || !paper) return;
+    if (stage.classList.contains('free')) return;
+    const aw = desk.clientWidth;
+    if (!aw) return; // 모바일(≤900px) 숨김 등
+    const cs = getComputedStyle(desk);
+    const inner = aw - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    const s = Math.max(0.2, Math.min(0.75, inner / 794));
+    paper.style.transform = 'scale(' + s.toFixed(4) + ')';
+    stage.style.height = Math.ceil(paper.offsetHeight * s) + 'px';
+    const z = $('#salePvZoom');
+    if (z) z.textContent = Math.round(s * 100) + '%';
+  }
+
+  function renderSalePreview() {
+    const stage = $('#salePvStage'), paper = $('#salePvPaper');
+    if (!stage || !paper) return;
+    updateSaleMetaUi();
+    const free = $('#saleKind').value === '무상';
+    if (free) {
+      const draft = draftSaleData();
+      const rsel = $('#saleRental');
+      const rental = rsel && rsel.value ? (S.rentals || []).find((r) => Number(r.id) === Number(rsel.value)) : null;
+      const nItems = draft.lines.filter((l) => l.qty > 0).length;
+      const nQty = draft.lines.reduce((a, l) => a + l.qty, 0);
+      const cost = draft.lines.reduce((a, l) => { const it = itemById(l.item_id); return a + l.qty * (Number(it && it.purchase_price) || 0); }, 0);
+      stage.classList.add('free');
+      stage.style.height = '';
+      paper.style.transform = '';
+      paper.innerHTML = `<div class="pv-free">
+        <div class="pv-free-ic" aria-hidden="true">📦</div>
+        <b>임대 소모품 무상 투입</b>
+        <p>거래처 청구는 <b>0원</b>이고, 품목 재고만 줄며 <b>매입원가</b>가 그 임대기기의 지출로 쌓입니다.</p>
+        <div class="pv-free-kv">
+          <span>품목 <b>${nItems}종 · ${num(nQty)}개</b></span>
+          <span>매입원가 합계 <b>${won(cost)}</b></span>
+          <span>임대기기 <b>${esc(rental ? rental.name : '선택 전')}</b></span>
+        </div>
+        <small>무상 투입은 거래처 청구 없이 재고·매입원가만 기록합니다. 거래명세서 대신 이 안내를 보여 줍니다.</small>
+      </div>`;
+      const z = $('#salePvZoom');
+      if (z) z.textContent = '안내';
+      return;
+    }
+    stage.classList.remove('free');
+    paper.innerHTML = statementHtml(draftSaleData());
+    fitSalePreview();
   }
 
   /* v1.12 — 저장 버튼에 처리 건수 표시 (Booqable "Return 3/3 items") */
@@ -2460,6 +2744,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
   }
 
   $('#saleKind').addEventListener('change', toggleSaleKind);
+  /* v1.15 — 나머지 메타 입력도 바뀌는 즉시 미리보기 갱신 */
+  ['#saleDate', '#saleMemo'].forEach((id) => $(id).addEventListener('input', recalcSale));
+  ['#salePaid', '#saleTax', '#saleRental'].forEach((id) => $(id).addEventListener('change', recalcSale));
+  window.addEventListener('resize', () => { if (!$('#saleModal').hidden) fitSalePreview(); });
 
   $('#saleClient').addEventListener('change', () => {
     $$('#saleLines .lr').forEach((row) => {
@@ -2528,6 +2816,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     }
     toggleSaleKind();
     openModal('saleModal');
+    requestAnimationFrame(fitSalePreview);
     setTimeout(() => $('#saleClient').focus(), 80);
   }
 
@@ -3246,6 +3535,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       updateAllSaleRowHints();
       renderSaleBundles();
       openModal('saleModal');
+      requestAnimationFrame(fitSalePreview);
       const modal = $('#saleModal');
       if (modal) modal.scrollTop = 0;
       setTimeout(() => {
@@ -6144,9 +6434,114 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
       </div>`;
   }
 
+  /* v1.15 — #stmtLayer 단건: 상태 헤더 + 세로 3단계 카드(출고 → 보내기 → 입금) · Wave Invoice식 (인쇄 시 no-print로 숨김) */
+  const stmtBtns = { print: $('#printStmt'), mail: $('#emailStmt'), close: $('#closeStmt') };
+
+  function stmtWaveHtml(data) {
+    const sale = data.sale || {};
+    const lines = Array.isArray(data.lines) ? data.lines : [];
+    const paid = Number(sale.paid) === 1 || sale.paid === true;
+    const free = sale.sale_kind === '무상';
+    const taxDone = sale.tax_status === '발행완료';
+    const taxStatus = sale.tax_status || '미발행';
+    const qty = lines.reduce((a, l) => a + (Number(l.qty) || 0), 0);
+    const total = Number(sale.total) || 0;
+    const due = paid ? 0 : total;
+    const paidAt = sale.paid_at ? dashDate(String(sale.paid_at).slice(0, 10)) : '';
+    const names = lines.map((l) => l.name).filter(Boolean);
+    const itemLine = names.length ? (names[0] + (names.length > 1 ? ' 외 ' + (names.length - 1) + '종' : '')) : '품목 없음';
+    const rental = free && sale.rental_id ? ((S.rentals || []).find((r) => Number(r.id) === Number(sale.rental_id)) || null) : null;
+    const sid = Number(sale.id) || 0;
+    return `
+      <div class="sw-title"><span class="sw-doc">거래명세서</span><b>${esc(sale.no || '')}</b></div>
+      <div class="sw-strip">
+        <div class="sw-who">
+          <span class="sw-pill ${paid ? 'green' : 'red'}">${paid ? '완납' : '미수'}</span>
+          <div class="sw-client"><small>거래처</small><b>${esc(sale.client_name || '')}</b></div>
+        </div>
+        <div class="sw-due">
+          <small>받을 금액</small>
+          <b>${num(due)}원</b>
+          <span>${paid && total ? '총 ' + num(total) + '원 · ' : ''}${esc(dashDate(sale.date))} 출고</span>
+        </div>
+        <div class="sw-badges">
+          <span class="sw-tax ${taxDone ? 'done' : ''}">세금계산서 ${esc(taxStatus)}</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-dup-sale="${sid}" title="이 출고의 거래처·품목·수량·단가·비고를 오늘 날짜로 복사">복제</button>
+          <span class="sw-slot" id="swSlotClose"></span>
+        </div>
+      </div>
+      <div class="sw-cards">
+        <div class="sw-card">
+          <span class="sw-ic" aria-hidden="true">🧾</span>
+          <div class="sw-body">
+            <b class="sw-h">출고</b>
+            <div class="sw-meta"><b>${esc(sale.no || '')}</b> · ${esc(dashDate(sale.date))} · ${lines.length}종 ${num(qty)}개${free ? ' · 무상 투입' : ''}</div>
+            <div class="sw-sub">${esc(itemLine)}${rental ? ' · 임대기기 ' + esc(rental.name) : ''}</div>
+          </div>
+        </div>
+        <div class="sw-card">
+          <span class="sw-ic" aria-hidden="true">✉️</span>
+          <div class="sw-body">
+            <b class="sw-h">보내기</b>
+            <div class="sw-meta">세금계산서 <b>${esc(taxStatus)}</b>${taxDone ? ' · 발행 완료' : ''}</div>
+            <div class="sw-sub">인쇄·PDF 저장은 지금 화면 그대로 A4로 나갑니다.</div>
+          </div>
+          <div class="sw-act">
+            <span class="sw-slot" id="swSlotPrint"></span>
+            <span class="sw-slot" id="swSlotMail"></span>
+            <button type="button" class="btn btn-ghost btn-sm" data-toggle-tax="${sid}" data-tax="${esc(taxStatus)}">${taxDone ? '미발행으로' : '세금계산서 발행완료로'}</button>
+          </div>
+        </div>
+        <div class="sw-card">
+          <span class="sw-ic" aria-hidden="true">💳</span>
+          <div class="sw-body">
+            <b class="sw-h">입금</b>
+            <div class="sw-meta">${paid ? ('완납' + (paidAt ? ' · ' + esc(paidAt) + ' 입금' : ' · 입금 완료')) : ('미수 · 받을 금액 <b>' + num(due) + '원</b>')}</div>
+            <div class="sw-sub">${free ? '무상 투입은 거래처 청구가 0원입니다.' : (paid ? '입금 처리는 목록·이 화면 어디서든 되돌릴 수 있습니다.' : '입금이 들어오면 [완납으로]를 눌러 주세요.')}</div>
+          </div>
+          <div class="sw-act">
+            <button type="button" class="btn btn-sm ${paid ? 'btn-ghost' : 'btn-primary'}" data-toggle-paid="${sid}" data-paid="${paid ? '1' : '0'}">${paid ? '미수로' : '완납으로'}</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* 단건이면 Wave 헤더·카드에 기존 버튼(#printStmt·#emailStmt·#closeStmt)을 옮겨 담고, 일괄이면 기존 .stmt-actions로 되돌린다 */
+  function renderStmtWave(data) {
+    const box = $('#stmtWave');
+    const actions = $('#stmtActions');
+    if (!box || !actions) return;
+    const { print, mail, close } = stmtBtns;
+    if (!data) {
+      box.hidden = true;
+      box.innerHTML = '';
+      actions.hidden = false;
+      actions.append(print, mail, close);
+      close.textContent = '닫기';
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = stmtWaveHtml(data);
+    const closeSlot = $('#swSlotClose');
+    if (closeSlot) { close.textContent = '✕ 닫기'; closeSlot.appendChild(close); }
+    const printSlot = $('#swSlotPrint');
+    if (printSlot) printSlot.appendChild(print);
+    const mailSlot = $('#swSlotMail');
+    if (mailSlot) mailSlot.appendChild(mail);
+    actions.hidden = true;
+  }
+
+  /* 헤더 카드에서 입금·세금계산서를 바꾸면 이 명세서 화면이 열려 있을 때 헤더/카드도 바로 갱신 */
+  async function refreshStmtWave(id) {
+    if ($('#stmtLayer').hidden || !stmtData) return;
+    if (Number((stmtData.sale || {}).id) !== Number(id)) return;
+    await openStatement(id);
+  }
+
   function showStatements(list) {
     $('#stmtSheets').innerHTML = list.map((d) => `<div class="stmt-sheet">${statementHtml(d)}</div>`).join('');
     $('#emailStmt').hidden = list.length > 1;
+    renderStmtWave(list.length === 1 ? list[0] : null);
   }
   function openStmtLayer() {
     $('#stmtLayer').hidden = false;
@@ -6264,7 +6659,10 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
     if (stmt) return openStatement(Number(stmt.dataset.stmt));
 
     const dupSale = e.target.closest('[data-dup-sale]');
-    if (dupSale) return duplicateSale(Number(dupSale.dataset.dupSale));
+    if (dupSale) {
+      if (!$('#stmtLayer').hidden) closeStatement();
+      return duplicateSale(Number(dupSale.dataset.dupSale));
+    }
 
     const mailSale = e.target.closest('[data-mail-sale]');
     if (mailSale) {
@@ -6295,6 +6693,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         await api('/sales/' + id, { method: 'PATCH', body: { paid: !!next } });
         await reload();
         toast(next ? '완납으로 바꿨습니다.' : '미수로 되돌렸습니다.');
+        await refreshStmtWave(id);
       } catch (err) { toast(err.message, true); }
       return;
     }
@@ -6308,6 +6707,7 @@ textarea.input{height:auto;padding:10px 12px;resize:vertical;line-height:1.5}
         await api('/sales/' + id, { method: 'PATCH', body: { tax_status: next } });
         await reload();
         toast('세금계산서 상태를 ' + next + '(으)로 바꿨습니다.');
+        await refreshStmtWave(id);
       } catch (err) { toast(err.message, true); }
       return;
     }
