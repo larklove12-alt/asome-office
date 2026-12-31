@@ -1641,14 +1641,13 @@ html.text-lg .hdr-call b{font-size:.88rem}
   html.text-lg .st-pill{font-size:.84rem}
 }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&text=%EB%A6%AC%ED%8D%BC%EC%83%81%ED%92%88&display=swap">
 <style>
-/* 리퍼상품 모서리 띠 */
-.badge-refurb, .rate-photo .badge-refurb{position:absolute; left:-52px; top:30px; bottom:auto; z-index:3; width:200px; text-align:center; transform:rotate(-45deg); background:linear-gradient(90deg,#7b5cff,#5a3fd6); color:#fff; border-radius:0; padding:8px 0 7px; font-family:"Do Hyeon","Pretendard Variable",sans-serif; font-size:19px; font-weight:400; line-height:1.15; white-space:nowrap; box-shadow:0 4px 12px rgba(90,63,214,.3); pointer-events:none}
-.rate-photo{position:relative; overflow:hidden}
-#products .thumb .badge-best{left:auto; right:12px}
-@media (max-width:640px){.thumb .badge-refurb{left:-40px; top:17px; width:140px; font-size:13px; padding:4px 0 3px}
-#products .thumb .badge-best{left:auto; right:5px; top:auto; bottom:6px}}
+/* 리퍼상품 초록 표시 */
+@font-face{font-family:"GmarketRefurb"; src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff"); font-display:swap}
+.badge-refurb, .rate-photo .badge-refurb{position:absolute; left:10px; bottom:10px; top:auto; z-index:3; background:#e6f6ee; color:#0d7a4f; border:1px solid #9fdcbe; border-radius:999px; padding:4px 9px 3px; font-family:"GmarketRefurb","Pretendard Variable",sans-serif; font-size:11.5px; line-height:1.2; white-space:nowrap; pointer-events:none}
+.rate-photo{position:relative}
+.rate-photo .badge-refurb{top:10px; bottom:auto}
+@media (max-width:640px){.thumb .badge-refurb{left:5px; bottom:5px; font-size:10px; padding:3px 7px 2px}}
 </style>
 </head>
 <body>
