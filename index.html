@@ -497,10 +497,6 @@ section[id],main[id],span[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
   background:#fff;
   border-bottom:1px solid #eef3f9;
 }
-.badge-refurb{position:absolute; left:10px; bottom:10px; z-index:3; background:#111c2e; color:#fff; border-radius:6px; padding:3px 9px; font-size:.74rem; font-weight:800; line-height:1.5; white-space:nowrap}
-.rate-photo{position:relative}
-.rate-photo .badge-refurb{top:10px; bottom:auto}
-@media (max-width:640px){.thumb .badge-refurb{left:6px; bottom:6px; font-size:.68rem; padding:2px 6px}}
 .thumb img{
   position:absolute; top:14px; left:14px;
   width:calc(100% - 28px); height:calc(100% - 26px);
@@ -1644,6 +1640,15 @@ html.text-lg .hdr-call b{font-size:.88rem}
   html.text-lg .st-title{font-size:1rem}
   html.text-lg .st-pill{font-size:.84rem}
 }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&text=%EB%A6%AC%ED%8D%BC%EC%83%81%ED%92%88&display=swap">
+<style>
+/* 리퍼상품 모서리 띠 */
+.badge-refurb, .rate-photo .badge-refurb{position:absolute; left:-52px; top:30px; bottom:auto; z-index:3; width:200px; text-align:center; transform:rotate(-45deg); background:linear-gradient(90deg,#7b5cff,#5a3fd6); color:#fff; border-radius:0; padding:8px 0 7px; font-family:"Do Hyeon","Pretendard Variable",sans-serif; font-size:19px; font-weight:400; line-height:1.15; white-space:nowrap; box-shadow:0 4px 12px rgba(90,63,214,.3); pointer-events:none}
+.rate-photo{position:relative; overflow:hidden}
+#products .thumb .badge-best{left:auto; right:12px}
+@media (max-width:640px){.thumb .badge-refurb{left:-40px; top:17px; width:140px; font-size:13px; padding:4px 0 3px}
+#products .thumb .badge-best{left:auto; right:5px; top:auto; bottom:6px}}
 </style>
 </head>
 <body>
