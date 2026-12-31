@@ -1517,15 +1517,12 @@ html.text-lg .hdr-call b{font-size:.88rem}
   .cases{gap:12px}
   .case{border-radius:14px; position:relative}
   .case-photo{aspect-ratio:1 / 1}
-  .case-photo::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-    background:linear-gradient(180deg, rgba(8,18,38,.9) 0%, rgba(8,18,38,.5) 36%, rgba(8,18,38,0) 58%, rgba(8,18,38,.82) 100%)}
   .case-tag{display:none}
-  .case-q{display:block; position:absolute; z-index:2; left:11px; right:11px; top:10px; color:#fff; font-size:.84rem; font-weight:800; line-height:1.3; letter-spacing:-.02em}
-  .case-cap{display:flex; flex-direction:column; gap:1px; position:absolute; z-index:2; left:11px; right:11px; bottom:8px}
-  .case-cap b{color:#fff; font-size:.64rem; font-weight:800; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .case-cap span{color:#b9c9e6; font-size:.6rem; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .case-body{display:block; padding:0; gap:0}
-  .case-body .case-meta,.case-body h3,.case-body .case-line{display:none}
+  .case-body{display:grid; gap:3px; padding:10px 11px 12px}
+  .case-body .case-meta{display:block; font-size:12px; line-height:1.4}
+  .case-body h3{font-size:12px; font-weight:700; color:var(--muted); line-height:1.4; word-break:keep-all}
+  .case-body .case-line{display:none}
+  .case-body .case-mq{display:block; font-size:.84rem; font-weight:800; line-height:1.45; color:var(--ink); word-break:keep-all}
   .case-link{display:block; height:0; margin:0; font-size:0; line-height:0}
   .case-link::after{content:""; position:absolute; inset:0; z-index:3}
   .case-link:focus-visible::after{outline:3px solid var(--blue); outline-offset:2px; border-radius:14px}
@@ -1648,6 +1645,68 @@ html.text-lg .hdr-call b{font-size:.88rem}
 .rate-photo{position:relative}
 .rate-photo .badge-refurb{top:10px; bottom:auto}
 @media (max-width:640px){.thumb .badge-refurb{left:5px; bottom:5px; font-size:10px; padding:3px 7px 2px}}
+
+/* ── 모바일 첫 화면 가격 카드 · 길이 줄이기 · 작은 글씨 ── */
+.hero-mcard,.case-mq{display:none}
+#openStatus.is-closed .dot{background:#aab4c3; box-shadow:none}
+@media (max-width:860px){
+  .hero .wrap{gap:0}
+  .hero .hero-visual{display:none}
+  .hero-copy{display:flex; flex-direction:column}
+  .hero-copy > .hero-badge{align-self:flex-start}
+  .hero-mcard{display:flex; align-items:center; gap:14px; margin-top:16px; padding:12px 14px; background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-s); color:var(--ink)}
+  .hero-mcard img{width:74px; height:128px; object-fit:contain; flex:none}
+  .hm-text{display:flex; flex-direction:column; gap:2px; min-width:0; word-break:keep-all}
+  .hm-text small{font-size:12px; font-weight:800; color:var(--blue)}
+  .hm-text b{font-size:1.5rem; font-weight:900; line-height:1.3; letter-spacing:-.04em}
+  .hm-text span{font-size:12px; font-weight:700; color:var(--body); line-height:1.5}
+  .hm-text em{font-style:normal; font-size:12px; color:var(--muted)}
+  .hero-actions{order:1; margin-top:14px}
+  .hero-sub{order:2}
+  .hero-trust{order:3}
+  .summary{display:none}
+  #products .terms, #products .grid-note{display:none}
+  html:not(.text-lg) .hero-badge .tag,
+  html:not(.text-lg) .hero-mcard em,
+  html:not(.text-lg) .fstep-n,
+  html:not(.text-lg) .fopt small,
+  html:not(.text-lg) .is-default,
+  html:not(.text-lg) .fprog,
+  html:not(.text-lg) .ftag,
+  html:not(.text-lg) .fprice span,
+  html:not(.text-lg) .spec-badge,
+  html:not(.text-lg) .spec-badge i,
+  html:not(.text-lg) .price span,
+  html:not(.text-lg) .p-note b,
+  html:not(.text-lg) .st-kicker,
+  html:not(.text-lg) .region-tab small,
+  html:not(.text-lg) #openStatus,
+  html:not(.text-lg) #openStatusText,
+  html:not(.text-lg) #quote dt,
+  html:not(.text-lg) #quote dd small,
+  html:not(.text-lg) #faq summary .q,
+  html:not(.text-lg) .faq-cta-label{font-size:12px !important}
+  html.text-lg .hero-badge .tag,
+  html.text-lg .hero-mcard em,
+  html.text-lg .fstep-n,
+  html.text-lg .fopt small,
+  html.text-lg .is-default,
+  html.text-lg .fprog,
+  html.text-lg .ftag,
+  html.text-lg .fprice span,
+  html.text-lg .spec-badge,
+  html.text-lg .spec-badge i,
+  html.text-lg .price span,
+  html.text-lg .p-note b,
+  html.text-lg .st-kicker,
+  html.text-lg .region-tab small,
+  html.text-lg #openStatus,
+  html.text-lg #openStatusText,
+  html.text-lg #quote dt,
+  html.text-lg #quote dd small,
+  html.text-lg #faq summary .q,
+  html.text-lg .faq-cta-label{font-size:13px !important}
+}
 </style>
 </head>
 <body>
@@ -1731,6 +1790,16 @@ html.text-lg .hdr-call b{font-size:.88rem}
         전남·광주 복사기·복합기 <span class="nowrap">임대 전문</span>
         <span class="brand-line"><span class="accent">어썸오피스</span></span>
       </h1>
+
+      <a class="hero-mcard" href="#products">
+        <img src="images/models/hero_dx_c5760i.jpg" alt="캐논 iR ADV DX C5760i A3 컬러 복합기" decoding="async">
+        <span class="hm-text">
+          <small>A3 컬러 복합기 임대 · 4기종</small>
+          <b>월 10만 원부터</b>
+          <span>부가세 별도 · 흑백 3,000매·컬러 300매 포함</span>
+          <em>사진: DX C5760i · 리퍼상품</em>
+        </span>
+      </a>
 
       <p class="hero-sub">
         우리 사무실에 맞는 한 대부터, 기다림 없는 50~60매 고속 출력까지. <b>출고 전 점검과 테스트를 마친</b>
@@ -2038,7 +2107,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
         <ul class="bill-list">
           <li><span class="mk" aria-hidden="true">₩</span><div><b>보증금</b> 캐논 A3 모델 20만 원 기준<small>계약 조건에 따라 달라질 수 있어 상담 시 안내드립니다</small></div></li>
           <li><span class="mk" aria-hidden="true">₩</span><div><b>초과 출력</b> 흑백 10원 · 컬러 100원<small>A4 단면 1매 기준 · 양면·A3는 2매로 계산</small></div></li>
-          <li><span class="mk" aria-hidden="true">₩</span><div><b>약정·요금제별 월 이용료 차이</b><small>2년 약정은 월 1만 원, 1년 약정은 월 2만 원이 추가됩니다. 상위 요금제도 월 이용료가 달라집니다</small></div></li>
+          <li><span class="mk" aria-hidden="true">₩</span><div><b>약정·요금제별 월 이용료 차이</b><small>3년 약정 기준이며, 2년 약정은 월 1만 원, 1년 약정은 월 2만 원이 추가됩니다. 상위 요금제도 월 이용료가 달라집니다</small></div></li>
         </ul>
         <p class="bill-note">표시 금액은 모두 부가세 별도 기준입니다.</p>
       </div>
@@ -2164,6 +2233,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
         </div>
         <div class="case-body">
           <p class="case-meta">서구 상무지구 · 노무법인 사무실</p>
+            <p class="case-mq">서류가 몰려도 바로 나오게, 4단 용지함은 A4 위주로</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">서류가 쌓이는 책장 옆자리에 두고, 4단 용지함을 A4 위주로 세팅해 서류 출력이 몰려도 바로 나오게 했습니다.</p>
           <a class="case-link" href="https://blog.naver.com/awesome-office/224510810889" target="_blank" rel="noopener" aria-label="서구 상무지구 노무법인 사무실 설치기 글 보기 (새 창)">설치기 글 보기</a>
@@ -2181,6 +2251,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
         </div>
         <div class="case-body">
           <p class="case-meta">담양군 · 병원 원무실</p>
+            <p class="case-mq">창구 뒤 벽면, 점검할 때 앞면 커버가 바로 열리게</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">창구 뒤 벽면 자리에 벽과 간격을 띄워 두고, 점검할 때 앞면 커버를 바로 열 수 있게 정리했습니다.</p>
           <a class="case-link" href="https://blog.naver.com/awesome-office/224514144372" target="_blank" rel="noopener" aria-label="담양군 병원 원무실 설치기 글 보기 (새 창)">설치기 글 보기</a>
@@ -2198,6 +2269,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
         </div>
         <div class="case-body">
           <p class="case-meta">북구 동천동 · 직업전문학교</p>
+            <p class="case-mq">유리문 폭과 경사로를 먼저 잰 이유</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">유리문 폭과 경사로를 먼저 재고, 무거운 기기를 옮길 동선을 교무 공간까지 확인했습니다.</p>
           <a class="case-link" href="https://blog.naver.com/awesome-office/224500874261" target="_blank" rel="noopener" aria-label="북구 동천동 직업전문학교 설치기 글 보기 (새 창)">설치기 글 보기</a>
@@ -2215,6 +2287,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
         </div>
         <div class="case-body">
           <p class="case-meta">남구 봉선동 · 영어학원</p>
+            <p class="case-mq">수업 자료 챙기러 가는 길에 바로 뽑게</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">강의실 앞 통로에 붙여 두어, 수업 자료를 챙기러 가는 길에 바로 뽑을 수 있게 자리를 잡았습니다.</p>
           <a class="case-link" href="https://blog.naver.com/awesome-office/224504769224" target="_blank" rel="noopener" aria-label="남구 봉선동 영어학원 설치기 글 보기 (새 창)">설치기 글 보기</a>
@@ -2232,6 +2305,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
         </div>
         <div class="case-body">
           <p class="case-meta">서구 금호동 · 수학학원</p>
+            <p class="case-mq">복도 통로는 비켜 두고 유리창 벽면에</p>
           <h3>캐논 iR ADV C5550i</h3>
           <p class="case-line">교실 문 바로 옆 유리창 벽면에 자리를 잡아, 학생들이 지나다니는 복도 통로는 비켜 두었습니다.</p>
           <a class="case-link" href="https://blog.naver.com/awesome-office/224515837002" target="_blank" rel="noopener" aria-label="서구 금호동 수학학원 설치기 글 보기 (새 창)">설치기 글 보기</a>
@@ -2249,6 +2323,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
         </div>
         <div class="case-body">
           <p class="case-meta">남구 봉선동 · 영어학원</p>
+            <p class="case-mq">시험지와 교재, 4단 용지함을 크기별로</p>
           <h3>캐논 iR ADV C5560i</h3>
           <p class="case-line">1단·4단은 A4, 2단은 A3, 3단은 B4로 나누어 시험지와 교재를 크기별로 바로 뽑게 세팅했습니다.</p>
           <a class="case-link" href="https://blog.naver.com/awesome-office/224504769224" target="_blank" rel="noopener" aria-label="남구 봉선동 영어학원 설치기 글 보기 (새 창)">설치기 글 보기</a>
@@ -3030,7 +3105,11 @@ html.text-lg .hdr-call b{font-size:.88rem}
     var now = new Date();
     var day = now.getDay();            // 0=일, 6=토
     var mins = now.getHours() * 60 + now.getMinutes();
-    var weekday = day >= 1 && day <= 5;
+    // 2027년 관공서 공휴일(대체공휴일 포함) · 우주항공청 2027년 월력요항
+    var holidays = ['01-01','02-06','02-07','02-08','02-09','03-01','05-01','05-03','05-05','05-13','06-06','07-17','07-19','08-15','08-16','09-14','09-15','09-16','10-03','10-04','10-09','10-11','12-25','12-27'];
+    var md = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var holiday = now.getFullYear() === 2027 && holidays.indexOf(md) !== -1;
+    var weekday = day >= 1 && day <= 5 && !holiday;
     var morning = mins >= 540 && mins < 720;      // 09:00 ~ 12:00
     var afternoon = mins >= 780 && mins < 1080;   // 13:00 ~ 18:00
     var open = weekday && (morning || afternoon);
@@ -3043,7 +3122,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
     } else if (weekday && mins < 540) {
       statusText.textContent = '상담 시작 전 · 09:00부터';
     } else {
-      statusText.textContent = '상담 시간 외 · 평일 09:00~18:00';
+      statusText.textContent = weekday ? '상담 시간 외 · 평일 09:00~18:00' : '오늘 휴무 · 평일 09:00~18:00';
     }
   }
   updateStatus();
