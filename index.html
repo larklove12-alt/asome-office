@@ -1609,6 +1609,37 @@ html.text-lg .hdr-call b{font-size:.88rem}
   .c-item:nth-child(n+3) dd{flex:1; min-width:0; font-size:.8rem; font-weight:500; line-height:1.5; color:var(--ink-2)}
   .c-item:nth-child(n+3) dd small{display:inline; margin-top:0; font-size:.74rem; font-weight:500; color:inherit}
 }
+
+/* ── 15회차 ①: 데스크톱 #products 4기종 카드 2×2 → 1행 4열 컴팩트 카드 ── */
+@media (min-width:1025px){
+  #products .grid{grid-template-columns:repeat(4,minmax(0,1fr)); max-width:1140px; gap:14px}
+  #products .thumb{height:176px}
+  #products .card-body{padding:14px 14px 16px; gap:7px}
+  #products .p-name{font-size:1.12rem}
+  #products .spec-badge{font-size:.68rem}
+  #products .p-desc{font-size:.8rem}
+  #products .price b{font-size:1.28rem}
+  #products .price span{font-size:.72rem}
+  #products .p-note{font-size:.76rem}
+  #products .card-actions .btn{height:44px; font-size:.86rem; padding:0 6px}
+  #products .rate-open{font-size:.8rem}
+}
+
+/* ── 15회차 ②: 모바일 #spec 접이식 토글 바 + 펼침 패널 ── */
+.spec-toggle{display:none}
+@media (max-width:860px){
+  .spec-toggle{display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; max-width:900px; margin:0 auto; padding:15px 16px; border:0; border-radius:16px; background:linear-gradient(135deg,#1b4fd8,#2563eb); color:#fff; text-align:left; cursor:pointer; box-shadow:0 18px 34px -24px rgba(27,79,216,.95)}
+  .st-left{display:flex; flex-direction:column; gap:3px; min-width:0}
+  .st-kicker{font-size:.68rem; font-weight:800; color:#cfe0ff; letter-spacing:.02em}
+  .st-title{font-size:.92rem; font-weight:800; line-height:1.35; letter-spacing:-.02em}
+  .st-pill{flex:none; display:inline-flex; align-items:center; gap:5px; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.18); font-size:.78rem; font-weight:800; white-space:nowrap}
+  .st-arrow{display:inline-block; transition:transform .18s ease}
+  .spec-toggle[aria-expanded="true"] .st-arrow{transform:rotate(180deg)}
+  .spec-panel{display:none}
+  .spec-panel.open{display:block; margin-top:12px}
+  html.text-lg .st-title{font-size:1rem}
+  html.text-lg .st-pill{font-size:.84rem}
+}
 </style>
 </head>
 <body>
@@ -2030,6 +2061,15 @@ html.text-lg .hdr-call b{font-size:.88rem}
       <p>4기종 모두 <span class="hl">A3 컬러</span>입니다. C5500 시리즈는 원고 급지 150매·양면 스캔 분당 160매, DX C5700 시리즈는 원고 급지 200매·양면 스캔 분당 270매입니다. 같은 시리즈 안에서는 출력 속도만 다르고 스캔·급지 성능은 같습니다.</p>
     </div>
 
+    <button type="button" class="spec-toggle" id="specToggle" aria-expanded="false" aria-controls="specPanel">
+      <span class="st-left">
+        <span class="st-kicker">4기종 사양 비교</span>
+        <span class="st-title">출력 속도·급지·크기·무게·월 이용료를 표로 한눈에</span>
+      </span>
+      <span class="st-pill"><span id="specToggleLabel">표 펼쳐 보기</span> <span class="st-arrow" aria-hidden="true">▾</span></span>
+    </button>
+    <div class="spec-panel" id="specPanel">
+
     <p class="spec-hint"><span>← 좌우로 밀어 4기종을 비교해 보세요</span></p>
     <div class="spec-wrap">
       <table class="spec-table">
@@ -2061,6 +2101,7 @@ html.text-lg .hdr-call b{font-size:.88rem}
         <b>스캔·서류 보관이 많은 곳</b>
         <p>DX C5700 시리즈는 원고 200매, 양면 스캔 분당 270매로 계약서·교재를 대량으로 파일화하는 업무에 유리합니다.</p>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -4086,6 +4127,35 @@ html.text-lg .hdr-call b{font-size:.88rem}
       window.asomeNvConversion('custom002');
     }
   }, true);
+})();
+</script>
+
+<script>
+/* ── 15회차 ②: 모바일 #spec 접이식 토글 바 ─────────────────── */
+(function () {
+  'use strict';
+  var btn = document.getElementById('specToggle');
+  var panel = document.getElementById('specPanel');
+  var label = document.getElementById('specToggleLabel');
+  if (!btn || !panel) return;
+  var OPEN_LABEL = '표 접기';
+  var CLOSED_LABEL = '표 펼쳐 보기';
+  function setOpen(on) {
+    panel.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (label) label.textContent = on ? OPEN_LABEL : CLOSED_LABEL;
+  }
+  btn.addEventListener('click', function () {
+    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  if (location.hash === '#spec') setOpen(true);
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#spec') setOpen(true);
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href="#spec"]') : null;
+    if (a) setOpen(true);
+  });
 })();
 </script>
 </body>
