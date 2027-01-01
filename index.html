@@ -1889,26 +1889,6 @@ main > #products{order:-1}
 main > section.sec{background:#f3f5f9 !important;border:0}
 .sec-head .eyebrow{display:none}
 .sec-head h2{font-family:AsomeG,sans-serif;color:#0a1224}
-#productGrid.grid{display:flex;flex-direction:column;gap:12px}
-#productGrid .card{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center;border:0;border-radius:20px;background:#fff;box-shadow:none;overflow:hidden}
-#productGrid .card:hover{transform:none;box-shadow:0 18px 40px -28px rgba(10,18,36,.45)}
-#productGrid .card .thumb{background:#fff;border:0;height:176px;aspect-ratio:auto;padding:12px}
-#productGrid .card .thumb img{height:100%;width:100%;max-height:152px;object-fit:contain}
-#productGrid .card .badge-type{display:none}
-#productGrid .card .card-body{display:grid;grid-template-columns:170px minmax(0,1.15fr) minmax(0,1.15fr) 180px;grid-template-areas:"speed name price actions" "speed desc note rate";grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:18px;row-gap:6px;padding:18px 26px 18px 8px}
-#productGrid .card .card-body > *{margin:0}
-#productGrid .m-speed{display:block;grid-area:speed;font-family:AsomeG,sans-serif;color:#1d4ed8;font-size:1.15rem;white-space:nowrap}
-#productGrid .m-speed b{font-size:3.3rem;letter-spacing:-.04em}
-#productGrid .m-speed span{font:800 13px 'Pretendard Variable',sans-serif;color:#667085}
-#productGrid .spec-badge{display:none}
-#productGrid .p-name{grid-area:name;font-family:AsomeG,sans-serif;font-size:1.3rem;min-height:0;align-self:end}
-#productGrid .p-desc{word-break:keep-all;grid-area:desc;min-height:0;align-self:start}
-#productGrid .price{grid-area:price;align-self:end;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
-#productGrid .price b{font-family:AsomeG,sans-serif;font-size:1.65rem;color:#0a1224;white-space:nowrap}
-#productGrid .p-note{grid-area:note;align-self:start;min-height:0;border:0;padding:0;background:none}
-#productGrid .card-actions{grid-area:actions;align-self:end}
-#productGrid .card-actions .btn{width:100%;background:#0a1224;border-color:#0a1224;box-shadow:none}
-#productGrid .rate-open{grid-area:rate;justify-self:center;align-self:start}
 #products .terms,#products .grid-note{display:none}
 .bill-col,.grade-note,.spec-toggle,.fstep,.contact-card,.quote-grid > *,.faq details,.area-grid li{border:0 !important;box-shadow:none;background:#fff !important}
 .bill-col h3,.contact-card h3,.fstep h3{font-family:AsomeG,sans-serif}
@@ -1932,6 +1912,10 @@ main > section.sec{background:#f3f5f9 !important;border:0}
 .region-tab[aria-selected="true"] *{color:#fff}
 #quote .btn-primary{background:#2f6bff;border-color:#2f6bff;box-shadow:none}
 .footer{background:#0a1224}
+#productGrid .m-speed{display:block;font-family:AsomeG,sans-serif;color:#1d4ed8;font-size:.95rem;line-height:1.15;white-space:nowrap;margin:0}
+#productGrid .m-speed b{font-size:2.3rem;letter-spacing:-.04em}
+#productGrid .m-speed span{font:800 12px 'Pretendard Variable',sans-serif;color:#667085}
+#productGrid .spec-badge{display:none}
 }
 </style>
 </head>
